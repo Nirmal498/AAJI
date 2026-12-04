@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Inbox } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type React from 'react'
 
-import Pagination from './Pagination'
+import Pagination from '@project/Components/Admin/Pagination'
 
 export interface Column<T> {
   /** Sort key sent to the API when `sortable` */

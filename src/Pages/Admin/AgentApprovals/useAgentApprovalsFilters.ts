@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react'
 
 import { useSearchParams } from 'react-router-dom'
 
+import type { AgentApprovalsQueryArgs } from '@project/Types/Features/admin'
 import {
   ADMIN_APPROVAL_LABELS,
   CLASSIFICATION_LABELS,
@@ -10,8 +11,7 @@ import {
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
   SCHEME_LABELS,
-} from '@project/Features/Admin/lookups'
-import type { AgentApprovalsQueryArgs } from '@project/Features/Admin/types'
+} from '@project/Utils/adminLookups'
 
 const DEFAULT_PAGE_SIZE = 10
 export const DEFAULT_SORT = 'submittedAt:desc'

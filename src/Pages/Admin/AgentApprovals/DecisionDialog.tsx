@@ -8,8 +8,8 @@ import { z } from 'zod'
 import { Button } from '@project/Components/Common/Button'
 import { Modal } from '@project/Components/Common/Modal'
 import Textarea from '@project/Components/Common/Textarea'
-import type { AdminDecision } from '@project/Features/Admin/types'
 import { useAppTranslation } from '@project/i18n'
+import type { AdminDecision } from '@project/Types/Features/admin'
 
 const MAX_COMMENT_LENGTH = 500
 const FORM_ID = 'agent-approval-decision-form'

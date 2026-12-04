@@ -5,6 +5,8 @@
  * @example
  *   import { useLoginMutation, useGetProfileQuery } from '@project/Store/Api'
  */
+export { default as adminApi } from './admin.api'
+export * from './admin.api'
 export { default as agentApi } from './agent.api'
 export * from './agent.api'
 export { default as authApi } from './auth.api'

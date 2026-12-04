@@ -2,9 +2,9 @@ import { useLocation } from 'react-router-dom'
 import { Construction } from 'lucide-react'
 import type React from 'react'
 
-import PageHeader from '@project/Features/Admin/components/PageHeader'
-import { adminNavLeaves } from '@project/Features/Admin/navConfig'
+import PageHeader from '@project/Components/Admin/PageHeader'
 import { useAppTranslation } from '@project/i18n'
+import { adminNavLeaves } from '@project/Routes/adminNavConfig'
 
 /**
  * Stand-in for admin screens that are not built yet.
