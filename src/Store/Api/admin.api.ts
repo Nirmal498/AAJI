@@ -2,11 +2,17 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 import { getAgentApprovalsDb } from '@project/Mocks/AajiAdmin/agentApprovalsDb'
 import dashboardJson from '@project/Mocks/AajiAdmin/dashboard.summary.response.json'
+import { getEligibilityDb } from '@project/Mocks/AajiAdmin/eligibilityDb'
 import {
   mockDelay,
   mockError,
   runListQuery,
 } from '@project/Mocks/AajiAdmin/mockEngine'
+import {
+  canHold,
+  getMissingPrerequisites,
+  isOpen,
+} from '@project/Pages/Admin/Eligibility/eligibilityRules'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type {
@@ -16,15 +22,23 @@ import type {
   ApprovalHistoryItem,
   DashboardSummary,
   DecideAgentApprovalArgs,
+  DecideEligibilityArgs,
   DetailResponse,
+  EligibilityDetail,
+  EligibilityHistoryItem,
+  EligibilityListItem,
+  EligibilityQueryArgs,
   ListResponse,
-  UpdatePaymentStatusArgs,
 } from '@project/Types/Features/admin'
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
 
 export type AdminApiTagType =
-  'AgentApproval' | 'AgentApprovalHistory' | 'Dashboard'
+  | 'AgentApproval'
+  | 'AgentApprovalHistory'
+  | 'Dashboard'
+  | 'Eligibility'
+  | 'EligibilityHistory'
 
 // ─── Replacement plan ─────────────────────────────────────────────────────────
 //
@@ -48,6 +62,8 @@ const adminApi = createApi({
     'AgentApproval',
     'AgentApprovalHistory',
     'Dashboard',
+    'Eligibility',
+    'EligibilityHistory',
   ] satisfies AdminApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -97,7 +113,6 @@ const adminApi = createApi({
             scheme: (row) => row.scheme,
             picApproval: (row) => row.picApproval.status,
             adminApproval: (row) => row.adminApproval.status,
-            paymentStatus: (row) => row.paymentStatus,
             submittedAt: (row) => row.submittedAt,
           },
           predicate: (row) =>
@@ -105,7 +120,6 @@ const adminApi = createApi({
               row.adminApproval.status === args.adminApproval) &&
             (!args.picApproval ||
               row.picApproval.status === args.picApproval) &&
-            (!args.paymentStatus || row.paymentStatus === args.paymentStatus) &&
             (!args.companyId || row.companyId === args.companyId) &&
             (!args.scheme || row.scheme === args.scheme) &&
             (!args.classification ||
@@ -221,45 +235,154 @@ const adminApi = createApi({
       ],
     }),
 
-    updatePaymentStatus: builder.mutation<
-      AgentApprovalDetail,
-      UpdatePaymentStatusArgs
+    // ── Eligibility (Module 6) ───────────────────────────────────────────────
+
+    getEligibilityCases: builder.query<
+      ListResponse<EligibilityListItem>,
+      EligibilityQueryArgs
     >({
-      queryFn: async ({ id, paymentStatus }, api) => {
+      queryFn: async (args) => {
         await mockDelay()
-        const db = getAgentApprovalsDb()
+        const { list } = getEligibilityDb()
+
+        const data = runListQuery(list, args, {
+          searchFields: (row) => [
+            row.fullName,
+            row.agentCode,
+            row.nik,
+            row.companyName,
+          ],
+          sorters: {
+            sequenceNumber: (row) => row.sequenceNumber,
+            fullName: (row) => row.fullName,
+            agentCode: (row) => row.agentCode,
+            nik: (row) => row.nik,
+            companyName: (row) => row.companyName,
+            scheme: (row) => row.scheme,
+            picApproval: (row) => row.picApproval.status,
+            adminApproval: (row) => row.adminApproval.status,
+            financialVerificationStatus: (row) =>
+              row.financialVerificationStatus,
+            eligibilityStatus: (row) => row.eligibilityStatus,
+          },
+          predicate: (row) =>
+            (!args.eligibilityStatus ||
+              row.eligibilityStatus === args.eligibilityStatus) &&
+            (!args.financialVerificationStatus ||
+              row.financialVerificationStatus ===
+                args.financialVerificationStatus) &&
+            (!args.companyId || row.companyId === args.companyId) &&
+            (!args.scheme || row.scheme === args.scheme) &&
+            (!args.classification ||
+              row.classification === args.classification),
+        })
+        return { data: structuredClone(data) }
+      },
+      providesTags: (result) => [
+        { type: 'Eligibility', id: 'LIST' },
+        ...(result?.data ?? []).map(({ id }) => ({
+          type: 'Eligibility' as const,
+          id,
+        })),
+      ],
+    }),
+
+    getEligibilityCase: builder.query<EligibilityDetail, string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const detail = getEligibilityDb().details[id]
+        return detail
+          ? { data: structuredClone(detail) }
+          : mockError(404, 'eligibilityNotFound', 'Eligibility case not found.')
+      },
+      providesTags: (_result, _error, id) => [{ type: 'Eligibility', id }],
+    }),
+
+    getEligibilityHistory: builder.query<EligibilityHistoryItem[], string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const history = getEligibilityDb().history[id]
+        return history
+          ? { data: structuredClone(history) }
+          : mockError(404, 'eligibilityNotFound', 'Eligibility case not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'EligibilityHistory', id },
+      ],
+    }),
+
+    decideEligibility: builder.mutation<
+      EligibilityDetail,
+      DecideEligibilityArgs
+    >({
+      queryFn: async ({ id, decision, comment }, api) => {
+        await mockDelay()
+        const db = getEligibilityDb()
         const detail = db.details[id]
         const row = db.list.find((item) => item.id === id)
         if (!detail || !row) {
-          return mockError(404, 'notFound', 'Agent registration not found.')
-        }
-
-        // SOW Module 3: payment status can only change after an approval decision.
-        if (detail.adminApproval.status !== 'APPROVED') {
           return mockError(
-            409,
-            'paymentNotAllowed',
-            'Payment status can be updated only after approval.'
+            404,
+            'eligibilityNotFound',
+            'Eligibility case not found.'
           )
         }
-        if (detail.paymentStatus === paymentStatus) {
-          return { data: structuredClone(detail) }
+        if (!isOpen(detail)) {
+          return mockError(
+            409,
+            'eligibilityAlreadyDecided',
+            'A final eligibility decision has already been recorded.'
+          )
+        }
+        if (decision === 'ON_HOLD' && !canHold(detail)) {
+          return mockError(
+            409,
+            'eligibilityAlreadyOnHold',
+            'This case is already on hold.'
+          )
+        }
+        // SOW Module 6: only fully prepared agents can be marked eligible.
+        if (
+          decision === 'ELIGIBLE' &&
+          getMissingPrerequisites(detail).length > 0
+        ) {
+          return mockError(
+            409,
+            'prerequisitesIncomplete',
+            'Required approvals or financial verification are incomplete.'
+          )
+        }
+        const trimmed = comment?.trim() ?? ''
+        if (decision !== 'ELIGIBLE' && !trimmed) {
+          return mockError(400, 'commentRequired', 'A comment is required.')
         }
 
-        const from = detail.paymentStatus
-        detail.paymentStatus = paymentStatus
-        row.paymentStatus = paymentStatus
+        const by = performerName(api.getState())
+        const now = new Date().toISOString()
+        const from = detail.eligibilityStatus
 
+        detail.eligibilityStatus = decision
+        detail.eligibilityDecision = {
+          decidedBy: by,
+          decidedAt: now,
+          comment: trimmed || null,
+        }
+        row.eligibilityStatus = decision
+
+        const action = {
+          ELIGIBLE: 'ELIGIBILITY_CONFIRMED',
+          ON_HOLD: 'ELIGIBILITY_HELD',
+          REJECTED: 'ELIGIBILITY_REJECTED',
+        } as const
         db.history[id] = [
           {
-            id: `${id}-h${String(Date.now())}`,
-            date: new Date().toISOString(),
-            action: 'PAYMENT_UPDATED',
-            performedBy: performerName(api.getState()),
-            role: 'ADMIN',
+            id: `${id}-e${String(Date.now())}`,
+            date: now,
+            action: action[decision],
+            performedBy: by,
             fromStatus: from,
-            toStatus: paymentStatus,
-            comment: null,
+            toStatus: decision,
+            comment: trimmed || null,
           },
           ...(db.history[id] ?? []),
         ]
@@ -267,9 +390,9 @@ const adminApi = createApi({
         return { data: structuredClone(detail) }
       },
       invalidatesTags: (_result, _error, { id }) => [
-        { type: 'AgentApproval', id },
-        { type: 'AgentApproval', id: 'LIST' },
-        { type: 'AgentApprovalHistory', id },
+        { type: 'Eligibility', id },
+        { type: 'Eligibility', id: 'LIST' },
+        { type: 'EligibilityHistory', id },
       ],
     }),
   }),
@@ -281,7 +404,10 @@ export const {
   useGetAgentApprovalQuery,
   useGetAgentApprovalHistoryQuery,
   useDecideAgentApprovalMutation,
-  useUpdatePaymentStatusMutation,
+  useGetEligibilityCasesQuery,
+  useGetEligibilityCaseQuery,
+  useGetEligibilityHistoryQuery,
+  useDecideEligibilityMutation,
 } = adminApi
 
 export default adminApi

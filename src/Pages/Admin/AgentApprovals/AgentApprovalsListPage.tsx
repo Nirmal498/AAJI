@@ -35,7 +35,6 @@ import {
   CLASSIFICATION_LABELS,
   COMPANY_OPTIONS,
   labelOf,
-  PAYMENT_STATUS_LABELS,
   PIC_APPROVAL_LABELS,
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
@@ -106,11 +105,6 @@ const AgentApprovalsListPage: React.FC = () => {
       key: 'picApproval',
       label: t(`${KEY}.filters.picApproval`),
       options: toOptions(t, PIC_APPROVAL_LABELS),
-    },
-    {
-      key: 'paymentStatus',
-      label: t(`${KEY}.filters.paymentStatus`),
-      options: toOptions(t, PAYMENT_STATUS_LABELS),
     },
   ]
 
@@ -258,12 +252,6 @@ const AgentApprovalsListPage: React.FC = () => {
       header: t(`${KEY}.columns.adminApproval`),
       sortable: true,
       cell: (row) => <StatusBadge status={row.adminApproval.status} />,
-    },
-    {
-      key: 'paymentStatus',
-      header: t(`${KEY}.columns.paymentStatus`),
-      sortable: true,
-      cell: (row) => <StatusBadge status={row.paymentStatus} />,
     },
     {
       key: 'submittedAt',

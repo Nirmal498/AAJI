@@ -1,0 +1,387 @@
+{
+  "data": [
+    {
+      "id": "agr-0001",
+      "sequenceNumber": 1,
+      "fullName": "Budi Santoso",
+      "agentCode": "AGT-10001",
+      "nik": "3171010101761000",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE"
+    },
+    {
+      "id": "agr-0002",
+      "sequenceNumber": 2,
+      "fullName": "Siti Nurhaliza Putri",
+      "agentCode": "AGT-20002",
+      "nik": "1271025006831037",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE"
+    },
+    {
+      "id": "agr-0003",
+      "sequenceNumber": 3,
+      "fullName": "Andi Wijaya",
+      "agentCode": "AGT-30003",
+      "nik": "5171031911901074",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0004",
+      "sequenceNumber": 4,
+      "fullName": "Ratna Dewi Lestari",
+      "agentCode": "AGT-40004",
+      "nik": "3171044104971111",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0005",
+      "sequenceNumber": 5,
+      "fullName": "Agus Setiawan",
+      "agentCode": "AGT-50005",
+      "nik": "3571051009761148",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0006",
+      "sequenceNumber": 6,
+      "fullName": "Lestari Handayani",
+      "agentCode": "AGT-10006",
+      "nik": "7371065902831185",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "REJECTED",
+      "eligibilityStatus": "ON_HOLD"
+    },
+    {
+      "id": "agr-0007",
+      "sequenceNumber": 7,
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-20007",
+      "nik": "1671070107901222",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "REJECTED"
+    },
+    {
+      "id": "agr-0008",
+      "sequenceNumber": 8,
+      "fullName": "Putri Maharani",
+      "agentCode": "AGT-30008",
+      "nik": "3571085012971259",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK4",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "ON_HOLD"
+    },
+    {
+      "id": "agr-0009",
+      "sequenceNumber": 9,
+      "fullName": "Eko Prasetyo",
+      "agentCode": "AGT-40009",
+      "nik": "3371091905761296",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0010",
+      "sequenceNumber": 10,
+      "fullName": "Fitri Rahmawati",
+      "agentCode": "AGT-50010",
+      "nik": "3471014110831333",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0011",
+      "sequenceNumber": 11,
+      "fullName": "Dedi Kurniawan",
+      "agentCode": "AGT-10011",
+      "nik": "3171021003901370",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0012",
+      "sequenceNumber": 12,
+      "fullName": "Wulan Sari Dewanti",
+      "agentCode": "AGT-20012",
+      "nik": "3371035908971407",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0013",
+      "sequenceNumber": 13,
+      "fullName": "Hadi Gunawan",
+      "agentCode": "AGT-30013",
+      "nik": "5171040101761444",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": null,
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0015",
+      "sequenceNumber": 15,
+      "fullName": "Joko Susilo",
+      "agentCode": "AGT-50015",
+      "nik": "3571061911901518",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": null,
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0017",
+      "sequenceNumber": 17,
+      "fullName": "Bagas Ramadhan",
+      "agentCode": "AGT-20017",
+      "nik": "1671081009761592",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0018",
+      "sequenceNumber": 18,
+      "fullName": "Citra Kirana Ayu",
+      "agentCode": "AGT-30018",
+      "nik": "3271095902831629",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0019",
+      "sequenceNumber": 19,
+      "fullName": "Fajar Nugroho",
+      "agentCode": "AGT-40019",
+      "nik": "3371010107901666",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0020",
+      "sequenceNumber": 20,
+      "fullName": "Lina Marlina",
+      "agentCode": "AGT-50020",
+      "nik": "1671025012971703",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK4",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "REJECTED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0021",
+      "sequenceNumber": 21,
+      "fullName": "Tono Sumarno",
+      "agentCode": "AGT-10021",
+      "nik": "3171031905761740",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0022",
+      "sequenceNumber": 22,
+      "fullName": "Yuni Astuti",
+      "agentCode": "AGT-20022",
+      "nik": "1271044110831777",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 20
+}

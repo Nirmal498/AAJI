@@ -7,7 +7,6 @@ import type React from 'react'
 import { FieldList, SectionCard } from '@project/Components/Admin/SectionCard'
 import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
-import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths } from '@project/Routes/paths'
@@ -15,12 +14,9 @@ import {
   useDecideAgentApprovalMutation,
   useGetAgentApprovalHistoryQuery,
   useGetAgentApprovalQuery,
-  useUpdatePaymentStatusMutation,
 } from '@project/Store/Api/admin.api'
 import type {
   AdminDecision,
-  AgentApprovalDetail,
-  PaymentStatus,
   UploadedDocument,
 } from '@project/Types/Features/admin'
 import {
@@ -30,11 +26,9 @@ import {
   GENDER_LABELS,
   labelOf,
   MARITAL_STATUS_LABELS,
-  PAYMENT_STATUS_LABELS,
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
   RELIGION_LABELS,
-  toOptions,
 } from '@project/Utils/adminLookups'
 import {
   formatDisplayDate,
@@ -45,7 +39,7 @@ import {
   showSuccessToast,
 } from '@project/Utils/notificationPopup'
 
-import { canDecide, canUpdatePayment } from './approvalRules'
+import { canDecide } from './approvalRules'
 import DecisionDialog from './DecisionDialog'
 import HistoryTable from './HistoryTable'
 
@@ -124,59 +118,6 @@ const DecisionButtons: React.FC<{
         {t(`${KEY}.dialog.RETURNED.confirm`)}
       </Button>
     </>
-  )
-}
-
-/** Remounted (via `key`) whenever the saved payment status changes. */
-const PaymentControl: React.FC<{ detail: AgentApprovalDetail }> = ({
-  detail,
-}) => {
-  const { t } = useAppTranslation()
-  const [value, setValue] = useState<PaymentStatus>(detail.paymentStatus)
-  const [updatePayment, { isLoading }] = useUpdatePaymentStatusMutation()
-  const enabled = canUpdatePayment(detail)
-
-  const handleSave = async () => {
-    try {
-      await updatePayment({ id: detail.id, paymentStatus: value }).unwrap()
-      showSuccessToast(t(`${KEY}.toast.paymentUpdated`))
-    } catch (err) {
-      showErrorToast(getErrorMessage(t, err, 'admin.errors.paymentFailed'))
-    }
-  }
-
-  return (
-    <div>
-      <div className="flex items-end gap-2">
-        <div className="flex-1">
-          <Select
-            label={t(`${KEY}.detail.paymentLabel`)}
-            fullWidth
-            disabled={!enabled}
-            options={toOptions(t, PAYMENT_STATUS_LABELS)}
-            value={value}
-            onChange={(event) => {
-              setValue(event.target.value as PaymentStatus)
-            }}
-          />
-        </div>
-        <Button
-          size="md"
-          isDisabled={!enabled || value === detail.paymentStatus}
-          isLoading={isLoading}
-          onClick={() => {
-            void handleSave()
-          }}
-        >
-          {t('admin.common.update')}
-        </Button>
-      </div>
-      {!enabled && (
-        <p className="mt-1 text-xs text-gray-500">
-          {t(`${KEY}.detail.paymentHint`)}
-        </p>
-      )}
-    </div>
   )
 }
 
@@ -263,8 +204,6 @@ const AgentApprovalDetailPage: React.FC = () => {
             <StatusBadge status={picApproval.status} />
             <span>{t(`${KEY}.detail.aaji`)}</span>
             <StatusBadge status={adminApproval.status} />
-            <span>{t(`${KEY}.detail.payment`)}</span>
-            <StatusBadge status={detail.paymentStatus} />
           </div>
         </div>
         {decidable && (
@@ -560,10 +499,6 @@ const AgentApprovalDetailPage: React.FC = () => {
                       : t(`${KEY}.detail.noteBlocked`)}
                 </p>
               )}
-            </div>
-
-            <div className="mt-4 border-t border-gray-100 pt-4">
-              <PaymentControl key={detail.paymentStatus} detail={detail} />
             </div>
           </SectionCard>
         </div>

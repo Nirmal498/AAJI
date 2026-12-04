@@ -34,8 +34,6 @@ export interface ListQueryArgs {
 export type PicApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 export type AdminApprovalStatus =
   'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED'
-/** [Prototype placeholder] The SOW does not name payment status values. */
-export type PaymentStatus = 'NOT_STARTED' | 'PROCESSING'
 
 /** Decisions the AAJI Admin can make on a registration. */
 export type AdminDecision = Exclude<AdminApprovalStatus, 'PENDING'>
@@ -88,7 +86,6 @@ export interface AgentApprovalListItem {
   scheme: Scheme | null
   picApproval: { status: PicApprovalStatus }
   adminApproval: { status: AdminApprovalStatus }
-  paymentStatus: PaymentStatus
   /** ISO 8601 */
   submittedAt: string
 }
@@ -148,7 +145,6 @@ export interface AgentApprovalDetail {
   signature: UploadedDocument
   picApproval: DecisionInfo<PicApprovalStatus>
   adminApproval: DecisionInfo<AdminApprovalStatus>
-  paymentStatus: PaymentStatus
   /** ISO 8601 */
   submittedAt: string
 }
@@ -160,7 +156,6 @@ export type ApprovalHistoryAction =
   | 'ADMIN_APPROVED'
   | 'ADMIN_REJECTED'
   | 'ADMIN_RETURNED'
-  | 'PAYMENT_UPDATED'
 
 export interface ApprovalHistoryItem {
   id: string
@@ -178,7 +173,6 @@ export interface ApprovalHistoryItem {
 export interface AgentApprovalsQueryArgs extends ListQueryArgs {
   adminApproval?: AdminApprovalStatus
   picApproval?: PicApprovalStatus
-  paymentStatus?: PaymentStatus
   companyId?: string
   scheme?: Scheme
   classification?: Classification
@@ -196,11 +190,6 @@ export interface DecideAgentApprovalArgs {
   decision: AdminDecision
   /** Mandatory for REJECTED and RETURNED */
   comment?: string
-}
-
-export interface UpdatePaymentStatusArgs {
-  id: string
-  paymentStatus: PaymentStatus
 }
 
 // ─── Dashboard (Module 17) ────────────────────────────────────────────────────
@@ -250,4 +239,78 @@ export interface DashboardSummary {
     awaitingCertificate: number
   }
   candidateTracking: { stage: CandidateTrackingStage; count: number }[]
+}
+
+// ─── Eligibility (Module 6) ───────────────────────────────────────────────────
+
+export type EligibilityStatus = 'PENDING' | 'ELIGIBLE' | 'REJECTED' | 'ON_HOLD'
+/**
+ * [Prototype placeholder] The SOW does not name the financial verification
+ * status values. Finance marks it in the system (assumption).
+ */
+export type VerificationStatus = 'PENDING' | 'VERIFIED' | 'REJECTED'
+
+/** Decisions the AAJI Admin can record on an eligibility case. */
+export type EligibilityDecision = Exclude<EligibilityStatus, 'PENDING'>
+
+/** One row of the Eligibility list. */
+export interface EligibilityListItem {
+  id: string
+  sequenceNumber: number
+  fullName: string
+  agentCode: string
+  nik: string
+  companyId: string
+  companyName: string
+  scheme: Scheme | null
+  classification: Classification
+  picApproval: { status: PicApprovalStatus }
+  adminApproval: { status: AdminApprovalStatus }
+  financialVerificationStatus: VerificationStatus
+  eligibilityStatus: EligibilityStatus
+}
+
+export interface EligibilityDetail extends EligibilityListItem {
+  formTrack: FormTrack
+  officeCity: string
+  position: Position
+  productType: ProductType
+  picApproval: DecisionInfo<PicApprovalStatus>
+  adminApproval: DecisionInfo<AdminApprovalStatus>
+  /** Latest eligibility decision; all `null` while PENDING */
+  eligibilityDecision: {
+    decidedBy: string | null
+    /** ISO 8601 */
+    decidedAt: string | null
+    comment: string | null
+  }
+}
+
+export type EligibilityHistoryAction =
+  'ELIGIBILITY_CONFIRMED' | 'ELIGIBILITY_HELD' | 'ELIGIBILITY_REJECTED'
+
+export interface EligibilityHistoryItem {
+  id: string
+  /** ISO 8601 */
+  date: string
+  action: EligibilityHistoryAction
+  performedBy: string
+  fromStatus: EligibilityStatus | null
+  toStatus: EligibilityStatus
+  comment: string | null
+}
+
+export interface EligibilityQueryArgs extends ListQueryArgs {
+  eligibilityStatus?: EligibilityStatus
+  financialVerificationStatus?: VerificationStatus
+  companyId?: string
+  scheme?: Scheme
+  classification?: Classification
+}
+
+export interface DecideEligibilityArgs {
+  id: string
+  decision: EligibilityDecision
+  /** Mandatory for ON_HOLD and REJECTED */
+  comment?: string
 }

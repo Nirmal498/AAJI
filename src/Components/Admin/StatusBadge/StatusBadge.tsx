@@ -10,6 +10,9 @@ const STATUS_STYLES: Record<string, string> = {
   NOT_STARTED: 'bg-gray-100 text-gray-700',
   PROCESSING: 'bg-primary-100 text-primary-800',
   SUBMITTED: 'bg-primary-100 text-primary-800',
+  VERIFIED: 'bg-success-100 text-success-800',
+  ELIGIBLE: 'bg-success-100 text-success-800',
+  ON_HOLD: 'bg-secondary-100 text-secondary-800',
 }
 
 interface StatusBadgeProps {

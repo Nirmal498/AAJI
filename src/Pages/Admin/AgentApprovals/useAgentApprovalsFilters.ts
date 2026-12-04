@@ -6,7 +6,6 @@ import type { AgentApprovalsQueryArgs } from '@project/Types/Features/admin'
 import {
   ADMIN_APPROVAL_LABELS,
   CLASSIFICATION_LABELS,
-  PAYMENT_STATUS_LABELS,
   PIC_APPROVAL_LABELS,
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
@@ -22,7 +21,6 @@ const ALL = 'ALL'
 export type FilterKey =
   | 'adminApproval'
   | 'picApproval'
-  | 'paymentStatus'
   | 'companyId'
   | 'scheme'
   | 'classification'
@@ -129,10 +127,6 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
       params.get('picApproval'),
       'APPROVED'
     )
-    const paymentStatus = pick(
-      PAYMENT_STATUS_LABELS,
-      params.get('paymentStatus')
-    )
     const scheme = pick(SCHEME_LABELS, params.get('scheme'))
     const classification = pick(
       CLASSIFICATION_LABELS,
@@ -146,7 +140,6 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
     if (q) result.q = q
     if (adminApproval) result.adminApproval = adminApproval
     if (picApproval) result.picApproval = picApproval
-    if (paymentStatus) result.paymentStatus = paymentStatus
     if (scheme) result.scheme = scheme
     if (classification) result.classification = classification
     if (position) result.position = position
@@ -165,7 +158,6 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
   const values: Record<FilterKey, string> = {
     adminApproval: args.adminApproval ?? '',
     picApproval: args.picApproval ?? '',
-    paymentStatus: args.paymentStatus ?? '',
     companyId: args.companyId ?? '',
     scheme: args.scheme ?? '',
     classification: args.classification ?? '',

@@ -71,7 +71,7 @@ export const adminNav: AdminNavItem[] = [
     path: AppPaths.ADMIN_ELIGIBILITY,
     icon: ShieldCheck,
     sowModule: 6,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'admin.nav.items.reports',
