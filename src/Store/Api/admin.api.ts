@@ -9,10 +9,15 @@ import {
   runListQuery,
 } from '@project/Mocks/AajiAdmin/mockEngine'
 import {
+  getReportCatalogItems,
+  getReportRows,
+} from '@project/Mocks/AajiAdmin/reports'
+import {
   canHold,
   getMissingPrerequisites,
   isOpen,
 } from '@project/Pages/Admin/Eligibility/eligibilityRules'
+import { getReportDefinition } from '@project/Pages/Admin/Reports/reportConfig'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type {
@@ -29,6 +34,9 @@ import type {
   EligibilityListItem,
   EligibilityQueryArgs,
   ListResponse,
+  ReportCatalogItem,
+  ReportQueryArgs,
+  ReportRow,
 } from '@project/Types/Features/admin'
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
@@ -39,6 +47,7 @@ export type AdminApiTagType =
   | 'Dashboard'
   | 'Eligibility'
   | 'EligibilityHistory'
+  | 'Report'
 
 // ─── Replacement plan ─────────────────────────────────────────────────────────
 //
@@ -64,6 +73,7 @@ const adminApi = createApi({
     'Dashboard',
     'Eligibility',
     'EligibilityHistory',
+    'Report',
   ] satisfies AdminApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -395,6 +405,55 @@ const adminApi = createApi({
         { type: 'EligibilityHistory', id },
       ],
     }),
+    // ── Reports (Module 17) ──────────────────────────────────────────────────
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
+    getReportCatalog: builder.query<ReportCatalogItem[], void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: structuredClone(getReportCatalogItems()) }
+      },
+      providesTags: [{ type: 'Report', id: 'CATALOG' }],
+    }),
+
+    getReport: builder.query<ListResponse<ReportRow>, ReportQueryArgs>({
+      queryFn: async (args) => {
+        await mockDelay()
+        const definition = getReportDefinition(args.report)
+        if (!definition) {
+          return mockError(404, 'reportNotFound', 'Report not found.')
+        }
+        const rows = getReportRows(args.report)
+        const { dateField } = definition
+
+        const data = runListQuery(rows, args, {
+          searchFields: (row) =>
+            definition.columns.map(({ field }) => {
+              const value = row[field]
+              return typeof value === 'string' ? value : null
+            }),
+          sorters: Object.fromEntries(
+            definition.columns.map(({ field }) => [
+              field,
+              (row: ReportRow) => row[field] ?? null,
+            ])
+          ),
+          predicate: (row) => {
+            if (!dateField) return true
+            const value = row[dateField]
+            const day = typeof value === 'string' ? value.slice(0, 10) : ''
+            return (
+              (!args.dateFrom || day >= args.dateFrom) &&
+              (!args.dateTo || day <= args.dateTo)
+            )
+          },
+        })
+        return { data: structuredClone(data) }
+      },
+      providesTags: (_result, _error, { report }) => [
+        { type: 'Report', id: report },
+      ],
+    }),
   }),
 })
 
@@ -408,6 +467,8 @@ export const {
   useGetEligibilityCaseQuery,
   useGetEligibilityHistoryQuery,
   useDecideEligibilityMutation,
+  useGetReportCatalogQuery,
+  useGetReportQuery,
 } = adminApi
 
 export default adminApi

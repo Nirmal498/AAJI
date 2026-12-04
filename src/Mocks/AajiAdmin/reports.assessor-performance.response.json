@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "id": "rpt-asr-001",
+      "assessor": "Dra. Maya Anggraini",
+      "candidatesAssessed": 29,
+      "competent": 25,
+      "nyc": 4
+    },
+    {
+      "id": "rpt-asr-002",
+      "assessor": "Ir. Hendra Wijaksana",
+      "candidatesAssessed": 13,
+      "competent": 12,
+      "nyc": 1
+    },
+    {
+      "id": "rpt-asr-003",
+      "assessor": "Rina Kusumawati, M.M.",
+      "candidatesAssessed": 19,
+      "competent": 16,
+      "nyc": 3
+    },
+    {
+      "id": "rpt-asr-004",
+      "assessor": "Dr. Sutrisno Adi",
+      "candidatesAssessed": 32,
+      "competent": 27,
+      "nyc": 5
+    },
+    {
+      "id": "rpt-asr-005",
+      "assessor": "Yohanes Pratama, S.E.",
+      "candidatesAssessed": 13,
+      "competent": 11,
+      "nyc": 2
+    },
+    {
+      "id": "rpt-asr-006",
+      "assessor": "Fransiska Lim, M.Psi.",
+      "candidatesAssessed": 13,
+      "competent": 12,
+      "nyc": 1
+    },
+    {
+      "id": "rpt-asr-007",
+      "assessor": "Teguh Imanuel, S.H.",
+      "candidatesAssessed": 13,
+      "competent": 12,
+      "nyc": 1
+    },
+    {
+      "id": "rpt-asr-008",
+      "assessor": "Dewi Sartika Putri",
+      "candidatesAssessed": 21,
+      "competent": 17,
+      "nyc": 4
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 8
+}

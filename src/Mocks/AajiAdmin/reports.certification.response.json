@@ -1,0 +1,112 @@
+{
+  "data": [
+    {
+      "id": "rpt-crt-001",
+      "agent": "Agus Setiawan",
+      "certificateNumber": "AAJI-CERT-2026-00001",
+      "issueDate": "2026-10-05",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-002",
+      "agent": "Lestari Handayani",
+      "certificateNumber": "AAJI-CERT-2026-00002",
+      "issueDate": "2026-10-07",
+      "scheme": "JK4"
+    },
+    {
+      "id": "rpt-crt-003",
+      "agent": "Rudi Hartono",
+      "certificateNumber": "AAJI-CERT-2026-00003",
+      "issueDate": "2026-10-09",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-004",
+      "agent": "Eko Prasetyo",
+      "certificateNumber": "AAJI-CERT-2026-00004",
+      "issueDate": "2026-10-11",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-005",
+      "agent": "Fitri Rahmawati",
+      "certificateNumber": "AAJI-CERT-2026-00005",
+      "issueDate": "2026-10-13",
+      "scheme": "JK4"
+    },
+    {
+      "id": "rpt-crt-006",
+      "agent": "Dedi Kurniawan",
+      "certificateNumber": "AAJI-CERT-2026-00006",
+      "issueDate": "2026-10-15",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-007",
+      "agent": "Hadi Gunawan",
+      "certificateNumber": "AAJI-CERT-2026-00007",
+      "issueDate": "2026-10-17",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-008",
+      "agent": "Indah Permatasari",
+      "certificateNumber": "AAJI-CERT-2026-00008",
+      "issueDate": "2026-10-19",
+      "scheme": "JK4"
+    },
+    {
+      "id": "rpt-crt-009",
+      "agent": "Joko Susilo",
+      "certificateNumber": "AAJI-CERT-2026-00009",
+      "issueDate": "2026-11-21",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-010",
+      "agent": "Bagas Ramadhan",
+      "certificateNumber": "AAJI-CERT-2026-00010",
+      "issueDate": "2026-11-23",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-011",
+      "agent": "Citra Kirana Ayu",
+      "certificateNumber": "AAJI-CERT-2026-00011",
+      "issueDate": "2026-11-25",
+      "scheme": "JK4"
+    },
+    {
+      "id": "rpt-crt-012",
+      "agent": "Fajar Nugroho",
+      "certificateNumber": "AAJI-CERT-2026-00012",
+      "issueDate": "2026-11-27",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-013",
+      "agent": "Tono Sumarno",
+      "certificateNumber": "AAJI-CERT-2026-00013",
+      "issueDate": "2026-11-04",
+      "scheme": "JK3"
+    },
+    {
+      "id": "rpt-crt-014",
+      "agent": "Yuni Astuti",
+      "certificateNumber": "AAJI-CERT-2026-00014",
+      "issueDate": "2026-11-06",
+      "scheme": "JK4"
+    },
+    {
+      "id": "rpt-crt-015",
+      "agent": "Budi Santoso",
+      "certificateNumber": "AAJI-CERT-2026-00015",
+      "issueDate": "2026-11-08",
+      "scheme": "JK3"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 15
+}

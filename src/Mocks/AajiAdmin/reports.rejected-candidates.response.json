@@ -1,0 +1,135 @@
+{
+  "data": [
+    {
+      "id": "rpt-rej-001",
+      "agent": "Eko Prasetyo",
+      "company": "PT Mitra Jiwa Utama",
+      "rejectedBy": "COMPANY_PIC",
+      "rejectedDate": "2026-09-02",
+      "reason": "Submitted ID document does not match the registration data."
+    },
+    {
+      "id": "rpt-rej-002",
+      "agent": "Fitri Rahmawati",
+      "company": "PT Garuda Lestari Life",
+      "rejectedBy": "ADMIN",
+      "rejectedDate": "2026-09-05",
+      "reason": "Selfie could not be verified against the ID document."
+    },
+    {
+      "id": "rpt-rej-003",
+      "agent": "Dedi Kurniawan",
+      "company": "PT Bumi Cendana Jiwa",
+      "rejectedBy": "FINANCE",
+      "rejectedDate": "2026-09-08",
+      "reason": "Agent did not meet the minimum age requirement."
+    },
+    {
+      "id": "rpt-rej-004",
+      "agent": "Wulan Sari Dewanti",
+      "company": "PT Samudra Prima Life",
+      "rejectedBy": "COMPANY_PIC",
+      "rejectedDate": "2026-09-11",
+      "reason": "Company PIC could not confirm the agent employment."
+    },
+    {
+      "id": "rpt-rej-005",
+      "agent": "Hadi Gunawan",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "rejectedBy": "ADMIN",
+      "rejectedDate": "2026-09-14",
+      "reason": "Payment verification failed."
+    },
+    {
+      "id": "rpt-rej-006",
+      "agent": "Indah Permatasari",
+      "company": "PT Mitra Jiwa Utama",
+      "rejectedBy": "FINANCE",
+      "rejectedDate": "2026-09-17",
+      "reason": "Eligibility requirements not met."
+    },
+    {
+      "id": "rpt-rej-007",
+      "agent": "Joko Susilo",
+      "company": "PT Garuda Lestari Life",
+      "rejectedBy": "COMPANY_PIC",
+      "rejectedDate": "2026-09-20",
+      "reason": "Submitted ID document does not match the registration data."
+    },
+    {
+      "id": "rpt-rej-008",
+      "agent": "Nur Aini Fadilah",
+      "company": "PT Bumi Cendana Jiwa",
+      "rejectedBy": "ADMIN",
+      "rejectedDate": "2026-09-23",
+      "reason": "Selfie could not be verified against the ID document."
+    },
+    {
+      "id": "rpt-rej-009",
+      "agent": "Bagas Ramadhan",
+      "company": "PT Samudra Prima Life",
+      "rejectedBy": "FINANCE",
+      "rejectedDate": "2026-10-26",
+      "reason": "Agent did not meet the minimum age requirement."
+    },
+    {
+      "id": "rpt-rej-010",
+      "agent": "Citra Kirana Ayu",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "rejectedBy": "COMPANY_PIC",
+      "rejectedDate": "2026-10-03",
+      "reason": "Company PIC could not confirm the agent employment."
+    },
+    {
+      "id": "rpt-rej-011",
+      "agent": "Fajar Nugroho",
+      "company": "PT Mitra Jiwa Utama",
+      "rejectedBy": "ADMIN",
+      "rejectedDate": "2026-10-06",
+      "reason": "Payment verification failed."
+    },
+    {
+      "id": "rpt-rej-012",
+      "agent": "Lina Marlina",
+      "company": "PT Garuda Lestari Life",
+      "rejectedBy": "FINANCE",
+      "rejectedDate": "2026-10-09",
+      "reason": "Eligibility requirements not met."
+    },
+    {
+      "id": "rpt-rej-013",
+      "agent": "Tono Sumarno",
+      "company": "PT Bumi Cendana Jiwa",
+      "rejectedBy": "COMPANY_PIC",
+      "rejectedDate": "2026-10-12",
+      "reason": "Submitted ID document does not match the registration data."
+    },
+    {
+      "id": "rpt-rej-014",
+      "agent": "Yuni Astuti",
+      "company": "PT Samudra Prima Life",
+      "rejectedBy": "ADMIN",
+      "rejectedDate": "2026-10-15",
+      "reason": "Selfie could not be verified against the ID document."
+    },
+    {
+      "id": "rpt-rej-015",
+      "agent": "Budi Santoso",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "rejectedBy": "FINANCE",
+      "rejectedDate": "2026-10-18",
+      "reason": "Agent did not meet the minimum age requirement."
+    },
+    {
+      "id": "rpt-rej-016",
+      "agent": "Siti Nurhaliza Putri",
+      "company": "PT Mitra Jiwa Utama",
+      "rejectedBy": "COMPANY_PIC",
+      "rejectedDate": "2026-10-21",
+      "reason": "Company PIC could not confirm the agent employment."
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 16
+}

@@ -1,0 +1,167 @@
+{
+  "data": [
+    {
+      "id": "rpt-enr-001",
+      "agent": "Budi Santoso",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "session": "JK3 Session 01/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-09-01"
+    },
+    {
+      "id": "rpt-enr-002",
+      "agent": "Siti Nurhaliza Putri",
+      "company": "PT Mitra Jiwa Utama",
+      "session": "JK4 Session 02/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-09-04"
+    },
+    {
+      "id": "rpt-enr-003",
+      "agent": "Andi Wijaya",
+      "company": "PT Garuda Lestari Life",
+      "session": "JK3 Session 03/2026",
+      "enrollmentStatus": "PENDING",
+      "enrolledDate": "2026-09-07"
+    },
+    {
+      "id": "rpt-enr-004",
+      "agent": "Ratna Dewi Lestari",
+      "company": "PT Bumi Cendana Jiwa",
+      "session": "JK4 Session 04/2026",
+      "enrollmentStatus": "CANCELLED",
+      "enrolledDate": "2026-09-10"
+    },
+    {
+      "id": "rpt-enr-005",
+      "agent": "Agus Setiawan",
+      "company": "PT Samudra Prima Life",
+      "session": "JK3 Session 05/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-09-13"
+    },
+    {
+      "id": "rpt-enr-006",
+      "agent": "Lestari Handayani",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "session": "JK4 Session 06/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-09-16"
+    },
+    {
+      "id": "rpt-enr-007",
+      "agent": "Rudi Hartono",
+      "company": "PT Mitra Jiwa Utama",
+      "session": "JK3 Session 07/2026",
+      "enrollmentStatus": "PENDING",
+      "enrolledDate": "2026-09-19"
+    },
+    {
+      "id": "rpt-enr-008",
+      "agent": "Putri Maharani",
+      "company": "PT Garuda Lestari Life",
+      "session": "JK4 Session 08/2026",
+      "enrollmentStatus": "CANCELLED",
+      "enrolledDate": "2026-09-22"
+    },
+    {
+      "id": "rpt-enr-009",
+      "agent": "Eko Prasetyo",
+      "company": "PT Bumi Cendana Jiwa",
+      "session": "JK3 Session 09/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-09-25"
+    },
+    {
+      "id": "rpt-enr-010",
+      "agent": "Fitri Rahmawati",
+      "company": "PT Samudra Prima Life",
+      "session": "JK4 Session 10/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-09-01"
+    },
+    {
+      "id": "rpt-enr-011",
+      "agent": "Dedi Kurniawan",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "session": "JK3 Session 11/2026",
+      "enrollmentStatus": "PENDING",
+      "enrolledDate": "2026-10-04"
+    },
+    {
+      "id": "rpt-enr-012",
+      "agent": "Wulan Sari Dewanti",
+      "company": "PT Mitra Jiwa Utama",
+      "session": "JK4 Session 12/2026",
+      "enrollmentStatus": "CANCELLED",
+      "enrolledDate": "2026-10-07"
+    },
+    {
+      "id": "rpt-enr-013",
+      "agent": "Hadi Gunawan",
+      "company": "PT Garuda Lestari Life",
+      "session": "JK3 Session 13/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-10-10"
+    },
+    {
+      "id": "rpt-enr-014",
+      "agent": "Indah Permatasari",
+      "company": "PT Bumi Cendana Jiwa",
+      "session": "JK4 Session 14/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-10-13"
+    },
+    {
+      "id": "rpt-enr-015",
+      "agent": "Joko Susilo",
+      "company": "PT Samudra Prima Life",
+      "session": "JK3 Session 15/2026",
+      "enrollmentStatus": "PENDING",
+      "enrolledDate": "2026-10-16"
+    },
+    {
+      "id": "rpt-enr-016",
+      "agent": "Nur Aini Fadilah",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "session": "JK4 Session 16/2026",
+      "enrollmentStatus": "CANCELLED",
+      "enrolledDate": "2026-10-19"
+    },
+    {
+      "id": "rpt-enr-017",
+      "agent": "Bagas Ramadhan",
+      "company": "PT Mitra Jiwa Utama",
+      "session": "JK3 Session 17/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-10-22"
+    },
+    {
+      "id": "rpt-enr-018",
+      "agent": "Citra Kirana Ayu",
+      "company": "PT Garuda Lestari Life",
+      "session": "JK4 Session 18/2026",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-10-25"
+    },
+    {
+      "id": "rpt-enr-019",
+      "agent": "Fajar Nugroho",
+      "company": "PT Bumi Cendana Jiwa",
+      "session": "JK3 Session 01/2026",
+      "enrollmentStatus": "PENDING",
+      "enrolledDate": "2026-10-01"
+    },
+    {
+      "id": "rpt-enr-020",
+      "agent": "Lina Marlina",
+      "company": "PT Samudra Prima Life",
+      "session": "JK4 Session 02/2026",
+      "enrollmentStatus": "CANCELLED",
+      "enrolledDate": "2026-10-04"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 20
+}

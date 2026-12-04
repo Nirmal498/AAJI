@@ -1,0 +1,167 @@
+{
+  "data": [
+    {
+      "id": "rpt-res-001",
+      "agent": "Agus Setiawan",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 88,
+      "date": "2026-09-02"
+    },
+    {
+      "id": "rpt-res-002",
+      "agent": "Lestari Handayani",
+      "scheme": "JK4",
+      "result": "COMPETENT",
+      "score": 82,
+      "date": "2026-09-04"
+    },
+    {
+      "id": "rpt-res-003",
+      "agent": "Rudi Hartono",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 90,
+      "date": "2026-09-06"
+    },
+    {
+      "id": "rpt-res-004",
+      "agent": "Putri Maharani",
+      "scheme": "JK4",
+      "result": "NYC",
+      "score": 68,
+      "date": "2026-09-08"
+    },
+    {
+      "id": "rpt-res-005",
+      "agent": "Eko Prasetyo",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 79,
+      "date": "2026-09-10"
+    },
+    {
+      "id": "rpt-res-006",
+      "agent": "Fitri Rahmawati",
+      "scheme": "JK4",
+      "result": "COMPETENT",
+      "score": 80,
+      "date": "2026-09-12"
+    },
+    {
+      "id": "rpt-res-007",
+      "agent": "Dedi Kurniawan",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 95,
+      "date": "2026-09-14"
+    },
+    {
+      "id": "rpt-res-008",
+      "agent": "Wulan Sari Dewanti",
+      "scheme": "JK4",
+      "result": "NYC",
+      "score": 51,
+      "date": "2026-09-16"
+    },
+    {
+      "id": "rpt-res-009",
+      "agent": "Hadi Gunawan",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 89,
+      "date": "2026-09-18"
+    },
+    {
+      "id": "rpt-res-010",
+      "agent": "Indah Permatasari",
+      "scheme": "JK4",
+      "result": "COMPETENT",
+      "score": 96,
+      "date": "2026-09-20"
+    },
+    {
+      "id": "rpt-res-011",
+      "agent": "Joko Susilo",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 79,
+      "date": "2026-10-22"
+    },
+    {
+      "id": "rpt-res-012",
+      "agent": "Nur Aini Fadilah",
+      "scheme": "JK4",
+      "result": "NYC",
+      "score": 64,
+      "date": "2026-10-24"
+    },
+    {
+      "id": "rpt-res-013",
+      "agent": "Bagas Ramadhan",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 84,
+      "date": "2026-10-26"
+    },
+    {
+      "id": "rpt-res-014",
+      "agent": "Citra Kirana Ayu",
+      "scheme": "JK4",
+      "result": "COMPETENT",
+      "score": 79,
+      "date": "2026-10-02"
+    },
+    {
+      "id": "rpt-res-015",
+      "agent": "Fajar Nugroho",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 80,
+      "date": "2026-10-04"
+    },
+    {
+      "id": "rpt-res-016",
+      "agent": "Lina Marlina",
+      "scheme": "JK4",
+      "result": "NYC",
+      "score": 61,
+      "date": "2026-10-06"
+    },
+    {
+      "id": "rpt-res-017",
+      "agent": "Tono Sumarno",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 91,
+      "date": "2026-10-08"
+    },
+    {
+      "id": "rpt-res-018",
+      "agent": "Yuni Astuti",
+      "scheme": "JK4",
+      "result": "COMPETENT",
+      "score": 80,
+      "date": "2026-10-10"
+    },
+    {
+      "id": "rpt-res-019",
+      "agent": "Budi Santoso",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 85,
+      "date": "2026-10-12"
+    },
+    {
+      "id": "rpt-res-020",
+      "agent": "Siti Nurhaliza Putri",
+      "scheme": "JK4",
+      "result": "NYC",
+      "score": 50,
+      "date": "2026-10-14"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 20
+}

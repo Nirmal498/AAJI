@@ -25,6 +25,7 @@ export const AppPaths = {
   ADMIN_ELIGIBILITY: '/admin/eligibility',
   ADMIN_ELIGIBILITY_DETAIL: '/admin/eligibility/:id',
   ADMIN_REPORTS: '/admin/reports',
+  ADMIN_REPORT_VIEW: '/admin/reports/:reportKey',
   ADMIN_MASTER_COMPANIES: '/admin/master/companies',
   ADMIN_MASTER_ASSESSORS: '/admin/master/assessors',
   ADMIN_MASTER_ASSESSMENT_CENTERS: '/admin/master/assessment-centers',
@@ -84,6 +85,13 @@ export const agentApprovalDetailPath = (id: string): string =>
 /** Builds the Eligibility detail URL for a case id. */
 export const eligibilityDetailPath = (id: string): string =>
   AppPaths.ADMIN_ELIGIBILITY_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the URL of one report from its key. */
+export const reportPath = (reportKey: string): string =>
+  AppPaths.ADMIN_REPORT_VIEW.replace(
+    ':reportKey',
+    encodeURIComponent(reportKey)
+  )
 
 export const getDefaultPathForRole = (role: AppRoleType | null): string =>
   role ? ROLE_DEFAULT_PATHS[role] : AppPaths.DASHBOARD

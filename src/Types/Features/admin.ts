@@ -314,3 +314,40 @@ export interface DecideEligibilityArgs {
   /** Mandatory for ON_HOLD and REJECTED */
   comment?: string
 }
+
+// ─── Reports (Module 17) ──────────────────────────────────────────────────────
+
+/** SOW Module 17 operational reports. Values double as the URL segment. */
+export type ReportKey =
+  | 'assessment-schedule'
+  | 'enrollment'
+  | 'candidate-status'
+  | 'assessment-progress'
+  | 'assessment-result-summary'
+  | 'certification'
+  | 'assessor-performance'
+  | 'pending-activities'
+  | 'rejected-candidates'
+
+export interface ReportCatalogItem {
+  id: string
+  key: ReportKey
+}
+
+/**
+ * One row of any report. Fields differ per report (see `reportConfig.ts` and
+ * `reports.<name>.response.json`). Dates are ISO 8601, coded values are codes.
+ * [Prototype placeholder] The SOW names the reports but gives no columns.
+ */
+export interface ReportRow {
+  id: string
+  [field: string]: string | number | null
+}
+
+export interface ReportQueryArgs extends ListQueryArgs {
+  report: ReportKey
+  /** ISO date (yyyy-mm-dd), inclusive */
+  dateFrom?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  dateTo?: string
+}

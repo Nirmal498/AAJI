@@ -426,7 +426,8 @@
       "eligibilityAlreadyDecided": "A final eligibility decision has already been recorded.",
       "eligibilityAlreadyOnHold": "This case is already on hold.",
       "prerequisitesIncomplete": "Required approvals or financial verification are incomplete.",
-      "loadEligibilityDetail": "The eligibility case could not be loaded."
+      "loadEligibilityDetail": "The eligibility case could not be loaded.",
+      "reportNotFound": "Report not found."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -730,6 +731,131 @@
         "final": {
           "ELIGIBLE": "This agent is marked eligible for scheduling. The decision is final.",
           "REJECTED": "Eligibility was rejected. The decision is final."
+        }
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Operational reports for assessment, enrollment, certification and approvals. Export is not connected in the prototype.",
+      "back": "Reports",
+      "search": "Search",
+      "searchPlaceholder": "Search this report",
+      "dateFrom": "From date",
+      "dateTo": "To date",
+      "exportPdf": "Export PDF",
+      "exportExcel": "Export Excel",
+      "exportUnavailable": {
+        "pdf": "PDF export is not available in the prototype.",
+        "excel": "Excel export is not available in the prototype."
+      },
+      "emptyMessage": "No records match the current filters.",
+      "notFound": {
+        "title": "Report not found"
+      },
+      "errors": {
+        "loadCatalog": "The report list could not be loaded.",
+        "loadReport": "The report could not be loaded."
+      },
+      "items": {
+        "assessment-schedule": "Assessment Schedule Report",
+        "enrollment": "Enrollment Report",
+        "candidate-status": "Candidate Status Report",
+        "assessment-progress": "Assessment Progress",
+        "assessment-result-summary": "Assessment Result Summary",
+        "certification": "Certification Report",
+        "assessor-performance": "Assessor Performance",
+        "pending-activities": "Pending Activities",
+        "rejected-candidates": "Rejected Candidates"
+      },
+      "columns": {
+        "session": "Session",
+        "date": "Date",
+        "time": "Time",
+        "mode": "Mode",
+        "venue": "Venue",
+        "capacity": "Capacity",
+        "enrolled": "Enrolled",
+        "assessor": "Assessor",
+        "agent": "Agent",
+        "company": "Company",
+        "enrollmentStatus": "Enrollment Status",
+        "enrolledDate": "Enrolled Date",
+        "scheme": "Scheme",
+        "currentStage": "Current Stage",
+        "status": "Status",
+        "assessmentType": "Assessment Type",
+        "progress": "Progress",
+        "result": "Result",
+        "score": "Score",
+        "certificateNumber": "Certificate Number",
+        "issueDate": "Issue Date",
+        "candidatesAssessed": "Candidates Assessed",
+        "competent": "Competent",
+        "nyc": "NYC",
+        "item": "Item",
+        "party": "Agent or Company",
+        "pendingWith": "Pending With",
+        "since": "Since",
+        "rejectedBy": "Rejected By",
+        "rejectedDate": "Rejected Date",
+        "reason": "Reason"
+      },
+      "values": {
+        "mode": {
+          "ONLINE": "Online",
+          "OFFLINE": "Offline"
+        },
+        "enrollmentStatus": {
+          "ENROLLED": "Enrolled",
+          "PENDING": "Pending",
+          "CANCELLED": "Cancelled"
+        },
+        "currentStage": {
+          "REGISTRATION": "Registration",
+          "PIC_APPROVAL": "Company PIC approval",
+          "ADMIN_APPROVAL": "AAJI approval",
+          "FINANCIAL_VERIFICATION": "Financial verification",
+          "ELIGIBILITY": "Eligibility",
+          "ENROLLMENT": "Enrollment",
+          "ASSESSMENT": "Assessment",
+          "EVALUATION": "Evaluation",
+          "CERTIFICATION": "Certification"
+        },
+        "status": {
+          "IN_PROGRESS": "In progress",
+          "COMPLETED": "Completed",
+          "ON_HOLD": "On hold",
+          "REJECTED": "Rejected"
+        },
+        "assessmentType": {
+          "CL_ASSESSMENT": "CL assessment",
+          "PORTFOLIO_ASSESSMENT": "Portfolio assessment"
+        },
+        "result": {
+          "COMPETENT": "Competent",
+          "NYC": "Not Yet Competent (NYC)"
+        },
+        "item": {
+          "AGENT_APPROVAL": "Agent approval",
+          "ELIGIBILITY_DECISION": "Eligibility decision",
+          "PIC_APPROVAL": "Company PIC approval",
+          "FINANCIAL_VERIFICATION": "Financial verification",
+          "ASSESSMENT_SCHEDULING": "Assessment scheduling",
+          "ASSESSMENT_EVALUATION": "Assessment evaluation",
+          "CERTIFICATE_SIGN_OFF": "Certificate sign-off"
+        },
+        "pendingWith": {
+          "COMPANY_PIC": "Company PIC",
+          "ADMIN": "AAJI Admin",
+          "FINANCE": "AAJI Finance",
+          "LSP_ADMIN": "LSP Admin",
+          "ASSESSOR": "Assessor",
+          "DIRECTOR": "AAJI Director"
+        },
+        "rejectedBy": {
+          "COMPANY_PIC": "Company PIC",
+          "ADMIN": "AAJI Admin",
+          "FINANCE": "AAJI Finance"
         }
       }
     }

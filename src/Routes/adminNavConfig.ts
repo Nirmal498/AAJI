@@ -78,7 +78,7 @@ export const adminNav: AdminNavItem[] = [
     path: AppPaths.ADMIN_REPORTS,
     icon: BarChart3,
     sowModule: 17,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'admin.nav.items.masterData',
