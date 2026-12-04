@@ -9,15 +9,17 @@ import type {
   ApprovalHistoryAction,
   Classification,
   EducationLevel,
+  EligibilityHistoryAction,
+  EligibilityStatus,
   FormTrack,
   Gender,
   MaritalStatus,
-  PaymentStatus,
   PicApprovalStatus,
   Position,
   ProductType,
   Religion,
   Scheme,
+  VerificationStatus,
 } from '@project/Types/Features/admin'
 
 export interface SelectOption {
@@ -99,12 +101,6 @@ export const ADMIN_APPROVAL_LABELS: Record<AdminApprovalStatus, string> = {
   RETURNED: 'admin.status.RETURNED',
 }
 
-/** [Prototype placeholder] The SOW does not name payment status values. */
-export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
-  NOT_STARTED: 'admin.status.NOT_STARTED',
-  PROCESSING: 'admin.status.PROCESSING',
-}
-
 /** Company list for filters. Replaced by the Companies master data endpoint. */
 export const COMPANY_OPTIONS: SelectOption[] = [
   { value: 'cmp-001', label: 'PT Asuransi Nusantara Sejahtera' },
@@ -162,5 +158,29 @@ export const HISTORY_ACTION_LABELS: Record<ApprovalHistoryAction, string> = {
   ADMIN_APPROVED: 'admin.lookups.historyAction.ADMIN_APPROVED',
   ADMIN_REJECTED: 'admin.lookups.historyAction.ADMIN_REJECTED',
   ADMIN_RETURNED: 'admin.lookups.historyAction.ADMIN_RETURNED',
-  PAYMENT_UPDATED: 'admin.lookups.historyAction.PAYMENT_UPDATED',
+}
+
+export const ELIGIBILITY_STATUS_LABELS: Record<EligibilityStatus, string> = {
+  PENDING: 'admin.status.PENDING',
+  ELIGIBLE: 'admin.status.ELIGIBLE',
+  REJECTED: 'admin.status.REJECTED',
+  ON_HOLD: 'admin.status.ON_HOLD',
+}
+
+/** [Prototype placeholder] Financial verification status, marked by AAJI Finance. */
+export const VERIFICATION_STATUS_LABELS: Record<VerificationStatus, string> = {
+  PENDING: 'admin.status.PENDING',
+  VERIFIED: 'admin.status.VERIFIED',
+  REJECTED: 'admin.status.REJECTED',
+}
+
+export const ELIGIBILITY_HISTORY_ACTION_LABELS: Record<
+  EligibilityHistoryAction,
+  string
+> = {
+  ELIGIBILITY_CONFIRMED:
+    'admin.lookups.eligibilityHistoryAction.ELIGIBILITY_CONFIRMED',
+  ELIGIBILITY_HELD: 'admin.lookups.eligibilityHistoryAction.ELIGIBILITY_HELD',
+  ELIGIBILITY_REJECTED:
+    'admin.lookups.eligibilityHistoryAction.ELIGIBILITY_REJECTED',
 }

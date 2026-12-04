@@ -18,7 +18,3 @@ export const canDecide = ({
   adminApproval,
 }: ApprovalState): boolean =>
   picApproval.status === 'APPROVED' && adminApproval.status === 'PENDING'
-
-/** SOW Module 3: payment status can be updated only after approval. */
-export const canUpdatePayment = ({ adminApproval }: ApprovalState): boolean =>
-  adminApproval.status === 'APPROVED'

@@ -1,0 +1,205 @@
+{
+  "data": [
+    {
+      "id": "rpt-sch-001",
+      "session": "JK3 Session 01/2026",
+      "date": "2026-09-02",
+      "time": "09:00-12:00",
+      "mode": "ONLINE",
+      "venue": null,
+      "capacity": 20,
+      "enrolled": 5,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-sch-002",
+      "session": "JK4 Session 02/2026",
+      "date": "2026-09-06",
+      "time": "13:00-16:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Surabaya",
+      "capacity": 25,
+      "enrolled": 12,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-sch-003",
+      "session": "JK3 Session 03/2026",
+      "date": "2026-09-10",
+      "time": "09:00-12:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Bandung",
+      "capacity": 30,
+      "enrolled": 19,
+      "assessor": "Rina Kusumawati, M.M."
+    },
+    {
+      "id": "rpt-sch-004",
+      "session": "JK4 Session 04/2026",
+      "date": "2026-09-14",
+      "time": "13:00-16:00",
+      "mode": "ONLINE",
+      "venue": null,
+      "capacity": 40,
+      "enrolled": 26,
+      "assessor": "Dr. Sutrisno Adi"
+    },
+    {
+      "id": "rpt-sch-005",
+      "session": "JK3 Session 05/2026",
+      "date": "2026-09-18",
+      "time": "09:00-12:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Jakarta",
+      "capacity": 20,
+      "enrolled": 13,
+      "assessor": "Yohanes Pratama, S.E."
+    },
+    {
+      "id": "rpt-sch-006",
+      "session": "JK4 Session 06/2026",
+      "date": "2026-09-22",
+      "time": "13:00-16:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Surabaya",
+      "capacity": 25,
+      "enrolled": 15,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-sch-007",
+      "session": "JK3 Session 07/2026",
+      "date": "2026-10-02",
+      "time": "09:00-12:00",
+      "mode": "ONLINE",
+      "venue": null,
+      "capacity": 30,
+      "enrolled": 17,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-sch-008",
+      "session": "JK4 Session 08/2026",
+      "date": "2026-10-06",
+      "time": "13:00-16:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Medan",
+      "capacity": 40,
+      "enrolled": 14,
+      "assessor": "Rina Kusumawati, M.M."
+    },
+    {
+      "id": "rpt-sch-009",
+      "session": "JK3 Session 09/2026",
+      "date": "2026-10-10",
+      "time": "09:00-12:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Jakarta",
+      "capacity": 20,
+      "enrolled": 20,
+      "assessor": "Dr. Sutrisno Adi"
+    },
+    {
+      "id": "rpt-sch-010",
+      "session": "JK4 Session 10/2026",
+      "date": "2026-10-14",
+      "time": "13:00-16:00",
+      "mode": "ONLINE",
+      "venue": null,
+      "capacity": 25,
+      "enrolled": 18,
+      "assessor": "Yohanes Pratama, S.E."
+    },
+    {
+      "id": "rpt-sch-011",
+      "session": "JK3 Session 11/2026",
+      "date": "2026-10-18",
+      "time": "09:00-12:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Bandung",
+      "capacity": 30,
+      "enrolled": 15,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-sch-012",
+      "session": "JK4 Session 12/2026",
+      "date": "2026-10-22",
+      "time": "13:00-16:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Medan",
+      "capacity": 40,
+      "enrolled": 40,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-sch-013",
+      "session": "JK3 Session 13/2026",
+      "date": "2026-11-02",
+      "time": "09:00-12:00",
+      "mode": "ONLINE",
+      "venue": null,
+      "capacity": 20,
+      "enrolled": 9,
+      "assessor": "Rina Kusumawati, M.M."
+    },
+    {
+      "id": "rpt-sch-014",
+      "session": "JK4 Session 14/2026",
+      "date": "2026-11-06",
+      "time": "13:00-16:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Surabaya",
+      "capacity": 25,
+      "enrolled": 21,
+      "assessor": "Dr. Sutrisno Adi"
+    },
+    {
+      "id": "rpt-sch-015",
+      "session": "JK3 Session 15/2026",
+      "date": "2026-11-10",
+      "time": "09:00-12:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Bandung",
+      "capacity": 30,
+      "enrolled": 13,
+      "assessor": "Yohanes Pratama, S.E."
+    },
+    {
+      "id": "rpt-sch-016",
+      "session": "JK4 Session 16/2026",
+      "date": "2026-11-14",
+      "time": "13:00-16:00",
+      "mode": "ONLINE",
+      "venue": null,
+      "capacity": 40,
+      "enrolled": 30,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-sch-017",
+      "session": "JK3 Session 17/2026",
+      "date": "2026-11-18",
+      "time": "09:00-12:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Jakarta",
+      "capacity": 20,
+      "enrolled": 17,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-sch-018",
+      "session": "JK4 Session 18/2026",
+      "date": "2026-11-22",
+      "time": "13:00-16:00",
+      "mode": "OFFLINE",
+      "venue": "Pusat Asesmen AAJI Surabaya",
+      "capacity": 25,
+      "enrolled": 24,
+      "assessor": "Rina Kusumawati, M.M."
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 18
+}

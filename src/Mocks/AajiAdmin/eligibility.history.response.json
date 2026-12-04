@@ -1,0 +1,83 @@
+{
+  "data": {
+    "agr-0001": [
+      {
+        "id": "agr-0001-e1",
+        "date": "2026-12-01T04:10:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0002": [
+      {
+        "id": "agr-0002-e1",
+        "date": "2026-12-02T03:20:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "ON_HOLD",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification now complete."
+      },
+      {
+        "id": "agr-0002-e2",
+        "date": "2026-11-30T06:05:00.000Z",
+        "action": "ELIGIBILITY_HELD",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ON_HOLD",
+        "comment": "Awaiting financial verification."
+      }
+    ],
+    "agr-0003": [],
+    "agr-0004": [],
+    "agr-0005": [],
+    "agr-0006": [
+      {
+        "id": "agr-0006-e1",
+        "date": "2026-12-01T08:45:00.000Z",
+        "action": "ELIGIBILITY_HELD",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ON_HOLD",
+        "comment": "Financial verification was rejected. Hold until the company resubmits."
+      }
+    ],
+    "agr-0007": [
+      {
+        "id": "agr-0007-e1",
+        "date": "2026-12-02T09:30:00.000Z",
+        "action": "ELIGIBILITY_REJECTED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Financial verification was rejected and not corrected within the allowed period."
+      }
+    ],
+    "agr-0008": [
+      {
+        "id": "agr-0008-e1",
+        "date": "2026-12-03T02:15:00.000Z",
+        "action": "ELIGIBILITY_HELD",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ON_HOLD",
+        "comment": "Financial verification not yet completed."
+      }
+    ],
+    "agr-0009": [],
+    "agr-0010": [],
+    "agr-0011": [],
+    "agr-0012": [],
+    "agr-0013": [],
+    "agr-0015": [],
+    "agr-0017": [],
+    "agr-0018": [],
+    "agr-0019": [],
+    "agr-0020": [],
+    "agr-0021": [],
+    "agr-0022": []
+  }
+}

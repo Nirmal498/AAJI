@@ -1,0 +1,684 @@
+{
+  "data": {
+    "agr-0001": {
+      "id": "agr-0001",
+      "sequenceNumber": 1,
+      "fullName": "Budi Santoso",
+      "agentCode": "AGT-10001",
+      "nik": "3171010101761000",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-04T03:00:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-01T04:10:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0002": {
+      "id": "agr-0002",
+      "sequenceNumber": 2,
+      "fullName": "Siti Nurhaliza Putri",
+      "agentCode": "AGT-20002",
+      "nik": "1271025006831037",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Medan",
+      "position": "T2",
+      "productType": "U",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Hendra Kusuma",
+        "decidedAt": "2026-09-07T04:07:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-02T03:20:00.000Z",
+        "comment": "Financial verification now complete."
+      }
+    },
+    "agr-0003": {
+      "id": "agr-0003",
+      "sequenceNumber": 3,
+      "fullName": "Andi Wijaya",
+      "agentCode": "AGT-30003",
+      "nik": "5171031911901074",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Denpasar",
+      "position": "M1",
+      "productType": "L",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Maya Anggraini",
+        "decidedAt": "2026-09-10T05:14:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0004": {
+      "id": "agr-0004",
+      "sequenceNumber": 4,
+      "fullName": "Ratna Dewi Lestari",
+      "agentCode": "AGT-40004",
+      "nik": "3171044104971111",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Balikpapan",
+      "position": "M2",
+      "productType": "B",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Yoga Pratama",
+        "decidedAt": "2026-09-13T06:21:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0005": {
+      "id": "agr-0005",
+      "sequenceNumber": 5,
+      "fullName": "Agus Setiawan",
+      "agentCode": "AGT-50005",
+      "nik": "3571051009761148",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Surabaya",
+      "position": "T1",
+      "productType": "T",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Dewi Safitri",
+        "decidedAt": "2026-09-16T07:28:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0006": {
+      "id": "agr-0006",
+      "sequenceNumber": 6,
+      "fullName": "Lestari Handayani",
+      "agentCode": "AGT-10006",
+      "nik": "7371065902831185",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Makassar",
+      "position": "T2",
+      "productType": "U",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-19T08:35:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "REJECTED",
+      "eligibilityStatus": "ON_HOLD",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-01T08:45:00.000Z",
+        "comment": "Financial verification was rejected. Hold until the company resubmits."
+      }
+    },
+    "agr-0007": {
+      "id": "agr-0007",
+      "sequenceNumber": 7,
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-20007",
+      "nik": "1671070107901222",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Palembang",
+      "position": "M1",
+      "productType": "L",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Hendra Kusuma",
+        "decidedAt": "2026-09-22T03:42:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "REJECTED",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-02T09:30:00.000Z",
+        "comment": "Financial verification was rejected and not corrected within the allowed period."
+      }
+    },
+    "agr-0008": {
+      "id": "agr-0008",
+      "sequenceNumber": 8,
+      "fullName": "Putri Maharani",
+      "agentCode": "AGT-30008",
+      "nik": "3571085012971259",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK4",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Bandung",
+      "position": "M2",
+      "productType": "B",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Maya Anggraini",
+        "decidedAt": "2026-09-25T04:49:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "ON_HOLD",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-03T02:15:00.000Z",
+        "comment": "Financial verification not yet completed."
+      }
+    },
+    "agr-0009": {
+      "id": "agr-0009",
+      "sequenceNumber": 9,
+      "fullName": "Eko Prasetyo",
+      "agentCode": "AGT-40009",
+      "nik": "3371091905761296",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Semarang",
+      "position": "T1",
+      "productType": "T",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Yoga Pratama",
+        "decidedAt": "2026-10-28T05:56:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "PENDING",
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0010": {
+      "id": "agr-0010",
+      "sequenceNumber": 10,
+      "fullName": "Fitri Rahmawati",
+      "agentCode": "AGT-50010",
+      "nik": "3471014110831333",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Yogyakarta",
+      "position": "T2",
+      "productType": "U",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Dewi Safitri",
+        "decidedAt": "2026-10-05T06:03:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "PENDING",
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0011": {
+      "id": "agr-0011",
+      "sequenceNumber": 11,
+      "fullName": "Dedi Kurniawan",
+      "agentCode": "AGT-10011",
+      "nik": "3171021003901370",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Jakarta Selatan",
+      "position": "M1",
+      "productType": "L",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-10-08T07:10:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0012": {
+      "id": "agr-0012",
+      "sequenceNumber": 12,
+      "fullName": "Wulan Sari Dewanti",
+      "agentCode": "AGT-20012",
+      "nik": "3371035908971407",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Medan",
+      "position": "M2",
+      "productType": "B",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Hendra Kusuma",
+        "decidedAt": "2026-10-11T08:17:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0013": {
+      "id": "agr-0013",
+      "sequenceNumber": 13,
+      "fullName": "Hadi Gunawan",
+      "agentCode": "AGT-30013",
+      "nik": "5171040101761444",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": null,
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Denpasar",
+      "position": "T1",
+      "productType": "T",
+      "picApproval": {
+        "status": "PENDING",
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      },
+      "adminApproval": {
+        "status": "PENDING",
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0015": {
+      "id": "agr-0015",
+      "sequenceNumber": 15,
+      "fullName": "Joko Susilo",
+      "agentCode": "AGT-50015",
+      "nik": "3571061911901518",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": null,
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "picApproval": {
+        "status": "REJECTED",
+        "decidedBy": "Hendra Kusuma",
+        "decidedAt": "2026-11-26T07:00:00.000Z",
+        "comment": "Incomplete supporting data."
+      },
+      "adminApproval": {
+        "status": "PENDING",
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0017": {
+      "id": "agr-0017",
+      "sequenceNumber": 17,
+      "fullName": "Bagas Ramadhan",
+      "agentCode": "AGT-20017",
+      "nik": "1671081009761592",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Palembang",
+      "position": "T1",
+      "productType": "T",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Hendra Kusuma",
+        "decidedAt": "2026-11-26T07:52:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0018": {
+      "id": "agr-0018",
+      "sequenceNumber": 18,
+      "fullName": "Citra Kirana Ayu",
+      "agentCode": "AGT-30018",
+      "nik": "3271095902831629",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Bandung",
+      "position": "T2",
+      "productType": "U",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Maya Anggraini",
+        "decidedAt": "2026-11-29T08:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0019": {
+      "id": "agr-0019",
+      "sequenceNumber": 19,
+      "fullName": "Fajar Nugroho",
+      "agentCode": "AGT-40019",
+      "nik": "3371010107901666",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Semarang",
+      "position": "M1",
+      "productType": "L",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Yoga Pratama",
+        "decidedAt": "2026-11-06T03:06:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0020": {
+      "id": "agr-0020",
+      "sequenceNumber": 20,
+      "fullName": "Lina Marlina",
+      "agentCode": "AGT-50020",
+      "nik": "1671025012971703",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK4",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Yogyakarta",
+      "position": "M2",
+      "productType": "B",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Dewi Safitri",
+        "decidedAt": "2026-11-09T04:13:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "REJECTED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "NIK on ID document does not match the registration form."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0021": {
+      "id": "agr-0021",
+      "sequenceNumber": 21,
+      "fullName": "Tono Sumarno",
+      "agentCode": "AGT-10021",
+      "nik": "3171031905761740",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-11-12T05:20:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "RETURNED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Selfie is unclear. Please re-upload a clear photo."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0022": {
+      "id": "agr-0022",
+      "sequenceNumber": 22,
+      "fullName": "Yuni Astuti",
+      "agentCode": "AGT-20022",
+      "nik": "1271044110831777",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "formTrack": "CL",
+      "officeCity": "Medan",
+      "position": "T2",
+      "productType": "U",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Hendra Kusuma",
+        "decidedAt": "2026-11-15T06:27:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-28T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    }
+  }
+}

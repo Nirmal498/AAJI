@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": "rpt-assessment-schedule",
+      "key": "assessment-schedule"
+    },
+    {
+      "id": "rpt-enrollment",
+      "key": "enrollment"
+    },
+    {
+      "id": "rpt-candidate-status",
+      "key": "candidate-status"
+    },
+    {
+      "id": "rpt-assessment-progress",
+      "key": "assessment-progress"
+    },
+    {
+      "id": "rpt-assessment-result-summary",
+      "key": "assessment-result-summary"
+    },
+    {
+      "id": "rpt-certification",
+      "key": "certification"
+    },
+    {
+      "id": "rpt-assessor-performance",
+      "key": "assessor-performance"
+    },
+    {
+      "id": "rpt-pending-activities",
+      "key": "pending-activities"
+    },
+    {
+      "id": "rpt-rejected-candidates",
+      "key": "rejected-candidates"
+    }
+  ]
+}

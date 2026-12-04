@@ -344,9 +344,10 @@
       "APPROVED": "Disetujui",
       "REJECTED": "Ditolak",
       "RETURNED": "Dikembalikan",
-      "NOT_STARTED": "Belum dimulai",
-      "PROCESSING": "Diproses",
-      "SUBMITTED": "Diajukan"
+      "SUBMITTED": "Diajukan",
+      "ELIGIBLE": "Layak",
+      "ON_HOLD": "Ditahan",
+      "VERIFIED": "Terverifikasi"
     },
     "lookups": {
       "gender": {
@@ -403,8 +404,12 @@
         "PIC_REJECTED": "PIC Perusahaan menolak",
         "ADMIN_APPROVED": "Admin AAJI menyetujui",
         "ADMIN_REJECTED": "Admin AAJI menolak",
-        "ADMIN_RETURNED": "Admin AAJI mengembalikan untuk perbaikan",
-        "PAYMENT_UPDATED": "Status pembayaran diperbarui"
+        "ADMIN_RETURNED": "Admin AAJI mengembalikan untuk perbaikan"
+      },
+      "eligibilityHistoryAction": {
+        "ELIGIBILITY_CONFIRMED": "Kelayakan dikonfirmasi",
+        "ELIGIBILITY_HELD": "Kelayakan ditahan",
+        "ELIGIBILITY_REJECTED": "Kelayakan ditolak"
       }
     },
     "errors": {
@@ -412,13 +417,17 @@
       "picNotApproved": "PIC Perusahaan belum menyetujui agen ini.",
       "alreadyDecided": "Keputusan sudah tercatat.",
       "commentRequired": "Komentar wajib diisi.",
-      "paymentNotAllowed": "Status pembayaran hanya dapat diperbarui setelah disetujui.",
       "loadList": "Daftar tidak dapat dimuat.",
       "loadDetail": "Pendaftaran tidak dapat dimuat.",
       "loadHistory": "Riwayat tidak dapat dimuat.",
       "decisionFailed": "Keputusan tidak dapat disimpan.",
-      "paymentFailed": "Status pembayaran tidak dapat diperbarui.",
-      "loadDashboard": "Dasbor tidak dapat dimuat."
+      "loadDashboard": "Dasbor tidak dapat dimuat.",
+      "eligibilityNotFound": "Kasus kelayakan tidak ditemukan.",
+      "eligibilityAlreadyDecided": "Keputusan kelayakan final sudah dicatat.",
+      "eligibilityAlreadyOnHold": "Kasus ini sudah ditahan.",
+      "prerequisitesIncomplete": "Persetujuan atau verifikasi keuangan yang diperlukan belum lengkap.",
+      "loadEligibilityDetail": "Kasus kelayakan tidak dapat dimuat.",
+      "reportNotFound": "Laporan tidak ditemukan."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -433,7 +442,6 @@
       "filters": {
         "adminApproval": "Persetujuan AAJI",
         "picApproval": "Persetujuan PIC",
-        "paymentStatus": "Status Pembayaran",
         "company": "Perusahaan",
         "scheme": "Skema",
         "classification": "Klasifikasi",
@@ -456,7 +464,6 @@
         "scheme": "Skema",
         "picApproval": "Persetujuan PIC",
         "adminApproval": "Persetujuan AAJI",
-        "paymentStatus": "Status Pembayaran",
         "submittedAt": "Diajukan",
         "actions": "Aksi"
       },
@@ -470,8 +477,7 @@
       "toast": {
         "APPROVED": "{{name}}: disetujui.",
         "REJECTED": "{{name}}: ditolak.",
-        "RETURNED": "{{name}}: dikembalikan untuk perbaikan.",
-        "paymentUpdated": "Status pembayaran diperbarui."
+        "RETURNED": "{{name}}: dikembalikan untuk perbaikan."
       },
       "dialog": {
         "agent": "Agen: {{name}}",
@@ -509,7 +515,6 @@
         "back": "Persetujuan Agen",
         "pic": "PIC",
         "aaji": "AAJI",
-        "payment": "Pembayaran",
         "sections": {
           "identity": "Identitas",
           "employment": "Pekerjaan",
@@ -568,8 +573,6 @@
           "uploaded": "Diunggah {{date}}",
           "placeholder": "Placeholder {{title}}"
         },
-        "paymentLabel": "Status proses pembayaran",
-        "paymentHint": "Tersedia setelah pendaftaran disetujui.",
         "noteAwaitingPic": "Keputusan tersedia setelah PIC Perusahaan menyetujui pendaftaran ini.",
         "noteRecorded": "Keputusan tercatat.",
         "noteBlocked": "Keputusan tercatat. Pendaftaran ini tidak dapat dilanjutkan sebelum tindakan yang diperlukan diselesaikan."
@@ -620,6 +623,240 @@
           "CERTIFIED": "Tersertifikasi"
         },
         "ofSubmitted": "{{percent}}% dari diajukan"
+      }
+    },
+    "eligibility": {
+      "title": "Kelayakan",
+      "description": "Konfirmasi kelayakan agen untuk penjadwalan asesmen setelah tahap persetujuan dan verifikasi keuangan. Tampilan awal menampilkan kasus yang menunggu.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode, NIK, perusahaan",
+      "emptyMessage": "Tidak ada kasus kelayakan yang sesuai dengan filter.",
+      "filters": {
+        "eligibilityStatus": "Kelayakan",
+        "financialVerificationStatus": "Verifikasi Keuangan",
+        "company": "Perusahaan",
+        "scheme": "Skema",
+        "classification": "Klasifikasi"
+      },
+      "columns": {
+        "sequenceNumber": "No.",
+        "fullName": "Nama Agen",
+        "agentCode": "Kode Agen",
+        "nik": "NIK",
+        "companyName": "Perusahaan",
+        "scheme": "Skema",
+        "picApproval": "Persetujuan PIC",
+        "adminApproval": "Persetujuan AAJI",
+        "financialVerificationStatus": "Verifikasi Keuangan",
+        "eligibilityStatus": "Kelayakan",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "ELIGIBLE": "Konfirmasi {{name}} layak",
+        "ON_HOLD": "Tahan {{name}}",
+        "REJECTED": "Tolak kelayakan {{name}}",
+        "history": "Riwayat kelayakan {{name}}"
+      },
+      "confirmBlocked": "{{name}} belum dapat dikonfirmasi. Belum terpenuhi: {{missing}}.",
+      "prerequisites": {
+        "picApproval": "persetujuan PIC Perusahaan",
+        "adminApproval": "persetujuan AAJI",
+        "financialVerification": "verifikasi keuangan"
+      },
+      "toast": {
+        "ELIGIBLE": "{{name}}: ditetapkan layak untuk penjadwalan.",
+        "ON_HOLD": "{{name}}: kelayakan ditahan.",
+        "REJECTED": "{{name}}: kelayakan ditolak."
+      },
+      "dialog": {
+        "agent": "Agen: {{name}}",
+        "ELIGIBLE": {
+          "title": "Konfirmasi kelayakan",
+          "confirm": "Konfirmasi Layak",
+          "commentLabel": "Komentar (opsional)"
+        },
+        "ON_HOLD": {
+          "title": "Tahan kelayakan",
+          "confirm": "Tahan",
+          "commentLabel": "Alasan penahanan"
+        },
+        "REJECTED": {
+          "title": "Tolak kelayakan",
+          "confirm": "Tolak",
+          "commentLabel": "Alasan penolakan"
+        }
+      },
+      "history": {
+        "dialogTitle": "Riwayat kelayakan: {{name}}",
+        "loading": "Memuat riwayat…",
+        "empty": "Belum ada riwayat kelayakan.",
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "fromStatus": "Dari",
+          "toStatus": "Ke",
+          "comment": "Komentar"
+        }
+      },
+      "detail": {
+        "back": "Kelayakan",
+        "eligibility": "Kelayakan",
+        "viewRegistration": "Lihat registrasi lengkap",
+        "sections": {
+          "summary": "Ringkasan agen",
+          "picApproval": "Persetujuan PIC Perusahaan",
+          "adminApproval": "Persetujuan AAJI",
+          "financial": "Status verifikasi keuangan",
+          "decision": "Keputusan kelayakan",
+          "history": "Riwayat kelayakan"
+        },
+        "fields": {
+          "sequenceNumber": "Nomor urut",
+          "fullName": "Nama lengkap (sesuai KTP)",
+          "nik": "NIK",
+          "agentCode": "Kode agen pemasar",
+          "company": "Perusahaan",
+          "officeCity": "Kota kantor",
+          "position": "Posisi",
+          "productType": "Jenis produk",
+          "classification": "Klasifikasi",
+          "formTrack": "Jalur formulir",
+          "scheme": "Skema",
+          "decidedBy": "Diputuskan oleh",
+          "decidedAt": "Diputuskan pada",
+          "comment": "Komentar"
+        },
+        "final": {
+          "ELIGIBLE": "Agen ini ditetapkan layak untuk penjadwalan. Keputusan bersifat final.",
+          "REJECTED": "Kelayakan ditolak. Keputusan bersifat final."
+        }
+      }
+    },
+    "reports": {
+      "title": "Laporan",
+      "description": "Laporan operasional untuk asesmen, pendaftaran, sertifikasi, dan persetujuan. Ekspor belum terhubung pada prototipe.",
+      "back": "Laporan",
+      "search": "Cari",
+      "searchPlaceholder": "Cari di laporan ini",
+      "dateFrom": "Dari tanggal",
+      "dateTo": "Sampai tanggal",
+      "exportPdf": "Ekspor PDF",
+      "exportExcel": "Ekspor Excel",
+      "exportUnavailable": {
+        "pdf": "Ekspor PDF belum tersedia pada prototipe.",
+        "excel": "Ekspor Excel belum tersedia pada prototipe."
+      },
+      "emptyMessage": "Tidak ada data yang sesuai dengan filter saat ini.",
+      "notFound": {
+        "title": "Laporan tidak ditemukan"
+      },
+      "errors": {
+        "loadCatalog": "Daftar laporan tidak dapat dimuat.",
+        "loadReport": "Laporan tidak dapat dimuat."
+      },
+      "items": {
+        "assessment-schedule": "Laporan Jadwal Asesmen",
+        "enrollment": "Laporan Pendaftaran Asesmen",
+        "candidate-status": "Laporan Status Kandidat",
+        "assessment-progress": "Progres Asesmen",
+        "assessment-result-summary": "Ringkasan Hasil Asesmen",
+        "certification": "Laporan Sertifikasi",
+        "assessor-performance": "Kinerja Asesor",
+        "pending-activities": "Aktivitas Tertunda",
+        "rejected-candidates": "Kandidat Ditolak"
+      },
+      "columns": {
+        "session": "Sesi",
+        "date": "Tanggal",
+        "time": "Waktu",
+        "mode": "Mode",
+        "venue": "Lokasi",
+        "capacity": "Kapasitas",
+        "enrolled": "Terdaftar",
+        "assessor": "Asesor",
+        "agent": "Agen",
+        "company": "Perusahaan",
+        "enrollmentStatus": "Status Pendaftaran",
+        "enrolledDate": "Tanggal Pendaftaran",
+        "scheme": "Skema",
+        "currentStage": "Tahap Saat Ini",
+        "status": "Status",
+        "assessmentType": "Jenis Asesmen",
+        "progress": "Progres",
+        "result": "Hasil",
+        "score": "Nilai",
+        "certificateNumber": "Nomor Sertifikat",
+        "issueDate": "Tanggal Terbit",
+        "candidatesAssessed": "Kandidat Diases",
+        "competent": "Kompeten",
+        "nyc": "BK",
+        "item": "Butir",
+        "party": "Agen atau Perusahaan",
+        "pendingWith": "Menunggu",
+        "since": "Sejak",
+        "rejectedBy": "Ditolak Oleh",
+        "rejectedDate": "Tanggal Penolakan",
+        "reason": "Alasan"
+      },
+      "values": {
+        "mode": {
+          "ONLINE": "Daring",
+          "OFFLINE": "Luring"
+        },
+        "enrollmentStatus": {
+          "ENROLLED": "Terdaftar",
+          "PENDING": "Menunggu",
+          "CANCELLED": "Dibatalkan"
+        },
+        "currentStage": {
+          "REGISTRATION": "Registrasi",
+          "PIC_APPROVAL": "Persetujuan PIC Perusahaan",
+          "ADMIN_APPROVAL": "Persetujuan AAJI",
+          "FINANCIAL_VERIFICATION": "Verifikasi keuangan",
+          "ELIGIBILITY": "Kelayakan",
+          "ENROLLMENT": "Pendaftaran asesmen",
+          "ASSESSMENT": "Asesmen",
+          "EVALUATION": "Evaluasi",
+          "CERTIFICATION": "Sertifikasi"
+        },
+        "status": {
+          "IN_PROGRESS": "Sedang berjalan",
+          "COMPLETED": "Selesai",
+          "ON_HOLD": "Ditahan",
+          "REJECTED": "Ditolak"
+        },
+        "assessmentType": {
+          "CL_ASSESSMENT": "Asesmen CL",
+          "PORTFOLIO_ASSESSMENT": "Asesmen portofolio"
+        },
+        "result": {
+          "COMPETENT": "Kompeten",
+          "NYC": "Belum Kompeten (BK)"
+        },
+        "item": {
+          "AGENT_APPROVAL": "Persetujuan agen",
+          "ELIGIBILITY_DECISION": "Keputusan kelayakan",
+          "PIC_APPROVAL": "Persetujuan PIC Perusahaan",
+          "FINANCIAL_VERIFICATION": "Verifikasi keuangan",
+          "ASSESSMENT_SCHEDULING": "Penjadwalan asesmen",
+          "ASSESSMENT_EVALUATION": "Evaluasi asesmen",
+          "CERTIFICATE_SIGN_OFF": "Pengesahan sertifikat"
+        },
+        "pendingWith": {
+          "COMPANY_PIC": "PIC Perusahaan",
+          "ADMIN": "Admin AAJI",
+          "FINANCE": "Keuangan AAJI",
+          "LSP_ADMIN": "Admin LSP",
+          "ASSESSOR": "Asesor",
+          "DIRECTOR": "Direktur AAJI"
+        },
+        "rejectedBy": {
+          "COMPANY_PIC": "PIC Perusahaan",
+          "ADMIN": "Admin AAJI",
+          "FINANCE": "Keuangan AAJI"
+        }
       }
     }
   }

@@ -71,14 +71,14 @@ export const adminNav: AdminNavItem[] = [
     path: AppPaths.ADMIN_ELIGIBILITY,
     icon: ShieldCheck,
     sowModule: 6,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'admin.nav.items.reports',
     path: AppPaths.ADMIN_REPORTS,
     icon: BarChart3,
     sowModule: 17,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'admin.nav.items.masterData',

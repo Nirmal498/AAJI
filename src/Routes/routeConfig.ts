@@ -26,6 +26,18 @@ const AgentApprovalsListPage = lazy(
 const AgentApprovalDetailPage = lazy(
   () => import('@project/Pages/Admin/AgentApprovals/AgentApprovalDetailPage')
 )
+const EligibilityListPage = lazy(
+  () => import('@project/Pages/Admin/Eligibility/EligibilityListPage')
+)
+const EligibilityDetailPage = lazy(
+  () => import('@project/Pages/Admin/Eligibility/EligibilityDetailPage')
+)
+const ReportsCatalogPage = lazy(
+  () => import('@project/Pages/Admin/Reports/ReportsCatalogPage')
+)
+const ReportViewPage = lazy(
+  () => import('@project/Pages/Admin/Reports/ReportViewPage')
+)
 const NotFoundPage = lazy(() => import('@project/Pages/Errors/NotFoundPage'))
 const UnauthorizedPage = lazy(
   () => import('@project/Pages/Errors/UnauthorizedPage')
@@ -81,6 +93,38 @@ const adminRoutes: RouteConfig[] = [
     component: AgentApprovalDetailPage,
     layout: 'admin',
     label: 'Agent Approval',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_ELIGIBILITY,
+    component: EligibilityListPage,
+    layout: 'admin',
+    label: 'Eligibility',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_ELIGIBILITY_DETAIL,
+    component: EligibilityDetailPage,
+    layout: 'admin',
+    label: 'Eligibility Case',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_REPORTS,
+    component: ReportsCatalogPage,
+    layout: 'admin',
+    label: 'Reports',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_REPORT_VIEW,
+    component: ReportViewPage,
+    layout: 'admin',
+    label: 'Report',
     showInNav: false,
     roles: ADMIN_ROLES,
   },

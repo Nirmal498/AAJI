@@ -341,7 +341,7 @@
         "role": "ADMIN",
         "fromStatus": "PENDING",
         "toStatus": "APPROVED",
-        "comment": "All documents verified. Proceed to payment."
+        "comment": "All documents verified. Proceed to Finance."
       },
       {
         "id": "agr-0017-h2",
@@ -366,16 +366,6 @@
     ],
     "agr-0018": [
       {
-        "id": "agr-0018-h4",
-        "date": "2026-12-04T09:59:00.000Z",
-        "action": "PAYMENT_UPDATED",
-        "performedBy": "Anita Pramesti",
-        "role": "ADMIN",
-        "fromStatus": "NOT_STARTED",
-        "toStatus": "PROCESSING",
-        "comment": null
-      },
-      {
         "id": "agr-0018-h3",
         "date": "2026-12-03T09:59:00.000Z",
         "action": "ADMIN_APPROVED",
@@ -383,7 +373,7 @@
         "role": "ADMIN",
         "fromStatus": "PENDING",
         "toStatus": "APPROVED",
-        "comment": "All documents verified. Proceed to payment."
+        "comment": "All documents verified. Proceed to Finance."
       },
       {
         "id": "agr-0018-h2",
@@ -408,16 +398,6 @@
     ],
     "agr-0019": [
       {
-        "id": "agr-0019-h4",
-        "date": "2026-11-09T04:06:00.000Z",
-        "action": "PAYMENT_UPDATED",
-        "performedBy": "Anita Pramesti",
-        "role": "ADMIN",
-        "fromStatus": "NOT_STARTED",
-        "toStatus": "PROCESSING",
-        "comment": null
-      },
-      {
         "id": "agr-0019-h3",
         "date": "2026-11-08T04:06:00.000Z",
         "action": "ADMIN_APPROVED",
@@ -425,7 +405,7 @@
         "role": "ADMIN",
         "fromStatus": "PENDING",
         "toStatus": "APPROVED",
-        "comment": "All documents verified. Proceed to payment."
+        "comment": "All documents verified. Proceed to Finance."
       },
       {
         "id": "agr-0019-h2",
@@ -521,7 +501,7 @@
         "role": "ADMIN",
         "fromStatus": "PENDING",
         "toStatus": "APPROVED",
-        "comment": "All documents verified. Proceed to payment."
+        "comment": "All documents verified. Proceed to Finance."
       },
       {
         "id": "agr-0022-h2",

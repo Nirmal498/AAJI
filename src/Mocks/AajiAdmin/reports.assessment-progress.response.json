@@ -1,0 +1,151 @@
+{
+  "data": [
+    {
+      "id": "rpt-prg-001",
+      "agent": "Andi Wijaya",
+      "session": "JK3 Session 01/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 0,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-prg-002",
+      "agent": "Ratna Dewi Lestari",
+      "session": "JK3 Session 03/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 10,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-prg-003",
+      "agent": "Agus Setiawan",
+      "session": "JK3 Session 05/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 25,
+      "assessor": "Rina Kusumawati, M.M."
+    },
+    {
+      "id": "rpt-prg-004",
+      "agent": "Lestari Handayani",
+      "session": "JK3 Session 07/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 40,
+      "assessor": "Dr. Sutrisno Adi"
+    },
+    {
+      "id": "rpt-prg-005",
+      "agent": "Rudi Hartono",
+      "session": "JK3 Session 09/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 50,
+      "assessor": "Yohanes Pratama, S.E."
+    },
+    {
+      "id": "rpt-prg-006",
+      "agent": "Putri Maharani",
+      "session": "JK3 Session 11/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 60,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-prg-007",
+      "agent": "Eko Prasetyo",
+      "session": "JK3 Session 13/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 75,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-prg-008",
+      "agent": "Fitri Rahmawati",
+      "session": "JK3 Session 15/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 90,
+      "assessor": "Rina Kusumawati, M.M."
+    },
+    {
+      "id": "rpt-prg-009",
+      "agent": "Dedi Kurniawan",
+      "session": "JK3 Session 17/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 100,
+      "assessor": "Dr. Sutrisno Adi"
+    },
+    {
+      "id": "rpt-prg-010",
+      "agent": "Wulan Sari Dewanti",
+      "session": "JK3 Session 01/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 0,
+      "assessor": "Yohanes Pratama, S.E."
+    },
+    {
+      "id": "rpt-prg-011",
+      "agent": "Hadi Gunawan",
+      "session": "JK3 Session 03/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 10,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-prg-012",
+      "agent": "Indah Permatasari",
+      "session": "JK3 Session 05/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 25,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-prg-013",
+      "agent": "Joko Susilo",
+      "session": "JK3 Session 07/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 40,
+      "assessor": "Rina Kusumawati, M.M."
+    },
+    {
+      "id": "rpt-prg-014",
+      "agent": "Nur Aini Fadilah",
+      "session": "JK3 Session 09/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 50,
+      "assessor": "Dr. Sutrisno Adi"
+    },
+    {
+      "id": "rpt-prg-015",
+      "agent": "Bagas Ramadhan",
+      "session": "JK3 Session 11/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 60,
+      "assessor": "Yohanes Pratama, S.E."
+    },
+    {
+      "id": "rpt-prg-016",
+      "agent": "Citra Kirana Ayu",
+      "session": "JK3 Session 13/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 75,
+      "assessor": "Dra. Maya Anggraini"
+    },
+    {
+      "id": "rpt-prg-017",
+      "agent": "Fajar Nugroho",
+      "session": "JK3 Session 15/2026",
+      "assessmentType": "CL_ASSESSMENT",
+      "progress": 90,
+      "assessor": "Ir. Hendra Wijaksana"
+    },
+    {
+      "id": "rpt-prg-018",
+      "agent": "Lina Marlina",
+      "session": "JK3 Session 17/2026",
+      "assessmentType": "PORTFOLIO_ASSESSMENT",
+      "progress": 100,
+      "assessor": "Rina Kusumawati, M.M."
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 18
+}

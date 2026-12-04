@@ -344,9 +344,10 @@
       "APPROVED": "Approved",
       "REJECTED": "Rejected",
       "RETURNED": "Returned",
-      "NOT_STARTED": "Not started",
-      "PROCESSING": "Processing",
-      "SUBMITTED": "Submitted"
+      "SUBMITTED": "Submitted",
+      "ELIGIBLE": "Eligible",
+      "ON_HOLD": "On hold",
+      "VERIFIED": "Verified"
     },
     "lookups": {
       "gender": {
@@ -403,8 +404,12 @@
         "PIC_REJECTED": "Company PIC rejected",
         "ADMIN_APPROVED": "AAJI Admin approved",
         "ADMIN_REJECTED": "AAJI Admin rejected",
-        "ADMIN_RETURNED": "AAJI Admin returned for correction",
-        "PAYMENT_UPDATED": "Payment status updated"
+        "ADMIN_RETURNED": "AAJI Admin returned for correction"
+      },
+      "eligibilityHistoryAction": {
+        "ELIGIBILITY_CONFIRMED": "Eligibility confirmed",
+        "ELIGIBILITY_HELD": "Eligibility put on hold",
+        "ELIGIBILITY_REJECTED": "Eligibility rejected"
       }
     },
     "errors": {
@@ -412,13 +417,17 @@
       "picNotApproved": "The Company PIC has not approved this agent.",
       "alreadyDecided": "A decision has already been recorded.",
       "commentRequired": "A comment is required.",
-      "paymentNotAllowed": "Payment status can be updated only after approval.",
       "loadList": "The list could not be loaded.",
       "loadDetail": "The registration could not be loaded.",
       "loadHistory": "Could not load the history.",
       "decisionFailed": "The decision could not be saved.",
-      "paymentFailed": "Payment status could not be updated.",
-      "loadDashboard": "The dashboard could not be loaded."
+      "loadDashboard": "The dashboard could not be loaded.",
+      "eligibilityNotFound": "Eligibility case not found.",
+      "eligibilityAlreadyDecided": "A final eligibility decision has already been recorded.",
+      "eligibilityAlreadyOnHold": "This case is already on hold.",
+      "prerequisitesIncomplete": "Required approvals or financial verification are incomplete.",
+      "loadEligibilityDetail": "The eligibility case could not be loaded.",
+      "reportNotFound": "Report not found."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -433,7 +442,6 @@
       "filters": {
         "adminApproval": "AAJI Approval",
         "picApproval": "PIC Approval",
-        "paymentStatus": "Payment Status",
         "company": "Company",
         "scheme": "Scheme",
         "classification": "Classification",
@@ -456,7 +464,6 @@
         "scheme": "Scheme",
         "picApproval": "PIC Approval",
         "adminApproval": "AAJI Approval",
-        "paymentStatus": "Payment Status",
         "submittedAt": "Submitted",
         "actions": "Actions"
       },
@@ -470,8 +477,7 @@
       "toast": {
         "APPROVED": "{{name}}: approved.",
         "REJECTED": "{{name}}: rejected.",
-        "RETURNED": "{{name}}: returned for correction.",
-        "paymentUpdated": "Payment status updated."
+        "RETURNED": "{{name}}: returned for correction."
       },
       "dialog": {
         "agent": "Agent: {{name}}",
@@ -509,7 +515,6 @@
         "back": "Agent Approvals",
         "pic": "PIC",
         "aaji": "AAJI",
-        "payment": "Payment",
         "sections": {
           "identity": "Identity",
           "employment": "Employment",
@@ -568,8 +573,6 @@
           "uploaded": "Uploaded {{date}}",
           "placeholder": "{{title}} placeholder"
         },
-        "paymentLabel": "Payment processing status",
-        "paymentHint": "Available after the registration is approved.",
         "noteAwaitingPic": "A decision is available after the Company PIC approves this registration.",
         "noteRecorded": "Decision recorded.",
         "noteBlocked": "Decision recorded. This registration cannot proceed until the required action is completed."
@@ -620,6 +623,240 @@
           "CERTIFIED": "Certified"
         },
         "ofSubmitted": "{{percent}}% of submitted"
+      }
+    },
+    "eligibility": {
+      "title": "Eligibility",
+      "description": "Confirm agent eligibility for assessment scheduling after the approval and financial verification stages. The default view shows pending cases.",
+      "search": "Search",
+      "searchPlaceholder": "Name, code, NIK, company",
+      "emptyMessage": "No eligibility cases match the current filters.",
+      "filters": {
+        "eligibilityStatus": "Eligibility",
+        "financialVerificationStatus": "Financial Verification",
+        "company": "Company",
+        "scheme": "Scheme",
+        "classification": "Classification"
+      },
+      "columns": {
+        "sequenceNumber": "Seq.",
+        "fullName": "Agent Name",
+        "agentCode": "Agent Code",
+        "nik": "National ID (NIK)",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "picApproval": "PIC Approval",
+        "adminApproval": "AAJI Approval",
+        "financialVerificationStatus": "Financial Verification",
+        "eligibilityStatus": "Eligibility",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "ELIGIBLE": "Confirm {{name}} as eligible",
+        "ON_HOLD": "Put {{name}} on hold",
+        "REJECTED": "Reject eligibility of {{name}}",
+        "history": "Eligibility history of {{name}}"
+      },
+      "confirmBlocked": "Cannot confirm {{name}} yet. Missing: {{missing}}.",
+      "prerequisites": {
+        "picApproval": "Company PIC approval",
+        "adminApproval": "AAJI approval",
+        "financialVerification": "financial verification"
+      },
+      "toast": {
+        "ELIGIBLE": "{{name}}: marked eligible for scheduling.",
+        "ON_HOLD": "{{name}}: eligibility put on hold.",
+        "REJECTED": "{{name}}: eligibility rejected."
+      },
+      "dialog": {
+        "agent": "Agent: {{name}}",
+        "ELIGIBLE": {
+          "title": "Confirm eligibility",
+          "confirm": "Confirm Eligible",
+          "commentLabel": "Comment (optional)"
+        },
+        "ON_HOLD": {
+          "title": "Put eligibility on hold",
+          "confirm": "Hold",
+          "commentLabel": "Reason for hold"
+        },
+        "REJECTED": {
+          "title": "Reject eligibility",
+          "confirm": "Reject",
+          "commentLabel": "Reason for rejection"
+        }
+      },
+      "history": {
+        "dialogTitle": "Eligibility history: {{name}}",
+        "loading": "Loading history…",
+        "empty": "No eligibility history recorded.",
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "fromStatus": "From",
+          "toStatus": "To",
+          "comment": "Comment"
+        }
+      },
+      "detail": {
+        "back": "Eligibility",
+        "eligibility": "Eligibility",
+        "viewRegistration": "View full registration",
+        "sections": {
+          "summary": "Agent summary",
+          "picApproval": "Company PIC approval",
+          "adminApproval": "AAJI approval",
+          "financial": "Financial verification status",
+          "decision": "Eligibility decision",
+          "history": "Eligibility history"
+        },
+        "fields": {
+          "sequenceNumber": "Sequence number",
+          "fullName": "Full name (as on KTP)",
+          "nik": "National ID (NIK)",
+          "agentCode": "Marketing agent code",
+          "company": "Company",
+          "officeCity": "Office city",
+          "position": "Position",
+          "productType": "Product type",
+          "classification": "Classification",
+          "formTrack": "Form track",
+          "scheme": "Scheme",
+          "decidedBy": "Decided by",
+          "decidedAt": "Decided at",
+          "comment": "Comment"
+        },
+        "final": {
+          "ELIGIBLE": "This agent is marked eligible for scheduling. The decision is final.",
+          "REJECTED": "Eligibility was rejected. The decision is final."
+        }
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Operational reports for assessment, enrollment, certification and approvals. Export is not connected in the prototype.",
+      "back": "Reports",
+      "search": "Search",
+      "searchPlaceholder": "Search this report",
+      "dateFrom": "From date",
+      "dateTo": "To date",
+      "exportPdf": "Export PDF",
+      "exportExcel": "Export Excel",
+      "exportUnavailable": {
+        "pdf": "PDF export is not available in the prototype.",
+        "excel": "Excel export is not available in the prototype."
+      },
+      "emptyMessage": "No records match the current filters.",
+      "notFound": {
+        "title": "Report not found"
+      },
+      "errors": {
+        "loadCatalog": "The report list could not be loaded.",
+        "loadReport": "The report could not be loaded."
+      },
+      "items": {
+        "assessment-schedule": "Assessment Schedule Report",
+        "enrollment": "Enrollment Report",
+        "candidate-status": "Candidate Status Report",
+        "assessment-progress": "Assessment Progress",
+        "assessment-result-summary": "Assessment Result Summary",
+        "certification": "Certification Report",
+        "assessor-performance": "Assessor Performance",
+        "pending-activities": "Pending Activities",
+        "rejected-candidates": "Rejected Candidates"
+      },
+      "columns": {
+        "session": "Session",
+        "date": "Date",
+        "time": "Time",
+        "mode": "Mode",
+        "venue": "Venue",
+        "capacity": "Capacity",
+        "enrolled": "Enrolled",
+        "assessor": "Assessor",
+        "agent": "Agent",
+        "company": "Company",
+        "enrollmentStatus": "Enrollment Status",
+        "enrolledDate": "Enrolled Date",
+        "scheme": "Scheme",
+        "currentStage": "Current Stage",
+        "status": "Status",
+        "assessmentType": "Assessment Type",
+        "progress": "Progress",
+        "result": "Result",
+        "score": "Score",
+        "certificateNumber": "Certificate Number",
+        "issueDate": "Issue Date",
+        "candidatesAssessed": "Candidates Assessed",
+        "competent": "Competent",
+        "nyc": "NYC",
+        "item": "Item",
+        "party": "Agent or Company",
+        "pendingWith": "Pending With",
+        "since": "Since",
+        "rejectedBy": "Rejected By",
+        "rejectedDate": "Rejected Date",
+        "reason": "Reason"
+      },
+      "values": {
+        "mode": {
+          "ONLINE": "Online",
+          "OFFLINE": "Offline"
+        },
+        "enrollmentStatus": {
+          "ENROLLED": "Enrolled",
+          "PENDING": "Pending",
+          "CANCELLED": "Cancelled"
+        },
+        "currentStage": {
+          "REGISTRATION": "Registration",
+          "PIC_APPROVAL": "Company PIC approval",
+          "ADMIN_APPROVAL": "AAJI approval",
+          "FINANCIAL_VERIFICATION": "Financial verification",
+          "ELIGIBILITY": "Eligibility",
+          "ENROLLMENT": "Enrollment",
+          "ASSESSMENT": "Assessment",
+          "EVALUATION": "Evaluation",
+          "CERTIFICATION": "Certification"
+        },
+        "status": {
+          "IN_PROGRESS": "In progress",
+          "COMPLETED": "Completed",
+          "ON_HOLD": "On hold",
+          "REJECTED": "Rejected"
+        },
+        "assessmentType": {
+          "CL_ASSESSMENT": "CL assessment",
+          "PORTFOLIO_ASSESSMENT": "Portfolio assessment"
+        },
+        "result": {
+          "COMPETENT": "Competent",
+          "NYC": "Not Yet Competent (NYC)"
+        },
+        "item": {
+          "AGENT_APPROVAL": "Agent approval",
+          "ELIGIBILITY_DECISION": "Eligibility decision",
+          "PIC_APPROVAL": "Company PIC approval",
+          "FINANCIAL_VERIFICATION": "Financial verification",
+          "ASSESSMENT_SCHEDULING": "Assessment scheduling",
+          "ASSESSMENT_EVALUATION": "Assessment evaluation",
+          "CERTIFICATE_SIGN_OFF": "Certificate sign-off"
+        },
+        "pendingWith": {
+          "COMPANY_PIC": "Company PIC",
+          "ADMIN": "AAJI Admin",
+          "FINANCE": "AAJI Finance",
+          "LSP_ADMIN": "LSP Admin",
+          "ASSESSOR": "Assessor",
+          "DIRECTOR": "AAJI Director"
+        },
+        "rejectedBy": {
+          "COMPANY_PIC": "Company PIC",
+          "ADMIN": "AAJI Admin",
+          "FINANCE": "AAJI Finance"
+        }
       }
     }
   }

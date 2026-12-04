@@ -1,0 +1,154 @@
+{
+  "data": [
+    {
+      "id": "rpt-pnd-001",
+      "item": "AGENT_APPROVAL",
+      "party": "Rudi Hartono",
+      "pendingWith": "ADMIN",
+      "since": "2026-10-01"
+    },
+    {
+      "id": "rpt-pnd-002",
+      "item": "ELIGIBILITY_DECISION",
+      "party": "Putri Maharani",
+      "pendingWith": "ADMIN",
+      "since": "2026-10-03"
+    },
+    {
+      "id": "rpt-pnd-003",
+      "item": "PIC_APPROVAL",
+      "party": "Eko Prasetyo",
+      "pendingWith": "COMPANY_PIC",
+      "since": "2026-10-05"
+    },
+    {
+      "id": "rpt-pnd-004",
+      "item": "FINANCIAL_VERIFICATION",
+      "party": "Fitri Rahmawati",
+      "pendingWith": "FINANCE",
+      "since": "2026-10-07"
+    },
+    {
+      "id": "rpt-pnd-005",
+      "item": "ASSESSMENT_SCHEDULING",
+      "party": "Dedi Kurniawan",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-10-09"
+    },
+    {
+      "id": "rpt-pnd-006",
+      "item": "ASSESSMENT_EVALUATION",
+      "party": "Wulan Sari Dewanti",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-10-11"
+    },
+    {
+      "id": "rpt-pnd-007",
+      "item": "CERTIFICATE_SIGN_OFF",
+      "party": "Hadi Gunawan",
+      "pendingWith": "DIRECTOR",
+      "since": "2026-10-13"
+    },
+    {
+      "id": "rpt-pnd-008",
+      "item": "AGENT_APPROVAL",
+      "party": "Indah Permatasari",
+      "pendingWith": "ADMIN",
+      "since": "2026-10-15"
+    },
+    {
+      "id": "rpt-pnd-009",
+      "item": "ELIGIBILITY_DECISION",
+      "party": "Joko Susilo",
+      "pendingWith": "ADMIN",
+      "since": "2026-10-17"
+    },
+    {
+      "id": "rpt-pnd-010",
+      "item": "PIC_APPROVAL",
+      "party": "Nur Aini Fadilah",
+      "pendingWith": "COMPANY_PIC",
+      "since": "2026-10-19"
+    },
+    {
+      "id": "rpt-pnd-011",
+      "item": "FINANCIAL_VERIFICATION",
+      "party": "Bagas Ramadhan",
+      "pendingWith": "FINANCE",
+      "since": "2026-10-21"
+    },
+    {
+      "id": "rpt-pnd-012",
+      "item": "ASSESSMENT_SCHEDULING",
+      "party": "Citra Kirana Ayu",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-10-23"
+    },
+    {
+      "id": "rpt-pnd-013",
+      "item": "ASSESSMENT_EVALUATION",
+      "party": "Fajar Nugroho",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-11-25"
+    },
+    {
+      "id": "rpt-pnd-014",
+      "item": "CERTIFICATE_SIGN_OFF",
+      "party": "Lina Marlina",
+      "pendingWith": "DIRECTOR",
+      "since": "2026-11-27"
+    },
+    {
+      "id": "rpt-pnd-015",
+      "item": "AGENT_APPROVAL",
+      "party": "Tono Sumarno",
+      "pendingWith": "ADMIN",
+      "since": "2026-11-02"
+    },
+    {
+      "id": "rpt-pnd-016",
+      "item": "ELIGIBILITY_DECISION",
+      "party": "Yuni Astuti",
+      "pendingWith": "ADMIN",
+      "since": "2026-11-04"
+    },
+    {
+      "id": "rpt-pnd-017",
+      "item": "PIC_APPROVAL",
+      "party": "Budi Santoso",
+      "pendingWith": "COMPANY_PIC",
+      "since": "2026-11-06"
+    },
+    {
+      "id": "rpt-pnd-018",
+      "item": "FINANCIAL_VERIFICATION",
+      "party": "Siti Nurhaliza Putri",
+      "pendingWith": "FINANCE",
+      "since": "2026-11-08"
+    },
+    {
+      "id": "rpt-pnd-019",
+      "item": "ASSESSMENT_SCHEDULING",
+      "party": "Andi Wijaya",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-11-10"
+    },
+    {
+      "id": "rpt-pnd-020",
+      "item": "ASSESSMENT_EVALUATION",
+      "party": "Ratna Dewi Lestari",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-11-12"
+    },
+    {
+      "id": "rpt-pnd-021",
+      "item": "CERTIFICATE_SIGN_OFF",
+      "party": "Agus Setiawan",
+      "pendingWith": "DIRECTOR",
+      "since": "2026-11-14"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 21
+}
