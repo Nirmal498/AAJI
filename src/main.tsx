@@ -25,7 +25,7 @@ ReactDOM.createRoot(rootElement).render(
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <ErrorBoundary>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
             <ToastContainer autoClose={3000} />
             <App />
           </BrowserRouter>
