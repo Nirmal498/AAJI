@@ -4,25 +4,25 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, FileImage, Undo2, X } from 'lucide-react'
 import type React from 'react'
 
+import { FieldList, SectionCard } from '@project/Components/Admin/SectionCard'
+import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
 import { Select } from '@project/Components/Common/Select'
+import { useAppTranslation } from '@project/i18n'
+import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
+import { AppPaths } from '@project/Routes/paths'
 import {
   useDecideAgentApprovalMutation,
   useGetAgentApprovalHistoryQuery,
   useGetAgentApprovalQuery,
   useUpdatePaymentStatusMutation,
-} from '@project/Features/Admin/adminApi'
-import {
-  canDecide,
-  canUpdatePayment,
-} from '@project/Features/Admin/AgentApprovals/approvalRules'
-import DecisionDialog from '@project/Features/Admin/AgentApprovals/DecisionDialog'
-import HistoryTable from '@project/Features/Admin/AgentApprovals/HistoryTable'
-import {
-  FieldList,
-  SectionCard,
-} from '@project/Features/Admin/components/SectionCard'
-import StatusBadge from '@project/Features/Admin/components/StatusBadge'
+} from '@project/Store/Api/admin.api'
+import type {
+  AdminDecision,
+  AgentApprovalDetail,
+  PaymentStatus,
+  UploadedDocument,
+} from '@project/Types/Features/admin'
 import {
   CLASSIFICATION_LABELS,
   EDUCATION_LABELS,
@@ -35,16 +35,7 @@ import {
   PRODUCT_TYPE_LABELS,
   RELIGION_LABELS,
   toOptions,
-} from '@project/Features/Admin/lookups'
-import { getErrorMessage } from '@project/Features/Admin/mockEngine'
-import type {
-  AdminDecision,
-  AgentApprovalDetail,
-  PaymentStatus,
-  UploadedDocument,
-} from '@project/Features/Admin/types'
-import { useAppTranslation } from '@project/i18n'
-import { AppPaths } from '@project/Routes/paths'
+} from '@project/Utils/adminLookups'
 import {
   formatDisplayDate,
   formatDisplayDateTime,
@@ -53,6 +44,10 @@ import {
   showErrorToast,
   showSuccessToast,
 } from '@project/Utils/notificationPopup'
+
+import { canDecide, canUpdatePayment } from './approvalRules'
+import DecisionDialog from './DecisionDialog'
+import HistoryTable from './HistoryTable'
 
 const KEY = 'admin.agentApprovals'
 

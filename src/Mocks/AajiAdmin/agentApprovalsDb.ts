@@ -1,14 +1,13 @@
 import detailJson from '@project/Mocks/AajiAdmin/agent-approvals.detail.response.json'
 import historyJson from '@project/Mocks/AajiAdmin/agent-approvals.history.response.json'
 import listJson from '@project/Mocks/AajiAdmin/agent-approvals.list.response.json'
-
 import type {
   AgentApprovalDetail,
   AgentApprovalListItem,
   ApprovalHistoryItem,
   DetailResponse,
   ListResponse,
-} from './types'
+} from '@project/Types/Features/admin'
 
 /**
  * In-memory copy of the Agent Approvals mock data.

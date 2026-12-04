@@ -15,8 +15,7 @@ import {
 } from 'redux-persist'
 import sessionStorage from 'redux-persist/es/storage'
 
-import adminApi from '@project/Features/Admin/adminApi'
-
+import adminApi from './Api/admin.api'
 import agentApi from './Api/agent.api'
 import authApi from './Api/auth.api'
 import { setStoreRef } from './Api/baseQuery'

@@ -4,13 +4,13 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import type React from 'react'
 
+import { useAppTranslation } from '@project/i18n'
 import {
   adminNav,
   type AdminNavGroup,
   type AdminNavLeaf,
   isNavGroup,
-} from '@project/Features/Admin/navConfig'
-import { useAppTranslation } from '@project/i18n'
+} from '@project/Routes/adminNavConfig'
 
 interface AdminSidebarProps {
   /** Desktop: icon-only rail */

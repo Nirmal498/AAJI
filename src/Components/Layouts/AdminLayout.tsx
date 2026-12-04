@@ -1,6 +1,6 @@
 import { type ReactNode, useCallback, useState } from 'react'
 
-import AdminSidebar from '@project/Components/AdminSidebar'
+import AdminSidebar from '@project/Components/Admin/AdminSidebar'
 import Header from '@project/Components/Header'
 
 interface AdminLayoutProps {

@@ -4,7 +4,7 @@
  */
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 
-import type { ListQueryArgs, ListResponse } from './types'
+import type { ListQueryArgs, ListResponse } from '@project/Types/Features/admin'
 
 const DEFAULT_PAGE_SIZE = 10
 const MIN_DELAY_MS = 200

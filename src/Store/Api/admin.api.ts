@@ -1,10 +1,13 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
+import { getAgentApprovalsDb } from '@project/Mocks/AajiAdmin/agentApprovalsDb'
+import {
+  mockDelay,
+  mockError,
+  runListQuery,
+} from '@project/Mocks/AajiAdmin/mockEngine'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
-
-import { getAgentApprovalsDb } from './agentApprovalsDb'
-import { mockDelay, mockError, runListQuery } from './mockEngine'
 import type {
   AgentApprovalDetail,
   AgentApprovalListItem,
@@ -13,7 +16,7 @@ import type {
   DecideAgentApprovalArgs,
   ListResponse,
   UpdatePaymentStatusArgs,
-} from './types'
+} from '@project/Types/Features/admin'
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
 

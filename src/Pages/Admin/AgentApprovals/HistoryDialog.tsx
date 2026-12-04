@@ -2,8 +2,8 @@ import { History as HistoryIcon } from 'lucide-react'
 import type React from 'react'
 
 import { Modal } from '@project/Components/Common/Modal'
-import { useGetAgentApprovalHistoryQuery } from '@project/Features/Admin/adminApi'
 import { useAppTranslation } from '@project/i18n'
+import { useGetAgentApprovalHistoryQuery } from '@project/Store/Api/admin.api'
 
 import HistoryTable from './HistoryTable'
 
