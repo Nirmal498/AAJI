@@ -1,0 +1,21 @@
+server {
+    listen ${VITE_PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' blob:; connect-src 'self' ${VITE_PLATFORM_API_BASE_URL}; style-src 'self'; script-src 'self'; frame-ancestors 'none'" always;
+
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    location / {
+        try_files $uri /index.html;
+    }
+}
