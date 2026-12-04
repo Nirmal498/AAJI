@@ -19,6 +19,27 @@ export const AppPaths = {
   ADMIN_USERS: '/admin/users',
   ADMIN_ROLES: '/admin/roles',
 
+  // AAJI Admin panel (Modules 3, 6, 17, 18)
+  ADMIN_AGENT_APPROVALS: '/admin/agent-approvals',
+  ADMIN_AGENT_APPROVAL_DETAIL: '/admin/agent-approvals/:id',
+  ADMIN_ELIGIBILITY: '/admin/eligibility',
+  ADMIN_REPORTS: '/admin/reports',
+  ADMIN_MASTER_COMPANIES: '/admin/master/companies',
+  ADMIN_MASTER_ASSESSORS: '/admin/master/assessors',
+  ADMIN_MASTER_ASSESSMENT_CENTERS: '/admin/master/assessment-centers',
+  ADMIN_MASTER_CERTIFICATION_SCHEMES: '/admin/master/certification-schemes',
+  ADMIN_MASTER_COMPETENCY_LEVELS: '/admin/master/competency-levels',
+  ADMIN_MASTER_ROLES: '/admin/master/roles',
+  ADMIN_MASTER_PERMISSIONS: '/admin/master/permissions',
+  ADMIN_MASTER_NOTIFICATION_TEMPLATES: '/admin/master/notification-templates',
+  ADMIN_MASTER_EMAIL_TEMPLATES: '/admin/master/email-templates',
+  ADMIN_MASTER_LOOKUP_VALUES: '/admin/master/lookup-values',
+  ADMIN_SYSTEM_USERS: '/admin/system/users',
+  ADMIN_SYSTEM_RBAC: '/admin/system/rbac',
+  ADMIN_SYSTEM_AUDIT_LOGS: '/admin/system/audit-logs',
+  ADMIN_SYSTEM_ACTIVITY_LOGS: '/admin/system/activity-logs',
+  ADMIN_SYSTEM_CONFIGURATION: '/admin/system/configuration',
+
   // Errors
   UNAUTHORIZED: '/unauthorized',
   NOT_FOUND: '*',
@@ -54,6 +75,10 @@ export const ROLE_DEFAULT_PATHS: Record<AppRoleType, string> = {
   [AppRole.ASSESSOR]: AppPaths.DASHBOARD, // Assessor dashboard (future)
   [AppRole.DIRECTOR]: AppPaths.ADMIN_DASHBOARD, // AAJI Director dashboard
 }
+
+/** Builds the Agent Approval detail URL for a registration id. */
+export const agentApprovalDetailPath = (id: string): string =>
+  AppPaths.ADMIN_AGENT_APPROVAL_DETAIL.replace(':id', encodeURIComponent(id))
 
 export const getDefaultPathForRole = (role: AppRoleType | null): string =>
   role ? ROLE_DEFAULT_PATHS[role] : AppPaths.DASHBOARD

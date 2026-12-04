@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from 'react'
+
 import { useNavigate } from 'react-router-dom'
 import type React from 'react'
 
-import { Button } from '@project/Components/Common/Button'
+import { LanguageSwitcher } from '@project/Components/LanguageSwitcher'
 import { useAppTranslation } from '@project/i18n'
 import { AppPaths } from '@project/Routes/paths'
 import { useLogoutMutation } from '@project/Store/Api'
@@ -19,11 +21,34 @@ const Header: React.FC<HeaderProps> = ({
   onLanguageChange,
   onToggle,
 }) => {
-  const { t, currentLanguage, changeLanguage } = useAppTranslation()
+  const { t } = useAppTranslation()
   const navigate = useNavigate()
   const [logout] = useLogoutMutation()
   const userName = useAppSelector(selectUserDisplayName)
   const userRole = useAppSelector(selectUserRole)
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false)
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('mousedown', onClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onClick)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
+
+  const displayName = userName || t('common.user') || 'User'
 
   const handleLogout = async () => {
     try {
@@ -33,12 +58,6 @@ const Header: React.FC<HeaderProps> = ({
     }
     void navigate(AppPaths.LOGIN, { replace: true })
     onLogout?.()
-  }
-
-  const handleLanguageToggle = () => {
-    const nextLang: 'en' | 'id' = currentLanguage === 'en' ? 'id' : 'en'
-    void changeLanguage(nextLang)
-    onLanguageChange?.(nextLang)
   }
 
   const roleLabels: Record<string, string> = {
@@ -89,32 +108,84 @@ const Header: React.FC<HeaderProps> = ({
 
         {/* Right: User info + actions */}
         <div className="flex items-center gap-4">
-          <div className="hidden md:flex items-center gap-3 text-sm text-gray-600">
-            <span>{userName || t('common.user') || 'User'}</span>
-            <span className="px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700">
-              {userRole ? roleLabels[userRole] : userRole}
-            </span>
-          </div>
+          <LanguageSwitcher onChange={onLanguageChange} />
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:block h-8 w-px bg-gray-200" />
+
+          <div className="relative" ref={menuRef}>
             <button
-              onClick={handleLanguageToggle}
-              className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
-              aria-label="Switch language"
+              type="button"
+              className="flex items-center gap-3 rounded-md px-2 py-1 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              onClick={() => {
+                setMenuOpen((open) => !open)
+              }}
             >
-              {currentLanguage === 'en' ? 'ID' : 'EN'}
+              <div
+                className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white text-sm font-semibold uppercase"
+                aria-hidden="true"
+              >
+                {(displayName.charAt(0) || 'U').toUpperCase()}
+              </div>
+              <div className="hidden md:flex flex-col leading-tight text-left">
+                <span className="text-sm font-semibold text-gray-900">
+                  {displayName}
+                </span>
+                {userRole && (
+                  <span className="text-xs text-gray-500">
+                    {roleLabels[userRole.toUpperCase()] ?? userRole}
+                  </span>
+                )}
+              </div>
+              <svg
+                className={`hidden md:block w-4 h-4 text-gray-500 transition-transform ${menuOpen ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
             </button>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => void handleLogout()}
-              className="text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-            >
-              {t('buttons.logout') || 'Logout'}
-            </Button>
+            {menuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-2 w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg z-20"
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    void handleLogout()
+                  }}
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                    />
+                  </svg>
+                  {t('buttons.logout') || 'Logout'}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

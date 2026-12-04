@@ -66,6 +66,11 @@ const AppRoutes = (): React.ReactElement => {
 
         {/* All protected routes — auth check happens here */}
         <Route element={<ProtectedRoute />}>
+          {/* /admin has no page of its own → send to the admin dashboard */}
+          <Route
+            path={AppPaths.ADMIN}
+            element={<Navigate to={AppPaths.ADMIN_DASHBOARD} replace />}
+          />
           {protectedRoutes.map(renderRoute)}
         </Route>
 

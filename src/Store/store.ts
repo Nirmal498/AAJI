@@ -15,6 +15,8 @@ import {
 } from 'redux-persist'
 import sessionStorage from 'redux-persist/es/storage'
 
+import adminApi from '@project/Features/Admin/adminApi'
+
 import agentApi from './Api/agent.api'
 import authApi from './Api/auth.api'
 import { setStoreRef } from './Api/baseQuery'
@@ -60,6 +62,7 @@ const rootReducer = combineReducers({
   [authApi.reducerPath]: authApi.reducer,
   [rbacApi.reducerPath]: rbacApi.reducer,
   [agentApi.reducerPath]: agentApi.reducer,
+  [adminApi.reducerPath]: adminApi.reducer,
 })
 
 /**
@@ -89,7 +92,12 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(authApi.middleware, rbacApi.middleware, agentApi.middleware),
+    }).concat(
+      authApi.middleware,
+      rbacApi.middleware,
+      agentApi.middleware,
+      adminApi.middleware
+    ),
 })
 
 // ─── Types ────────────────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "Platform Sertifikasi AAJI",
+    "changeLanguage": "Ganti bahasa",
     "appShortName": "AAJI",
     "appDescription": "Sistem Manajemen Sertifikasi Agen Asuransi",
     "language": "Indonesia",
@@ -286,5 +287,292 @@
     "match": "Kata sandi tidak cocok",
     "number": "Silakan masukkan nomor yang valid",
     "phone": "Silakan masukkan nomor telepon yang valid"
+  },
+  "admin": {
+    "common": {
+      "all": "Semua",
+      "actions": "Aksi",
+      "update": "Perbarui",
+      "retry": "Coba lagi",
+      "resetFilters": "Atur ulang filter",
+      "moreFilters": "Filter lainnya",
+      "rows": "Baris",
+      "previousPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya",
+      "showing": "Menampilkan {{from}} sampai {{to}} dari {{total}}",
+      "pageOf": "Halaman {{page}} dari {{totalPages}}",
+      "cancel": "Batal",
+      "close": "Tutup"
+    },
+    "nav": {
+      "title": "Admin AAJI",
+      "ariaLabel": "Navigasi admin",
+      "expand": "Perluas sidebar",
+      "collapse": "Ciutkan sidebar",
+      "closeMenu": "Tutup navigasi",
+      "items": {
+        "dashboard": "Dasbor",
+        "agentApprovals": "Persetujuan Agen",
+        "eligibility": "Kelayakan",
+        "reports": "Laporan",
+        "masterData": "Data Master",
+        "companies": "Perusahaan",
+        "assessors": "Asesor",
+        "assessmentCenters": "Pusat Asesmen",
+        "certificationSchemes": "Skema Sertifikasi",
+        "competencyLevels": "Level Kompetensi",
+        "roles": "Peran",
+        "permissions": "Hak Akses",
+        "notificationTemplates": "Templat Notifikasi",
+        "emailTemplates": "Templat Email",
+        "lookupValues": "Nilai Lookup",
+        "systemAdministration": "Administrasi Sistem",
+        "userManagement": "Manajemen Pengguna",
+        "rbac": "Kontrol Akses Berbasis Peran",
+        "auditLogs": "Log Audit",
+        "activityLogs": "Log Aktivitas",
+        "systemConfiguration": "Konfigurasi Sistem"
+      }
+    },
+    "placeholder": {
+      "title": "Admin AAJI",
+      "notInIteration": "Layar ini belum termasuk dalam iterasi prototipe pertama.",
+      "sowSource": "Sumber SOW: Modul {{module}}"
+    },
+    "status": {
+      "PENDING": "Menunggu",
+      "APPROVED": "Disetujui",
+      "REJECTED": "Ditolak",
+      "RETURNED": "Dikembalikan",
+      "NOT_STARTED": "Belum dimulai",
+      "PROCESSING": "Diproses",
+      "SUBMITTED": "Diajukan"
+    },
+    "lookups": {
+      "gender": {
+        "M": "Laki-laki",
+        "F": "Perempuan"
+      },
+      "maritalStatus": {
+        "S": "Belum menikah",
+        "M": "Menikah"
+      },
+      "religion": {
+        "ISLAM": "Islam",
+        "PROTESTANT": "Kristen Protestan",
+        "CATHOLIC": "Kristen Katolik",
+        "HINDU": "Hindu",
+        "BUDDHIST": "Buddha",
+        "OTHER": "Lainnya"
+      },
+      "education": {
+        "SD": "SD",
+        "SLTP": "SLTP",
+        "SLTA": "SLTA",
+        "D1": "D1",
+        "D2": "D2",
+        "D3": "D3",
+        "D4": "D4",
+        "S1": "S1 (Sarjana)",
+        "S2": "S2 (Magister)",
+        "S3": "S3 (Doktor)"
+      },
+      "position": {
+        "T1": "T1 - Agen Pemasaran Tingkat Pemula",
+        "T2": "T2 - Agen Pemasaran Karier",
+        "M1": "M1 - Manajer Pemasaran Junior",
+        "M2": "M2 - Manajer Pemasaran Senior"
+      },
+      "productType": {
+        "T": "Tradisional",
+        "U": "Unit Link",
+        "L": "Terbatas",
+        "B": "Bancassurance"
+      },
+      "classification": {
+        "NEW_AGENT": "Agen Baru",
+        "EXISTING_AGENT": "Agen Existing"
+      },
+      "formTrack": {
+        "CL": "CL (Agen Baru)",
+        "PORTFOLIO": "Portofolio (Agen Existing)"
+      },
+      "historyAction": {
+        "SUBMITTED": "Pendaftaran diajukan",
+        "PIC_APPROVED": "PIC Perusahaan menyetujui",
+        "PIC_REJECTED": "PIC Perusahaan menolak",
+        "ADMIN_APPROVED": "Admin AAJI menyetujui",
+        "ADMIN_REJECTED": "Admin AAJI menolak",
+        "ADMIN_RETURNED": "Admin AAJI mengembalikan untuk perbaikan",
+        "PAYMENT_UPDATED": "Status pembayaran diperbarui"
+      }
+    },
+    "errors": {
+      "notFound": "Pendaftaran agen tidak ditemukan.",
+      "picNotApproved": "PIC Perusahaan belum menyetujui agen ini.",
+      "alreadyDecided": "Keputusan sudah tercatat.",
+      "commentRequired": "Komentar wajib diisi.",
+      "paymentNotAllowed": "Status pembayaran hanya dapat diperbarui setelah disetujui.",
+      "loadList": "Daftar tidak dapat dimuat.",
+      "loadDetail": "Pendaftaran tidak dapat dimuat.",
+      "loadHistory": "Riwayat tidak dapat dimuat.",
+      "decisionFailed": "Keputusan tidak dapat disimpan.",
+      "paymentFailed": "Status pembayaran tidak dapat diperbarui."
+    },
+    "validation": {
+      "commentRequired": "Komentar wajib diisi.",
+      "commentMax": "Maksimal {{max}} karakter."
+    },
+    "agentApprovals": {
+      "title": "Persetujuan Agen",
+      "description": "Tinjau pendaftaran yang disetujui PIC Perusahaan dan catat keputusan Admin AAJI. Tampilan default menampilkan pendaftaran yang menunggu.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode, NIK, perusahaan",
+      "emptyMessage": "Tidak ada pendaftaran yang sesuai dengan filter saat ini.",
+      "filters": {
+        "adminApproval": "Persetujuan AAJI",
+        "picApproval": "Persetujuan PIC",
+        "paymentStatus": "Status Pembayaran",
+        "company": "Perusahaan",
+        "scheme": "Skema",
+        "classification": "Klasifikasi",
+        "position": "Posisi",
+        "productType": "Jenis Produk",
+        "officeCity": "Kota Kantor",
+        "submittedFrom": "Diajukan dari",
+        "submittedTo": "Diajukan sampai"
+      },
+      "columns": {
+        "sequenceNumber": "No.",
+        "fullName": "Nama Agen",
+        "agentCode": "Kode Agen",
+        "nik": "NIK",
+        "companyName": "Perusahaan",
+        "officeCity": "Kota Kantor",
+        "position": "Posisi",
+        "productType": "Jenis Produk",
+        "classification": "Klasifikasi",
+        "scheme": "Skema",
+        "picApproval": "Persetujuan PIC",
+        "adminApproval": "Persetujuan AAJI",
+        "paymentStatus": "Status Pembayaran",
+        "submittedAt": "Diajukan",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "APPROVED": "Setujui {{name}}",
+        "REJECTED": "Tolak {{name}}",
+        "RETURNED": "Kembalikan {{name}} untuk perbaikan",
+        "history": "Riwayat {{name}}"
+      },
+      "toast": {
+        "APPROVED": "{{name}}: disetujui.",
+        "REJECTED": "{{name}}: ditolak.",
+        "RETURNED": "{{name}}: dikembalikan untuk perbaikan.",
+        "paymentUpdated": "Status pembayaran diperbarui."
+      },
+      "dialog": {
+        "agent": "Agen: {{name}}",
+        "APPROVED": {
+          "title": "Setujui pendaftaran",
+          "confirm": "Setujui",
+          "commentLabel": "Komentar (opsional)"
+        },
+        "REJECTED": {
+          "title": "Tolak pendaftaran",
+          "confirm": "Tolak",
+          "commentLabel": "Alasan penolakan"
+        },
+        "RETURNED": {
+          "title": "Kembalikan untuk perbaikan",
+          "confirm": "Kembalikan",
+          "commentLabel": "Hal yang perlu diperbaiki"
+        }
+      },
+      "history": {
+        "dialogTitle": "Riwayat persetujuan: {{name}}",
+        "loading": "Memuat riwayat…",
+        "empty": "Belum ada riwayat.",
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "role": "Peran",
+          "fromStatus": "Status awal",
+          "toStatus": "Status akhir",
+          "comment": "Komentar"
+        }
+      },
+      "detail": {
+        "back": "Persetujuan Agen",
+        "pic": "PIC",
+        "aaji": "AAJI",
+        "payment": "Pembayaran",
+        "sections": {
+          "identity": "Identitas",
+          "employment": "Pekerjaan",
+          "contact": "Kontak",
+          "ktpAddress": "Alamat sesuai KTP",
+          "currentAddress": "Alamat saat ini",
+          "documents": "Dokumen",
+          "classification": "Klasifikasi",
+          "picApproval": "Persetujuan PIC Perusahaan",
+          "adminDecision": "Keputusan Admin AAJI",
+          "history": "Riwayat persetujuan"
+        },
+        "fields": {
+          "sequenceNumber": "Nomor urut",
+          "fullName": "Nama lengkap (sesuai KTP)",
+          "nik": "Nomor KTP (NIK)",
+          "placeOfBirth": "Tempat lahir",
+          "birthDate": "Tanggal lahir",
+          "gender": "Jenis kelamin",
+          "maritalStatus": "Status perkawinan",
+          "religion": "Agama",
+          "educationLevel": "Pendidikan terakhir",
+          "agentCode": "Kode agen pemasaran",
+          "company": "Perusahaan",
+          "officeCity": "Kota kantor",
+          "position": "Posisi",
+          "directSupervisorName": "Nama atasan langsung",
+          "companyJoiningDate": "Tanggal bergabung di perusahaan",
+          "industryEntryDate": "Tanggal masuk industri asuransi",
+          "productType": "Jenis produk",
+          "phoneNumber": "Nomor HP/telepon",
+          "email": "Alamat email",
+          "rt": "RT",
+          "rw": "RW",
+          "district": "Kecamatan",
+          "village": "Kelurahan/desa",
+          "cityRegency": "Kota/kabupaten",
+          "city": "Kota",
+          "province": "Provinsi",
+          "residentialAddress": "Alamat tempat tinggal",
+          "residenceCity": "Kota tempat tinggal",
+          "currentAddress": "Alamat tempat tinggal saat ini",
+          "classification": "Klasifikasi",
+          "formTrack": "Jalur formulir",
+          "classificationBasis": "Dasar klasifikasi",
+          "decidedBy": "Diputuskan oleh",
+          "decidedAt": "Tanggal keputusan",
+          "comment": "Komentar",
+          "assignedScheme": "Skema yang ditetapkan",
+          "uniqueCode": "Kode unik"
+        },
+        "documents": {
+          "idDocument": "Dokumen identitas",
+          "selfie": "Swafoto",
+          "signature": "Tanda tangan elektronik",
+          "uploaded": "Diunggah {{date}}",
+          "placeholder": "Placeholder {{title}}"
+        },
+        "paymentLabel": "Status proses pembayaran",
+        "paymentHint": "Tersedia setelah pendaftaran disetujui.",
+        "noteAwaitingPic": "Keputusan tersedia setelah PIC Perusahaan menyetujui pendaftaran ini.",
+        "noteRecorded": "Keputusan tercatat.",
+        "noteBlocked": "Keputusan tercatat. Pendaftaran ini tidak dapat dilanjutkan sebelum tindakan yang diperlukan diselesaikan."
+      }
+    }
   }
 }

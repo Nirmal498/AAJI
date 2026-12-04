@@ -1,61 +1,49 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useCallback, useState } from 'react'
 
+import AdminSidebar from '@project/Components/AdminSidebar'
 import Header from '@project/Components/Header'
-import Sidebar from '@project/Components/Sidebar'
 
 interface AdminLayoutProps {
   children: ReactNode
 }
 
 /**
- * Admin layout: persistent sidebar + top header + content area.
+ * Admin layout: top header + collapsible sidebar + scrolling content area.
  * Used for AAJI Admin and AAJI Director roles.
- * Sidebar collapses on mobile and can be toggled.
+ *
+ * - Desktop: sidebar collapses to an icon rail.
+ * - Mobile: sidebar is a drawer opened from the header menu button.
  */
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [isCollapsed, setIsCollapsed] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => {
-      window.removeEventListener('resize', checkMobile)
-    }
+  const closeMobile = useCallback(() => {
+    setIsMobileOpen(false)
   }, [])
 
-  // On mobile, fully hide sidebar when collapsed
-  const sidebarHidden = isMobile && isCollapsed
-
   return (
-    <div className="layout layout--admin bg-gray-100 min-h-screen">
-      {/* Top Header */}
+    <div className="layout layout--admin flex h-screen flex-col bg-gray-50">
       <Header
         onToggle={() => {
-          setIsCollapsed((prev) => !prev)
+          setIsMobileOpen((prev) => !prev)
         }}
       />
 
-      <div className="layout__body flex h-[calc(100vh-72px)] overflow-hidden">
-        {/* Sidebar */}
-        {!sidebarHidden && (
-          <Sidebar
-            isCollapsed={isCollapsed}
-            onToggle={() => {
-              setIsCollapsed((prev) => !prev)
-            }}
-          />
-        )}
+      <div className="layout__body flex min-h-0 flex-1">
+        <AdminSidebar
+          isCollapsed={isCollapsed}
+          isMobileOpen={isMobileOpen}
+          onToggleCollapse={() => {
+            setIsCollapsed((prev) => !prev)
+          }}
+          onExpand={() => {
+            setIsCollapsed(false)
+          }}
+          onClose={closeMobile}
+        />
 
-        {/* Main content */}
-        <main
-          className={`layout__content flex-1 overflow-y-auto bg-gray-50 p-6 ${
-            sidebarHidden ? 'pl-0' : ''
-          }`}
-        >
+        <main className="layout__content min-w-0 flex-1 overflow-y-auto p-4 md:p-6">
           {children}
         </main>
       </div>

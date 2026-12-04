@@ -1,0 +1,204 @@
+/**
+ * AAJI Admin API contract.
+ *
+ * These types describe the JSON shapes in `src/Mocks/AajiAdmin/*.response.json`.
+ * They stay the same when the mock `queryFn` endpoints are swapped for real
+ * `query` endpoints.
+ */
+
+// ─── Shared ───────────────────────────────────────────────────────────────────
+
+export interface ListResponse<T> {
+  data: T[]
+  page: number
+  pageSize: number
+  total: number
+}
+
+export interface DetailResponse<T> {
+  data: T
+}
+
+/** Query arguments shared by every list endpoint. */
+export interface ListQueryArgs {
+  page?: number
+  pageSize?: number
+  /** Free-text search */
+  q?: string
+  /** `<field>:<asc|desc>` */
+  sort?: string
+}
+
+// ─── Coded values ─────────────────────────────────────────────────────────────
+
+export type PicApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
+export type AdminApprovalStatus =
+  'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED'
+/** [Prototype placeholder] The SOW does not name payment status values. */
+export type PaymentStatus = 'NOT_STARTED' | 'PROCESSING'
+
+/** Decisions the AAJI Admin can make on a registration. */
+export type AdminDecision = Exclude<AdminApprovalStatus, 'PENDING'>
+
+export type Classification = 'NEW_AGENT' | 'EXISTING_AGENT'
+export type FormTrack = 'CL' | 'PORTFOLIO'
+export type Scheme = 'JK3' | 'JK4'
+
+export type Gender = 'M' | 'F'
+export type MaritalStatus = 'S' | 'M'
+export type Religion =
+  'ISLAM' | 'PROTESTANT' | 'CATHOLIC' | 'HINDU' | 'BUDDHIST' | 'OTHER'
+export type EducationLevel =
+  'SD' | 'SLTP' | 'SLTA' | 'D1' | 'D2' | 'D3' | 'D4' | 'S1' | 'S2' | 'S3'
+export type Position = 'T1' | 'T2' | 'M1' | 'M2'
+export type ProductType = 'T' | 'U' | 'L' | 'B'
+
+// ─── Agent approvals ──────────────────────────────────────────────────────────
+
+export interface DecisionInfo<S extends string> {
+  status: S
+  decidedBy: string | null
+  /** ISO 8601 */
+  decidedAt: string | null
+  comment: string | null
+}
+
+export interface UploadedDocument {
+  fileName: string
+  /** ISO 8601 */
+  uploadedAt: string
+  /** `null` renders a placeholder */
+  thumbnailUrl: string | null
+}
+
+/** One row of the Agent Approvals list. */
+export interface AgentApprovalListItem {
+  id: string
+  sequenceNumber: number
+  fullName: string
+  agentCode: string
+  nik: string
+  companyId: string
+  companyName: string
+  officeCity: string
+  position: Position
+  productType: ProductType
+  classification: Classification
+  /** Assigned by the Company PIC, so `null` until PIC approval */
+  scheme: Scheme | null
+  picApproval: { status: PicApprovalStatus }
+  adminApproval: { status: AdminApprovalStatus }
+  paymentStatus: PaymentStatus
+  /** ISO 8601 */
+  submittedAt: string
+}
+
+/** Full agent registration (33-field template + SOW workflow data). */
+export interface AgentApprovalDetail {
+  id: string
+
+  // Template fields (section 4 of the prototype spec)
+  sequenceNumber: number
+  fullName: string
+  agentCode: string
+  residentialAddress: string
+  residenceCity: string
+  phoneNumber: string
+  nik: string
+  placeOfBirth: string
+  /** ISO date (yyyy-mm-dd) */
+  birthDate: string
+  gender: Gender
+  maritalStatus: MaritalStatus
+  religion: Religion
+  educationLevel: EducationLevel
+  officeCity: string
+  position: Position
+  directSupervisorName: string
+  /** ISO date (yyyy-mm-dd) */
+  companyJoiningDate: string
+  /** ISO date (yyyy-mm-dd) */
+  industryEntryDate: string
+  productType: ProductType
+  email: string
+  ktpRt: string
+  ktpRw: string
+  ktpDistrict: string
+  ktpVillage: string
+  ktpCity: string
+  ktpProvince: string
+  currentAddress: string
+  currentRt: string
+  currentRw: string
+  currentDistrict: string
+  currentVillage: string
+  currentCity: string
+  currentProvince: string
+
+  // Extra registration data (SOW Modules 1 to 3)
+  companyId: string
+  companyName: string
+  classification: Classification
+  classificationBasis: string
+  formTrack: FormTrack
+  scheme: Scheme | null
+  uniqueCode: string | null
+  idDocument: UploadedDocument
+  selfie: UploadedDocument
+  signature: UploadedDocument
+  picApproval: DecisionInfo<PicApprovalStatus>
+  adminApproval: DecisionInfo<AdminApprovalStatus>
+  paymentStatus: PaymentStatus
+  /** ISO 8601 */
+  submittedAt: string
+}
+
+export type ApprovalHistoryAction =
+  | 'SUBMITTED'
+  | 'PIC_APPROVED'
+  | 'PIC_REJECTED'
+  | 'ADMIN_APPROVED'
+  | 'ADMIN_REJECTED'
+  | 'ADMIN_RETURNED'
+  | 'PAYMENT_UPDATED'
+
+export interface ApprovalHistoryItem {
+  id: string
+  /** ISO 8601 */
+  date: string
+  action: ApprovalHistoryAction
+  performedBy: string
+  /** Role code (`AGENT`, `COMPANY_PIC`, `ADMIN`), translated in the UI via `roles.<code>` */
+  role: string
+  fromStatus: string | null
+  toStatus: string
+  comment: string | null
+}
+
+export interface AgentApprovalsQueryArgs extends ListQueryArgs {
+  adminApproval?: AdminApprovalStatus
+  picApproval?: PicApprovalStatus
+  paymentStatus?: PaymentStatus
+  companyId?: string
+  scheme?: Scheme
+  classification?: Classification
+  position?: Position
+  productType?: ProductType
+  officeCity?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  submittedFrom?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  submittedTo?: string
+}
+
+export interface DecideAgentApprovalArgs {
+  id: string
+  decision: AdminDecision
+  /** Mandatory for REJECTED and RETURNED */
+  comment?: string
+}
+
+export interface UpdatePaymentStatusArgs {
+  id: string
+  paymentStatus: PaymentStatus
+}
