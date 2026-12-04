@@ -6,10 +6,27 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 
 import { Button } from '@project/Components/Common/Button'
+import { DocumentUpload } from '@project/Components/Common/DocumentUpload'
 import { Input } from '@project/Components/Common/Input'
 import { Select } from '@project/Components/Common/Select'
+import { SignaturePad } from '@project/Components/Common/SignaturePad'
 import Textarea from '@project/Components/Common/Textarea'
 import { AppPaths } from '@project/Routes/paths'
+import {
+  type AgentRegistrationRequest,
+  useSaveDraftMutation,
+  useSubmitRegistrationMutation,
+} from '@project/Store/Api/agent.api'
+import {
+  extractOCRDataFromImage,
+  type SelfieVerificationResult,
+  verifySelfieQuality,
+} from '@project/Utils/documentUtils'
+import {
+  showErrorToast,
+  showSuccessToast,
+} from '@project/Utils/notificationPopup'
+import { type SignatureData } from '@project/Utils/signatureUtils'
 
 // ── Dropdown Options ──────────────────────────────────────────────────────
 
@@ -20,15 +37,18 @@ const CERTIFICATION_TYPES = [
   { value: 'Portfolio', label: 'Portfolio' },
 ]
 
-const COMPANY_PICS = [
-  { value: 'Ravi Patel', label: 'Ravi Patel' },
-  { value: 'Amit Sharma', label: 'Amit Sharma' },
-  { value: 'Deepa Nair', label: 'Deepa Nair' },
-  { value: 'Arjun Singh', label: 'Arjun Singh' },
-  { value: 'Priya Verma', label: 'Priya Verma' },
-  { value: 'Maya Desai', label: 'Maya Desai' },
-  { value: 'Vikram Reddy', label: 'Vikram Reddy' },
-  { value: 'Sita Kumari', label: 'Sita Kumari' },
+// Insurance companies list (in production, this would come from an API)
+const INSURANCE_COMPANIES = [
+  { value: 'PT_AXA_LIFE', label: 'PT AXA Life Indonesia' },
+  { value: 'PT_ALLIANZ', label: 'PT Asuransi Allianz Utama' },
+  { value: 'PT_BRI_LIFE', label: 'PT BRI Life' },
+  { value: 'PT_MANDIRI_LIFE', label: 'PT Mandiri Life' },
+  { value: 'PT_LIPPO_LIFE', label: 'PT Lippo Life' },
+  { value: 'PT_BJAKSANA', label: 'PT Bjaksana Asuransi Jiwa' },
+  { value: 'PT_SEQUIS_LIFE', label: 'PT Sequis Life' },
+  { value: 'PT_PANIN_LIFE', label: 'PT Panin Life' },
+  { value: 'PT_PRUDENTIAL', label: 'PT Prudential Life' },
+  { value: 'PT_MANULIFE', label: 'PT Manulife Indonesia' },
 ]
 
 const CITIES = [
@@ -149,6 +169,7 @@ const registrationSchema = z.object({
 
   // Documents & Declaration
   declaration: z.boolean().refine((val) => val, 'Declaration must be checked'),
+  signature: z.string().min(1, 'Electronic signature is required'),
 })
 
 type RegistrationFormValues = z.infer<typeof registrationSchema>
@@ -188,7 +209,6 @@ const FieldRow = ({ children }: { children: React.ReactNode }) => (
 
 export const RegistrationPage: React.FC = () => {
   const navigate = useNavigate()
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [isOCRProcessing, setIsOCRProcessing] = useState(false)
   const [ocrProgress, setOcrProgress] = useState(0)
   const [extractedData, setExtractedData] = useState<Record<string, string>>({})
@@ -197,6 +217,16 @@ export const RegistrationPage: React.FC = () => {
   const [selfieImage, setSelfieImage] = useState<string | null>(null)
   const [selfieVerified, setSelfieVerified] = useState(false)
   const [selfieVerifying, setSelfieVerifying] = useState(false)
+  const [selfieVerificationResult, setSelfieVerificationResult] =
+    useState<SelfieVerificationResult | null>(null)
+
+  const [signatureConfirmed, setSignatureConfirmed] = useState(false)
+
+  // RTK Query mutations
+  const [submitRegistrationMutation, { isLoading: isSubmitting }] =
+    useSubmitRegistrationMutation()
+  const [saveDraftMutation, { isLoading: isSavingDraft }] =
+    useSaveDraftMutation()
 
   const form = useForm<RegistrationFormValues>({
     resolver: zodResolver(registrationSchema),
@@ -236,73 +266,270 @@ export const RegistrationPage: React.FC = () => {
       currentCity: '',
       currentProvince: '',
       declaration: false,
+      signature: '',
     },
   })
 
   // ── Handlers ──────────────────────────────────────────────────────────
 
-  const handleIDCardUpload = (file: File) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      setIdCardImage(reader.result as string)
-    }
-    reader.readAsDataURL(file)
+  const handleIDCardUpload = (_file: File, dataUrl: string) => {
+    setIdCardImage(dataUrl)
   }
 
-  const handleOCRProcess = () => {
+  const handleOCRProcess = async () => {
+    if (!idCardImage) return
+
     setIsOCRProcessing(true)
     setOcrProgress(0)
 
-    const interval = setInterval(() => {
-      setOcrProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval)
-          setIsOCRProcessing(false)
-          setExtractedData({
-            name: 'Ravi Patel',
-            idCardNumber: '3171234567890001',
-            address: 'Jl. Sudirman No. 123, Central Jakarta',
-            city: 'Jakarta',
-            province: 'DKI Jakarta',
-          })
-          // Populate form with extracted data (read-only review)
-          form.setValue('name', 'Ravi Patel')
-          form.setValue('idCardNumber', '3171234567890001')
-          form.setValue('address', 'Jl. Sudirman No. 123, Central Jakarta')
-          form.setValue('city', 'Jakarta')
-          form.setValue('idCardCity', 'Jakarta')
-          form.setValue('idCardProvince', 'DKI Jakarta')
-          return 100
-        }
-        return prev + 10
-      })
-    }, 200)
+    try {
+      // Simulate progress
+      const progressInterval = setInterval(() => {
+        setOcrProgress((prev) => Math.min(prev + 15, 95))
+      }, 300)
+
+      // Extract OCR data
+      const extractedOCRData = await extractOCRDataFromImage(idCardImage)
+
+      clearInterval(progressInterval)
+      setOcrProgress(100)
+
+      // Convert to record format
+      const recordData: Record<string, string> = {}
+      if (extractedOCRData.name) recordData.name = extractedOCRData.name
+      if (extractedOCRData.idCardNumber)
+        recordData.idCardNumber = extractedOCRData.idCardNumber
+      if (extractedOCRData.address)
+        recordData.address = extractedOCRData.address
+      if (extractedOCRData.city) recordData.city = extractedOCRData.city
+      if (extractedOCRData.placeOfBirth)
+        recordData.placeOfBirth = extractedOCRData.placeOfBirth
+      if (extractedOCRData.dateOfBirth)
+        recordData.dateOfBirth = extractedOCRData.dateOfBirth
+      if (extractedOCRData.province)
+        recordData.province = extractedOCRData.province
+
+      setExtractedData(recordData)
+
+      // Populate form with extracted data
+      if (extractedOCRData.name) form.setValue('name', extractedOCRData.name)
+      if (extractedOCRData.idCardNumber)
+        form.setValue('idCardNumber', extractedOCRData.idCardNumber)
+      if (extractedOCRData.address)
+        form.setValue('address', extractedOCRData.address)
+      if (extractedOCRData.city) form.setValue('city', extractedOCRData.city)
+      if (extractedOCRData.placeOfBirth)
+        form.setValue('placeOfBirth', extractedOCRData.placeOfBirth)
+      if (extractedOCRData.dateOfBirth)
+        form.setValue('dateOfBirth', extractedOCRData.dateOfBirth)
+      if (extractedOCRData.province) {
+        form.setValue('idCardProvince', extractedOCRData.province)
+        form.setValue('idCardCity', extractedOCRData.city ?? '')
+      }
+
+      showSuccessToast('OCR extraction completed successfully')
+
+      setTimeout(() => {
+        setOcrProgress(0)
+      }, 1000)
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('OCR extraction failed:', error)
+      showErrorToast(
+        error instanceof Error ? error.message : 'OCR extraction failed'
+      )
+      setOcrProgress(0)
+    } finally {
+      setIsOCRProcessing(false)
+    }
   }
 
-  const handleSelfieUpload = (file: File) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      setSelfieImage(reader.result as string)
-    }
-    reader.readAsDataURL(file)
+  const handleSelfieUpload = (_file: File, dataUrl: string) => {
+    setSelfieImage(dataUrl)
+    setSelfieVerified(false)
+    setSelfieVerificationResult(null)
   }
 
   const handleSelfieVerify = async () => {
+    if (!selfieImage) return
+
     setSelfieVerifying(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    setSelfieVerifying(false)
-    setSelfieVerified(true)
+    try {
+      const result = await verifySelfieQuality(selfieImage)
+      setSelfieVerificationResult(result)
+
+      if (result.verified) {
+        setSelfieVerified(true)
+        showSuccessToast('Selfie verification successful')
+      } else {
+        showErrorToast(`Selfie issues detected:\n${result.issues.join('\n')}`)
+      }
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Selfie verification failed:', error)
+      showErrorToast(
+        error instanceof Error ? error.message : 'Verification failed'
+      )
+    } finally {
+      setSelfieVerifying(false)
+    }
   }
 
-  const onSubmit = async (_values: RegistrationFormValues) => {
-    setIsSubmitting(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    setIsSubmitting(false)
-    void navigate(AppPaths.AGENT_REGISTRATION_SUCCESS, { replace: true })
+  const handleSignatureChange = (data: SignatureData) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    data
   }
 
-  const handleSaveDraft = () => {
-    // Save draft logic would go here
+  const handleSignatureCapture = (dataUrl: string) => {
+    form.setValue('signature', dataUrl)
+    setSignatureConfirmed(true)
+    showSuccessToast('Signature captured successfully')
+  }
+
+  const onSubmit = async (values: RegistrationFormValues) => {
+    // Validate all document requirements before submission
+    if (!idCardImage) {
+      showErrorToast('Please upload your ID Card')
+      return
+    }
+
+    if (!Object.keys(extractedData).length) {
+      showErrorToast('Please run OCR extraction on your ID Card')
+      return
+    }
+
+    if (!selfieImage) {
+      showErrorToast('Please upload a selfie')
+      return
+    }
+
+    if (!selfieVerified) {
+      showErrorToast('Please verify your selfie')
+      return
+    }
+
+    if (!signatureConfirmed) {
+      showErrorToast('Please confirm your electronic signature')
+      return
+    }
+
+    try {
+      // Transform form values to API request payload
+      const payload: AgentRegistrationRequest = {
+        certificationType: values.certificationType,
+        companyPIC: values.companyPIC,
+        name: values.name,
+        code: values.code,
+        address: values.address,
+        city: values.city,
+        phone: values.phone,
+        idCardNumber: values.idCardNumber,
+        placeOfBirth: values.placeOfBirth,
+        dateOfBirth: values.dateOfBirth,
+        gender: values.gender,
+        maritalStatus: values.maritalStatus,
+        religion: values.religion,
+        education: values.education,
+        officeCity: values.officeCity,
+        position: values.position,
+        supervisorName: values.supervisorName,
+        companyJoiningDate: values.companyJoiningDate,
+        insuranceIndustryDate: values.insuranceIndustryDate,
+        productType: values.productType,
+        email: values.email,
+        idCardRt: values.idCardRt,
+        idCardRw: values.idCardRw,
+        idCardDistrict: values.idCardDistrict,
+        idCardVillage: values.idCardVillage,
+        idCardCity: values.idCardCity,
+        idCardProvince: values.idCardProvince,
+        currentAddress: values.currentAddress,
+        currentRt: values.currentRt,
+        currentRw: values.currentRw,
+        currentDistrict: values.currentDistrict,
+        currentVillage: values.currentVillage,
+        currentCity: values.currentCity,
+        currentProvince: values.currentProvince,
+        idCardImage,
+        selfieImage,
+        signature: values.signature,
+        declaration: values.declaration,
+      }
+
+      const result = await submitRegistrationMutation(payload).unwrap()
+
+      showSuccessToast(result.message)
+      void navigate(AppPaths.AGENT_REGISTRATION_SUCCESS, { replace: true })
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Registration submission failed'
+      showErrorToast(message)
+      // eslint-disable-next-line no-console
+      console.error('Submit error:', error)
+      showErrorToast(
+        error instanceof Error ? error.message : 'Submission failed'
+      )
+    }
+  }
+
+  const handleSaveDraft = async () => {
+    if (!form.getValues('name')) {
+      showErrorToast('Please fill in at least the agent name before saving')
+      return
+    }
+
+    try {
+      const values = form.getValues()
+      const payload: AgentRegistrationRequest = {
+        certificationType: values.certificationType,
+        companyPIC: values.companyPIC,
+        name: values.name,
+        code: values.code,
+        address: values.address,
+        city: values.city,
+        phone: values.phone,
+        idCardNumber: values.idCardNumber,
+        placeOfBirth: values.placeOfBirth,
+        dateOfBirth: values.dateOfBirth,
+        gender: values.gender,
+        maritalStatus: values.maritalStatus,
+        religion: values.religion,
+        education: values.education,
+        officeCity: values.officeCity,
+        position: values.position,
+        supervisorName: values.supervisorName,
+        companyJoiningDate: values.companyJoiningDate,
+        insuranceIndustryDate: values.insuranceIndustryDate,
+        productType: values.productType,
+        email: values.email,
+        idCardRt: values.idCardRt,
+        idCardRw: values.idCardRw,
+        idCardDistrict: values.idCardDistrict,
+        idCardVillage: values.idCardVillage,
+        idCardCity: values.idCardCity,
+        idCardProvince: values.idCardProvince,
+        currentAddress: values.currentAddress,
+        currentRt: values.currentRt,
+        currentRw: values.currentRw,
+        currentDistrict: values.currentDistrict,
+        currentVillage: values.currentVillage,
+        currentCity: values.currentCity,
+        currentProvince: values.currentProvince,
+        idCardImage,
+        selfieImage,
+        signature: values.signature,
+        declaration: values.declaration,
+      }
+
+      const result = await saveDraftMutation(payload).unwrap()
+      showSuccessToast(result.message)
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Failed to save draft'
+      showErrorToast(message)
+    }
   }
 
   return (
@@ -337,9 +564,9 @@ export const RegistrationPage: React.FC = () => {
               fullWidth
             />
             <Select
-              label="Company PIC"
-              options={COMPANY_PICS}
-              placeholder="Select Company PIC"
+              label="Insurance Company"
+              options={INSURANCE_COMPANIES}
+              placeholder="Select insurance company"
               {...form.register('companyPIC')}
               error={err(form.formState.errors, 'companyPIC')}
               fullWidth
@@ -366,7 +593,7 @@ export const RegistrationPage: React.FC = () => {
             />
           </FieldRow>
           <Input
-            label="Residential Address"
+            label="Residential Address (as per ID Card)"
             placeholder="Enter your complete residential address"
             {...form.register('address')}
             error={err(form.formState.errors, 'address')}
@@ -383,7 +610,7 @@ export const RegistrationPage: React.FC = () => {
             />
             <Input
               type="tel"
-              label="Mobile / Telephone Number"
+              label="Mobile Phone Number"
               placeholder="Digits only"
               {...form.register('phone')}
               error={err(form.formState.errors, 'phone')}
@@ -524,14 +751,14 @@ export const RegistrationPage: React.FC = () => {
         <Section title="National ID Card Address">
           <FieldRow>
             <Input
-              label="RT – ID Card Address"
+              label="RT (Neighborhood Unit) – ID Card Address"
               placeholder="e.g. 001"
               {...form.register('idCardRt')}
               error={err(form.formState.errors, 'idCardRt')}
               fullWidth
             />
             <Input
-              label="RW – ID Card Address"
+              label="RW (Community Unit) – ID Card Address"
               placeholder="e.g. 005"
               {...form.register('idCardRw')}
               error={err(form.formState.errors, 'idCardRw')}
@@ -586,14 +813,14 @@ export const RegistrationPage: React.FC = () => {
           />
           <FieldRow>
             <Input
-              label="RT – Current Address"
+              label="RT (Neighborhood Unit) – Current Address"
               placeholder="e.g. 001"
               {...form.register('currentRt')}
               error={err(form.formState.errors, 'currentRt')}
               fullWidth
             />
             <Input
-              label="RW – Current Address"
+              label="RW (Community Unit) – Current Address"
               placeholder="e.g. 005"
               {...form.register('currentRw')}
               error={err(form.formState.errors, 'currentRw')}
@@ -638,60 +865,30 @@ export const RegistrationPage: React.FC = () => {
 
         {/* Section 6: Document Upload & OCR */}
         <Section title="Document Upload & OCR Verification">
-          <div className="bg-gray-50 rounded-lg border border-gray-200 p-6">
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                National ID Card (KTP) Upload
-              </label>
-              <div className="flex items-center gap-4 border-2 border-dashed border-gray-300 rounded-lg bg-white p-6 hover:border-primary-500 hover:bg-primary-50 transition-colors">
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0]
-                    if (file) handleIDCardUpload(file)
-                  }}
-                />
-                <label className="cursor-pointer flex flex-col items-center gap-2">
-                  <svg
-                    className="w-8 h-8 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12M3 21h18z"
-                    />
-                  </svg>
-                  <span className="text-sm text-gray-600 font-medium">
-                    {idCardImage ? 'Image uploaded' : 'Choose ID Card file'}
-                  </span>
-                </label>
+          <div className="mb-6">
+            <DocumentUpload
+              label="National ID Card (KTP) Upload"
+              accept="image/jpeg,image/png,image/webp"
+              onUpload={handleIDCardUpload}
+              previewUrl={idCardImage}
+              showPreview
+            />
+
+            {idCardImage && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => void handleOCRProcess()}
+                  disabled={isOCRProcessing}
+                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
+                >
+                  {isOCRProcessing ? 'Processing OCR…' : 'Run OCR Extraction'}
+                </button>
               </div>
-              {idCardImage && (
-                <div className="mt-3 flex items-center gap-3">
-                  <span className="text-xs text-green-600 font-medium">
-                    ✓ ID Card uploaded
-                  </span>
-                  <button
-                    onClick={() => {
-                      handleOCRProcess()
-                    }}
-                    disabled={isOCRProcessing}
-                    className="px-4 py-2 text-sm font-medium text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
-                  >
-                    {isOCRProcessing ? 'Processing OCR…' : 'Run OCR Extraction'}
-                  </button>
-                </div>
-              )}
-            </div>
+            )}
 
             {isOCRProcessing && (
-              <div className="mb-4">
+              <div className="mt-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-gray-700">
                     OCR Extraction
@@ -710,52 +907,21 @@ export const RegistrationPage: React.FC = () => {
             )}
 
             {Object.keys(extractedData).length > 0 && (
-              <div className="mt-4">
+              <div className="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
                 <h3 className="text-sm font-semibold text-gray-900 mb-3">
-                  OCR Extracted Information (Review & Edit)
+                  ✓ OCR Extracted Information
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Input
-                    label="Extracted Name"
-                    {...form.register('name')}
-                    error={err(form.formState.errors, 'name')}
-                    fullWidth
-                    defaultValue={extractedData.name ?? ''}
-                  />
-                  <Input
-                    label="Extracted ID Card Number"
-                    {...form.register('idCardNumber')}
-                    error={err(form.formState.errors, 'idCardNumber')}
-                    fullWidth
-                    defaultValue={extractedData.idCardNumber ?? ''}
-                  />
-                  <Input
-                    label="Extracted Address"
-                    {...form.register('address')}
-                    error={err(form.formState.errors, 'address')}
-                    fullWidth
-                    defaultValue={extractedData.address ?? ''}
-                  />
-                  <FieldRow>
-                    <Input
-                      label="Extracted City"
-                      {...form.register('city')}
-                      error={err(form.formState.errors, 'city')}
-                      fullWidth
-                      defaultValue={extractedData.city ?? ''}
-                    />
-                    <Input
-                      label="Extracted Province"
-                      {...form.register('idCardProvince')}
-                      error={err(form.formState.errors, 'idCardProvince')}
-                      fullWidth
-                      defaultValue={extractedData.province ?? ''}
-                    />
-                  </FieldRow>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                  {Object.entries(extractedData).map(([key, value]) => (
+                    <div key={key} className="flex justify-between">
+                      <span className="text-gray-600 capitalize">{key}:</span>
+                      <span className="text-gray-900 font-medium">{value}</span>
+                    </div>
+                  ))}
                 </div>
-                <p className="text-xs text-gray-500 mt-2">
-                  Please review the OCR-extracted information above. You can
-                  edit any field if needed.
+                <p className="text-xs text-gray-600 mt-3">
+                  OCR data has been populated into the form above. Please review
+                  and edit if needed.
                 </p>
               </div>
             )}
@@ -763,77 +929,57 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 7: Selfie Capture */}
-        <Section title="Agent Selfie Capture">
-          <div className="bg-gray-50 rounded-lg border border-gray-200 p-6">
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Upload or Capture Selfie
-              </label>
-              <div className="flex items-center gap-4 border-2 border-dashed border-gray-300 rounded-lg bg-white p-6 hover:border-primary-500 hover:bg-primary-50 transition-colors">
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0]
-                    if (file) handleSelfieUpload(file)
-                  }}
-                />
-                <label className="cursor-pointer flex flex-col items-center gap-2">
-                  <svg
-                    className="w-8 h-8 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12M3 21h18z"
-                    />
-                  </svg>
-                  <span className="text-sm text-gray-600 font-medium">
-                    {selfieImage ? 'Selfie uploaded' : 'Choose Selfie file'}
-                  </span>
-                </label>
-              </div>
-            </div>
+        <Section title="Agent Selfie Capture & Verification">
+          <div className="mb-6">
+            <DocumentUpload
+              label="Upload or Capture Selfie"
+              accept="image/jpeg,image/png,image/webp"
+              onUpload={handleSelfieUpload}
+              previewUrl={selfieImage}
+              showPreview
+            />
 
-            {selfieImage && (
-              <div className="mt-4 flex flex-col items-center gap-3">
-                <div className="aspect-square bg-gray-100 rounded-lg border border-gray-200 overflow-hidden relative w-48 h-48">
-                  <img
-                    src={selfieImage}
-                    alt="Selfie"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => {
-                      setSelfieImage(null)
-                    }}
-                    className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
-                  >
-                    Retake
-                  </button>
-                  <button
-                    onClick={() => void handleSelfieVerify()}
-                    disabled={selfieVerifying || selfieVerified}
-                    className="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
-                  >
-                    {selfieVerifying
-                      ? 'Verifying…'
-                      : selfieVerified
-                        ? 'Verified ✓'
-                        : 'Verify Selfie'}
-                  </button>
-                </div>
-                {selfieVerified && (
-                  <p className="text-xs text-green-600 font-medium mt-1">
-                    Selfie verification successful
-                  </p>
+            {selfieImage && !selfieVerified && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => void handleSelfieVerify()}
+                  disabled={selfieVerifying}
+                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
+                >
+                  {selfieVerifying ? 'Verifying…' : 'Verify Selfie'}
+                </button>
+              </div>
+            )}
+
+            {selfieVerificationResult && (
+              <div
+                className={`mt-4 p-4 rounded-lg border ${
+                  selfieVerified
+                    ? 'bg-green-50 border-green-200'
+                    : 'bg-yellow-50 border-yellow-200'
+                }`}
+              >
+                <h4
+                  className={`text-sm font-semibold mb-2 ${
+                    selfieVerified ? 'text-green-900' : 'text-yellow-900'
+                  }`}
+                >
+                  {selfieVerified ? '✓ Selfie Verified' : '⚠ Selfie Issues'}
+                </h4>
+                {selfieVerificationResult.issues.length > 0 && (
+                  <ul className="text-sm space-y-1 list-disc list-inside">
+                    {selfieVerificationResult.issues.map((issue, i) => (
+                      <li
+                        key={i}
+                        className={
+                          selfieVerified ? 'text-green-700' : 'text-yellow-700'
+                        }
+                      >
+                        {issue}
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
             )}
@@ -842,30 +988,41 @@ export const RegistrationPage: React.FC = () => {
 
         {/* Section 8: Electronic Signature */}
         <Section title="Electronic Signature">
-          <div className="bg-gray-50 rounded-lg border border-gray-200 p-6">
-            <div className="mb-4">
-              <p className="text-sm text-gray-600 mb-3">
-                Draw your electronic signature using your mouse or touchscreen.
-              </p>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg bg-white w-full max-w-md aspect-video relative">
-                <canvas
-                  className="w-full h-full cursor-crosshair"
-                  width={400}
-                  height={200}
-                />
-              </div>
-              <div className="flex gap-3 mt-3">
-                <button className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-                  Clear
-                </button>
-                <button
-                  onClick={handleSaveDraft}
-                  className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
+          <div className="mb-6">
+            <p className="text-sm text-gray-600 mb-4">
+              Draw your electronic signature using your mouse or touchscreen.
+            </p>
+            <SignaturePad
+              onSignatureChange={handleSignatureChange}
+              onSignatureCapture={handleSignatureCapture}
+              lineWidth={2}
+              lineColor="#1f2937"
+            />
+
+            {signatureConfirmed && (
+              <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200 flex items-center gap-2">
+                <svg
+                  className="w-5 h-5 text-green-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
                 >
-                  Confirm Signature
-                </button>
+                  <path
+                    fillRule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                <span className="text-sm text-green-700 font-medium">
+                  Signature captured successfully
+                </span>
               </div>
-            </div>
+            )}
+
+            {form.formState.errors.signature && (
+              <div className="mt-3 text-sm text-danger-600 font-medium">
+                {form.formState.errors.signature.message}
+              </div>
+            )}
           </div>
         </Section>
 
@@ -894,17 +1051,18 @@ export const RegistrationPage: React.FC = () => {
         {/* Submit Actions */}
         <div className="pt-8 flex flex-col sm:flex-row sm:justify-end gap-3">
           <Button
+            type="button"
             variant="ghost"
-            onClick={handleSaveDraft}
-            disabled={isSubmitting}
+            onClick={() => void handleSaveDraft()}
+            disabled={isSubmitting || isSavingDraft}
           >
-            Save as Draft
+            {isSavingDraft ? 'Saving…' : 'Save as Draft'}
           </Button>
           <Button
             type="submit"
             variant="primary"
             fullWidth={false}
-            disabled={isSubmitting}
+            disabled={isSubmitting || isSavingDraft}
           >
             {isSubmitting ? 'Submitting…' : 'Submit Registration'}
           </Button>

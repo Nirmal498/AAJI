@@ -49,6 +49,7 @@ const Header: React.FC<HeaderProps> = ({
   }, [menuOpen])
 
   const displayName = userName || t('common.user') || 'User'
+  const isLoggedIn = !!userName
 
   const handleLogout = async () => {
     try {
@@ -110,66 +111,38 @@ const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-4">
           <LanguageSwitcher onChange={onLanguageChange} />
 
-          <div className="hidden md:block h-8 w-px bg-gray-200" />
+          {isLoggedIn && (
+            <>
+              <div className="hidden md:block h-8 w-px bg-gray-200" />
 
-          <div className="relative" ref={menuRef}>
-            <button
-              type="button"
-              className="flex items-center gap-3 rounded-md px-2 py-1 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-              onClick={() => {
-                setMenuOpen((open) => !open)
-              }}
-            >
-              <div
-                className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white text-sm font-semibold uppercase"
-                aria-hidden="true"
-              >
-                {(displayName.charAt(0) || 'U').toUpperCase()}
-              </div>
-              <div className="hidden md:flex flex-col leading-tight text-left">
-                <span className="text-sm font-semibold text-gray-900">
-                  {displayName}
-                </span>
-                {userRole && (
-                  <span className="text-xs text-gray-500">
-                    {roleLabels[userRole.toUpperCase()] ?? userRole}
-                  </span>
-                )}
-              </div>
-              <svg
-                className={`hidden md:block w-4 h-4 text-gray-500 transition-transform ${menuOpen ? 'rotate-180' : ''}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
-
-            {menuOpen && (
-              <div
-                role="menu"
-                className="absolute right-0 mt-2 w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg z-20"
-              >
+              <div className="relative" ref={menuRef}>
                 <button
                   type="button"
-                  role="menuitem"
-                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600"
+                  className="flex items-center gap-3 rounded-md px-2 py-1 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                  aria-haspopup="menu"
+                  aria-expanded={menuOpen}
                   onClick={() => {
-                    setMenuOpen(false)
-                    void handleLogout()
+                    setMenuOpen((open) => !open)
                   }}
                 >
+                  <div
+                    className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white text-sm font-semibold uppercase"
+                    aria-hidden="true"
+                  >
+                    {(displayName.charAt(0) || 'U').toUpperCase()}
+                  </div>
+                  <div className="hidden md:flex flex-col leading-tight text-left">
+                    <span className="text-sm font-semibold text-gray-900">
+                      {displayName}
+                    </span>
+                    {userRole && (
+                      <span className="text-xs text-gray-500">
+                        {roleLabels[userRole.toUpperCase()] ?? userRole}
+                      </span>
+                    )}
+                  </div>
                   <svg
-                    className="w-4 h-4"
+                    className={`hidden md:block w-4 h-4 text-gray-500 transition-transform ${menuOpen ? 'rotate-180' : ''}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -179,14 +152,46 @@ const Header: React.FC<HeaderProps> = ({
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                      d="M19 9l-7 7-7-7"
                     />
                   </svg>
-                  {t('buttons.logout') || 'Logout'}
                 </button>
+
+                {menuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-2 w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg z-20"
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600"
+                      onClick={() => {
+                        setMenuOpen(false)
+                        void handleLogout()
+                      }}
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                        />
+                      </svg>
+                      {t('buttons.logout') || 'Logout'}
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            </>
+          )}
         </div>
       </div>
     </header>
