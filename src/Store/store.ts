@@ -15,9 +15,13 @@ import {
 } from 'redux-persist'
 import sessionStorage from 'redux-persist/es/storage'
 
+import agentApi from './Api/agent.api'
 import authApi from './Api/auth.api'
 import { setStoreRef } from './Api/baseQuery'
+import rbacApi from './Api/rbac.api'
+import agentSlice from './Feature/agent.slice'
 import authSlice, { resetStore } from './Feature/auth.slice'
+import rbacSlice from './Feature/rbac.slice'
 import { createEncryptedStorage } from './encryptedStorage'
 
 // ─── API slice registry ───────────────────────────────────────────────────────
@@ -26,8 +30,6 @@ import { createEncryptedStorage } from './encryptedStorage'
 //   2. Import it here and add it to apiSlices
 //   3. Add its reducer to combineReducers below
 // Middleware is concatenated individually per slice further down.
-
-const apiSlices = [authApi] as const
 
 // ─── Persist config (auth slice only) ────────────────────────────────────────
 
@@ -53,7 +55,11 @@ const persistedAuthReducer = persistReducer(
 
 const rootReducer = combineReducers({
   [authSlice.name]: persistedAuthReducer,
+  [rbacSlice.name]: rbacSlice.reducer,
+  [agentSlice.name]: agentSlice.reducer,
   [authApi.reducerPath]: authApi.reducer,
+  [rbacApi.reducerPath]: rbacApi.reducer,
+  [agentApi.reducerPath]: agentApi.reducer,
 })
 
 /**
@@ -83,7 +89,7 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(apiSlices.map((api) => api.middleware).flat()),
+    }).concat(authApi.middleware, rbacApi.middleware, agentApi.middleware),
 })
 
 // ─── Types ────────────────────────────────────────────────────────────────────

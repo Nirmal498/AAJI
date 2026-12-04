@@ -1,0 +1,290 @@
+{
+  "common": {
+    "appName": "Platform Sertifikasi AAJI",
+    "appShortName": "AAJI",
+    "appDescription": "Sistem Manajemen Sertifikasi Agen Asuransi",
+    "language": "Indonesia",
+    "loading": "Memuat...",
+    "signingIn": "Sedang masuk…",
+    "error": "Kesalahan",
+    "success": "Berhasil",
+    "warning": "Peringatan",
+    "info": "Informasi",
+    "confirm": "Konfirmasi",
+    "cancel": "Batal",
+    "submit": "Kirim",
+    "save": "Simpan",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "previous": "Sebelumnya",
+    "close": "Tutup",
+    "search": "Cari",
+    "filter": "Filter",
+    "logout": "Keluar",
+    "profile": "Profil",
+    "settings": "Pengaturan",
+    "actions": "Aksi"
+  },
+  "buttons": {
+    "submit": "Kirim",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "approve": "Setujui",
+    "reject": "Tolak",
+    "next": "Berikutnya",
+    "previous": "Sebelumnya",
+    "signIn": "Masuk",
+    "addUser": "Tambah Pengguna",
+    "addCertification": "Tambah Sertifikasi",
+    "viewReports": "Lihat Laporan",
+    "systemSettings": "Pengaturan Sistem",
+    "approveUsers": "Setujui Pengguna",
+    "view": "Lihat",
+    "updatePassword": "Perbarui Kata Sandi",
+    "logout": "Keluar",
+    "downloadData": "Unduh Data Saya",
+    "deleteAccount": "Hapus Akun"
+  },
+  "auth": {
+    "login": "Masuk",
+    "register": "Daftar",
+    "email": "Email",
+    "password": "Kata Sandi",
+    "rememberMe": "Ingat saya",
+    "forgotPassword": "Lupa kata sandi?",
+    "signIn": "Masuk",
+    "signUp": "Daftar",
+    "logout": "Keluar",
+    "unauthorized": "Tidak Diizinkan",
+    "accessDenied": "Akses Ditolak",
+    "sessionExpired": "Sesi Anda telah berakhir. Silakan login kembali.",
+    "invalidCredentials": "Email atau kata sandi tidak valid"
+  },
+  "navigation": {
+    "dashboard": "Dasbor",
+    "profile": "Profil",
+    "admin": "Admin",
+    "adminDashboard": "Dasbor",
+    "userManagement": "Manajemen Pengguna",
+    "roleManagement": "Manajemen Peran",
+    "agentRegistration": "Pendaftaran Agen",
+    "reports": "Laporan",
+    "settings": "Pengaturan",
+    "help": "Bantuan"
+  },
+  "roles": {
+    "AGENT": "Agen Asuransi",
+    "COMPANY_PIC": "PIC Perusahaan",
+    "ADMIN": "Administrator AAJI",
+    "FINANCE": "Keuangan AAJI",
+    "LSP_ADMIN": "Administrator LSP",
+    "ASSESSOR": "Penilai",
+    "DIRECTOR": "Direktur AAJI"
+  },
+  "pages": {
+    "login": {
+      "title": "Masuk",
+      "subtitle": "Platform Manajemen Sertifikasi Asuransi",
+      "description": "Masukkan email dan kata sandi Anda untuk mengakses platform",
+      "footer": "AAJI © 2024",
+      "fields": {
+        "email": "Email",
+        "password": "Kata Sandi"
+      },
+      "placeholders": {
+        "email": "Masukkan alamat email Anda",
+        "password": "Masukkan kata sandi Anda"
+      }
+    },
+    "admin": {
+      "dashboard": {
+        "title": "Dasbor Admin",
+        "subtitle": "Pantau kinerja sistem dan kelola pengguna"
+      },
+      "users": {
+        "title": "Manajemen Pengguna",
+        "subtitle": "Kelola akun pengguna dan izin",
+        "searchPlaceholder": "Cari berdasarkan nama atau email...",
+        "filterRole": "Filter berdasarkan Peran",
+        "filterStatus": "Filter berdasarkan Status",
+        "noUsers": "Tidak ada pengguna yang sesuai dengan kriteria Anda",
+        "editUser": "Ubah Pengguna",
+        "editingUser": "Mengubah pengguna: {{name}}",
+        "columns": {
+          "name": "Nama",
+          "email": "Email",
+          "role": "Peran",
+          "status": "Status",
+          "joinedDate": "Tanggal Bergabung"
+        }
+      },
+      "roleManagement": {
+        "title": "Manajemen Peran",
+        "subtitle": "Buat dan kelola peran dan izin",
+        "createTitle": "Buat Peran",
+        "editTitle": "Ubah Peran",
+        "columns": {
+          "name": "Nama",
+          "key": "Kunci Peran",
+          "description": "Deskripsi",
+          "memberCount": "Anggota",
+          "actions": "Tindakan"
+        }
+      }
+    },
+    "manager": {
+      "dashboard": {
+        "title": "Dasbor Manajer",
+        "subtitle": "Pantau sertifikasi dan kinerja agen",
+        "alert": "Lacak dan kelola sertifikasi agen dari dasbor ini",
+        "recentCertifications": "Sertifikasi Terbaru",
+        "columns": {
+          "agent": "Nama Agen",
+          "type": "Jenis Sertifikasi",
+          "status": "Status",
+          "issued": "Tanggal Penerbitan",
+          "expiry": "Tanggal Kadaluarsa"
+        }
+      }
+    },
+    "certifications": {
+      "management": {
+        "title": "Manajemen Sertifikasi",
+        "subtitle": "Kelola program dan persyaratan sertifikasi"
+      },
+      "columns": {
+        "name": "Nama Sertifikasi",
+        "type": "Jenis",
+        "validity": "Periode Validitas",
+        "status": "Status"
+      }
+    },
+    "profile": {
+      "title": "Profil Saya",
+      "subtitle": "Kelola pengaturan akun dan preferensi Anda",
+      "updateSuccess": "Profil Anda telah diperbarui dengan sukses",
+      "changePassword": "Ubah Kata Sandi",
+      "accountActions": "Aksi Akun",
+      "fields": {
+        "fullName": "Nama Lengkap",
+        "email": "Alamat Email",
+        "phone": "Nomor Telepon",
+        "currentPassword": "Kata Sandi Saat Ini",
+        "newPassword": "Kata Sandi Baru",
+        "confirmPassword": "Konfirmasi Kata Sandi",
+        "joinedDate": "Tanggal Bergabung",
+        "lastLogin": "Login Terakhir"
+      }
+    },
+    "registration": {
+      "agent": {
+        "title": "Pendaftaran Agen",
+        "subtitle": "Lengkapi pendaftaran agen Anda untuk mendapatkan sertifikasi"
+      }
+    }
+  },
+  "dashboard": {
+    "stats": {
+      "totalUsers": "Total Pengguna",
+      "activeAgents": "Agen Aktif",
+      "pendingApprovals": "Persetujuan Tertunda",
+      "systemErrors": "Kesalahan Sistem",
+      "totalCertifications": "Total Sertifikasi",
+      "expiring": "Akan Kadaluarsa",
+      "expired": "Kadaluarsa"
+    },
+    "alert": {
+      "title": "Selamat Datang",
+      "message": "Anda memiliki akses penuh ke semua fungsi administratif. Pantau status sistem dan kelola pengguna dari dasbor ini."
+    },
+    "recentActivity": {
+      "title": "Aktivitas Terbaru"
+    },
+    "activity": {
+      "userRegistered": "Pengguna baru terdaftar",
+      "approvalPending": "Persetujuan tertunda",
+      "certificationIssued": "Sertifikasi diterbitkan",
+      "status": {
+        "success": "Berhasil",
+        "warning": "Peringatan",
+        "error": "Kesalahan"
+      }
+    },
+    "quickActions": {
+      "title": "Aksi Cepat",
+      "approveUsers": "Setujui Pengguna",
+      "viewReports": "Lihat Laporan",
+      "systemSettings": "Pengaturan Sistem"
+    },
+    "performance": {
+      "title": "Kinerja Sistem",
+      "uptime": "Waktu Aktif Server",
+      "responseTime": "Waktu Respons"
+    },
+    "systemStatus": {
+      "title": "Status Sistem",
+      "database": "Database",
+      "api": "Server API",
+      "storage": "Penyimpanan",
+      "online": "Online",
+      "warning": "Peringatan"
+    }
+  },
+  "registration": {
+    "steps": {
+      "personalInfo": "Informasi Pribadi",
+      "companyInfo": "Informasi Perusahaan",
+      "qualifications": "Kualifikasi",
+      "review": "Tinjau & Kirim"
+    },
+    "fields": {
+      "fullName": "Nama Lengkap",
+      "email": "Alamat Email",
+      "phone": "Nomor Telepon",
+      "companyName": "Nama Perusahaan",
+      "registrationNumber": "Nomor Registrasi Perusahaan",
+      "licenseNumber": "Nomor Lisensi",
+      "experience": "Tahun Pengalaman",
+      "certifications": "Jenis Sertifikasi Asuransi"
+    },
+    "review": {
+      "message": "Silakan tinjau informasi Anda sebelum mengirim. Anda dapat kembali untuk mengedit detail apa pun."
+    },
+    "success": {
+      "title": "Pendaftaran Berhasil Dikirim!",
+      "message": "Pendaftaran Anda telah dikirim. Kami akan meninjau dan menghubungi Anda dalam 48 jam."
+    }
+  },
+  "messages": {
+    "success": "Operasi berhasil diselesaikan",
+    "error": "Terjadi kesalahan",
+    "confirmDelete": "Apakah Anda yakin ingin menghapus ini?",
+    "saved": "Berhasil disimpan",
+    "updated": "Berhasil diperbarui",
+    "deleted": "Berhasil dihapus",
+    "created": "Berhasil dibuat",
+    "loginSuccess": "Login berhasil",
+    "logoutSuccess": "Logout berhasil",
+    "noData": "Tidak ada data tersedia",
+    "pleaseSelect": "Silakan pilih",
+    "fillRequiredFields": "Silakan isi semua bidang yang diperlukan",
+    "invalidEmail": "Alamat email tidak valid",
+    "passwordMismatch": "Kata sandi tidak cocok",
+    "minimumLength": "Panjang minimum adalah {{length}} karakter"
+  },
+  "validation": {
+    "required": "Bidang ini wajib diisi",
+    "email": "Silakan masukkan email yang valid",
+    "password": "Kata sandi harus minimal 8 karakter",
+    "minLength": "Panjang minimum adalah {{min}} karakter",
+    "maxLength": "Panjang maksimal adalah {{max}} karakter",
+    "pattern": "Format tidak valid",
+    "match": "Kata sandi tidak cocok",
+    "number": "Silakan masukkan nomor yang valid",
+    "phone": "Silakan masukkan nomor telepon yang valid"
+  }
+}

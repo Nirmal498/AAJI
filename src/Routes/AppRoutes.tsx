@@ -12,7 +12,7 @@ import ProtectedRoute from './guards/ProtectedRoute'
 import RoleGuard from './guards/RoleGuard'
 import LayoutRenderer from './LayoutRenderer'
 import { AppPaths, getDefaultPathForRole } from './paths'
-import { errorRoutes, protectedRoutes } from './routeConfig'
+import { errorRoutes, protectedRoutes, publicRoutes } from './routeConfig'
 
 const LoginPage = lazy(() => import('@project/Pages/Login/LoginPage'))
 
@@ -48,20 +48,21 @@ const renderRoute = (route: RouteConfig): React.ReactElement => {
 
 const AppRoutes = (): React.ReactElement => {
   const userRole = useAppSelector(selectUserRole)
+  const defaultPath = getDefaultPathForRole(userRole) || AppPaths.LOGIN
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
-        {/* Root redirect → role-aware default page */}
-        <Route
-          index
-          element={<Navigate to={getDefaultPathForRole(userRole)} replace />}
-        />
+        {/* Root redirect → role-aware default page or login */}
+        <Route index element={<Navigate to={defaultPath} replace />} />
 
         {/* Guest-only routes (redirect authenticated users away) */}
         <Route element={<GuestRoute />}>
           <Route path={AppPaths.LOGIN} element={<LoginPage />} />
         </Route>
+
+        {/* Public routes — no authentication required */}
+        {publicRoutes.map(renderRoute)}
 
         {/* All protected routes — auth check happens here */}
         <Route element={<ProtectedRoute />}>

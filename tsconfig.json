@@ -35,5 +35,5 @@
     "eslint.config.ts",
     "eslint-plugins.d.ts"
   ],
-  "exclude": ["./src/Mocks/**/*", "node_modules"]
+  "exclude": ["node_modules"]
 }

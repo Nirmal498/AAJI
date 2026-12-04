@@ -19,7 +19,6 @@ export default tseslint.config(
       'dist/**',
       'dist-*/**',
       'node_modules/**',
-      'src/Mocks/**',
       // Root config files — not part of the app source
       '*.config.ts',
       '*.config.js',

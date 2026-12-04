@@ -5,13 +5,18 @@ export type AuthGender = 'male' | 'female' | 'other'
 
 /**
  * All application roles as a const object.
+ * Roles mapped to actual AAJI Certification Platform requirements.
  * Add new roles here — TypeScript propagates the change everywhere.
  */
 export const AppRole = {
-  SUPER_ADMIN: 'super_admin',
-  ADMIN: 'admin',
-  MANAGER: 'manager',
-  USER: 'user',
+  // AAJI Roles (from SOW - exactly 7 roles)
+  DIRECTOR: 'director', // Digital sign-off for Berita Acara Pleno / Minutes and Recommendation Letter
+  ADMIN: 'admin', // Candidate approval, eligibility and workflow oversight
+  AGENT: 'agent', // Complete assigned forms, upload evidence, participate in assessments, download certificates
+  COMPANY_PIC: 'company_pic', // Enroll candidates, monitor assessment progress
+  FINANCE: 'finance', // Deposit verification, deduction, invoicing and CORTAX processing
+  LSP_ADMIN: 'lsp_admin', // Schedule assessments, verify forms, manage certification workflow
+  ASSESSOR: 'assessor', // Review evidence, conduct assessments, complete evaluations
 } as const
 
 export type AppRoleType = (typeof AppRole)[keyof typeof AppRole]

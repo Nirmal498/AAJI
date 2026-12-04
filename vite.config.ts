@@ -29,7 +29,7 @@ export default defineConfig(({ mode, command }) => {
     },
     build: {
       outDir,
-      chunkSizeWarningLimit: 500,
+      chunkSizeWarningLimit: 1000,
     },
   }
 })

@@ -1,16 +1,22 @@
+import { useState } from 'react'
+
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type React from 'react'
 
-import FormField from '@project/Components/Form/FormField'
-import { getDefaultPathForRole } from '@project/Routes/paths'
+import { Button } from '@project/Components/Common/Button'
+import { Input } from '@project/Components/Common/Input'
+import { useAppTranslation } from '@project/i18n'
+import { AppPaths, getDefaultPathForRole } from '@project/Routes/paths'
 import { type LoginFormValues, loginSchema } from '@project/Schemas/auth.schema'
 import { useLoginMutation } from '@project/Store/Api'
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate()
-  const [login, { isLoading }] = useLoginMutation()
+  const [login] = useLoginMutation()
+  const { t } = useAppTranslation()
+  const [isLoading, setIsLoading] = useState(false)
 
   const {
     register,
@@ -24,55 +30,111 @@ const LoginPage: React.FC = () => {
 
   const onSubmit = async (values: LoginFormValues): Promise<void> => {
     try {
-      // unwrap() resolves with the value returned by transformResponse.
-      // onQueryStarted in auth.api.ts also dispatches setUserLoginData,
-      // but we read role directly from the result here — not from the selector —
-      // because React state updates are async and the selector would be stale.
-      const { role } = await login({ ...values, expiresInMins: 30 }).unwrap()
-      void navigate(getDefaultPathForRole(role), { replace: true })
-    } catch {
-      // API errors are handled by baseQuery's toast — nothing to do here
+      setIsLoading(true)
+
+      const response = await login({
+        username: values.username,
+        password: values.password,
+        expiresInMins: 60,
+      }).unwrap()
+
+      // Navigate to role-specific dashboard
+      void navigate(getDefaultPathForRole(response.role), { replace: true })
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Login error:', error)
+    } finally {
+      setIsLoading(false)
     }
   }
 
   return (
-    <div className="login-page">
-      <div className="login-page__card">
-        <h1 className="login-page__title">Sign In</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-600 to-primary-800 p-4">
+      <div className="w-full max-w-md">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-white mb-2">AAJI</h1>
+          <p className="text-primary-100">
+            {t('pages.login.subtitle') ||
+              'Insurance Certification Management Platform'}
+          </p>
+        </div>
 
-        <form
-          onSubmit={(e) => {
-            void handleSubmit(onSubmit)(e)
-          }}
-          noValidate
-          className="login-page__form"
-        >
-          <FormField
-            label="Username"
-            type="text"
-            placeholder="Enter your username"
-            autoComplete="username"
-            registration={register('username')}
-            error={errors.username}
-          />
+        {/* Login Card */}
+        <div className="bg-white rounded-lg shadow-xl p-8 space-y-6">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900">
+              {t('pages.login.title') || 'Sign In'}
+            </h2>
+            <p className="text-sm text-gray-600 mt-1">
+              {t('pages.login.description') ||
+                'Enter your email and password to access the platform'}
+            </p>
+          </div>
 
-          <FormField
-            label="Password"
-            type="password"
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            registration={register('password')}
-            error={errors.password}
-          />
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="login-page__submit"
+          <form
+            onSubmit={(e) => {
+              void handleSubmit(onSubmit)(e)
+            }}
+            noValidate
+            className="space-y-5"
           >
-            {isLoading ? 'Signing in…' : 'Sign In'}
-          </button>
-        </form>
+            {/* Email */}
+            <Input
+              label={t('pages.login.fields.email') || 'Email'}
+              type="email"
+              placeholder={
+                t('pages.login.placeholders.email') ||
+                'Enter your email address'
+              }
+              autoComplete="email"
+              {...register('username')}
+              error={errors.username?.message}
+              fullWidth
+            />
+
+            {/* Password */}
+            <Input
+              label={t('pages.login.fields.password') || 'Password'}
+              type="password"
+              placeholder={
+                t('pages.login.placeholders.password') || 'Enter your password'
+              }
+              autoComplete="current-password"
+              {...register('password')}
+              error={errors.password?.message}
+              fullWidth
+            />
+
+            {/* Submit */}
+            <Button
+              type="submit"
+              disabled={isLoading}
+              variant="primary"
+              fullWidth
+            >
+              {isLoading
+                ? t('common.signingIn') || 'Signing in…'
+                : t('buttons.signIn') || 'Sign In'}
+            </Button>
+          </form>
+        </div>
+
+        {/* Footer */}
+        <div className="text-center space-y-2 mt-6">
+          <p className="text-primary-100 text-xs">
+            {t('pages.login.footer') || 'AAJI © 2024'}
+          </p>
+          <p className="text-primary-100 text-xs">
+            New agent?{' '}
+            <a
+              href={AppPaths.AGENT_REGISTRATION}
+              className="text-primary-200 hover:underline"
+            >
+              Register here
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   )
