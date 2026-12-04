@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 import { getAgentApprovalsDb } from '@project/Mocks/AajiAdmin/agentApprovalsDb'
+import dashboardJson from '@project/Mocks/AajiAdmin/dashboard.summary.response.json'
 import {
   mockDelay,
   mockError,
@@ -13,14 +14,17 @@ import type {
   AgentApprovalListItem,
   AgentApprovalsQueryArgs,
   ApprovalHistoryItem,
+  DashboardSummary,
   DecideAgentApprovalArgs,
+  DetailResponse,
   ListResponse,
   UpdatePaymentStatusArgs,
 } from '@project/Types/Features/admin'
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
 
-export type AdminApiTagType = 'AgentApproval' | 'AgentApprovalHistory'
+export type AdminApiTagType =
+  'AgentApproval' | 'AgentApprovalHistory' | 'Dashboard'
 
 // ─── Replacement plan ─────────────────────────────────────────────────────────
 //
@@ -43,10 +47,26 @@ const adminApi = createApi({
   tagTypes: [
     'AgentApproval',
     'AgentApprovalHistory',
+    'Dashboard',
   ] satisfies AdminApiTagType[],
   keepUnusedDataFor: 60,
 
   endpoints: (builder) => ({
+    // ── Dashboard (Module 17) ────────────────────────────────────────────────
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
+    getDashboardSummary: builder.query<DashboardSummary, void>({
+      queryFn: async () => {
+        await mockDelay()
+        return {
+          data: structuredClone(
+            (dashboardJson as unknown as DetailResponse<DashboardSummary>).data
+          ),
+        }
+      },
+      providesTags: [{ type: 'Dashboard', id: 'SUMMARY' }],
+    }),
+
     // ── Agent approvals (Module 3) ───────────────────────────────────────────
 
     getAgentApprovals: builder.query<
@@ -256,6 +276,7 @@ const adminApi = createApi({
 })
 
 export const {
+  useGetDashboardSummaryQuery,
   useGetAgentApprovalsQuery,
   useGetAgentApprovalQuery,
   useGetAgentApprovalHistoryQuery,
