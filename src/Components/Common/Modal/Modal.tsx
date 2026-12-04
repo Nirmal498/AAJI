@@ -2,13 +2,15 @@ import { useEffect } from 'react'
 
 import type { ReactNode } from 'react'
 
+import { useAppTranslation } from '@project/i18n'
+
 interface ModalProps {
   isOpen: boolean
   onClose: () => void
   title: string
   children: ReactNode
   footer?: ReactNode
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '4xl'
   closeButton?: boolean
 }
 
@@ -17,6 +19,7 @@ const sizeClasses = {
   md: 'max-w-md',
   lg: 'max-w-lg',
   xl: 'max-w-xl',
+  '4xl': 'max-w-4xl',
 }
 
 export default function Modal({
@@ -28,6 +31,8 @@ export default function Modal({
   size = 'md',
   closeButton = true,
 }: ModalProps) {
+  const { t } = useAppTranslation()
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
@@ -40,13 +45,29 @@ export default function Modal({
     }
   }, [isOpen])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen, onClose])
+
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black bg-opacity-50 transition-opacity"
+        className="fixed inset-0 bg-black/50 transition-opacity"
         onClick={onClose}
       />
 
@@ -66,6 +87,7 @@ export default function Modal({
                 onClick={onClose}
                 className="text-gray-400 transition-colors hover:text-gray-600"
                 type="button"
+                aria-label={t('common.close')}
               >
                 <svg
                   className="h-6 w-6"

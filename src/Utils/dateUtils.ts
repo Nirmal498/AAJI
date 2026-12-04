@@ -2,6 +2,8 @@
  * Date and time utilities.
  */
 
+import i18n from '@project/i18n/i18n'
+
 /** Returns a random `Date` between 2012-01-01 and today. Useful for generating test data. */
 export const randomDate = (): Date => {
   const start = new Date(2012, 0, 1).getTime()
@@ -58,3 +60,52 @@ export const generateYears = (
   }
   return years
 }
+
+const ISO_DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/
+
+/** Intl locale for the active UI language (`en` or `id`). */
+const activeIntlLocale = (): 'en-US' | 'id-ID' =>
+  i18n.language.startsWith('id') ? 'id-ID' : 'en-US'
+
+/** Parses ISO input. A date-only value is read as a local calendar date. */
+const parseIso = (value: string): Date => {
+  const match = ISO_DATE_ONLY.exec(value)
+  return match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : new Date(value)
+}
+
+const formatParts = (value: string, withTime: boolean): string => {
+  const date = parseIso(value)
+  if (Number.isNaN(date.getTime())) return '–'
+
+  const parts = new Intl.DateTimeFormat(activeIntlLocale(), {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    ...(withTime
+      ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' as const }
+      : {}),
+  }).formatToParts(date)
+  const part = (type: string): string =>
+    parts.find((item) => item.type === type)?.value ?? ''
+
+  const day = `${part('day')} ${part('month')} ${part('year')}`
+  return withTime ? `${day}, ${part('hour')}:${part('minute')}` : day
+}
+
+/**
+ * Formats an ISO 8601 date or date-time as `dd MMM yyyy` in the active
+ * language (English or Indonesian month names). Returns an en dash for empty
+ * or invalid input.
+ * @example formatDisplayDate('2026-05-05') // '05 May 2026' (en), '05 Mei 2026' (id)
+ */
+export const formatDisplayDate = (value: string | null | undefined): string =>
+  value ? formatParts(value, false) : '–'
+
+/**
+ * Formats an ISO 8601 date-time as `dd MMM yyyy, HH:mm` in the active language.
+ */
+export const formatDisplayDateTime = (
+  value: string | null | undefined
+): string => (value ? formatParts(value, true) : '–')

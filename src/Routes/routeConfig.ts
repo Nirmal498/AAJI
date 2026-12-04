@@ -1,5 +1,7 @@
 import { lazy } from 'react'
 
+import { adminNavLeaves } from '@project/Features/Admin/navConfig'
+import { AppRole } from '@project/Types/Features/auth'
 import type { RouteConfig } from '@project/Types/Features/routes'
 
 import { AppPaths } from './paths'
@@ -11,6 +13,15 @@ const ProfilePage = lazy(() => import('@project/Pages/Profile/ProfilePage'))
 
 const SimpleAgentRegistrationPage = lazy(
   () => import('@project/Pages/Agent/RegistrationPage/RegistrationPage')
+)
+const AdminPlaceholderPage = lazy(
+  () => import('@project/Pages/Admin/AdminPlaceholderPage')
+)
+const AgentApprovalsListPage = lazy(
+  () => import('@project/Pages/Admin/AgentApprovals/AgentApprovalsListPage')
+)
+const AgentApprovalDetailPage = lazy(
+  () => import('@project/Pages/Admin/AgentApprovals/AgentApprovalDetailPage')
 )
 const NotFoundPage = lazy(() => import('@project/Pages/Errors/NotFoundPage'))
 const UnauthorizedPage = lazy(
@@ -29,6 +40,42 @@ const UnauthorizedPage = lazy(
 // roles: []         → public (no auth required)
 // roles: [...]      → only listed roles
 
+// ─── AAJI Admin routes ────────────────────────────────────────────────────────
+// Navigation (with groups) comes from Features/Admin/navConfig.ts. Items that
+// are not built yet all render AdminPlaceholderPage.
+
+const ADMIN_ROLES = [AppRole.ADMIN, AppRole.DIRECTOR]
+
+const adminPlaceholderRoutes: RouteConfig[] = adminNavLeaves
+  .filter((leaf) => !leaf.implemented)
+  .map((leaf) => ({
+    path: leaf.path,
+    component: AdminPlaceholderPage,
+    layout: 'admin',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  }))
+
+const adminRoutes: RouteConfig[] = [
+  {
+    path: AppPaths.ADMIN_AGENT_APPROVALS,
+    component: AgentApprovalsListPage,
+    layout: 'admin',
+    label: 'Agent Approvals',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_AGENT_APPROVAL_DETAIL,
+    component: AgentApprovalDetailPage,
+    layout: 'admin',
+    label: 'Agent Approval',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  ...adminPlaceholderRoutes,
+]
+
 // ─── Protected Routes — require authentication ────────────────────────────────
 
 export const protectedRoutes: RouteConfig[] = [
@@ -44,6 +91,7 @@ export const protectedRoutes: RouteConfig[] = [
   },
 
   // ── AAJI Admin + Director only ──────────────────────────────────────────────
+  ...adminRoutes,
 ]
 
 // ─── Public Routes — no authentication required ─────────────────────────────

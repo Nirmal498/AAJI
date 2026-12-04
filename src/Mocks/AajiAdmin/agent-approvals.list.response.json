@@ -1,0 +1,491 @@
+{
+  "data": [
+    {
+      "id": "agr-0001",
+      "sequenceNumber": 1,
+      "fullName": "Budi Santoso",
+      "agentCode": "AGT-10001",
+      "nik": "3171010101761000",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-02T01:00:00.000Z"
+    },
+    {
+      "id": "agr-0002",
+      "sequenceNumber": 2,
+      "fullName": "Siti Nurhaliza Putri",
+      "agentCode": "AGT-20002",
+      "nik": "1271025006831037",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "officeCity": "Medan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-05T02:11:00.000Z"
+    },
+    {
+      "id": "agr-0003",
+      "sequenceNumber": 3,
+      "fullName": "Andi Wijaya",
+      "agentCode": "AGT-30003",
+      "nik": "5171031911901074",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "officeCity": "Denpasar",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-08T03:22:00.000Z"
+    },
+    {
+      "id": "agr-0004",
+      "sequenceNumber": 4,
+      "fullName": "Ratna Dewi Lestari",
+      "agentCode": "AGT-40004",
+      "nik": "3171044104971111",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "officeCity": "Balikpapan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-11T04:33:00.000Z"
+    },
+    {
+      "id": "agr-0005",
+      "sequenceNumber": 5,
+      "fullName": "Agus Setiawan",
+      "agentCode": "AGT-50005",
+      "nik": "3571051009761148",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "officeCity": "Surabaya",
+      "position": "T1",
+      "productType": "T",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-14T05:44:00.000Z"
+    },
+    {
+      "id": "agr-0006",
+      "sequenceNumber": 6,
+      "fullName": "Lestari Handayani",
+      "agentCode": "AGT-10006",
+      "nik": "7371065902831185",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Makassar",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-17T06:55:00.000Z"
+    },
+    {
+      "id": "agr-0007",
+      "sequenceNumber": 7,
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-20007",
+      "nik": "1671070107901222",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "officeCity": "Palembang",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-20T07:06:00.000Z"
+    },
+    {
+      "id": "agr-0008",
+      "sequenceNumber": 8,
+      "fullName": "Putri Maharani",
+      "agentCode": "AGT-30008",
+      "nik": "3571085012971259",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "officeCity": "Bandung",
+      "position": "M2",
+      "productType": "B",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-09-23T08:17:00.000Z"
+    },
+    {
+      "id": "agr-0009",
+      "sequenceNumber": 9,
+      "fullName": "Eko Prasetyo",
+      "agentCode": "AGT-40009",
+      "nik": "3371091905761296",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "officeCity": "Semarang",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-26T01:28:00.000Z"
+    },
+    {
+      "id": "agr-0010",
+      "sequenceNumber": 10,
+      "fullName": "Fitri Rahmawati",
+      "agentCode": "AGT-50010",
+      "nik": "3471014110831333",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "officeCity": "Yogyakarta",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-03T02:39:00.000Z"
+    },
+    {
+      "id": "agr-0011",
+      "sequenceNumber": 11,
+      "fullName": "Dedi Kurniawan",
+      "agentCode": "AGT-10011",
+      "nik": "3171021003901370",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "M1",
+      "productType": "L",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-06T03:50:00.000Z"
+    },
+    {
+      "id": "agr-0012",
+      "sequenceNumber": 12,
+      "fullName": "Wulan Sari Dewanti",
+      "agentCode": "AGT-20012",
+      "nik": "3371035908971407",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "officeCity": "Medan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-09T04:01:00.000Z"
+    },
+    {
+      "id": "agr-0013",
+      "sequenceNumber": 13,
+      "fullName": "Hadi Gunawan",
+      "agentCode": "AGT-30013",
+      "nik": "5171040101761444",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "officeCity": "Denpasar",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-12T05:12:00.000Z"
+    },
+    {
+      "id": "agr-0014",
+      "sequenceNumber": 14,
+      "fullName": "Indah Permatasari",
+      "agentCode": "AGT-40014",
+      "nik": "6471055006831481",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "officeCity": "Balikpapan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-15T06:23:00.000Z"
+    },
+    {
+      "id": "agr-0015",
+      "sequenceNumber": 15,
+      "fullName": "Joko Susilo",
+      "agentCode": "AGT-50015",
+      "nik": "3571061911901518",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-18T07:34:00.000Z"
+    },
+    {
+      "id": "agr-0016",
+      "sequenceNumber": 16,
+      "fullName": "Nur Aini Fadilah",
+      "agentCode": "AGT-10016",
+      "nik": "5171074104971555",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Makassar",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-10-21T08:45:00.000Z"
+    },
+    {
+      "id": "agr-0017",
+      "sequenceNumber": 17,
+      "fullName": "Bagas Ramadhan",
+      "agentCode": "AGT-20017",
+      "nik": "1671081009761592",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "officeCity": "Palembang",
+      "position": "T1",
+      "productType": "T",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-11-24T01:56:00.000Z"
+    },
+    {
+      "id": "agr-0018",
+      "sequenceNumber": 18,
+      "fullName": "Citra Kirana Ayu",
+      "agentCode": "AGT-30018",
+      "nik": "3271095902831629",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "officeCity": "Bandung",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "paymentStatus": "PROCESSING",
+      "submittedAt": "2026-11-27T02:07:00.000Z"
+    },
+    {
+      "id": "agr-0019",
+      "sequenceNumber": 19,
+      "fullName": "Fajar Nugroho",
+      "agentCode": "AGT-40019",
+      "nik": "3371010107901666",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "officeCity": "Semarang",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "paymentStatus": "PROCESSING",
+      "submittedAt": "2026-11-04T03:18:00.000Z"
+    },
+    {
+      "id": "agr-0020",
+      "sequenceNumber": 20,
+      "fullName": "Lina Marlina",
+      "agentCode": "AGT-50020",
+      "nik": "1671025012971703",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "officeCity": "Yogyakarta",
+      "position": "M2",
+      "productType": "B",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "REJECTED"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-11-07T04:29:00.000Z"
+    },
+    {
+      "id": "agr-0021",
+      "sequenceNumber": 21,
+      "fullName": "Tono Sumarno",
+      "agentCode": "AGT-10021",
+      "nik": "3171031905761740",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-11-10T05:40:00.000Z"
+    },
+    {
+      "id": "agr-0022",
+      "sequenceNumber": 22,
+      "fullName": "Yuni Astuti",
+      "agentCode": "AGT-20022",
+      "nik": "1271044110831777",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "officeCity": "Medan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "paymentStatus": "NOT_STARTED",
+      "submittedAt": "2026-11-13T06:51:00.000Z"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 22
+}

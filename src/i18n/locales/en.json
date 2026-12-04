@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "AAJI Certification Platform",
+    "changeLanguage": "Change language",
     "appShortName": "AAJI",
     "appDescription": "Insurance Agent Certification Management System",
     "language": "English",
@@ -79,9 +80,9 @@
   "roles": {
     "AGENT": "Insurance Agent",
     "COMPANY_PIC": "Company PIC",
-    "ADMIN": "AAJI Administrator",
+    "ADMIN": "AAJI Admin",
     "FINANCE": "AAJI Finance",
-    "LSP_ADMIN": "LSP Administrator",
+    "LSP_ADMIN": "LSP Admin",
     "ASSESSOR": "Assessor",
     "DIRECTOR": "AAJI Director"
   },
@@ -286,5 +287,292 @@
     "match": "Passwords do not match",
     "number": "Please enter a valid number",
     "phone": "Please enter a valid phone number"
+  },
+  "admin": {
+    "common": {
+      "all": "All",
+      "actions": "Actions",
+      "update": "Update",
+      "retry": "Retry",
+      "resetFilters": "Reset filters",
+      "moreFilters": "More filters",
+      "rows": "Rows",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "showing": "Showing {{from}} to {{to}} of {{total}}",
+      "pageOf": "Page {{page}} of {{totalPages}}",
+      "cancel": "Cancel",
+      "close": "Close"
+    },
+    "nav": {
+      "title": "AAJI Admin",
+      "ariaLabel": "Admin navigation",
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar",
+      "closeMenu": "Close navigation",
+      "items": {
+        "dashboard": "Dashboard",
+        "agentApprovals": "Agent Approvals",
+        "eligibility": "Eligibility",
+        "reports": "Reports",
+        "masterData": "Master Data",
+        "companies": "Companies",
+        "assessors": "Assessors",
+        "assessmentCenters": "Assessment Centers",
+        "certificationSchemes": "Certification Schemes",
+        "competencyLevels": "Competency Levels",
+        "roles": "Roles",
+        "permissions": "Permissions",
+        "notificationTemplates": "Notification Templates",
+        "emailTemplates": "Email Templates",
+        "lookupValues": "Lookup Values",
+        "systemAdministration": "System Administration",
+        "userManagement": "User Management",
+        "rbac": "Role-Based Access Control",
+        "auditLogs": "Audit Logs",
+        "activityLogs": "Activity Logs",
+        "systemConfiguration": "System Configuration"
+      }
+    },
+    "placeholder": {
+      "title": "AAJI Admin",
+      "notInIteration": "This screen is not part of the first prototype iteration.",
+      "sowSource": "SOW source: Module {{module}}"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "RETURNED": "Returned",
+      "NOT_STARTED": "Not started",
+      "PROCESSING": "Processing",
+      "SUBMITTED": "Submitted"
+    },
+    "lookups": {
+      "gender": {
+        "M": "Male",
+        "F": "Female"
+      },
+      "maritalStatus": {
+        "S": "Single",
+        "M": "Married"
+      },
+      "religion": {
+        "ISLAM": "Islam",
+        "PROTESTANT": "Protestant Christianity",
+        "CATHOLIC": "Catholic Christianity",
+        "HINDU": "Hinduism",
+        "BUDDHIST": "Buddhism",
+        "OTHER": "Other"
+      },
+      "education": {
+        "SD": "SD (Elementary)",
+        "SLTP": "SLTP (Junior High)",
+        "SLTA": "SLTA (Senior High)",
+        "D1": "D1",
+        "D2": "D2",
+        "D3": "D3",
+        "D4": "D4",
+        "S1": "S1 (Bachelor)",
+        "S2": "S2 (Master)",
+        "S3": "S3 (Doctorate)"
+      },
+      "position": {
+        "T1": "T1 - Entry-Level Marketing Agent",
+        "T2": "T2 - Career Marketing Agent",
+        "M1": "M1 - Junior Marketing Manager",
+        "M2": "M2 - Senior Marketing Manager"
+      },
+      "productType": {
+        "T": "Traditional",
+        "U": "Unit Link",
+        "L": "Limited",
+        "B": "Bancassurance"
+      },
+      "classification": {
+        "NEW_AGENT": "New Agent",
+        "EXISTING_AGENT": "Existing Agent"
+      },
+      "formTrack": {
+        "CL": "CL (New Agent)",
+        "PORTFOLIO": "Portfolio (Existing Agent)"
+      },
+      "historyAction": {
+        "SUBMITTED": "Registration submitted",
+        "PIC_APPROVED": "Company PIC approved",
+        "PIC_REJECTED": "Company PIC rejected",
+        "ADMIN_APPROVED": "AAJI Admin approved",
+        "ADMIN_REJECTED": "AAJI Admin rejected",
+        "ADMIN_RETURNED": "AAJI Admin returned for correction",
+        "PAYMENT_UPDATED": "Payment status updated"
+      }
+    },
+    "errors": {
+      "notFound": "Agent registration not found.",
+      "picNotApproved": "The Company PIC has not approved this agent.",
+      "alreadyDecided": "A decision has already been recorded.",
+      "commentRequired": "A comment is required.",
+      "paymentNotAllowed": "Payment status can be updated only after approval.",
+      "loadList": "The list could not be loaded.",
+      "loadDetail": "The registration could not be loaded.",
+      "loadHistory": "Could not load the history.",
+      "decisionFailed": "The decision could not be saved.",
+      "paymentFailed": "Payment status could not be updated."
+    },
+    "validation": {
+      "commentRequired": "A comment is required.",
+      "commentMax": "Maximum {{max}} characters."
+    },
+    "agentApprovals": {
+      "title": "Agent Approvals",
+      "description": "Review registrations approved by the Company PIC and record the AAJI Admin decision. The default view shows pending registrations.",
+      "search": "Search",
+      "searchPlaceholder": "Name, code, NIK, company",
+      "emptyMessage": "No registrations match the current filters.",
+      "filters": {
+        "adminApproval": "AAJI Approval",
+        "picApproval": "PIC Approval",
+        "paymentStatus": "Payment Status",
+        "company": "Company",
+        "scheme": "Scheme",
+        "classification": "Classification",
+        "position": "Position",
+        "productType": "Product Type",
+        "officeCity": "Office City",
+        "submittedFrom": "Submitted from",
+        "submittedTo": "Submitted to"
+      },
+      "columns": {
+        "sequenceNumber": "Seq.",
+        "fullName": "Agent Name",
+        "agentCode": "Agent Code",
+        "nik": "National ID (NIK)",
+        "companyName": "Company",
+        "officeCity": "Office City",
+        "position": "Position",
+        "productType": "Product Type",
+        "classification": "Classification",
+        "scheme": "Scheme",
+        "picApproval": "PIC Approval",
+        "adminApproval": "AAJI Approval",
+        "paymentStatus": "Payment Status",
+        "submittedAt": "Submitted",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "APPROVED": "Approve {{name}}",
+        "REJECTED": "Reject {{name}}",
+        "RETURNED": "Return {{name}} for correction",
+        "history": "History of {{name}}"
+      },
+      "toast": {
+        "APPROVED": "{{name}}: approved.",
+        "REJECTED": "{{name}}: rejected.",
+        "RETURNED": "{{name}}: returned for correction.",
+        "paymentUpdated": "Payment status updated."
+      },
+      "dialog": {
+        "agent": "Agent: {{name}}",
+        "APPROVED": {
+          "title": "Approve registration",
+          "confirm": "Approve",
+          "commentLabel": "Comment (optional)"
+        },
+        "REJECTED": {
+          "title": "Reject registration",
+          "confirm": "Reject",
+          "commentLabel": "Reason for rejection"
+        },
+        "RETURNED": {
+          "title": "Return for correction",
+          "confirm": "Return",
+          "commentLabel": "What needs to be corrected"
+        }
+      },
+      "history": {
+        "dialogTitle": "Approval history: {{name}}",
+        "loading": "Loading history…",
+        "empty": "No history recorded.",
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "role": "Role",
+          "fromStatus": "From status",
+          "toStatus": "To status",
+          "comment": "Comment"
+        }
+      },
+      "detail": {
+        "back": "Agent Approvals",
+        "pic": "PIC",
+        "aaji": "AAJI",
+        "payment": "Payment",
+        "sections": {
+          "identity": "Identity",
+          "employment": "Employment",
+          "contact": "Contact",
+          "ktpAddress": "Address per KTP",
+          "currentAddress": "Current address",
+          "documents": "Documents",
+          "classification": "Classification",
+          "picApproval": "Company PIC approval",
+          "adminDecision": "AAJI Admin decision",
+          "history": "Approval history"
+        },
+        "fields": {
+          "sequenceNumber": "Sequence number",
+          "fullName": "Full name (as on KTP)",
+          "nik": "National ID (NIK)",
+          "placeOfBirth": "Place of birth",
+          "birthDate": "Date of birth",
+          "gender": "Gender",
+          "maritalStatus": "Marital status",
+          "religion": "Religion",
+          "educationLevel": "Highest level of education",
+          "agentCode": "Marketing agent code",
+          "company": "Company",
+          "officeCity": "Office city",
+          "position": "Position",
+          "directSupervisorName": "Direct supervisor's name",
+          "companyJoiningDate": "Company joining date",
+          "industryEntryDate": "Date of entry into the insurance industry",
+          "productType": "Product type",
+          "phoneNumber": "Mobile/telephone number",
+          "email": "Email address",
+          "rt": "RT",
+          "rw": "RW",
+          "district": "District",
+          "village": "Village/sub-district",
+          "cityRegency": "City/regency",
+          "city": "City",
+          "province": "Province",
+          "residentialAddress": "Residential address",
+          "residenceCity": "City of residence",
+          "currentAddress": "Current residential address",
+          "classification": "Classification",
+          "formTrack": "Form track",
+          "classificationBasis": "Classification basis",
+          "decidedBy": "Decided by",
+          "decidedAt": "Decided at",
+          "comment": "Comment",
+          "assignedScheme": "Assigned scheme",
+          "uniqueCode": "Unique code"
+        },
+        "documents": {
+          "idDocument": "ID document",
+          "selfie": "Selfie",
+          "signature": "E-signature",
+          "uploaded": "Uploaded {{date}}",
+          "placeholder": "{{title}} placeholder"
+        },
+        "paymentLabel": "Payment processing status",
+        "paymentHint": "Available after the registration is approved.",
+        "noteAwaitingPic": "A decision is available after the Company PIC approves this registration.",
+        "noteRecorded": "Decision recorded.",
+        "noteBlocked": "Decision recorded. This registration cannot proceed until the required action is completed."
+      }
+    }
   }
 }
