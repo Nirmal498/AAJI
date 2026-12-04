@@ -6,15 +6,16 @@ services:
     image: aaji-web:latest
     container_name: aaji-web
     restart: unless-stopped
-    # .env is also baked into the bundle at build time (see Dockerfile);
-    # at runtime nginx reads VITE_PORT and VITE_API_BASE_URL from it.
     env_file:
       - .env
     ports:
-      - '${VITE_PORT:-8300}:${VITE_PORT:-8300}'
+      - "${VITE_PORT:-8300}:${VITE_PORT:-8300}"
     read_only: true
     tmpfs:
       - /tmp
+      - /etc/nginx/conf.d:uid=101,gid=101,mode=0755
+      - /var/cache/nginx:uid=101,gid=101,mode=0755
+      - /var/run:uid=101,gid=101,mode=0755
     security_opt:
       - no-new-privileges:true
     cap_drop:
