@@ -202,3 +202,52 @@ export interface UpdatePaymentStatusArgs {
   id: string
   paymentStatus: PaymentStatus
 }
+
+// ─── Dashboard (Module 17) ────────────────────────────────────────────────────
+
+/**
+ * [Prototype placeholder] The SOW lists the dashboard parts by name only
+ * (assessment statistics, enrollment summary, certification progress,
+ * pending approvals, candidate tracking). Fields below are not SOW-defined.
+ */
+export type CandidateTrackingStage =
+  | 'SUBMITTED'
+  | 'PIC_APPROVED'
+  | 'ADMIN_APPROVED'
+  | 'ELIGIBLE'
+  | 'ENROLLED'
+  | 'ASSESSED'
+  | 'CERTIFIED'
+
+export interface DashboardSummary {
+  /** ISO 8601 time the figures were produced */
+  asOf: string
+  stats: {
+    pendingAgentApprovals: number
+    pendingEligibilityCases: number
+    eligibleAgents: number
+    rejectedAgents: number
+  }
+  assessmentStatistics: {
+    scheduledSessions: number
+    inProgress: number
+    completed: number
+    competent: number
+    notYetCompetent: number
+  }
+  enrollmentSummary: {
+    totalEnrolled: number
+    byScheme: {
+      scheme: Scheme
+      count: number
+      byFormTrack: { formTrack: FormTrack; count: number }[]
+    }[]
+  }
+  certificationProgress: {
+    assessed: number
+    competent: number
+    certificatesIssued: number
+    awaitingCertificate: number
+  }
+  candidateTracking: { stage: CandidateTrackingStage; count: number }[]
+}

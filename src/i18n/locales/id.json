@@ -417,7 +417,8 @@
       "loadDetail": "Pendaftaran tidak dapat dimuat.",
       "loadHistory": "Riwayat tidak dapat dimuat.",
       "decisionFailed": "Keputusan tidak dapat disimpan.",
-      "paymentFailed": "Status pembayaran tidak dapat diperbarui."
+      "paymentFailed": "Status pembayaran tidak dapat diperbarui.",
+      "loadDashboard": "Dasbor tidak dapat dimuat."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -572,6 +573,53 @@
         "noteAwaitingPic": "Keputusan tersedia setelah PIC Perusahaan menyetujui pendaftaran ini.",
         "noteRecorded": "Keputusan tercatat.",
         "noteBlocked": "Keputusan tercatat. Pendaftaran ini tidak dapat dilanjutkan sebelum tindakan yang diperlukan diselesaikan."
+      }
+    },
+    "dashboard": {
+      "title": "Dasbor",
+      "description": "Ringkasan statistik asesmen, pendaftaran, progres sertifikasi, persetujuan tertunda, dan pelacakan kandidat.",
+      "refresh": "Muat ulang",
+      "asOf": "Data per {{date}}",
+      "stats": {
+        "pendingAgentApprovals": "Persetujuan Agen Tertunda",
+        "pendingEligibilityCases": "Kasus Kelayakan Tertunda",
+        "eligibleAgents": "Agen Layak",
+        "rejectedAgents": "Agen Ditolak"
+      },
+      "assessmentStatistics": {
+        "title": "Statistik asesmen",
+        "scheduledSessions": "Sesi terjadwal",
+        "inProgress": "Asesmen berlangsung",
+        "completed": "Asesmen selesai",
+        "competent": "Kompeten",
+        "notYetCompetent": "Belum Kompeten",
+        "results": "Hasil asesmen"
+      },
+      "enrollmentSummary": {
+        "title": "Ringkasan pendaftaran peserta",
+        "totalEnrolled": "Total kandidat terdaftar",
+        "byScheme": "Berdasarkan skema"
+      },
+      "certificationProgress": {
+        "title": "Progres sertifikasi",
+        "assessed": "Telah diases",
+        "competent": "Kompeten",
+        "certificatesIssued": "Sertifikat diterbitkan",
+        "awaitingCertificate": "Menunggu sertifikat",
+        "issuedRate": "Kandidat kompeten yang telah bersertifikat"
+      },
+      "candidateTracking": {
+        "title": "Pelacakan kandidat",
+        "stages": {
+          "SUBMITTED": "Pendaftaran diajukan",
+          "PIC_APPROVED": "Disetujui PIC Perusahaan",
+          "ADMIN_APPROVED": "Disetujui Admin AAJI",
+          "ELIGIBLE": "Layak",
+          "ENROLLED": "Terdaftar",
+          "ASSESSED": "Telah diases",
+          "CERTIFIED": "Tersertifikasi"
+        },
+        "ofSubmitted": "{{percent}}% dari diajukan"
       }
     }
   }

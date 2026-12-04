@@ -1,0 +1,87 @@
+{
+  "data": {
+    "asOf": "2026-12-04T09:00:00.000Z",
+    "stats": {
+      "pendingAgentApprovals": 12,
+      "pendingEligibilityCases": 36,
+      "eligibleAgents": 205,
+      "rejectedAgents": 29
+    },
+    "assessmentStatistics": {
+      "scheduledSessions": 14,
+      "inProgress": 23,
+      "completed": 118,
+      "competent": 97,
+      "notYetCompetent": 21
+    },
+    "enrollmentSummary": {
+      "totalEnrolled": 164,
+      "byScheme": [
+        {
+          "scheme": "JK3",
+          "count": 92,
+          "byFormTrack": [
+            {
+              "formTrack": "CL",
+              "count": 58
+            },
+            {
+              "formTrack": "PORTFOLIO",
+              "count": 34
+            }
+          ]
+        },
+        {
+          "scheme": "JK4",
+          "count": 72,
+          "byFormTrack": [
+            {
+              "formTrack": "CL",
+              "count": 45
+            },
+            {
+              "formTrack": "PORTFOLIO",
+              "count": 27
+            }
+          ]
+        }
+      ]
+    },
+    "certificationProgress": {
+      "assessed": 118,
+      "competent": 97,
+      "certificatesIssued": 89,
+      "awaitingCertificate": 8
+    },
+    "candidateTracking": [
+      {
+        "stage": "SUBMITTED",
+        "count": 310
+      },
+      {
+        "stage": "PIC_APPROVED",
+        "count": 268
+      },
+      {
+        "stage": "ADMIN_APPROVED",
+        "count": 241
+      },
+      {
+        "stage": "ELIGIBLE",
+        "count": 205
+      },
+      {
+        "stage": "ENROLLED",
+        "count": 164
+      },
+      {
+        "stage": "ASSESSED",
+        "count": 118
+      },
+      {
+        "stage": "CERTIFIED",
+        "count": 89
+      }
+    ]
+  }
+}

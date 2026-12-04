@@ -57,7 +57,7 @@ export const adminNav: AdminNavItem[] = [
     path: AppPaths.ADMIN_DASHBOARD,
     icon: Gauge,
     sowModule: 17,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'admin.nav.items.agentApprovals',

@@ -17,6 +17,9 @@ const SimpleAgentRegistrationPage = lazy(
 const AdminPlaceholderPage = lazy(
   () => import('@project/Pages/Admin/AdminPlaceholderPage')
 )
+const DashboardPage = lazy(
+  () => import('@project/Pages/Admin/Dashboard/DashboardPage')
+)
 const AgentApprovalsListPage = lazy(
   () => import('@project/Pages/Admin/AgentApprovals/AgentApprovalsListPage')
 )
@@ -57,6 +60,14 @@ const adminPlaceholderRoutes: RouteConfig[] = adminNavLeaves
   }))
 
 const adminRoutes: RouteConfig[] = [
+  {
+    path: AppPaths.ADMIN_DASHBOARD,
+    component: DashboardPage,
+    layout: 'admin',
+    label: 'Dashboard',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
   {
     path: AppPaths.ADMIN_AGENT_APPROVALS,
     component: AgentApprovalsListPage,

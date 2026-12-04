@@ -417,7 +417,8 @@
       "loadDetail": "The registration could not be loaded.",
       "loadHistory": "Could not load the history.",
       "decisionFailed": "The decision could not be saved.",
-      "paymentFailed": "Payment status could not be updated."
+      "paymentFailed": "Payment status could not be updated.",
+      "loadDashboard": "The dashboard could not be loaded."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -572,6 +573,53 @@
         "noteAwaitingPic": "A decision is available after the Company PIC approves this registration.",
         "noteRecorded": "Decision recorded.",
         "noteBlocked": "Decision recorded. This registration cannot proceed until the required action is completed."
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Overview of assessment statistics, enrollment, certification progress, pending approvals and candidate tracking.",
+      "refresh": "Refresh",
+      "asOf": "Figures as of {{date}}",
+      "stats": {
+        "pendingAgentApprovals": "Pending Agent Approvals",
+        "pendingEligibilityCases": "Pending Eligibility Cases",
+        "eligibleAgents": "Eligible Agents",
+        "rejectedAgents": "Rejected Agents"
+      },
+      "assessmentStatistics": {
+        "title": "Assessment statistics",
+        "scheduledSessions": "Scheduled sessions",
+        "inProgress": "Assessments in progress",
+        "completed": "Assessments completed",
+        "competent": "Competent",
+        "notYetCompetent": "Not Yet Competent",
+        "results": "Assessment results"
+      },
+      "enrollmentSummary": {
+        "title": "Enrollment summary",
+        "totalEnrolled": "Total enrolled candidates",
+        "byScheme": "By scheme"
+      },
+      "certificationProgress": {
+        "title": "Certification progress",
+        "assessed": "Assessed",
+        "competent": "Competent",
+        "certificatesIssued": "Certificates issued",
+        "awaitingCertificate": "Awaiting certificate",
+        "issuedRate": "Competent candidates with a certificate"
+      },
+      "candidateTracking": {
+        "title": "Candidate tracking",
+        "stages": {
+          "SUBMITTED": "Registration submitted",
+          "PIC_APPROVED": "Company PIC approved",
+          "ADMIN_APPROVED": "AAJI Admin approved",
+          "ELIGIBLE": "Eligible",
+          "ENROLLED": "Enrolled",
+          "ASSESSED": "Assessed",
+          "CERTIFIED": "Certified"
+        },
+        "ofSubmitted": "{{percent}}% of submitted"
       }
     }
   }
