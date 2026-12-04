@@ -1,9 +1,9 @@
 import type React from 'react'
 
-import StatusBadge from '@project/Features/Admin/components/StatusBadge'
-import { HISTORY_ACTION_LABELS, labelOf } from '@project/Features/Admin/lookups'
-import type { ApprovalHistoryItem } from '@project/Features/Admin/types'
+import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { useAppTranslation } from '@project/i18n'
+import type { ApprovalHistoryItem } from '@project/Types/Features/admin'
+import { HISTORY_ACTION_LABELS, labelOf } from '@project/Utils/adminLookups'
 import { formatDisplayDateTime } from '@project/Utils/dateUtils'
 
 interface HistoryTableProps {

@@ -13,25 +13,22 @@ import {
 } from 'lucide-react'
 import type React from 'react'
 
+import DataTable, { type Column } from '@project/Components/Admin/DataTable'
+import IconButton from '@project/Components/Admin/IconButton'
+import PageHeader from '@project/Components/Admin/PageHeader'
+import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
 import { Input } from '@project/Components/Common/Input'
 import { Select } from '@project/Components/Common/Select'
-import { useDecideAgentApprovalMutation } from '@project/Features/Admin/adminApi'
-import { useGetAgentApprovalsQuery } from '@project/Features/Admin/adminApi'
-import { canDecide } from '@project/Features/Admin/AgentApprovals/approvalRules'
-import DecisionDialog from '@project/Features/Admin/AgentApprovals/DecisionDialog'
-import HistoryDialog from '@project/Features/Admin/AgentApprovals/HistoryDialog'
-import {
-  type FilterKey,
-  MORE_FILTER_KEYS,
-  useAgentApprovalsFilters,
-} from '@project/Features/Admin/AgentApprovals/useAgentApprovalsFilters'
-import DataTable, {
-  type Column,
-} from '@project/Features/Admin/components/DataTable'
-import IconButton from '@project/Features/Admin/components/IconButton'
-import PageHeader from '@project/Features/Admin/components/PageHeader'
-import StatusBadge from '@project/Features/Admin/components/StatusBadge'
+import { useAppTranslation } from '@project/i18n'
+import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
+import { agentApprovalDetailPath } from '@project/Routes/paths'
+import { useDecideAgentApprovalMutation } from '@project/Store/Api/admin.api'
+import { useGetAgentApprovalsQuery } from '@project/Store/Api/admin.api'
+import type {
+  AdminDecision,
+  AgentApprovalListItem,
+} from '@project/Types/Features/admin'
 import {
   ADMIN_APPROVAL_LABELS,
   CITY_OPTIONS,
@@ -45,19 +42,21 @@ import {
   SCHEME_LABELS,
   type SelectOption,
   toOptions,
-} from '@project/Features/Admin/lookups'
-import { getErrorMessage } from '@project/Features/Admin/mockEngine'
-import type {
-  AdminDecision,
-  AgentApprovalListItem,
-} from '@project/Features/Admin/types'
-import { useAppTranslation } from '@project/i18n'
-import { agentApprovalDetailPath } from '@project/Routes/paths'
+} from '@project/Utils/adminLookups'
 import { formatDisplayDate } from '@project/Utils/dateUtils'
 import {
   showErrorToast,
   showSuccessToast,
 } from '@project/Utils/notificationPopup'
+
+import { canDecide } from './approvalRules'
+import DecisionDialog from './DecisionDialog'
+import HistoryDialog from './HistoryDialog'
+import {
+  type FilterKey,
+  MORE_FILTER_KEYS,
+  useAgentApprovalsFilters,
+} from './useAgentApprovalsFilters'
 
 const SEARCH_DEBOUNCE_MS = 300
 

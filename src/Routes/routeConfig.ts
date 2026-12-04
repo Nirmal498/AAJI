@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 
-import { adminNavLeaves } from '@project/Features/Admin/navConfig'
+import { adminNavLeaves } from '@project/Routes/adminNavConfig'
 import { AppRole } from '@project/Types/Features/auth'
 import type { RouteConfig } from '@project/Types/Features/routes'
 
@@ -41,7 +41,7 @@ const UnauthorizedPage = lazy(
 // roles: [...]      → only listed roles
 
 // ─── AAJI Admin routes ────────────────────────────────────────────────────────
-// Navigation (with groups) comes from Features/Admin/navConfig.ts. Items that
+// Navigation (with groups) comes from Routes/adminNavConfig.ts. Items that
 // are not built yet all render AdminPlaceholderPage.
 
 const ADMIN_ROLES = [AppRole.ADMIN, AppRole.DIRECTOR]

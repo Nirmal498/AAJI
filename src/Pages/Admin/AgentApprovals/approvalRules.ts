@@ -1,7 +1,7 @@
 import type {
   AdminApprovalStatus,
   PicApprovalStatus,
-} from '@project/Features/Admin/types'
+} from '@project/Types/Features/admin'
 
 interface ApprovalState {
   picApproval: { status: PicApprovalStatus }

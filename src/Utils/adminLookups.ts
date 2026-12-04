@@ -18,7 +18,7 @@ import type {
   ProductType,
   Religion,
   Scheme,
-} from './types'
+} from '@project/Types/Features/admin'
 
 export interface SelectOption {
   value: string
