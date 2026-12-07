@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 
 import { useNavigate } from 'react-router-dom'
-import { Eye, RotateCcw, Search } from 'lucide-react'
+import { ChevronDown, Eye, Pencil, RotateCcw, Search } from 'lucide-react'
 import type React from 'react'
 
 import DataTable, { type Column } from '@project/Components/Admin/DataTable'
@@ -12,15 +12,32 @@ import { Button } from '@project/Components/Common/Button'
 import { Input } from '@project/Components/Common/Input'
 import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
+import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { companyPicSchemeAssignmentDetailPath } from '@project/Routes/paths'
 import { useGetSchemeAssignmentsQuery } from '@project/Store/Api/companyPic.api'
 import type { SchemeAssignmentItem } from '@project/Types/Features/companyPic'
-import type { SelectOption } from '@project/Utils/adminLookups'
+import {
+  ADMIN_APPROVAL_LABELS,
+  CLASSIFICATION_LABELS,
+  FORM_TRACK_LABELS,
+  labelOf,
+  SCHEME_LABELS,
+  type SelectOption,
+  toOptions,
+} from '@project/Utils/adminLookups'
+
+import {
+  ASSIGNMENT_STATUS_LABELS,
+  type FilterKey,
+  useSchemeAssignmentFilters,
+} from './useSchemeAssignmentFilters'
 
 const SEARCH_DEBOUNCE_MS = 300
+
 const KEY = 'companyPic.schemeAssignment'
 
 interface FilterField {
+  key: FilterKey
   label: string
   options: SelectOption[]
 }
@@ -28,28 +45,17 @@ interface FilterField {
 const CompanyPicSchemeAssignmentPage: React.FC = () => {
   const navigate = useNavigate()
   const { t } = useAppTranslation()
+  const filters = useSchemeAssignmentFilters()
+  const { args, values } = filters
 
-  const [searchText, setSearchText] = useState('')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
-  const [sort, setSort] = useState('agentCode:asc')
-  const [schemeFilter, setSchemeFilter] = useState('')
-  const [levelFilter, setLevelFilter] = useState('')
-  const [statusFilter, setStatusFilter] = useState('')
+  const [searchText, setSearchText] = useState(filters.q)
   const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined
   )
+  const [showMore, setShowMore] = useState(filters.moreActiveCount > 0)
 
-  const { data, isLoading, isFetching, isError, refetch } =
-    useGetSchemeAssignmentsQuery({
-      page,
-      pageSize,
-      q: searchText,
-      scheme: schemeFilter as any,
-      competencyLevel: levelFilter as any,
-      status: statusFilter as any,
-      sort,
-    })
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetSchemeAssignmentsQuery(args)
 
   const withAll = (options: SelectOption[]): SelectOption[] => [
     { value: '', label: t('admin.common.all') },
@@ -58,30 +64,32 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
 
   const primaryFilters: FilterField[] = [
     {
-      label: t(`${KEY}.filters.scheme`),
-      options: [
-        { value: 'JIWA', label: t('admin.lookups.scheme.JIWA') },
-        { value: 'KESEHATAN', label: t('admin.lookups.scheme.KESEHATAN') },
-        { value: 'UMUM', label: t('admin.lookups.scheme.UMUM') },
-      ],
-    },
-    {
-      label: t(`${KEY}.filters.competencyLevel`),
-      options: [
-        { value: 'JK3', label: 'JK3' },
-        { value: 'JK4', label: 'JK4' },
-      ],
-    },
-    {
+      key: 'status',
       label: t(`${KEY}.filters.status`),
-      options: [
-        { value: 'DRAFT', label: t('admin.lookups.formStatus.DRAFT') },
-        { value: 'ASSIGNED', label: t('admin.lookups.formStatus.ASSIGNED') },
-        {
-          value: 'PENDING_REVIEW',
-          label: t('admin.lookups.formStatus.PENDING_REVIEW'),
-        },
-      ],
+      options: toOptions(t, ASSIGNMENT_STATUS_LABELS),
+    },
+    {
+      key: 'scheme',
+      label: t(`${KEY}.filters.scheme`),
+      options: toOptions(t, SCHEME_LABELS),
+    },
+    {
+      key: 'formTrack',
+      label: t(`${KEY}.filters.formTrack`),
+      options: toOptions(t, FORM_TRACK_LABELS),
+    },
+  ]
+
+  const moreFilters: FilterField[] = [
+    {
+      key: 'classification',
+      label: t(`${KEY}.filters.classification`),
+      options: toOptions(t, CLASSIFICATION_LABELS),
+    },
+    {
+      key: 'adminApproval',
+      label: t(`${KEY}.filters.adminApproval`),
+      options: toOptions(t, ADMIN_APPROVAL_LABELS),
     },
   ]
 
@@ -89,17 +97,14 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
     setSearchText(value)
     clearTimeout(searchTimer.current)
     searchTimer.current = setTimeout(() => {
-      setPage(1)
+      filters.setQuery(value)
     }, SEARCH_DEBOUNCE_MS)
   }
 
   const handleReset = () => {
     clearTimeout(searchTimer.current)
     setSearchText('')
-    setSchemeFilter('')
-    setLevelFilter('')
-    setStatusFilter('')
-    setPage(1)
+    filters.reset()
   }
 
   const openDetail = (row: SchemeAssignmentItem) => {
@@ -121,23 +126,45 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
       cell: (row) => row.fullName,
     },
     {
-      key: 'uniqueCode',
-      header: t(`${KEY}.table.uniqueCode`),
+      key: 'classification',
+      header: t(`${KEY}.table.classification`),
       sortable: true,
-      cell: (row) => row.uniqueCode || '-',
+      cell: (row) => labelOf(t, CLASSIFICATION_LABELS, row.classification),
     },
     {
       key: 'scheme',
       header: t(`${KEY}.table.scheme`),
       sortable: true,
-      cell: (row) =>
-        row.scheme ? t(`admin.lookups.scheme.${row.scheme}`) : '-',
+      cell: (row) => row.scheme ?? '–',
     },
     {
       key: 'competencyLevel',
       header: t(`${KEY}.table.competencyLevel`),
       sortable: true,
-      cell: (row) => row.competencyLevel || '-',
+      cell: (row) => row.competencyLevel ?? '–',
+    },
+    {
+      key: 'formTrack',
+      header: t(`${KEY}.table.formTrack`),
+      sortable: true,
+      cell: (row) => labelOf(t, FORM_TRACK_LABELS, row.formTrack),
+    },
+    {
+      key: 'uniqueCode',
+      header: t(`${KEY}.table.uniqueCode`),
+      sortable: true,
+      cell: (row) =>
+        row.uniqueCode ? (
+          <span className="font-mono text-xs">{row.uniqueCode}</span>
+        ) : (
+          '–'
+        ),
+    },
+    {
+      key: 'formCount',
+      header: t(`${KEY}.table.forms`),
+      sortable: true,
+      cell: (row) => row.formCount,
     },
     {
       key: 'status',
@@ -146,58 +173,59 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
       cell: (row) => <StatusBadge status={row.status} />,
     },
     {
+      key: 'adminApproval',
+      header: t(`${KEY}.table.adminApproval`),
+      sortable: true,
+      cell: (row) => <StatusBadge status={row.adminApproval.status} />,
+    },
+    {
       key: 'actions',
       header: t(`${KEY}.table.actions`),
       stickyRight: true,
       cell: (row) => (
-        <IconButton
-          label={t(`${KEY}.rowActions.view`, { name: row.fullName })}
-          icon={Eye}
-          onClick={() => {
-            openDetail(row)
+        <div
+          className="flex items-center gap-0.5"
+          onClick={(event) => {
+            event.stopPropagation()
           }}
-        />
+        >
+          <IconButton
+            label={t(`${KEY}.rowActions.view`, { name: row.fullName })}
+            icon={Eye}
+            onClick={() => {
+              openDetail(row)
+            }}
+          />
+          <IconButton
+            label={
+              row.editable
+                ? t(`${KEY}.rowActions.edit`, { name: row.fullName })
+                : t(`${KEY}.rowActions.locked`)
+            }
+            icon={Pencil}
+            disabled={!row.editable}
+            onClick={() => {
+              openDetail(row)
+            }}
+          />
+        </div>
       ),
     },
   ]
 
-  const renderFilter = ({ label, options }: FilterField, idx: number) => {
-    let value = ''
-    let onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void = () => {}
+  const renderFilter = ({ key, label, options }: FilterField) => (
+    <Select
+      key={key}
+      label={label}
+      fullWidth
+      options={withAll(options)}
+      value={values[key]}
+      onChange={(event) => {
+        filters.setFilter(key, event.target.value)
+      }}
+    />
+  )
 
-    if (idx === 0) {
-      value = schemeFilter
-      onChange = (e) => {
-        setSchemeFilter(e.target.value)
-        setPage(1)
-      }
-    } else if (idx === 1) {
-      value = levelFilter
-      onChange = (e) => {
-        setLevelFilter(e.target.value)
-        setPage(1)
-      }
-    } else {
-      value = statusFilter
-      onChange = (e) => {
-        setStatusFilter(e.target.value)
-        setPage(1)
-      }
-    }
-
-    return (
-      <Select
-        label={label}
-        fullWidth
-        options={withAll(options)}
-        value={value}
-        onChange={onChange}
-      />
-    )
-  }
-
-  const isFilterActive =
-    schemeFilter !== '' || levelFilter !== '' || statusFilter !== ''
   const resetButton = (
     <Button variant="ghost" size="sm" onClick={handleReset}>
       <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -232,14 +260,37 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
               aria-hidden="true"
             />
           </div>
-          {primaryFilters.map((filter, idx) => (
-            <div key={idx}>{renderFilter(filter, idx)}</div>
-          ))}
+          {primaryFilters.map(renderFilter)}
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          {!isFilterActive ? null : resetButton}
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-expanded={showMore}
+            onClick={() => {
+              setShowMore((prev) => !prev)
+            }}
+          >
+            {t('admin.common.moreFilters')}
+            {filters.moreActiveCount > 0 && (
+              <span className="ml-1.5 rounded-full bg-primary-100 px-1.5 text-xs text-primary-800">
+                {filters.moreActiveCount}
+              </span>
+            )}
+            <ChevronDown
+              className={`ml-1 h-4 w-4 transition-transform ${showMore ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </Button>
+          {!filters.isDefaultView && resetButton}
         </div>
+
+        {showMore && (
+          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-gray-100 pt-3 md:grid-cols-2 xl:grid-cols-4">
+            {moreFilters.map(renderFilter)}
+          </div>
+        )}
       </div>
 
       {isError ? (
@@ -247,7 +298,7 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
           role="alert"
           className="rounded-lg border border-danger-200 bg-danger-50 p-4 text-sm text-danger-800"
         >
-          <p>Error loading scheme assignments</p>
+          <p>{getErrorMessage(t, error, `${KEY}.errors.loadList`)}</p>
           <Button
             className="mt-3"
             size="sm"
@@ -266,17 +317,17 @@ const CompanyPicSchemeAssignmentPage: React.FC = () => {
           getRowId={(row) => row.id}
           isLoading={isLoading}
           isFetching={isFetching}
-          sort={sort}
-          onSortChange={setSort}
+          sort={filters.sort}
+          onSortChange={filters.setSort}
           onRowClick={openDetail}
           emptyMessage={t(`${KEY}.noData`)}
-          emptyAction={isFilterActive ? resetButton : undefined}
-          minWidth={1100}
-          page={page}
-          pageSize={pageSize}
+          emptyAction={!filters.isDefaultView ? resetButton : undefined}
+          minWidth={1400}
+          page={data?.page ?? filters.page}
+          pageSize={data?.pageSize ?? filters.pageSize}
           total={data?.total ?? 0}
-          onPageChange={setPage}
-          onPageSizeChange={setPageSize}
+          onPageChange={filters.setPage}
+          onPageSizeChange={filters.setPageSize}
         />
       )}
     </div>

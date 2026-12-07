@@ -180,8 +180,15 @@ const CompanyPicAgentApprovalDetailPage = lazy(() =>
     default: m.CompanyPicAgentApprovalDetailPage,
   }))
 )
-const CompanyPicSchemeAssignmentPage = lazy(
-  () => import('@project/Pages/CompanyPic/SchemeAssignment')
+const CompanyPicSchemeAssignmentPage = lazy(() =>
+  import('@project/Pages/CompanyPic/SchemeAssignment').then((m) => ({
+    default: m.CompanyPicSchemeAssignmentPage,
+  }))
+)
+const CompanyPicSchemeAssignmentDetailPage = lazy(() =>
+  import('@project/Pages/CompanyPic/SchemeAssignment').then((m) => ({
+    default: m.CompanyPicSchemeAssignmentDetailPage,
+  }))
 )
 const CompanyPicDepositManagementPage = lazy(
   () => import('@project/Pages/CompanyPic/DepositManagement')
@@ -687,6 +694,14 @@ const companyPicRoutes: RouteConfig[] = [
     component: CompanyPicSchemeAssignmentPage,
     layout: 'companyPic',
     label: 'Scheme & Form Assignment',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_SCHEME_ASSIGNMENT_DETAIL,
+    component: CompanyPicSchemeAssignmentDetailPage,
+    layout: 'companyPic',
+    label: 'Scheme & Form Assignment Details',
     showInNav: false,
     roles: COMPANY_PIC_ROLES,
   },

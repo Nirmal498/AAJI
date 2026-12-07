@@ -8,6 +8,8 @@ const STATUS_STYLES: Record<string, string> = {
   REJECTED: 'bg-danger-100 text-danger-800',
   RETURNED: 'bg-secondary-100 text-secondary-800',
   NOT_STARTED: 'bg-gray-100 text-gray-700',
+  DRAFT: 'bg-gray-100 text-gray-700',
+  ASSIGNED: 'bg-success-100 text-success-800',
   PROCESSING: 'bg-primary-100 text-primary-800',
   SUBMITTED: 'bg-primary-100 text-primary-800',
   VERIFIED: 'bg-success-100 text-success-800',

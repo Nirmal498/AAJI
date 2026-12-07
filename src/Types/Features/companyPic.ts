@@ -119,55 +119,74 @@ export interface DecideCompanyPicAgentApprovalArgs {
 
 // ─── Scheme & Form Assignment (Module 10) ────────────────────────────────────
 
+/**
+ * DRAFT: the unique code has not been entered yet.
+ * ASSIGNED: scheme, form track and unique code are all set.
+ */
+export type SchemeAssignmentStatus = 'DRAFT' | 'ASSIGNED'
+
+/**
+ * One row per PIC-approved agent. The data lives on the shared agent
+ * registration (the same record the AAJI Admin sees); the competency level and
+ * the applicable forms are derived from the Admin master data.
+ */
 export interface SchemeAssignmentItem {
+  /** Agent registration id, same as the Agent Approval record */
   id: string
   agentCode: string
   fullName: string
-  uniqueCode: string | null
+  classification: Classification
   scheme: Scheme | null
-  competencyLevel: 'JK3' | 'JK4' | null
-  formTrack: FormTrack | null
-  applicableForms: string[]
-  status: 'DRAFT' | 'ASSIGNED' | 'PENDING_REVIEW'
-  assignedAt: string | null
+  /** Name of the competency level of the scheme (Admin master data) */
+  competencyLevel: string | null
+  formTrack: FormTrack
+  uniqueCode: string | null
+  formCount: number
+  status: SchemeAssignmentStatus
+  /** `false` once the AAJI Admin has decided */
+  editable: boolean
+  adminApproval: { status: AdminApprovalStatus }
+  /** ISO 8601, when the PIC approved the registration */
+  approvedAt: string | null
 }
 
-export interface SchemeAssignmentDetail {
-  id: string
-  agentCode: string
-  fullName: string
+/** A BNSP form that applies to the chosen scheme and form track. */
+export interface ApplicableForm {
+  code: string
+  /** Official form title, shown as prescribed */
+  name: string
+  required: boolean
+}
+
+export interface SchemeAssignmentDetail extends Omit<
+  SchemeAssignmentItem,
+  'formCount'
+> {
   nik: string
   email: string
-  currentScheme: Scheme | null
-  currentCompetencyLevel: 'JK3' | 'JK4' | null
-  currentFormTrack: FormTrack | null
-  currentUniqueCodes: string[]
-  newScheme: Scheme | null
-  newCompetencyLevel: 'JK3' | 'JK4' | null
-  newFormTrack: FormTrack | null
-  newUniqueCodes: string[]
-  applicableForms: {
-    formName: string
-    isRequired: boolean
-    isApplicable: boolean
-  }[]
-  status: 'DRAFT' | 'ASSIGNED' | 'PENDING_REVIEW'
-  createdAt: string
-  submittedAt: string | null
+  phoneNumber: string
+  classificationBasis: string
+  applicableForms: ApplicableForm[]
+}
+
+export interface SchemeAssignmentFormsArgs {
+  scheme: Scheme
+  formTrack: FormTrack
 }
 
 export interface UpdateSchemeAssignmentArgs {
   id: string
   scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
   formTrack: FormTrack
-  uniqueCodes: string[]
+  uniqueCode: string
 }
 
 export interface SchemeAssignmentQueryArgs extends ListQueryArgs {
   scheme?: Scheme
-  competencyLevel?: 'JK3' | 'JK4'
-  status?: 'DRAFT' | 'ASSIGNED' | 'PENDING_REVIEW'
+  formTrack?: FormTrack
+  status?: SchemeAssignmentStatus
+  classification?: Classification
+  adminApproval?: AdminApprovalStatus
 }
 
 // ─── Deposit Management (Module 4) ────────────────────────────────────────────
