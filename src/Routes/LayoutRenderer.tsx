@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import type React from 'react'
 
 import AdminLayout from '@project/Components/Layouts/AdminLayout'
+import CompanyPicLayout from '@project/Components/Layouts/CompanyPicLayout'
 import MainLayout from '@project/Components/Layouts/MainLayout'
 import type { RouteConfig } from '@project/Types/Features/routes'
 
@@ -22,6 +23,12 @@ const LayoutRenderer = ({
         <AdminLayout>
           <Outlet />
         </AdminLayout>
+      )
+    case 'companyPic':
+      return (
+        <CompanyPicLayout>
+          <Outlet />
+        </CompanyPicLayout>
       )
     case 'main':
       return (

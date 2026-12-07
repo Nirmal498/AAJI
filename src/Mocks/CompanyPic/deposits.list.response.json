@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": "cp-dp-001",
+      "batchNumber": "DP-2024-010",
+      "submittedDate": "2026-11-20T03:00:00.000Z",
+      "submittedBy": "Rina Wulandari",
+      "amount": 50000000,
+      "currency": "IDR",
+      "transactionId": "TRX-2024-00050",
+      "status": "APPROVED",
+      "remark": null
+    },
+    {
+      "id": "cp-dp-002",
+      "batchNumber": "DP-2024-011",
+      "submittedDate": "2026-11-27T03:00:00.000Z",
+      "submittedBy": "Rina Wulandari",
+      "amount": 40000000,
+      "currency": "IDR",
+      "transactionId": "TRX-2024-00051",
+      "status": "APPROVED",
+      "remark": null
+    },
+    {
+      "id": "cp-dp-003",
+      "batchNumber": "DP-2024-012",
+      "submittedDate": "2026-12-02T03:00:00.000Z",
+      "submittedBy": "Rina Wulandari",
+      "amount": 35000000,
+      "currency": "IDR",
+      "transactionId": null,
+      "status": "PENDING",
+      "remark": null
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 3
+}

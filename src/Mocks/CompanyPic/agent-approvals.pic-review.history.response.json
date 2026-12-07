@@ -1,0 +1,1092 @@
+{
+  "data": {
+    "agr-0023": [
+      {
+        "id": "agr-0023-h1",
+        "date": "2026-11-29T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Siti Nurhaliza",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0024": [
+      {
+        "id": "agr-0024-h2",
+        "date": "2026-11-28T16:59:00.000Z",
+        "action": "PIC_REJECTED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Agent code not found in company roster."
+      },
+      {
+        "id": "agr-0024-h1",
+        "date": "2026-11-27T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Ahmad Wijaya",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0025": [
+      {
+        "id": "agr-0025-h3",
+        "date": "2026-11-27T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0025-h2",
+        "date": "2026-11-26T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0025-h1",
+        "date": "2026-11-25T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Dewi Lestari",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0026": [
+      {
+        "id": "agr-0026-h2",
+        "date": "2026-11-24T16:59:00.000Z",
+        "action": "PIC_REJECTED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Agent code not found in company roster."
+      },
+      {
+        "id": "agr-0026-h1",
+        "date": "2026-11-23T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Eko Prasetyo",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0027": [
+      {
+        "id": "agr-0027-h3",
+        "date": "2026-11-23T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0027-h2",
+        "date": "2026-11-22T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0027-h1",
+        "date": "2026-11-21T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Fitri Handayani",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0028": [
+      {
+        "id": "agr-0028-h1",
+        "date": "2026-11-19T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Gunawan Setiadi",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0029": [
+      {
+        "id": "agr-0029-h2",
+        "date": "2026-11-18T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0029-h1",
+        "date": "2026-11-17T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Hana Pertiwi",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0030": [
+      {
+        "id": "agr-0030-h3",
+        "date": "2026-11-17T16:59:00.000Z",
+        "action": "ADMIN_REJECTED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Registration does not meet the requirements."
+      },
+      {
+        "id": "agr-0030-h2",
+        "date": "2026-11-16T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0030-h1",
+        "date": "2026-11-15T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Indra Kurniawan",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0031": [
+      {
+        "id": "agr-0031-h2",
+        "date": "2026-11-14T16:59:00.000Z",
+        "action": "PIC_RETURNED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "ID photo is unreadable. Please upload again."
+      },
+      {
+        "id": "agr-0031-h1",
+        "date": "2026-11-13T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Joko Susilo",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0032": [
+      {
+        "id": "agr-0032-h3",
+        "date": "2026-11-13T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0032-h2",
+        "date": "2026-11-12T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0032-h1",
+        "date": "2026-11-11T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Kartika Sari",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0033": [
+      {
+        "id": "agr-0033-h1",
+        "date": "2026-11-09T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Lukman Hakim",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0034": [
+      {
+        "id": "agr-0034-h3",
+        "date": "2026-11-09T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0034-h2",
+        "date": "2026-11-08T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0034-h1",
+        "date": "2026-11-07T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Maya Anggraini",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0035": [
+      {
+        "id": "agr-0035-h2",
+        "date": "2026-11-06T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0035-h1",
+        "date": "2026-11-05T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Nanda Pratama",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0036": [
+      {
+        "id": "agr-0036-h2",
+        "date": "2026-11-04T16:59:00.000Z",
+        "action": "PIC_REJECTED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Agent code not found in company roster."
+      },
+      {
+        "id": "agr-0036-h1",
+        "date": "2026-11-03T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Olivia Tan",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0037": [
+      {
+        "id": "agr-0037-h3",
+        "date": "2026-11-03T16:59:00.000Z",
+        "action": "ADMIN_REJECTED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Registration does not meet the requirements."
+      },
+      {
+        "id": "agr-0037-h2",
+        "date": "2026-11-02T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0037-h1",
+        "date": "2026-11-01T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Putra Mahendra",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0038": [
+      {
+        "id": "agr-0038-h1",
+        "date": "2026-10-30T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Qori Amalia",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0039": [
+      {
+        "id": "agr-0039-h3",
+        "date": "2026-10-30T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0039-h2",
+        "date": "2026-10-29T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0039-h1",
+        "date": "2026-10-28T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Rudi Hartono",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0040": [
+      {
+        "id": "agr-0040-h3",
+        "date": "2026-10-28T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0040-h2",
+        "date": "2026-10-27T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0040-h1",
+        "date": "2026-10-26T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Sinta Dewi",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0041": [
+      {
+        "id": "agr-0041-h2",
+        "date": "2026-10-25T16:59:00.000Z",
+        "action": "PIC_RETURNED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "ID photo is unreadable. Please upload again."
+      },
+      {
+        "id": "agr-0041-h1",
+        "date": "2026-10-24T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Taufik Rahman",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0042": [
+      {
+        "id": "agr-0042-h3",
+        "date": "2026-10-24T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0042-h2",
+        "date": "2026-10-23T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0042-h1",
+        "date": "2026-10-22T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Umi Kalsum",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0043": [
+      {
+        "id": "agr-0043-h1",
+        "date": "2026-10-20T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Vina Oktaviani",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0044": [
+      {
+        "id": "agr-0044-h3",
+        "date": "2026-10-20T16:59:00.000Z",
+        "action": "ADMIN_REJECTED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Registration does not meet the requirements."
+      },
+      {
+        "id": "agr-0044-h2",
+        "date": "2026-10-19T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0044-h1",
+        "date": "2026-10-18T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Wahyu Nugroho",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0045": [
+      {
+        "id": "agr-0045-h3",
+        "date": "2026-10-18T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0045-h2",
+        "date": "2026-10-17T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0045-h1",
+        "date": "2026-10-16T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Xavier Halim",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0046": [
+      {
+        "id": "agr-0046-h2",
+        "date": "2026-10-15T16:59:00.000Z",
+        "action": "PIC_REJECTED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Agent code not found in company roster."
+      },
+      {
+        "id": "agr-0046-h1",
+        "date": "2026-10-14T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Yuni Astuti",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0047": [
+      {
+        "id": "agr-0047-h3",
+        "date": "2026-10-14T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0047-h2",
+        "date": "2026-10-13T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0047-h1",
+        "date": "2026-10-12T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Zainal Abidin",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0048": [
+      {
+        "id": "agr-0048-h1",
+        "date": "2026-10-10T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Agus Salim",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0049": [
+      {
+        "id": "agr-0049-h3",
+        "date": "2026-10-10T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0049-h2",
+        "date": "2026-10-09T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0049-h1",
+        "date": "2026-10-08T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Bambang Irawan",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0050": [
+      {
+        "id": "agr-0050-h2",
+        "date": "2026-10-07T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0050-h1",
+        "date": "2026-10-06T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Citra Maharani",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0051": [
+      {
+        "id": "agr-0051-h2",
+        "date": "2026-10-05T16:59:00.000Z",
+        "action": "PIC_RETURNED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "ID photo is unreadable. Please upload again."
+      },
+      {
+        "id": "agr-0051-h1",
+        "date": "2026-10-04T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Dimas Aditya",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0052": [
+      {
+        "id": "agr-0052-h3",
+        "date": "2026-10-04T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0052-h2",
+        "date": "2026-10-03T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0052-h1",
+        "date": "2026-10-02T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Elsa Permata",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0053": [
+      {
+        "id": "agr-0053-h1",
+        "date": "2026-09-30T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Farhan Maulana",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0054": [
+      {
+        "id": "agr-0054-h3",
+        "date": "2026-09-30T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0054-h2",
+        "date": "2026-09-29T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0054-h1",
+        "date": "2026-09-28T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Galuh Ayu",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0055": [
+      {
+        "id": "agr-0055-h3",
+        "date": "2026-09-28T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0055-h2",
+        "date": "2026-09-27T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0055-h1",
+        "date": "2026-09-26T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Hendra Wijaya",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0056": [
+      {
+        "id": "agr-0056-h2",
+        "date": "2026-09-25T16:59:00.000Z",
+        "action": "PIC_REJECTED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "comment": "Agent code not found in company roster."
+      },
+      {
+        "id": "agr-0056-h1",
+        "date": "2026-09-24T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Intan Permatasari",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0057": [
+      {
+        "id": "agr-0057-h3",
+        "date": "2026-09-24T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0057-h2",
+        "date": "2026-09-23T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0057-h1",
+        "date": "2026-09-22T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Jefri Simanjuntak",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0058": [
+      {
+        "id": "agr-0058-h1",
+        "date": "2026-09-20T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Kania Putri",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0059": [
+      {
+        "id": "agr-0059-h2",
+        "date": "2026-09-19T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0059-h1",
+        "date": "2026-09-18T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Lia Marlina",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0060": [
+      {
+        "id": "agr-0060-h3",
+        "date": "2026-09-18T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0060-h2",
+        "date": "2026-09-17T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0060-h1",
+        "date": "2026-09-16T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Michael Chandra",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0061": [
+      {
+        "id": "agr-0061-h3",
+        "date": "2026-09-16T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0061-h2",
+        "date": "2026-09-15T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0061-h1",
+        "date": "2026-09-14T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Novi Rahayu",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0062": [
+      {
+        "id": "agr-0062-h3",
+        "date": "2026-09-14T16:59:00.000Z",
+        "action": "ADMIN_RETURNED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "RETURNED",
+        "comment": "Please correct the address details."
+      },
+      {
+        "id": "agr-0062-h2",
+        "date": "2026-09-13T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0062-h1",
+        "date": "2026-09-12T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Oscar Pangaribuan",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0063": [
+      {
+        "id": "agr-0063-h1",
+        "date": "2026-09-10T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Prita Sari",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0064": [
+      {
+        "id": "agr-0064-h3",
+        "date": "2026-09-10T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0064-h2",
+        "date": "2026-09-09T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0064-h1",
+        "date": "2026-09-08T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Rangga Saputra",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0065": [
+      {
+        "id": "agr-0065-h1",
+        "date": "2026-09-06T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Selvi Utami",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ],
+    "agr-0066": [
+      {
+        "id": "agr-0066-h3",
+        "date": "2026-09-06T16:59:00.000Z",
+        "action": "ADMIN_APPROVED",
+        "performedBy": "Anita Pramesti",
+        "role": "ADMIN",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Approved for the payment stage."
+      },
+      {
+        "id": "agr-0066-h2",
+        "date": "2026-09-05T16:59:00.000Z",
+        "action": "PIC_APPROVED",
+        "performedBy": "Rina Wulandari",
+        "role": "COMPANY_PIC",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "comment": "Data verified against company records."
+      },
+      {
+        "id": "agr-0066-h1",
+        "date": "2026-09-04T16:59:00.000Z",
+        "action": "SUBMITTED",
+        "performedBy": "Tono Wibowo",
+        "role": "AGENT",
+        "fromStatus": null,
+        "toStatus": "SUBMITTED",
+        "comment": null
+      }
+    ]
+  }
+}

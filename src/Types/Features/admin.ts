@@ -31,7 +31,8 @@ export interface ListQueryArgs {
 
 // ─── Coded values ─────────────────────────────────────────────────────────────
 
-export type PicApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
+/** The Company PIC can also return a registration for correction. */
+export type PicApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED'
 export type AdminApprovalStatus =
   'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED'
 
@@ -153,6 +154,7 @@ export type ApprovalHistoryAction =
   | 'SUBMITTED'
   | 'PIC_APPROVED'
   | 'PIC_REJECTED'
+  | 'PIC_RETURNED'
   | 'ADMIN_APPROVED'
   | 'ADMIN_REJECTED'
   | 'ADMIN_RETURNED'

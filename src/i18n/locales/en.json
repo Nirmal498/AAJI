@@ -411,6 +411,7 @@
         "SUBMITTED": "Registration submitted",
         "PIC_APPROVED": "Company PIC approved",
         "PIC_REJECTED": "Company PIC rejected",
+        "PIC_RETURNED": "Company PIC returned for correction",
         "ADMIN_APPROVED": "AAJI Admin approved",
         "ADMIN_REJECTED": "AAJI Admin rejected",
         "ADMIN_RETURNED": "AAJI Admin returned for correction"
@@ -419,12 +420,45 @@
         "ELIGIBILITY_CONFIRMED": "Eligibility confirmed",
         "ELIGIBILITY_HELD": "Eligibility put on hold",
         "ELIGIBILITY_REJECTED": "Eligibility rejected"
+      },
+      "scheme": {
+        "JIWA": "JIWA (Life Insurance)",
+        "KESEHATAN": "KESEHATAN (Health Insurance)",
+        "UMUM": "UMUM (General Insurance)"
+      },
+      "approvalStatus": {
+        "PENDING": "Pending",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "RETURNED": "Returned"
+      },
+      "formStatus": {
+        "DRAFT": "Draft",
+        "ASSIGNED": "Assigned",
+        "PENDING_REVIEW": "Pending Review",
+        "SUBMITTED": "Submitted",
+        "COMPLETED": "Completed"
+      },
+      "depositStatus": {
+        "DRAFT": "Draft",
+        "SUBMITTED": "Submitted",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "PAID": "Paid"
+      },
+      "enrollmentStatus": {
+        "ELIGIBLE": "Eligible",
+        "NOT_ELIGIBLE": "Not Eligible",
+        "ENROLLED": "Enrolled",
+        "COMPLETED": "Completed",
+        "PENDING": "Pending"
       }
     },
     "errors": {
       "notFound": "Agent registration not found.",
       "picNotApproved": "The Company PIC has not approved this agent.",
       "alreadyDecided": "A decision has already been recorded.",
+      "schemeRequired": "Select a certification scheme.",
       "commentRequired": "A comment is required.",
       "loadList": "The list could not be loaded.",
       "loadDetail": "The registration could not be loaded.",
@@ -1469,45 +1503,126 @@
         "married": "Married"
       },
       "religions": [
-        { "value": "Islam", "label": "Islam" },
+        {
+          "value": "Islam",
+          "label": "Islam"
+        },
         {
           "value": "Protestant Christianity",
           "label": "Protestant Christianity"
         },
-        { "value": "Catholic Christianity", "label": "Catholic Christianity" },
-        { "value": "Hinduism", "label": "Hinduism" },
-        { "value": "Buddhism", "label": "Buddhism" },
-        { "value": "Other", "label": "Other" }
+        {
+          "value": "Catholic Christianity",
+          "label": "Catholic Christianity"
+        },
+        {
+          "value": "Hinduism",
+          "label": "Hinduism"
+        },
+        {
+          "value": "Buddhism",
+          "label": "Buddhism"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
       ],
       "educationLevels": [
-        { "value": "SD", "label": "Primary School (SD)" },
-        { "value": "SLTP", "label": "Junior Secondary School (SLTP)" },
-        { "value": "SLTA", "label": "Senior Secondary School (SLTA)" },
-        { "value": "D1", "label": "Diploma 1 (D1)" },
-        { "value": "D2", "label": "Diploma 2 (D2)" },
-        { "value": "D3", "label": "Diploma 3 (D3)" },
-        { "value": "D4", "label": "Diploma 4 (D4)" },
-        { "value": "S1", "label": "Bachelor's Degree (S1)" },
-        { "value": "S2", "label": "Master's Degree (S2)" },
-        { "value": "S3", "label": "Doctoral Degree (S3)" }
+        {
+          "value": "SD",
+          "label": "Primary School (SD)"
+        },
+        {
+          "value": "SLTP",
+          "label": "Junior Secondary School (SLTP)"
+        },
+        {
+          "value": "SLTA",
+          "label": "Senior Secondary School (SLTA)"
+        },
+        {
+          "value": "D1",
+          "label": "Diploma 1 (D1)"
+        },
+        {
+          "value": "D2",
+          "label": "Diploma 2 (D2)"
+        },
+        {
+          "value": "D3",
+          "label": "Diploma 3 (D3)"
+        },
+        {
+          "value": "D4",
+          "label": "Diploma 4 (D4)"
+        },
+        {
+          "value": "S1",
+          "label": "Bachelor's Degree (S1)"
+        },
+        {
+          "value": "S2",
+          "label": "Master's Degree (S2)"
+        },
+        {
+          "value": "S3",
+          "label": "Doctoral Degree (S3)"
+        }
       ],
       "positions": [
-        { "value": "T1", "label": "T1 – Entry-Level Marketing Agent" },
-        { "value": "T2", "label": "T2 – Career Marketing Agent" },
-        { "value": "M1", "label": "M1 – Junior Marketing Manager" },
-        { "value": "M2", "label": "M2 – Senior Marketing Manager" }
+        {
+          "value": "T1",
+          "label": "T1 – Entry-Level Marketing Agent"
+        },
+        {
+          "value": "T2",
+          "label": "T2 – Career Marketing Agent"
+        },
+        {
+          "value": "M1",
+          "label": "M1 – Junior Marketing Manager"
+        },
+        {
+          "value": "M2",
+          "label": "M2 – Senior Marketing Manager"
+        }
       ],
       "productTypes": [
-        { "value": "Traditional", "label": "Traditional" },
-        { "value": "Unit Link", "label": "Unit Link" },
-        { "value": "Limited", "label": "Limited" },
-        { "value": "Bancassurance", "label": "Bancassurance" }
+        {
+          "value": "Traditional",
+          "label": "Traditional"
+        },
+        {
+          "value": "Unit Link",
+          "label": "Unit Link"
+        },
+        {
+          "value": "Limited",
+          "label": "Limited"
+        },
+        {
+          "value": "Bancassurance",
+          "label": "Bancassurance"
+        }
       ],
       "certificationTypes": [
-        { "value": "CL", "label": "CL – Competency Level" },
-        { "value": "JK3", "label": "JK3" },
-        { "value": "JK4", "label": "JK4" },
-        { "value": "Portfolio", "label": "Portfolio" }
+        {
+          "value": "CL",
+          "label": "CL – Competency Level"
+        },
+        {
+          "value": "JK3",
+          "label": "JK3"
+        },
+        {
+          "value": "JK4",
+          "label": "JK4"
+        },
+        {
+          "value": "Portfolio",
+          "label": "Portfolio"
+        }
       ]
     },
     "documents": {
@@ -1588,5 +1703,305 @@
     },
     "declaration": "I hereby declare that all information provided in this registration form is true, accurate, and complete to the best of my knowledge. I understand that any false information may result in rejection of my application.",
     "confirmDeclaration": "Please confirm the declaration to proceed."
+  },
+  "companyPic": {
+    "common": {
+      "retry": "Retry"
+    },
+    "nav": {
+      "title": "Company PIC",
+      "ariaLabel": "Company PIC navigation",
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar",
+      "closeMenu": "Close navigation",
+      "items": {
+        "dashboard": "Dashboard / Tracking",
+        "agentApproval": "Agent Approvals",
+        "schemeAssignment": "Scheme & Form Assignment",
+        "depositManagement": "Deposit Management",
+        "candidateEnrollment": "Candidate Enrollment"
+      }
+    },
+    "errors": {
+      "loadDashboard": "The dashboard could not be loaded.",
+      "decisionAPPROVEDerror": "The approval could not be saved.",
+      "decisionREJECTEDerror": "The rejection could not be saved.",
+      "decisionRETURNEDerror": "The return could not be saved.",
+      "loadDetail": "The registration could not be loaded.",
+      "loadList": "The registrations could not be loaded."
+    },
+    "dashboard": {
+      "title": "Dashboard / Tracking",
+      "description": "Monitor agent approval status, candidate progression, and assessment progress.",
+      "refresh": "Refresh",
+      "companyInfo": "Company Information",
+      "companyName": "Company Name",
+      "recentActivities": "Recent Activities",
+      "noActivities": "No recent activities.",
+      "metrics": {
+        "totalAgents": "Total Agents",
+        "pendingApproval": "Pending Approval",
+        "approved": "Approved",
+        "enrolled": "Candidates Enrolled",
+        "pendingDeposit": "Pending Deposit Approvals",
+        "rejected": "Rejected",
+        "totalDepositAmount": "Total Deposit Amount"
+      },
+      "companyNameLabel": "Company Name",
+      "agentMetrics": "Agent Metrics",
+      "depositMetrics": "Deposit Metrics",
+      "enrollmentMetrics": "Enrollment Metrics",
+      "candidateTracking": {
+        "title": "Candidate tracking",
+        "ofSubmitted": "{{percent}}% of submitted",
+        "stages": {
+          "SUBMITTED": "Registration submitted",
+          "PIC_APPROVED": "Company PIC approved",
+          "ADMIN_APPROVED": "AAJI Admin approved",
+          "ELIGIBLE": "Eligible",
+          "ENROLLED": "Enrolled",
+          "ASSESSED": "Assessed",
+          "CERTIFIED": "Certified"
+        }
+      },
+      "assessmentProgress": {
+        "title": "Assessment progress",
+        "scheduled": "Scheduled",
+        "inProgress": "In progress",
+        "completed": "Completed",
+        "results": "Results",
+        "competent": "Competent",
+        "notYetCompetent": "Not yet competent"
+      },
+      "activities": {
+        "AGENT_APPROVED": {
+          "title": "Agent approved",
+          "details": "{{name}} ({{code}}) has been approved"
+        },
+        "AGENT_REJECTED": {
+          "title": "Agent rejected",
+          "details": "{{name}} ({{code}}) has been rejected"
+        },
+        "DEPOSIT_APPROVED": {
+          "title": "Deposit approved",
+          "details": "Top-up {{batch}} ({{amount}}) has been approved"
+        },
+        "ENROLLMENT_CREATED": {
+          "title": "Candidate enrolled",
+          "details": "{{name}} enrolled for {{scheme}} certification"
+        }
+      }
+    },
+    "agentApprovals": {
+      "title": "Agent Approvals",
+      "description": "Review agent registrations and approve, reject, or return them for correction. Record your decision as the Company PIC.",
+      "search": "Search",
+      "searchPlaceholder": "Name, code, NIK",
+      "noData": "No registrations found.",
+      "filters": {
+        "status": "Approval Status",
+        "scheme": "Scheme",
+        "classification": "Classification",
+        "position": "Position",
+        "productType": "Product Type",
+        "adminApproval": "AAJI Admin Status",
+        "officeCity": "Office City",
+        "submittedFrom": "Submitted from",
+        "submittedTo": "Submitted to"
+      },
+      "table": {
+        "sequenceNumber": "Seq.",
+        "fullName": "Agent Name",
+        "agentCode": "Agent Code",
+        "position": "Position",
+        "status": "Status",
+        "submittedAt": "Submitted",
+        "actions": "Actions",
+        "nik": "NIK",
+        "scheme": "Scheme",
+        "classification": "Classification",
+        "officeCity": "Office City",
+        "productType": "Product Type",
+        "adminApproval": "AAJI Admin"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "APPROVED": "Approve {{name}}",
+        "REJECTED": "Reject {{name}}",
+        "RETURNED": "Return {{name}} for correction",
+        "history": "History of {{name}}",
+        "decided": "Decision already recorded"
+      },
+      "viewDetails": "View details",
+      "viewHistory": "View history",
+      "decisionAPPROVED": {
+        "title": "Approve Agent Registration",
+        "success": "{{name}} approved and assigned to the selected scheme."
+      },
+      "decisionREJECTED": {
+        "title": "Reject Agent Registration",
+        "success": "{{name}} rejected."
+      },
+      "decisionRETURNED": {
+        "title": "Return for Correction",
+        "success": "{{name}} returned for correction."
+      },
+      "decisionCommentLabel": "Comment or Reason",
+      "decisionCommentPlaceholder": "Enter your comment or reason for this decision",
+      "history": {
+        "title": "Approval History",
+        "by": "By",
+        "action": {
+          "submitted": "Registration submitted",
+          "pic_approved": "Company PIC approved",
+          "pic_rejected": "Company PIC rejected",
+          "pic_returned": "Returned for correction",
+          "admin_approved": "AAJI Admin approved",
+          "admin_rejected": "AAJI Admin rejected",
+          "admin_returned": "AAJI Admin returned for correction"
+        },
+        "empty": "No approval history available."
+      },
+      "detail": {
+        "back": "Agent Approvals",
+        "status": "Status",
+        "decidedAt": "Decided on {{date}}",
+        "nik": "NIK",
+        "email": "Email",
+        "phone": "Phone Number",
+        "productType": "Product Type",
+        "classification": "Classification",
+        "classificationBasis": "Classification Basis",
+        "scheme": "Certification Scheme",
+        "formTrack": "Form Track",
+        "uniqueCode": "Unique Code",
+        "notAssigned": "Not assigned",
+        "decidedStatus": "Decision Status",
+        "decidedBy": "Decided By",
+        "remark": "Remark",
+        "decisionHelp": "Review the agent information and documents. Approve to proceed to scheme assignment, or reject/return with a comment.",
+        "viewFullHistory": "View Full History",
+        "noHistory": "No approval history.",
+        "sections": {
+          "personal": "Personal Information",
+          "agent": "Agent Information",
+          "scheme": "Scheme Assignment",
+          "documents": "Supporting Documents",
+          "decision": "Decision",
+          "recentActivity": "Recent Activity"
+        },
+        "documents": {
+          "placeholder": "{{title}} thumbnail",
+          "idDocument": "ID Document",
+          "selfie": "Selfie",
+          "signature": "Signature",
+          "uploaded": "Uploaded on {{date}}"
+        },
+        "dialog": {
+          "APPROVED": {
+            "confirm": "Approve"
+          },
+          "REJECTED": {
+            "confirm": "Reject"
+          },
+          "RETURNED": {
+            "confirm": "Return for Correction"
+          }
+        },
+        "submittedAt": "Submitted Date",
+        "adminAwaitingPic": "The AAJI Admin reviews this registration after you approve it.",
+        "adminPending": "Awaiting the AAJI Admin decision.",
+        "noteDecided": "A decision has been recorded. Approve, reject and return are no longer available; this registration is view-only.",
+        "adminRecorded": "AAJI Admin decision recorded."
+      },
+      "dialog": {
+        "APPROVED": {
+          "confirm": "Approve"
+        },
+        "REJECTED": {
+          "confirm": "Reject"
+        },
+        "RETURNED": {
+          "confirm": "Return for Correction"
+        }
+      },
+      "decisionSchemeLabel": "Certification scheme",
+      "decisionSchemePlaceholder": "Select a scheme",
+      "decisionFormTrackHint": "Filled from the agent classification. You can change it."
+    },
+    "schemeAssignment": {
+      "title": "Scheme & Form Assignment",
+      "description": "Manage unique codes, select certification schemes, assign competency levels (JK3/JK4), and configure applicable forms.",
+      "search": "Search",
+      "searchPlaceholder": "Name or agent code",
+      "noData": "No assignments found.",
+      "edit": "Edit assignment",
+      "view": "View assignment",
+      "viewDetails": "View details",
+      "filters": {
+        "scheme": "Scheme",
+        "competencyLevel": "Competency Level",
+        "status": "Status"
+      },
+      "table": {
+        "agentCode": "Agent Code",
+        "fullName": "Agent Name",
+        "uniqueCode": "Unique Code",
+        "scheme": "Scheme",
+        "competencyLevel": "Competency Level",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}"
+      }
+    },
+    "depositManagement": {
+      "title": "Deposit Management",
+      "description": "View deposit and top-up requirements, submit deposits, track transaction status, and resubmit rejected transactions.",
+      "search": "Search",
+      "searchPlaceholder": "Batch number or batch",
+      "noData": "No deposits found.",
+      "viewDetails": "View details",
+      "filters": {
+        "status": "Status"
+      },
+      "table": {
+        "batchNumber": "Batch Number",
+        "submittedDate": "Submitted Date",
+        "amount": "Amount",
+        "status": "Status",
+        "remark": "Remark",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}"
+      }
+    },
+    "candidateEnrollment": {
+      "title": "Candidate Enrollment",
+      "description": "Enroll approved candidates in certification activities, track enrollment status, and manage scheduling.",
+      "search": "Search",
+      "searchPlaceholder": "Candidate name or agent code",
+      "noData": "No enrollments found.",
+      "viewDetails": "View details",
+      "filters": {
+        "scheme": "Scheme",
+        "competencyLevel": "Competency Level",
+        "status": "Status"
+      },
+      "table": {
+        "candidateName": "Candidate Name",
+        "agentCode": "Agent Code",
+        "scheme": "Scheme",
+        "competencyLevel": "Competency Level",
+        "enrollmentDate": "Enrollment Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}"
+      }
+    }
   }
 }

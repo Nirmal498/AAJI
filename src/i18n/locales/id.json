@@ -411,6 +411,7 @@
         "SUBMITTED": "Pendaftaran diajukan",
         "PIC_APPROVED": "PIC Perusahaan menyetujui",
         "PIC_REJECTED": "PIC Perusahaan menolak",
+        "PIC_RETURNED": "PIC Perusahaan mengembalikan untuk perbaikan",
         "ADMIN_APPROVED": "Admin AAJI menyetujui",
         "ADMIN_REJECTED": "Admin AAJI menolak",
         "ADMIN_RETURNED": "Admin AAJI mengembalikan untuk perbaikan"
@@ -419,12 +420,45 @@
         "ELIGIBILITY_CONFIRMED": "Kelayakan dikonfirmasi",
         "ELIGIBILITY_HELD": "Kelayakan ditahan",
         "ELIGIBILITY_REJECTED": "Kelayakan ditolak"
+      },
+      "scheme": {
+        "JIWA": "JIWA (Asuransi Jiwa)",
+        "KESEHATAN": "KESEHATAN (Asuransi Kesehatan)",
+        "UMUM": "UMUM (Asuransi Umum)"
+      },
+      "approvalStatus": {
+        "PENDING": "Menunggu",
+        "APPROVED": "Disetujui",
+        "REJECTED": "Ditolak",
+        "RETURNED": "Dikembalikan"
+      },
+      "formStatus": {
+        "DRAFT": "Draft",
+        "ASSIGNED": "Ditetapkan",
+        "PENDING_REVIEW": "Menunggu Review",
+        "SUBMITTED": "Dikirim",
+        "COMPLETED": "Selesai"
+      },
+      "depositStatus": {
+        "DRAFT": "Draft",
+        "SUBMITTED": "Dikirim",
+        "APPROVED": "Disetujui",
+        "REJECTED": "Ditolak",
+        "PAID": "Dibayar"
+      },
+      "enrollmentStatus": {
+        "ELIGIBLE": "Memenuhi Syarat",
+        "NOT_ELIGIBLE": "Tidak Memenuhi Syarat",
+        "ENROLLED": "Terdaftar",
+        "COMPLETED": "Selesai",
+        "PENDING": "Menunggu"
       }
     },
     "errors": {
       "notFound": "Pendaftaran agen tidak ditemukan.",
       "picNotApproved": "PIC Perusahaan belum menyetujui agen ini.",
       "alreadyDecided": "Keputusan sudah tercatat.",
+      "schemeRequired": "Pilih skema sertifikasi.",
       "commentRequired": "Komentar wajib diisi.",
       "loadList": "Daftar tidak dapat dimuat.",
       "loadDetail": "Pendaftaran tidak dapat dimuat.",
@@ -1469,42 +1503,126 @@
         "married": "Menikah"
       },
       "religions": [
-        { "value": "Islam", "label": "Islam" },
-        { "value": "Protestant Christianity", "label": "Kristen Protestan" },
-        { "value": "Catholic Christianity", "label": "Kristen Katolik" },
-        { "value": "Hinduism", "label": "Hindu" },
-        { "value": "Buddhism", "label": "Buddha" },
-        { "value": "Other", "label": "Lainnya" }
+        {
+          "value": "Islam",
+          "label": "Islam"
+        },
+        {
+          "value": "Protestant Christianity",
+          "label": "Kristen Protestan"
+        },
+        {
+          "value": "Catholic Christianity",
+          "label": "Kristen Katolik"
+        },
+        {
+          "value": "Hinduism",
+          "label": "Hindu"
+        },
+        {
+          "value": "Buddhism",
+          "label": "Buddha"
+        },
+        {
+          "value": "Other",
+          "label": "Lainnya"
+        }
       ],
       "educationLevels": [
-        { "value": "SD", "label": "Sekolah Dasar (SD)" },
-        { "value": "SLTP", "label": "Sekolah Menengah Pertama (SLTP)" },
-        { "value": "SLTA", "label": "Sekolah Menengah Atas (SLTA)" },
-        { "value": "D1", "label": "Diploma 1 (D1)" },
-        { "value": "D2", "label": "Diploma 2 (D2)" },
-        { "value": "D3", "label": "Diploma 3 (D3)" },
-        { "value": "D4", "label": "Diploma 4 (D4)" },
-        { "value": "S1", "label": "Sarjana (S1)" },
-        { "value": "S2", "label": "Magister (S2)" },
-        { "value": "S3", "label": "Doktor (S3)" }
+        {
+          "value": "SD",
+          "label": "Sekolah Dasar (SD)"
+        },
+        {
+          "value": "SLTP",
+          "label": "Sekolah Menengah Pertama (SLTP)"
+        },
+        {
+          "value": "SLTA",
+          "label": "Sekolah Menengah Atas (SLTA)"
+        },
+        {
+          "value": "D1",
+          "label": "Diploma 1 (D1)"
+        },
+        {
+          "value": "D2",
+          "label": "Diploma 2 (D2)"
+        },
+        {
+          "value": "D3",
+          "label": "Diploma 3 (D3)"
+        },
+        {
+          "value": "D4",
+          "label": "Diploma 4 (D4)"
+        },
+        {
+          "value": "S1",
+          "label": "Sarjana (S1)"
+        },
+        {
+          "value": "S2",
+          "label": "Magister (S2)"
+        },
+        {
+          "value": "S3",
+          "label": "Doktor (S3)"
+        }
       ],
       "positions": [
-        { "value": "T1", "label": "T1 – Agen Pemasaran Tingkat Pemula" },
-        { "value": "T2", "label": "T2 – Agen Pemasaran Karir" },
-        { "value": "M1", "label": "M1 – Manajer Pemasaran Junior" },
-        { "value": "M2", "label": "M2 – Manajer Pemasaran Senior" }
+        {
+          "value": "T1",
+          "label": "T1 – Agen Pemasaran Tingkat Pemula"
+        },
+        {
+          "value": "T2",
+          "label": "T2 – Agen Pemasaran Karir"
+        },
+        {
+          "value": "M1",
+          "label": "M1 – Manajer Pemasaran Junior"
+        },
+        {
+          "value": "M2",
+          "label": "M2 – Manajer Pemasaran Senior"
+        }
       ],
       "productTypes": [
-        { "value": "Traditional", "label": "Tradisional" },
-        { "value": "Unit Link", "label": "Unit Link" },
-        { "value": "Limited", "label": "Terbatas" },
-        { "value": "Bancassurance", "label": "Bancassurance" }
+        {
+          "value": "Traditional",
+          "label": "Tradisional"
+        },
+        {
+          "value": "Unit Link",
+          "label": "Unit Link"
+        },
+        {
+          "value": "Limited",
+          "label": "Terbatas"
+        },
+        {
+          "value": "Bancassurance",
+          "label": "Bancassurance"
+        }
       ],
       "certificationTypes": [
-        { "value": "CL", "label": "CL – Tingkat Kompetensi" },
-        { "value": "JK3", "label": "JK3" },
-        { "value": "JK4", "label": "JK4" },
-        { "value": "Portfolio", "label": "Portofolio" }
+        {
+          "value": "CL",
+          "label": "CL – Tingkat Kompetensi"
+        },
+        {
+          "value": "JK3",
+          "label": "JK3"
+        },
+        {
+          "value": "JK4",
+          "label": "JK4"
+        },
+        {
+          "value": "Portfolio",
+          "label": "Portofolio"
+        }
       ]
     },
     "documents": {
@@ -1585,5 +1703,305 @@
     },
     "declaration": "Saya dengan ini menyatakan bahwa semua informasi yang diberikan dalam formulir pendaftaran ini adalah benar, akurat, dan lengkap sepengetahuan saya. Saya memahami bahwa informasi yang salah dapat mengakibatkan penolakan aplikasi saya.",
     "confirmDeclaration": "Silakan konfirmasi deklarasi untuk melanjutkan."
+  },
+  "companyPic": {
+    "common": {
+      "retry": "Coba lagi"
+    },
+    "nav": {
+      "title": "PIC Perusahaan",
+      "ariaLabel": "Navigasi PIC Perusahaan",
+      "expand": "Perluas sidebar",
+      "collapse": "Ciutkan sidebar",
+      "closeMenu": "Tutup navigasi",
+      "items": {
+        "dashboard": "Dasbor / Pelacakan",
+        "agentApproval": "Persetujuan Agen",
+        "schemeAssignment": "Penetapan Skema & Formulir",
+        "depositManagement": "Manajemen Deposit",
+        "candidateEnrollment": "Pendaftaran Kandidat"
+      }
+    },
+    "errors": {
+      "loadDashboard": "Dasbor tidak dapat dimuat.",
+      "decisionAPPROVEDerror": "Persetujuan tidak dapat disimpan.",
+      "decisionREJECTEDerror": "Penolakan tidak dapat disimpan.",
+      "decisionRETURNEDerror": "Pengembalian tidak dapat disimpan.",
+      "loadDetail": "Registrasi tidak dapat dimuat.",
+      "loadList": "Daftar registrasi tidak dapat dimuat."
+    },
+    "dashboard": {
+      "title": "Dasbor / Pelacakan",
+      "description": "Pantau status persetujuan agen, kemajuan kandidat, dan progres asesmen.",
+      "refresh": "Muat ulang",
+      "companyInfo": "Informasi Perusahaan",
+      "companyName": "Nama Perusahaan",
+      "recentActivities": "Aktivitas Terbaru",
+      "noActivities": "Tidak ada aktivitas terbaru.",
+      "metrics": {
+        "totalAgents": "Total Agen",
+        "pendingApproval": "Menunggu Persetujuan",
+        "approved": "Disetujui",
+        "enrolled": "Kandidat Terdaftar",
+        "pendingDeposit": "Persetujuan Deposit Tertunda",
+        "rejected": "Ditolak",
+        "totalDepositAmount": "Total Jumlah Deposit"
+      },
+      "companyNameLabel": "Nama Perusahaan",
+      "agentMetrics": "Metrik Agen",
+      "depositMetrics": "Metrik Deposit",
+      "enrollmentMetrics": "Metrik Pendaftaran",
+      "candidateTracking": {
+        "title": "Pelacakan kandidat",
+        "ofSubmitted": "{{percent}}% dari yang diajukan",
+        "stages": {
+          "SUBMITTED": "Registrasi diajukan",
+          "PIC_APPROVED": "Disetujui PIC Perusahaan",
+          "ADMIN_APPROVED": "Disetujui Admin AAJI",
+          "ELIGIBLE": "Memenuhi syarat",
+          "ENROLLED": "Terdaftar",
+          "ASSESSED": "Telah diasesmen",
+          "CERTIFIED": "Tersertifikasi"
+        }
+      },
+      "assessmentProgress": {
+        "title": "Progres asesmen",
+        "scheduled": "Terjadwal",
+        "inProgress": "Berlangsung",
+        "completed": "Selesai",
+        "results": "Hasil",
+        "competent": "Kompeten",
+        "notYetCompetent": "Belum kompeten"
+      },
+      "activities": {
+        "AGENT_APPROVED": {
+          "title": "Agen disetujui",
+          "details": "{{name}} ({{code}}) telah disetujui"
+        },
+        "AGENT_REJECTED": {
+          "title": "Agen ditolak",
+          "details": "{{name}} ({{code}}) telah ditolak"
+        },
+        "DEPOSIT_APPROVED": {
+          "title": "Deposit disetujui",
+          "details": "Top-up {{batch}} ({{amount}}) telah disetujui"
+        },
+        "ENROLLMENT_CREATED": {
+          "title": "Kandidat didaftarkan",
+          "details": "{{name}} didaftarkan untuk sertifikasi {{scheme}}"
+        }
+      }
+    },
+    "agentApprovals": {
+      "title": "Persetujuan Agen",
+      "description": "Tinjau pendaftaran agen dan setujui, tolak, atau kembalikan untuk perbaikan. Catat keputusan Anda sebagai PIC Perusahaan.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode, NIK",
+      "noData": "Tidak ada pendaftaran ditemukan.",
+      "filters": {
+        "status": "Status Persetujuan",
+        "scheme": "Skema",
+        "classification": "Klasifikasi",
+        "position": "Posisi",
+        "productType": "Jenis Produk",
+        "adminApproval": "Status Admin AAJI",
+        "officeCity": "Kota Kantor",
+        "submittedFrom": "Diajukan dari",
+        "submittedTo": "Diajukan sampai"
+      },
+      "table": {
+        "sequenceNumber": "No.",
+        "fullName": "Nama Agen",
+        "agentCode": "Kode Agen",
+        "position": "Posisi",
+        "status": "Status",
+        "submittedAt": "Diajukan",
+        "actions": "Aksi",
+        "nik": "NIK",
+        "scheme": "Skema",
+        "classification": "Klasifikasi",
+        "officeCity": "Kota Kantor",
+        "productType": "Jenis Produk",
+        "adminApproval": "Admin AAJI"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "APPROVED": "Setujui {{name}}",
+        "REJECTED": "Tolak {{name}}",
+        "RETURNED": "Kembalikan {{name}} untuk koreksi",
+        "history": "Riwayat {{name}}",
+        "decided": "Keputusan sudah tercatat"
+      },
+      "viewDetails": "Lihat detail",
+      "viewHistory": "Lihat riwayat",
+      "decisionAPPROVED": {
+        "title": "Setujui Pendaftaran Agen",
+        "success": "{{name}} disetujui dan ditetapkan ke skema yang dipilih."
+      },
+      "decisionREJECTED": {
+        "title": "Tolak Pendaftaran Agen",
+        "success": "{{name}} ditolak."
+      },
+      "decisionRETURNED": {
+        "title": "Kembalikan untuk Perbaikan",
+        "success": "{{name}} dikembalikan untuk diperbaiki."
+      },
+      "decisionCommentLabel": "Komentar atau Alasan",
+      "decisionCommentPlaceholder": "Masukkan komentar atau alasan untuk keputusan ini",
+      "history": {
+        "title": "Riwayat Persetujuan",
+        "by": "Oleh",
+        "action": {
+          "submitted": "Pendaftaran diajukan",
+          "pic_approved": "PIC Perusahaan menyetujui",
+          "pic_rejected": "PIC Perusahaan menolak",
+          "pic_returned": "Dikembalikan untuk perbaikan",
+          "admin_approved": "Disetujui Admin AAJI",
+          "admin_rejected": "Ditolak Admin AAJI",
+          "admin_returned": "Dikembalikan Admin AAJI untuk diperbaiki"
+        },
+        "empty": "Tidak ada riwayat persetujuan."
+      },
+      "detail": {
+        "back": "← Kembali ke Persetujuan Agen",
+        "status": "Status",
+        "decidedAt": "Diputuskan pada {{date}}",
+        "nik": "NIK",
+        "email": "Email",
+        "phone": "Nomor Telepon",
+        "productType": "Jenis Produk",
+        "classification": "Klasifikasi",
+        "classificationBasis": "Dasar Klasifikasi",
+        "scheme": "Skema Sertifikasi",
+        "formTrack": "Jalur Form",
+        "uniqueCode": "Kode Unik",
+        "notAssigned": "Belum ditetapkan",
+        "decidedStatus": "Status Keputusan",
+        "decidedBy": "Diputuskan Oleh",
+        "remark": "Catatan",
+        "decisionHelp": "Tinjau informasi dan dokumen agen. Setujui untuk melanjutkan ke penugasan skema, atau tolak/kembalikan dengan komentar.",
+        "viewFullHistory": "Lihat Riwayat Lengkap",
+        "noHistory": "Tidak ada riwayat persetujuan.",
+        "sections": {
+          "personal": "Informasi Pribadi",
+          "agent": "Informasi Agen",
+          "scheme": "Penugasan Skema",
+          "documents": "Dokumen Pendukung",
+          "decision": "Keputusan",
+          "recentActivity": "Aktivitas Terbaru"
+        },
+        "documents": {
+          "placeholder": "Thumbnail {{title}}",
+          "idDocument": "Dokumen Identitas",
+          "selfie": "Selfie",
+          "signature": "Tanda Tangan",
+          "uploaded": "Diunggah pada {{date}}"
+        },
+        "dialog": {
+          "APPROVED": {
+            "confirm": "Setujui"
+          },
+          "REJECTED": {
+            "confirm": "Tolak"
+          },
+          "RETURNED": {
+            "confirm": "Kembalikan untuk Perbaikan"
+          }
+        },
+        "submittedAt": "Tanggal Dikirim",
+        "adminAwaitingPic": "Admin AAJI meninjau registrasi ini setelah Anda menyetujuinya.",
+        "adminPending": "Menunggu keputusan Admin AAJI.",
+        "noteDecided": "Keputusan sudah tercatat. Setujui, tolak, dan kembalikan tidak tersedia lagi; registrasi ini hanya dapat dilihat.",
+        "adminRecorded": "Keputusan Admin AAJI sudah tercatat."
+      },
+      "dialog": {
+        "APPROVED": {
+          "confirm": "Setujui"
+        },
+        "REJECTED": {
+          "confirm": "Tolak"
+        },
+        "RETURNED": {
+          "confirm": "Kembalikan untuk Perbaikan"
+        }
+      },
+      "decisionSchemeLabel": "Skema sertifikasi",
+      "decisionSchemePlaceholder": "Pilih skema",
+      "decisionFormTrackHint": "Diisi otomatis dari klasifikasi agen. Anda dapat mengubahnya."
+    },
+    "schemeAssignment": {
+      "title": "Penetapan Skema & Formulir",
+      "description": "Kelola kode unik, pilih skema sertifikasi, tetapkan level kompetensi (JK3/JK4), dan konfigurasi formulir yang berlaku.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama atau kode agen",
+      "noData": "Tidak ada penetapan ditemukan.",
+      "edit": "Ubah penetapan",
+      "view": "Lihat penetapan",
+      "viewDetails": "Lihat detail",
+      "filters": {
+        "scheme": "Skema",
+        "competencyLevel": "Level Kompetensi",
+        "status": "Status"
+      },
+      "table": {
+        "agentCode": "Kode Agen",
+        "fullName": "Nama Agen",
+        "uniqueCode": "Kode Unik",
+        "scheme": "Skema",
+        "competencyLevel": "Level Kompetensi",
+        "status": "Status",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}"
+      }
+    },
+    "depositManagement": {
+      "title": "Manajemen Deposit",
+      "description": "Lihat persyaratan deposit dan top-up, ajukan deposit, lacak status transaksi, dan kirim ulang transaksi yang ditolak.",
+      "search": "Cari",
+      "searchPlaceholder": "Nomor batch atau batch",
+      "noData": "Tidak ada deposit ditemukan.",
+      "viewDetails": "Lihat detail",
+      "filters": {
+        "status": "Status"
+      },
+      "table": {
+        "batchNumber": "Nomor Batch",
+        "submittedDate": "Tanggal Diajukan",
+        "amount": "Jumlah",
+        "status": "Status",
+        "remark": "Catatan",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}"
+      }
+    },
+    "candidateEnrollment": {
+      "title": "Pendaftaran Kandidat",
+      "description": "Daftarkan kandidat yang disetujui dalam aktivitas sertifikasi, lacak status pendaftaran, dan kelola penjadwalan.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama kandidat atau kode agen",
+      "noData": "Tidak ada pendaftaran ditemukan.",
+      "viewDetails": "Lihat detail",
+      "filters": {
+        "scheme": "Skema",
+        "competencyLevel": "Level Kompetensi",
+        "status": "Status"
+      },
+      "table": {
+        "candidateName": "Nama Kandidat",
+        "agentCode": "Kode Agen",
+        "scheme": "Skema",
+        "competencyLevel": "Level Kompetensi",
+        "enrollmentDate": "Tanggal Pendaftaran",
+        "status": "Status",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}"
+      }
+    }
   }
 }

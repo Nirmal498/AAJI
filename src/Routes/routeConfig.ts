@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 
 import { adminNavLeaves } from '@project/Routes/adminNavConfig'
+import { companyPicNavLeaves } from '@project/Routes/companyPicNavConfig'
 import { AppRole } from '@project/Types/Features/auth'
 import type { RouteConfig } from '@project/Types/Features/routes'
 
@@ -164,6 +165,31 @@ const EmailTemplateFormPage = lazy(
   () =>
     import('@project/Pages/Admin/MasterData/EmailTemplates/EmailTemplateFormPage')
 )
+
+// Company PIC pages
+const CompanyPicDashboardPage = lazy(
+  () => import('@project/Pages/CompanyPic/Dashboard')
+)
+const CompanyPicAgentApprovalsListPage = lazy(() =>
+  import('@project/Pages/CompanyPic/AgentApprovals').then((m) => ({
+    default: m.CompanyPicAgentApprovalsListPage,
+  }))
+)
+const CompanyPicAgentApprovalDetailPage = lazy(() =>
+  import('@project/Pages/CompanyPic/AgentApprovals').then((m) => ({
+    default: m.CompanyPicAgentApprovalDetailPage,
+  }))
+)
+const CompanyPicSchemeAssignmentPage = lazy(
+  () => import('@project/Pages/CompanyPic/SchemeAssignment')
+)
+const CompanyPicDepositManagementPage = lazy(
+  () => import('@project/Pages/CompanyPic/DepositManagement')
+)
+const CompanyPicCandidateEnrollmentPage = lazy(
+  () => import('@project/Pages/CompanyPic/CandidateEnrollment')
+)
+
 const NotFoundPage = lazy(() => import('@project/Pages/Errors/NotFoundPage'))
 const UnauthorizedPage = lazy(
   () => import('@project/Pages/Errors/UnauthorizedPage')
@@ -617,6 +643,72 @@ const adminRoutes: RouteConfig[] = [
   ...adminPlaceholderRoutes,
 ]
 
+// ─── Company PIC routes ─────────────────────────────────────────────────────
+
+const COMPANY_PIC_ROLES = [AppRole.COMPANY_PIC]
+
+const companyPicPlaceholderRoutes: RouteConfig[] = companyPicNavLeaves
+  .filter((leaf) => !leaf.implemented)
+  .map((leaf) => ({
+    path: leaf.path,
+    component: AdminPlaceholderPage,
+    layout: 'companyPic',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  }))
+
+const companyPicRoutes: RouteConfig[] = [
+  {
+    path: AppPaths.COMPANY_PIC_DASHBOARD,
+    component: CompanyPicDashboardPage,
+    layout: 'companyPic',
+    label: 'Dashboard',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_AGENT_APPROVALS,
+    component: CompanyPicAgentApprovalsListPage,
+    layout: 'companyPic',
+    label: 'Agent Approval',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_AGENT_APPROVAL_DETAIL,
+    component: CompanyPicAgentApprovalDetailPage,
+    layout: 'companyPic',
+    label: 'Agent Approval Details',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_SCHEME_ASSIGNMENT,
+    component: CompanyPicSchemeAssignmentPage,
+    layout: 'companyPic',
+    label: 'Scheme & Form Assignment',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_DEPOSIT_MANAGEMENT,
+    component: CompanyPicDepositManagementPage,
+    layout: 'companyPic',
+    label: 'Deposit Management',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT,
+    component: CompanyPicCandidateEnrollmentPage,
+    layout: 'companyPic',
+    label: 'Candidate Enrollment',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  ...companyPicPlaceholderRoutes,
+]
+
 // ─── Protected Routes — require authentication ────────────────────────────────
 
 export const protectedRoutes: RouteConfig[] = [
@@ -633,6 +725,9 @@ export const protectedRoutes: RouteConfig[] = [
 
   // ── AAJI Admin + Director only ──────────────────────────────────────────────
   ...adminRoutes,
+
+  // ── Company PIC only ────────────────────────────────────────────────────────
+  ...companyPicRoutes,
 ]
 
 // ─── Public Routes — no authentication required ─────────────────────────────

@@ -1,0 +1,73 @@
+{
+  "data": {
+    "cp-dp-001": {
+      "id": "cp-dp-001",
+      "batchNumber": "DP-2024-010",
+      "amount": 50000000,
+      "currency": "IDR",
+      "numberOfCandidates": 10,
+      "amountPerCandidate": 5000000,
+      "submittedDate": "2026-11-20T03:00:00.000Z",
+      "submittedBy": "Rina Wulandari",
+      "submittedEmail": "rini.wijaya@ansurance.com",
+      "bankAccount": {
+        "bankName": "BCA",
+        "accountNumber": "1234567890",
+        "accountHolder": "PT Asuransi Nusantara Raya"
+      },
+      "transferProofFileName": "transfer_proof_dp2024010.pdf",
+      "transferProofUploadedAt": "2026-11-20T03:00:00.000Z",
+      "transactionId": "TRX-2024-00050",
+      "status": "APPROVED",
+      "verifiedDate": "2026-11-21T03:00:00.000Z",
+      "verifiedBy": "Finance Admin",
+      "remark": null
+    },
+    "cp-dp-002": {
+      "id": "cp-dp-002",
+      "batchNumber": "DP-2024-011",
+      "amount": 40000000,
+      "currency": "IDR",
+      "numberOfCandidates": 8,
+      "amountPerCandidate": 5000000,
+      "submittedDate": "2026-11-27T03:00:00.000Z",
+      "submittedBy": "Rina Wulandari",
+      "submittedEmail": "rini.wijaya@ansurance.com",
+      "bankAccount": {
+        "bankName": "Mandiri",
+        "accountNumber": "0987654321",
+        "accountHolder": "PT Asuransi Nusantara Raya"
+      },
+      "transferProofFileName": "transfer_proof_dp2024011.pdf",
+      "transferProofUploadedAt": "2026-11-27T03:00:00.000Z",
+      "transactionId": "TRX-2024-00051",
+      "status": "APPROVED",
+      "verifiedDate": "2026-11-28T03:00:00.000Z",
+      "verifiedBy": "Finance Admin",
+      "remark": null
+    },
+    "cp-dp-003": {
+      "id": "cp-dp-003",
+      "batchNumber": "DP-2024-012",
+      "amount": 35000000,
+      "currency": "IDR",
+      "numberOfCandidates": 7,
+      "amountPerCandidate": 5000000,
+      "submittedDate": "2026-12-02T03:00:00.000Z",
+      "submittedBy": "Rina Wulandari",
+      "submittedEmail": "rini.wijaya@ansurance.com",
+      "bankAccount": {
+        "bankName": "BNI",
+        "accountNumber": "1122334455",
+        "accountHolder": "PT Asuransi Nusantara Raya"
+      },
+      "transferProofFileName": "transfer_proof_dp2024012.pdf",
+      "transferProofUploadedAt": "2026-12-02T03:00:00.000Z",
+      "transactionId": null,
+      "status": "PENDING",
+      "verifiedDate": null,
+      "verifiedBy": null,
+      "remark": null
+    }
+  }
+}

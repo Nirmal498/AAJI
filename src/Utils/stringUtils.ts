@@ -66,3 +66,17 @@ export const parseAndReplaceLinks = (text: string): string =>
 export const createMarkup = (html: string): { __html: string } => ({
   __html: html,
 })
+
+/** Formats a number as currency. */
+export const formatCurrency = (
+  value: number,
+  currency: 'IDR' | 'USD' | string = 'IDR'
+): string => {
+  const formatter = new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  })
+  return formatter.format(value)
+}
