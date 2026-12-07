@@ -38,6 +38,110 @@ const ReportsCatalogPage = lazy(
 const ReportViewPage = lazy(
   () => import('@project/Pages/Admin/Reports/ReportViewPage')
 )
+const CompaniesListPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Companies/CompaniesListPage')
+)
+const CompanyDetailPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Companies/CompanyDetailPage')
+)
+const CompanyFormPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Companies/CompanyFormPage')
+)
+const AssessorsListPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Assessors/AssessorsListPage')
+)
+const AssessorDetailPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Assessors/AssessorDetailPage')
+)
+const AssessorFormPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Assessors/AssessorFormPage')
+)
+const AssessmentCentersListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/AssessmentCenters/AssessmentCentersListPage')
+)
+const AssessmentCenterDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/AssessmentCenters/AssessmentCenterDetailPage')
+)
+const AssessmentCenterFormPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/AssessmentCenters/AssessmentCenterFormPage')
+)
+const CompetencyLevelsListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/CompetencyLevels/CompetencyLevelsListPage')
+)
+const CompetencyLevelDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/CompetencyLevels/CompetencyLevelDetailPage')
+)
+const CompetencyLevelFormPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/CompetencyLevels/CompetencyLevelFormPage')
+)
+const CertificationSchemesListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/CertificationSchemes/CertificationSchemesListPage')
+)
+const CertificationSchemeDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/CertificationSchemes/CertificationSchemeDetailPage')
+)
+const CertificationSchemeFormPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/CertificationSchemes/CertificationSchemeFormPage')
+)
+const RolesListPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Roles/RolesListPage')
+)
+const PermissionsListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/Permissions/PermissionsListPage')
+)
+const PermissionDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/Permissions/PermissionDetailPage')
+)
+const PermissionFormPage = lazy(
+  () => import('@project/Pages/Admin/MasterData/Permissions/PermissionFormPage')
+)
+const LookupValuesListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/LookupValues/LookupValuesListPage')
+)
+const LookupValueDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/LookupValues/LookupValueDetailPage')
+)
+const LookupValueFormPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/LookupValues/LookupValueFormPage')
+)
+const NotificationTemplatesListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/NotificationTemplates/NotificationTemplatesListPage')
+)
+const NotificationTemplateDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/NotificationTemplates/NotificationTemplateDetailPage')
+)
+const NotificationTemplateFormPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/NotificationTemplates/NotificationTemplateFormPage')
+)
+const EmailTemplatesListPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/EmailTemplates/EmailTemplatesListPage')
+)
+const EmailTemplateDetailPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/EmailTemplates/EmailTemplateDetailPage')
+)
+const EmailTemplateFormPage = lazy(
+  () =>
+    import('@project/Pages/Admin/MasterData/EmailTemplates/EmailTemplateFormPage')
+)
 const NotFoundPage = lazy(() => import('@project/Pages/Errors/NotFoundPage'))
 const UnauthorizedPage = lazy(
   () => import('@project/Pages/Errors/UnauthorizedPage')
@@ -125,6 +229,302 @@ const adminRoutes: RouteConfig[] = [
     component: ReportViewPage,
     layout: 'admin',
     label: 'Report',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPANIES,
+    component: CompaniesListPage,
+    layout: 'admin',
+    label: 'Companies',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPANY_NEW,
+    component: CompanyFormPage,
+    layout: 'admin',
+    label: 'Add Company',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPANY_DETAIL,
+    component: CompanyDetailPage,
+    layout: 'admin',
+    label: 'Company',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPANY_EDIT,
+    component: CompanyFormPage,
+    layout: 'admin',
+    label: 'Edit Company',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSORS,
+    component: AssessorsListPage,
+    layout: 'admin',
+    label: 'Assessors',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSOR_NEW,
+    component: AssessorFormPage,
+    layout: 'admin',
+    label: 'Add Assessor',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSOR_DETAIL,
+    component: AssessorDetailPage,
+    layout: 'admin',
+    label: 'Assessor',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSOR_EDIT,
+    component: AssessorFormPage,
+    layout: 'admin',
+    label: 'Edit Assessor',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSMENT_CENTERS,
+    component: AssessmentCentersListPage,
+    layout: 'admin',
+    label: 'Assessment Centers',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSMENT_CENTER_NEW,
+    component: AssessmentCenterFormPage,
+    layout: 'admin',
+    label: 'Add Assessment Center',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSMENT_CENTER_DETAIL,
+    component: AssessmentCenterDetailPage,
+    layout: 'admin',
+    label: 'Assessment Center',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ASSESSMENT_CENTER_EDIT,
+    component: AssessmentCenterFormPage,
+    layout: 'admin',
+    label: 'Edit Assessment Center',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPETENCY_LEVELS,
+    component: CompetencyLevelsListPage,
+    layout: 'admin',
+    label: 'Competency Levels',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPETENCY_LEVEL_NEW,
+    component: CompetencyLevelFormPage,
+    layout: 'admin',
+    label: 'Add Competency Level',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPETENCY_LEVEL_DETAIL,
+    component: CompetencyLevelDetailPage,
+    layout: 'admin',
+    label: 'Competency Level',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_COMPETENCY_LEVEL_EDIT,
+    component: CompetencyLevelFormPage,
+    layout: 'admin',
+    label: 'Edit Competency Level',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEMES,
+    component: CertificationSchemesListPage,
+    layout: 'admin',
+    label: 'Certification Schemes',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEME_NEW,
+    component: CertificationSchemeFormPage,
+    layout: 'admin',
+    label: 'Add Certification Scheme',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEME_DETAIL,
+    component: CertificationSchemeDetailPage,
+    layout: 'admin',
+    label: 'Certification Scheme',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEME_EDIT,
+    component: CertificationSchemeFormPage,
+    layout: 'admin',
+    label: 'Edit Certification Scheme',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_ROLES,
+    component: RolesListPage,
+    layout: 'admin',
+    label: 'Roles',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_PERMISSIONS,
+    component: PermissionsListPage,
+    layout: 'admin',
+    label: 'Permissions',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_PERMISSION_NEW,
+    component: PermissionFormPage,
+    layout: 'admin',
+    label: 'Add Permission',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_PERMISSION_DETAIL,
+    component: PermissionDetailPage,
+    layout: 'admin',
+    label: 'Permission',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_PERMISSION_EDIT,
+    component: PermissionFormPage,
+    layout: 'admin',
+    label: 'Edit Permission',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_LOOKUP_VALUES,
+    component: LookupValuesListPage,
+    layout: 'admin',
+    label: 'Lookup Values',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_LOOKUP_VALUE_NEW,
+    component: LookupValueFormPage,
+    layout: 'admin',
+    label: 'Add Lookup Value',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_LOOKUP_VALUE_DETAIL,
+    component: LookupValueDetailPage,
+    layout: 'admin',
+    label: 'Lookup Value',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_LOOKUP_VALUE_EDIT,
+    component: LookupValueFormPage,
+    layout: 'admin',
+    label: 'Edit Lookup Value',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATES,
+    component: NotificationTemplatesListPage,
+    layout: 'admin',
+    label: 'Notification Templates',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATE_NEW,
+    component: NotificationTemplateFormPage,
+    layout: 'admin',
+    label: 'Add Notification Template',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATE_DETAIL,
+    component: NotificationTemplateDetailPage,
+    layout: 'admin',
+    label: 'Notification Template',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATE_EDIT,
+    component: NotificationTemplateFormPage,
+    layout: 'admin',
+    label: 'Edit Notification Template',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_EMAIL_TEMPLATES,
+    component: EmailTemplatesListPage,
+    layout: 'admin',
+    label: 'Email Templates',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_EMAIL_TEMPLATE_NEW,
+    component: EmailTemplateFormPage,
+    layout: 'admin',
+    label: 'Add Email Template',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_EMAIL_TEMPLATE_DETAIL,
+    component: EmailTemplateDetailPage,
+    layout: 'admin',
+    label: 'Email Template',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_MASTER_EMAIL_TEMPLATE_EDIT,
+    component: EmailTemplateFormPage,
+    layout: 'admin',
+    label: 'Edit Email Template',
     showInNav: false,
     roles: ADMIN_ROLES,
   },

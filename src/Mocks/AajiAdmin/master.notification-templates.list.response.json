@@ -1,0 +1,112 @@
+{
+  "data": [
+    {
+      "id": "ntf-001",
+      "code": "NTF_REGISTRATION_SUBMITTED",
+      "name": "Registration submitted notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: registration submitted."
+    },
+    {
+      "id": "ntf-002",
+      "code": "NTF_PIC_APPROVED",
+      "name": "Company PIC approved notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: company pic approved."
+    },
+    {
+      "id": "ntf-003",
+      "code": "NTF_PIC_REJECTED",
+      "name": "Company PIC rejected notification",
+      "channel": "SMS",
+      "body": "Dear {{agentName}}, status update: company pic rejected."
+    },
+    {
+      "id": "ntf-004",
+      "code": "NTF_ADMIN_APPROVED",
+      "name": "AAJI Admin approved notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: aaji admin approved."
+    },
+    {
+      "id": "ntf-005",
+      "code": "NTF_ADMIN_REJECTED",
+      "name": "AAJI Admin rejected notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: aaji admin rejected."
+    },
+    {
+      "id": "ntf-006",
+      "code": "NTF_ADMIN_RETURNED",
+      "name": "Returned for correction notification",
+      "channel": "SMS",
+      "body": "Dear {{agentName}}, status update: returned for correction."
+    },
+    {
+      "id": "ntf-007",
+      "code": "NTF_ELIGIBILITY_CONFIRMED",
+      "name": "Eligibility confirmed notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: eligibility confirmed."
+    },
+    {
+      "id": "ntf-008",
+      "code": "NTF_ELIGIBILITY_ON_HOLD",
+      "name": "Eligibility on hold notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: eligibility on hold."
+    },
+    {
+      "id": "ntf-009",
+      "code": "NTF_ELIGIBILITY_REJECTED",
+      "name": "Eligibility rejected notification",
+      "channel": "SMS",
+      "body": "Dear {{agentName}}, status update: eligibility rejected."
+    },
+    {
+      "id": "ntf-010",
+      "code": "NTF_ASSESSMENT_SCHEDULED",
+      "name": "Assessment scheduled notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: assessment scheduled."
+    },
+    {
+      "id": "ntf-011",
+      "code": "NTF_ASSESSMENT_REMINDER",
+      "name": "Assessment reminder notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: assessment reminder."
+    },
+    {
+      "id": "ntf-012",
+      "code": "NTF_RESULT_PUBLISHED",
+      "name": "Assessment result published notification",
+      "channel": "SMS",
+      "body": "Dear {{agentName}}, status update: assessment result published."
+    },
+    {
+      "id": "ntf-013",
+      "code": "NTF_CERTIFICATE_ISSUED",
+      "name": "Certificate issued notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: certificate issued."
+    },
+    {
+      "id": "ntf-014",
+      "code": "NTF_PAYMENT_CONFIRMED",
+      "name": "Payment confirmed notification",
+      "channel": "IN_APP",
+      "body": "Dear {{agentName}}, status update: payment confirmed."
+    },
+    {
+      "id": "ntf-015",
+      "code": "NTF_USER_INVITATION",
+      "name": "User invitation notification",
+      "channel": "SMS",
+      "body": "Dear {{agentName}}, status update: user invitation."
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 15
+}

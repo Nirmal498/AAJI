@@ -27,7 +27,7 @@ import { AppPaths } from '@project/Routes/paths'
 
 /**
  * AAJI Admin side navigation.
- * Labels follow SOW wording. `implemented: false` entries route to a
+ * Labels follow SOW wording. `implemented: true` entries route to a
  * placeholder page until their module is built.
  */
 export interface AdminNavLeaf {
@@ -89,70 +89,70 @@ export const adminNav: AdminNavItem[] = [
         path: AppPaths.ADMIN_MASTER_COMPANIES,
         icon: Building2,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.assessors',
         path: AppPaths.ADMIN_MASTER_ASSESSORS,
         icon: UserRoundCheck,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.assessmentCenters',
         path: AppPaths.ADMIN_MASTER_ASSESSMENT_CENTERS,
         icon: MapPin,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.certificationSchemes',
         path: AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEMES,
         icon: Award,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.competencyLevels',
         path: AppPaths.ADMIN_MASTER_COMPETENCY_LEVELS,
         icon: Layers,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.roles',
         path: AppPaths.ADMIN_MASTER_ROLES,
         icon: Users,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.permissions',
         path: AppPaths.ADMIN_MASTER_PERMISSIONS,
         icon: KeyRound,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.notificationTemplates',
         path: AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATES,
         icon: BellRing,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.emailTemplates',
         path: AppPaths.ADMIN_MASTER_EMAIL_TEMPLATES,
         icon: Mail,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.lookupValues',
         path: AppPaths.ADMIN_MASTER_LOOKUP_VALUES,
         icon: List,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
     ],
   },

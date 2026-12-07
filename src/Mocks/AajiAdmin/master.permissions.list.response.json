@@ -1,0 +1,115 @@
+{
+  "data": [
+    {
+      "id": "prm-001",
+      "code": "AGENT_APPROVAL_VIEW",
+      "name": "View agent approvals",
+      "module": "Agent Approvals"
+    },
+    {
+      "id": "prm-002",
+      "code": "AGENT_APPROVAL_DECIDE",
+      "name": "Decide agent approvals",
+      "module": "Agent Approvals"
+    },
+    {
+      "id": "prm-003",
+      "code": "ELIGIBILITY_VIEW",
+      "name": "View eligibility cases",
+      "module": "Eligibility"
+    },
+    {
+      "id": "prm-004",
+      "code": "ELIGIBILITY_DECIDE",
+      "name": "Decide eligibility",
+      "module": "Eligibility"
+    },
+    {
+      "id": "prm-005",
+      "code": "REPORT_VIEW",
+      "name": "View reports",
+      "module": "Reports"
+    },
+    {
+      "id": "prm-006",
+      "code": "REPORT_EXPORT",
+      "name": "Export reports",
+      "module": "Reports"
+    },
+    {
+      "id": "prm-007",
+      "code": "DASHBOARD_VIEW",
+      "name": "View dashboard",
+      "module": "Reports"
+    },
+    {
+      "id": "prm-008",
+      "code": "MASTER_COMPANY_MANAGE",
+      "name": "Manage companies",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-009",
+      "code": "MASTER_ASSESSOR_MANAGE",
+      "name": "Manage assessors",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-010",
+      "code": "MASTER_CENTER_MANAGE",
+      "name": "Manage assessment centers",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-011",
+      "code": "MASTER_SCHEME_MANAGE",
+      "name": "Manage certification schemes",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-012",
+      "code": "MASTER_LEVEL_MANAGE",
+      "name": "Manage competency levels",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-013",
+      "code": "MASTER_PERMISSION_MANAGE",
+      "name": "Manage permissions",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-014",
+      "code": "MASTER_TEMPLATE_MANAGE",
+      "name": "Manage notification and email templates",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-015",
+      "code": "MASTER_LOOKUP_MANAGE",
+      "name": "Manage lookup values",
+      "module": "Master Data"
+    },
+    {
+      "id": "prm-016",
+      "code": "SYSTEM_USER_MANAGE",
+      "name": "Manage users",
+      "module": "System Administration"
+    },
+    {
+      "id": "prm-017",
+      "code": "SYSTEM_RBAC_MANAGE",
+      "name": "Manage role-based access control",
+      "module": "System Administration"
+    },
+    {
+      "id": "prm-018",
+      "code": "SYSTEM_LOG_VIEW",
+      "name": "View audit and activity logs",
+      "module": "System Administration"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 18
+}
