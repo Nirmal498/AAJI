@@ -1,4 +1,14 @@
-import type { FieldError, UseFormRegisterReturn } from 'react-hook-form'
+import {
+  type Control,
+  type FieldError,
+  type FieldPath,
+  type FieldValues,
+  type RegisterOptions,
+  useController,
+  type UseFormRegisterReturn,
+} from 'react-hook-form'
+
+import { Select, type SelectOption } from '@project/Components/Common/Select'
 
 interface Option {
   value: string | number
@@ -16,7 +26,62 @@ interface FormSelectProps {
   id?: string
 }
 
-export default function FormSelect({
+interface SearchableFormSelectProps<T extends FieldValues> {
+  searchable: true
+  name: FieldPath<T>
+  control: Control<T>
+  rules?: Omit<
+    RegisterOptions<T, FieldPath<T>>,
+    'valueAsNumber' | 'valueAsDate' | 'setValueAs' | 'disabled'
+  >
+  label?: string
+  options: SelectOption[]
+  placeholder?: string
+  fullWidth?: boolean
+  disabled?: boolean
+}
+
+/**
+ * Searchable mode, wired with `control` instead of `registration`. Use it for
+ * long option lists such as companies and cities.
+ */
+function SearchableFormSelect<T extends FieldValues>({
+  name,
+  control,
+  rules,
+  label,
+  options,
+  placeholder,
+  fullWidth = false,
+  disabled = false,
+}: SearchableFormSelectProps<T>) {
+  const { field, fieldState } = useController({
+    name,
+    control,
+    ...(rules ? { rules } : {}),
+  })
+
+  return (
+    <div className="form-select mb-4">
+      <Select
+        searchable
+        name={field.name}
+        buttonRef={field.ref}
+        label={label}
+        options={options}
+        value={field.value}
+        onChange={field.onChange}
+        onBlur={field.onBlur}
+        placeholder={placeholder}
+        error={fieldState.error?.message}
+        fullWidth={fullWidth}
+        disabled={disabled}
+      />
+    </div>
+  )
+}
+
+function NativeFormSelect({
   label,
   error,
   helperText,
@@ -25,8 +90,9 @@ export default function FormSelect({
   placeholder,
   fullWidth = false,
   id,
+  searchable: _searchable,
   ...props
-}: FormSelectProps) {
+}: FormSelectProps & { searchable?: false }) {
   const fieldId = id ?? registration.name
   const errorMessage = error?.message
 
@@ -73,4 +139,12 @@ export default function FormSelect({
       )}
     </div>
   )
+}
+
+export default function FormSelect<T extends FieldValues>(
+  props:
+    (FormSelectProps & { searchable?: false }) | SearchableFormSelectProps<T>
+) {
+  if (props.searchable === true) return <SearchableFormSelect {...props} />
+  return <NativeFormSelect {...props} />
 }

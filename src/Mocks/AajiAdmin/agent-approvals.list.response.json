@@ -253,92 +253,8 @@
       "submittedAt": "2026-10-09T04:01:00.000Z"
     },
     {
-      "id": "agr-0013",
-      "sequenceNumber": 13,
-      "fullName": "Hadi Gunawan",
-      "agentCode": "AGT-30013",
-      "nik": "5171040101761444",
-      "companyId": "cmp-003",
-      "companyName": "PT Garuda Lestari Life",
-      "officeCity": "Denpasar",
-      "position": "T1",
-      "productType": "T",
-      "classification": "NEW_AGENT",
-      "scheme": null,
-      "picApproval": {
-        "status": "PENDING"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "submittedAt": "2026-10-12T05:12:00.000Z"
-    },
-    {
-      "id": "agr-0014",
-      "sequenceNumber": 14,
-      "fullName": "Indah Permatasari",
-      "agentCode": "AGT-40014",
-      "nik": "6471055006831481",
-      "companyId": "cmp-004",
-      "companyName": "PT Bumi Cendana Jiwa",
-      "officeCity": "Balikpapan",
-      "position": "T2",
-      "productType": "U",
-      "classification": "EXISTING_AGENT",
-      "scheme": null,
-      "picApproval": {
-        "status": "PENDING"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "submittedAt": "2026-10-15T06:23:00.000Z"
-    },
-    {
-      "id": "agr-0015",
-      "sequenceNumber": 15,
-      "fullName": "Joko Susilo",
-      "agentCode": "AGT-50015",
-      "nik": "3571061911901518",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "officeCity": "Surabaya",
-      "position": "M1",
-      "productType": "L",
-      "classification": "NEW_AGENT",
-      "scheme": null,
-      "picApproval": {
-        "status": "REJECTED"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "submittedAt": "2026-10-18T07:34:00.000Z"
-    },
-    {
-      "id": "agr-0016",
-      "sequenceNumber": 16,
-      "fullName": "Nur Aini Fadilah",
-      "agentCode": "AGT-10016",
-      "nik": "5171074104971555",
-      "companyId": "cmp-001",
-      "companyName": "PT Asuransi Nusantara Sejahtera",
-      "officeCity": "Makassar",
-      "position": "M2",
-      "productType": "B",
-      "classification": "NEW_AGENT",
-      "scheme": null,
-      "picApproval": {
-        "status": "REJECTED"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "submittedAt": "2026-10-21T08:45:00.000Z"
-    },
-    {
       "id": "agr-0017",
-      "sequenceNumber": 17,
+      "sequenceNumber": 13,
       "fullName": "Bagas Ramadhan",
       "agentCode": "AGT-20017",
       "nik": "1671081009761592",
@@ -359,7 +275,7 @@
     },
     {
       "id": "agr-0018",
-      "sequenceNumber": 18,
+      "sequenceNumber": 14,
       "fullName": "Citra Kirana Ayu",
       "agentCode": "AGT-30018",
       "nik": "3271095902831629",
@@ -380,7 +296,7 @@
     },
     {
       "id": "agr-0019",
-      "sequenceNumber": 19,
+      "sequenceNumber": 15,
       "fullName": "Fajar Nugroho",
       "agentCode": "AGT-40019",
       "nik": "3371010107901666",
@@ -401,7 +317,7 @@
     },
     {
       "id": "agr-0020",
-      "sequenceNumber": 20,
+      "sequenceNumber": 16,
       "fullName": "Lina Marlina",
       "agentCode": "AGT-50020",
       "nik": "1671025012971703",
@@ -422,7 +338,7 @@
     },
     {
       "id": "agr-0021",
-      "sequenceNumber": 21,
+      "sequenceNumber": 17,
       "fullName": "Tono Sumarno",
       "agentCode": "AGT-10021",
       "nik": "3171031905761740",
@@ -443,7 +359,7 @@
     },
     {
       "id": "agr-0022",
-      "sequenceNumber": 22,
+      "sequenceNumber": 18,
       "fullName": "Yuni Astuti",
       "agentCode": "AGT-20022",
       "nik": "1271044110831777",
@@ -465,5 +381,5 @@
   ],
   "page": 1,
   "pageSize": 10,
-  "total": 22
+  "total": 18
 }

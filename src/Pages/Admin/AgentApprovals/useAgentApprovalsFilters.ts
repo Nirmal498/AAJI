@@ -6,7 +6,6 @@ import type { AgentApprovalsQueryArgs } from '@project/Types/Features/admin'
 import {
   ADMIN_APPROVAL_LABELS,
   CLASSIFICATION_LABELS,
-  PIC_APPROVAL_LABELS,
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
   SCHEME_LABELS,
@@ -20,7 +19,6 @@ const ALL = 'ALL'
 /** Filter keys that map 1:1 to a string URL parameter. */
 export type FilterKey =
   | 'adminApproval'
-  | 'picApproval'
   | 'companyId'
   | 'scheme'
   | 'classification'
@@ -50,7 +48,8 @@ const pick = <T extends string>(
 
 /**
  * Default view = the "pending registrations" list: the AAJI Admin has not
- * decided yet and the Company PIC has approved (SOW Module 3).
+ * decided yet. Only Company PIC-approved registrations reach the AAJI Admin
+ * (SOW Module 3), so there is no PIC approval filter.
  * `ALL` in the URL turns a defaulted filter off.
  */
 const withDefault = <T extends string>(
@@ -122,11 +121,6 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
       params.get('adminApproval'),
       'PENDING'
     )
-    const picApproval = withDefault(
-      PIC_APPROVAL_LABELS,
-      params.get('picApproval'),
-      'APPROVED'
-    )
     const scheme = pick(SCHEME_LABELS, params.get('scheme'))
     const classification = pick(
       CLASSIFICATION_LABELS,
@@ -139,7 +133,6 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
     const result: AgentApprovalsQueryArgs = { page, pageSize, sort }
     if (q) result.q = q
     if (adminApproval) result.adminApproval = adminApproval
-    if (picApproval) result.picApproval = picApproval
     if (scheme) result.scheme = scheme
     if (classification) result.classification = classification
     if (position) result.position = position
@@ -157,7 +150,6 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
 
   const values: Record<FilterKey, string> = {
     adminApproval: args.adminApproval ?? '',
-    picApproval: args.picApproval ?? '',
     companyId: args.companyId ?? '',
     scheme: args.scheme ?? '',
     classification: args.classification ?? '',
@@ -170,7 +162,7 @@ export const useAgentApprovalsFilters = (): AgentApprovalsFilters => {
 
   const setFilter = useCallback(
     (key: FilterKey, value: string) => {
-      const isDefaulted = key === 'adminApproval' || key === 'picApproval'
+      const isDefaulted = key === 'adminApproval'
       update({ [key]: isDefaulted && value === '' ? ALL : value })
     },
     [update]

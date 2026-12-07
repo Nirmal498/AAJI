@@ -1,0 +1,52 @@
+{
+  "data": {
+    "groups": [
+      {
+        "id": "general",
+        "settings": [
+          { "key": "systemName", "type": "text", "value": "AAJI" },
+          {
+            "key": "defaultLanguage",
+            "type": "select",
+            "value": "en",
+            "options": ["en", "id"]
+          }
+        ]
+      },
+      {
+        "id": "notifications",
+        "settings": [
+          {
+            "key": "emailNotificationsEnabled",
+            "type": "boolean",
+            "value": true
+          },
+          {
+            "key": "senderEmail",
+            "type": "email",
+            "value": "no-reply@example.com"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "settings": [
+          {
+            "key": "sessionTimeoutMinutes",
+            "type": "number",
+            "value": 30,
+            "min": 5,
+            "max": 480
+          },
+          {
+            "key": "maxLoginAttempts",
+            "type": "number",
+            "value": 5,
+            "min": 1,
+            "max": 10
+          }
+        ]
+      }
+    ]
+  }
+}

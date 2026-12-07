@@ -1,0 +1,160 @@
+{
+  "data": [
+    {
+      "id": "usr-001",
+      "name": "Siti Rahmawati",
+      "email": "siti.rahmawati@example.com",
+      "role": "ADMIN",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-002",
+      "name": "Budi Hartono",
+      "email": "budi.hartono@example.com",
+      "role": "ADMIN",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-003",
+      "name": "Dewi Anggraini",
+      "email": "dewi.anggraini@example.com",
+      "role": "DIRECTOR",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-004",
+      "name": "Eko Prabowo",
+      "email": "eko.prabowo@example.com",
+      "role": "FINANCE",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-005",
+      "name": "Fitri Handayani",
+      "email": "fitri.handayani@example.com",
+      "role": "FINANCE",
+      "companyId": null,
+      "companyName": null,
+      "status": "INACTIVE"
+    },
+    {
+      "id": "usr-006",
+      "name": "Gunawan Saputra",
+      "email": "gunawan.saputra@example.com",
+      "role": "LSP_ADMIN",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-007",
+      "name": "Hana Puspita",
+      "email": "hana.puspita@example.com",
+      "role": "LSP_ADMIN",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-010",
+      "name": "Indra Kusuma",
+      "email": "indra.kusuma@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-011",
+      "name": "Joko Santoso",
+      "email": "joko.santoso@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-012",
+      "name": "Kartika Sari",
+      "email": "kartika.sari@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "usr-013",
+      "name": "Lestari Wulandari",
+      "email": "lestari.wulandari@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-021",
+      "name": "Wulan Kartika",
+      "email": "wulan.kartika@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-022",
+      "name": "Yoga Pratama",
+      "email": "yoga.pratama@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-006",
+      "companyName": "PT Kencana Abadi Jiwa",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "usr-023",
+      "name": "Zahra Amelia",
+      "email": "zahra.amelia@example.com",
+      "role": "COMPANY_PIC",
+      "companyId": "cmp-007",
+      "companyName": "PT Cahaya Mandiri Life",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "usr-024",
+      "name": "Arif Nugroho",
+      "email": "arif.nugroho@example.com",
+      "role": "ADMIN",
+      "companyId": null,
+      "companyName": null,
+      "status": "INACTIVE"
+    },
+    {
+      "id": "usr-025",
+      "name": "Bayu Setiawan",
+      "email": "bayu.setiawan@example.com",
+      "role": "LSP_ADMIN",
+      "companyId": null,
+      "companyName": null,
+      "status": "INACTIVE"
+    },
+    {
+      "id": "usr-026",
+      "name": "Citra Lestari",
+      "email": "citra.lestari@example.com",
+      "role": "FINANCE",
+      "companyId": null,
+      "companyName": null,
+      "status": "ACTIVE"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 17
+}

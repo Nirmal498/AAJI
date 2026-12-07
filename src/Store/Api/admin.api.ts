@@ -128,8 +128,6 @@ const adminApi = createApi({
           predicate: (row) =>
             (!args.adminApproval ||
               row.adminApproval.status === args.adminApproval) &&
-            (!args.picApproval ||
-              row.picApproval.status === args.picApproval) &&
             (!args.companyId || row.companyId === args.companyId) &&
             (!args.scheme || row.scheme === args.scheme) &&
             (!args.classification ||

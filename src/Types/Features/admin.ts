@@ -172,7 +172,6 @@ export interface ApprovalHistoryItem {
 
 export interface AgentApprovalsQueryArgs extends ListQueryArgs {
   adminApproval?: AdminApprovalStatus
-  picApproval?: PicApprovalStatus
   companyId?: string
   scheme?: Scheme
   classification?: Classification

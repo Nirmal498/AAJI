@@ -51,6 +51,7 @@ const AssessorForm: React.FC<AssessorFormProps> = ({ assessor }) => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<AssessorValues>({
     defaultValues: {
@@ -125,9 +126,11 @@ const AssessorForm: React.FC<AssessorFormProps> = ({ assessor }) => {
             fullWidth
           />
           <FormSelect
+            searchable
+            name="companyId"
+            control={control}
+            rules={required('companyId')}
             label={`${t(`${KEY}.fields.companyId`)} *`}
-            registration={register('companyId', required('companyId'))}
-            error={errors.companyId}
             options={(companies?.data ?? []).map((company) => ({
               value: company.id,
               label: company.name,

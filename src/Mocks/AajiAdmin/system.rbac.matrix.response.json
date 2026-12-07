@@ -1,0 +1,38 @@
+{
+  "data": {
+    "grants": {
+      "prm-001": ["COMPANY_PIC", "ADMIN", "DIRECTOR"],
+      "prm-002": ["COMPANY_PIC", "ADMIN"],
+      "prm-003": ["ADMIN", "FINANCE", "DIRECTOR"],
+      "prm-004": ["ADMIN"],
+      "prm-005": [
+        "COMPANY_PIC",
+        "ADMIN",
+        "FINANCE",
+        "LSP_ADMIN",
+        "ASSESSOR",
+        "DIRECTOR"
+      ],
+      "prm-006": ["COMPANY_PIC", "ADMIN", "FINANCE", "LSP_ADMIN", "DIRECTOR"],
+      "prm-007": [
+        "COMPANY_PIC",
+        "ADMIN",
+        "FINANCE",
+        "LSP_ADMIN",
+        "ASSESSOR",
+        "DIRECTOR"
+      ],
+      "prm-008": ["ADMIN"],
+      "prm-009": ["ADMIN", "LSP_ADMIN"],
+      "prm-010": ["ADMIN", "LSP_ADMIN"],
+      "prm-011": ["ADMIN", "LSP_ADMIN"],
+      "prm-012": ["ADMIN", "LSP_ADMIN"],
+      "prm-013": ["ADMIN"],
+      "prm-014": ["ADMIN"],
+      "prm-015": ["ADMIN"],
+      "prm-016": ["ADMIN"],
+      "prm-017": ["ADMIN"],
+      "prm-018": ["ADMIN", "DIRECTOR"]
+    }
+  }
+}

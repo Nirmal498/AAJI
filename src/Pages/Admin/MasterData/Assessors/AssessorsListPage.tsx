@@ -182,13 +182,15 @@ const AssessorsListPage: React.FC = () => {
           </div>
           {filterFields.map(({ key, label, options }) => (
             <Select
+              searchable
               key={key}
+              id={`filter-${key}`}
               label={label}
               fullWidth
               options={options}
               value={values[key]}
-              onChange={(event) => {
-                filters.setFilter(key, event.target.value)
+              onChange={(value) => {
+                filters.setFilter(key, value)
               }}
             />
           ))}

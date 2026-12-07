@@ -35,7 +35,6 @@ import {
   CLASSIFICATION_LABELS,
   COMPANY_OPTIONS,
   labelOf,
-  PIC_APPROVAL_LABELS,
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
   SCHEME_LABELS,
@@ -100,11 +99,6 @@ const AgentApprovalsListPage: React.FC = () => {
       key: 'adminApproval',
       label: t(`${KEY}.filters.adminApproval`),
       options: toOptions(t, ADMIN_APPROVAL_LABELS),
-    },
-    {
-      key: 'picApproval',
-      label: t(`${KEY}.filters.picApproval`),
-      options: toOptions(t, PIC_APPROVAL_LABELS),
     },
   ]
 
@@ -318,18 +312,33 @@ const AgentApprovalsListPage: React.FC = () => {
     },
   ]
 
-  const renderFilter = ({ key, label, options }: FilterField) => (
-    <Select
-      key={key}
-      label={label}
-      fullWidth
-      options={withAll(options)}
-      value={values[key]}
-      onChange={(event) => {
-        filters.setFilter(key, event.target.value)
-      }}
-    />
-  )
+  const renderFilter = ({ key, label, options }: FilterField) =>
+    // Long lists use the searchable dropdown, see Components/Common/Select
+    key === 'companyId' || key === 'officeCity' ? (
+      <Select
+        searchable
+        key={key}
+        id={`filter-${key}`}
+        label={label}
+        fullWidth
+        options={withAll(options)}
+        value={values[key]}
+        onChange={(value) => {
+          filters.setFilter(key, value)
+        }}
+      />
+    ) : (
+      <Select
+        key={key}
+        label={label}
+        fullWidth
+        options={withAll(options)}
+        value={values[key]}
+        onChange={(event) => {
+          filters.setFilter(key, event.target.value)
+        }}
+      />
+    )
 
   const resetButton = (
     <Button variant="ghost" size="sm" onClick={handleReset}>

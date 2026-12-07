@@ -43,6 +43,7 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company }) => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<CompanyValues>({
     defaultValues: {
@@ -92,9 +93,11 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company }) => {
             fullWidth
           />
           <FormSelect
+            searchable
+            name="city"
+            control={control}
+            rules={required('city')}
             label={`${t(`${KEY}.fields.city`)} *`}
-            registration={register('city', required('city'))}
-            error={errors.city}
             options={CITY_OPTIONS}
             placeholder={t(`${KEY}.selectPlaceholder`)}
             fullWidth

@@ -21,6 +21,7 @@ import authApi from './Api/auth.api'
 import { setStoreRef } from './Api/baseQuery'
 import masterDataApi from './Api/masterData.api'
 import rbacApi from './Api/rbac.api'
+import systemAdminApi from './Api/systemAdmin.api'
 import agentSlice from './Feature/agent.slice'
 import authSlice, { resetStore } from './Feature/auth.slice'
 import rbacSlice from './Feature/rbac.slice'
@@ -64,6 +65,7 @@ const rootReducer = combineReducers({
   [agentApi.reducerPath]: agentApi.reducer,
   [adminApi.reducerPath]: adminApi.reducer,
   [masterDataApi.reducerPath]: masterDataApi.reducer,
+  [systemAdminApi.reducerPath]: systemAdminApi.reducer,
 })
 
 /**
@@ -98,7 +100,8 @@ const store = configureStore({
       rbacApi.middleware,
       agentApi.middleware,
       adminApi.middleware,
-      masterDataApi.middleware
+      masterDataApi.middleware,
+      systemAdminApi.middleware
     ),
 })
 

@@ -290,18 +290,33 @@ const EligibilityListPage: React.FC = () => {
     },
   ]
 
-  const renderFilter = ({ key, label, options }: FilterField) => (
-    <Select
-      key={key}
-      label={label}
-      fullWidth
-      options={withAll(options)}
-      value={values[key]}
-      onChange={(event) => {
-        filters.setFilter(key, event.target.value)
-      }}
-    />
-  )
+  const renderFilter = ({ key, label, options }: FilterField) =>
+    // Long lists use the searchable dropdown, see Components/Common/Select
+    key === 'companyId' ? (
+      <Select
+        searchable
+        key={key}
+        id={`filter-${key}`}
+        label={label}
+        fullWidth
+        options={withAll(options)}
+        value={values[key]}
+        onChange={(value) => {
+          filters.setFilter(key, value)
+        }}
+      />
+    ) : (
+      <Select
+        key={key}
+        label={label}
+        fullWidth
+        options={withAll(options)}
+        value={values[key]}
+        onChange={(event) => {
+          filters.setFilter(key, event.target.value)
+        }}
+      />
+    )
 
   const resetButton = (
     <Button variant="ghost" size="sm" onClick={handleReset}>

@@ -47,6 +47,7 @@ const AssessmentCenterForm: React.FC<AssessmentCenterFormProps> = ({
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<AssessmentCenterValues>({
     defaultValues: {
@@ -99,9 +100,11 @@ const AssessmentCenterForm: React.FC<AssessmentCenterFormProps> = ({
             fullWidth
           />
           <FormSelect
+            searchable
+            name="city"
+            control={control}
+            rules={required('city')}
             label={`${t(`${KEY}.fields.city`)} *`}
-            registration={register('city', required('city'))}
-            error={errors.city}
             options={CITY_OPTIONS}
             placeholder={t(`${KEY}.selectPlaceholder`)}
             fullWidth
