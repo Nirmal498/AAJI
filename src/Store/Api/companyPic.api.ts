@@ -89,7 +89,7 @@ const companyPicApi = createApi({
             position: (row) => row.position,
             productType: (row) => row.productType,
             classification: (row) => row.classification,
-            scheme: (row) => row.scheme || '',
+            scheme: (row) => row.scheme ?? '',
             picApproval: (row) => row.picApproval.status,
             submittedAt: (row) => row.submittedAt,
           },
@@ -225,11 +225,11 @@ const companyPicApi = createApi({
           sorters: {
             agentCode: (row) => row.agentCode,
             fullName: (row) => row.fullName,
-            scheme: (row) => row.scheme || '',
-            competencyLevel: (row) => row.competencyLevel || '',
-            formTrack: (row) => row.formTrack || '',
+            scheme: (row) => row.scheme ?? '',
+            competencyLevel: (row) => row.competencyLevel ?? '',
+            formTrack: (row) => row.formTrack ?? '',
             status: (row) => row.status,
-            assignedAt: (row) => row.assignedAt || '',
+            assignedAt: (row) => row.assignedAt ?? '',
           },
           predicate: (row) =>
             (!args.scheme || row.scheme === args.scheme) &&
@@ -293,7 +293,7 @@ const companyPicApi = createApi({
         row.scheme = scheme
         row.competencyLevel = competencyLevel
         row.formTrack = formTrack
-        row.uniqueCode = uniqueCodes[0] || null
+        row.uniqueCode = uniqueCodes[0] ?? null
         row.status = 'ASSIGNED'
         row.assignedAt = now
 
