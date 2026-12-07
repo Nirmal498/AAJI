@@ -302,7 +302,10 @@
       "showing": "Showing {{from}} to {{to}} of {{total}}",
       "pageOf": "Page {{page}} of {{totalPages}}",
       "cancel": "Cancel",
-      "close": "Close"
+      "close": "Close",
+      "view": "View",
+      "edit": "Edit",
+      "save": "Save"
     },
     "nav": {
       "title": "AAJI Admin",
@@ -347,7 +350,9 @@
       "SUBMITTED": "Submitted",
       "ELIGIBLE": "Eligible",
       "ON_HOLD": "On hold",
-      "VERIFIED": "Verified"
+      "VERIFIED": "Verified",
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
     },
     "lookups": {
       "gender": {
@@ -427,7 +432,23 @@
       "eligibilityAlreadyOnHold": "This case is already on hold.",
       "prerequisitesIncomplete": "Required approvals or financial verification are incomplete.",
       "loadEligibilityDetail": "The eligibility case could not be loaded.",
-      "reportNotFound": "Report not found."
+      "reportNotFound": "Report not found.",
+      "companyNotFound": "Company not found.",
+      "companyRequiredMissing": "Required fields are missing.",
+      "assessmentCenterNotFound": "Assessment center not found.",
+      "assessmentCenterRequiredMissing": "Required fields are missing.",
+      "competencyLevelNotFound": "Competency level not found.",
+      "competencyLevelRequiredMissing": "Required fields are missing.",
+      "certificationSchemeNotFound": "Certification scheme not found.",
+      "certificationSchemeRequiredMissing": "Required fields are missing.",
+      "permissionNotFound": "Permission not found.",
+      "permissionRequiredMissing": "Required fields are missing.",
+      "lookupValueNotFound": "Lookup value not found.",
+      "lookupValueRequiredMissing": "Required fields are missing.",
+      "notificationTemplateNotFound": "Notification template not found.",
+      "notificationTemplateRequiredMissing": "Required fields are missing.",
+      "emailTemplateNotFound": "Email template not found.",
+      "emailTemplateRequiredMissing": "Required fields are missing."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -857,6 +878,346 @@
           "ADMIN": "AAJI Admin",
           "FINANCE": "AAJI Finance"
         }
+      }
+    },
+    "companies": {
+      "title": "Companies",
+      "description": "Companies that agents register under. A company's PIC users are managed in User Management.",
+      "add": "Add company",
+      "search": "Search",
+      "searchPlaceholder": "Search by name, city or address",
+      "emptyMessage": "No companies match the current filters.",
+      "details": "Company details",
+      "singular": "Company",
+      "saved": "Company saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the company details and save.",
+        "edit": "Update the company details and save.",
+        "view": "Company details."
+      },
+      "fields": {
+        "name": "Name",
+        "address": "Address",
+        "city": "City",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The companies could not be loaded.",
+        "loadRecord": "The company could not be loaded.",
+        "save": "The company could not be saved."
+      }
+    },
+    "assessors": {
+      "title": "Assessors",
+      "description": "Assessors who conduct assessments, each linked to a company.",
+      "add": "Add assessor",
+      "search": "Search",
+      "searchPlaceholder": "Search by name, email, phone or company",
+      "emptyMessage": "No assessors match the current filters.",
+      "details": "Assessor details",
+      "singular": "Assessor",
+      "saved": "Assessor saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the assessor details and save.",
+        "edit": "Update the assessor details and save.",
+        "view": "Assessor details."
+      },
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "companyId": "Company",
+        "companyName": "Company"
+      },
+      "validation": {
+        "required": "{{field}} is required.",
+        "emailInvalid": "Enter a valid email address."
+      },
+      "errors": {
+        "loadList": "The assessors could not be loaded.",
+        "loadRecord": "The assessor could not be loaded.",
+        "save": "The assessor could not be saved."
+      }
+    },
+    "assessmentCenters": {
+      "title": "Assessment Centers",
+      "description": "Venues where assessments are held.",
+      "add": "Add assessment center",
+      "search": "Search",
+      "searchPlaceholder": "Search by name, city or address",
+      "emptyMessage": "No assessment centers match the current filters.",
+      "details": "Assessment center details",
+      "singular": "Assessment center",
+      "saved": "Assessment center saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the assessment center details and save.",
+        "edit": "Update the assessment center details and save.",
+        "view": "Assessment center details."
+      },
+      "fields": {
+        "name": "Name",
+        "address": "Address",
+        "city": "City",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The assessment centers could not be loaded.",
+        "loadRecord": "The assessment center could not be loaded.",
+        "save": "The assessment center could not be saved."
+      }
+    },
+    "competencyLevels": {
+      "title": "Competency Levels",
+      "description": "Competency levels defined by BNSP (JK3 and JK4).",
+      "add": "Add competency level",
+      "search": "Search",
+      "searchPlaceholder": "Search by name or description",
+      "emptyMessage": "No competency levels match the current filters.",
+      "details": "Competency level details",
+      "singular": "Competency level",
+      "saved": "Competency level saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the competency level details and save.",
+        "edit": "Update the competency level details and save.",
+        "view": "Competency level details."
+      },
+      "fields": {
+        "name": "Name",
+        "description": "Description",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The competency levels could not be loaded.",
+        "loadRecord": "The competency level could not be loaded.",
+        "save": "The competency level could not be saved."
+      }
+    },
+    "certificationSchemes": {
+      "title": "Certification Schemes",
+      "description": "Certification schemes agents are assigned to. Each scheme sits at one competency level.",
+      "add": "Add certification scheme",
+      "search": "Search",
+      "searchPlaceholder": "Search by name or competency level",
+      "emptyMessage": "No certification schemes match the current filters.",
+      "details": "Certification scheme details",
+      "singular": "Certification scheme",
+      "saved": "Certification scheme saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the certification scheme details and save.",
+        "edit": "Update the certification scheme details and save.",
+        "view": "Certification scheme details."
+      },
+      "fields": {
+        "name": "Name",
+        "competencyLevelId": "Competency level",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The certification schemes could not be loaded.",
+        "loadRecord": "The certification scheme could not be loaded.",
+        "save": "The certification scheme could not be saved."
+      }
+    },
+    "roles": {
+      "title": "Roles",
+      "description": "The seven platform roles. This list is read-only.",
+      "search": "Search",
+      "searchPlaceholder": "Search by code",
+      "emptyMessage": "No roles match the current search.",
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "description": "Description"
+      },
+      "errors": {
+        "loadList": "The roles could not be loaded."
+      },
+      "descriptions": {
+        "AGENT": "Complete assigned forms, upload evidence, participate in assessments, download certificates",
+        "COMPANY_PIC": "Enroll candidates, monitor assessment progress",
+        "ADMIN": "Candidate approval, eligibility and workflow oversight",
+        "FINANCE": "Deposit verification, deduction, invoicing and CORTAX processing",
+        "LSP_ADMIN": "Schedule assessments, verify forms, manage certification workflow",
+        "ASSESSOR": "Review evidence, conduct assessments, complete evaluations",
+        "DIRECTOR": "Digital sign-off for the Berita Acara Pleno / Minutes and Recommendation Letter"
+      }
+    },
+    "permissions": {
+      "title": "Permissions",
+      "description": "Permissions that can be granted to roles.",
+      "add": "Add permission",
+      "search": "Search",
+      "searchPlaceholder": "Search by code, name or module",
+      "emptyMessage": "No permissions match the current search.",
+      "details": "Permission details",
+      "singular": "Permission",
+      "saved": "Permission saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the permission details and save.",
+        "edit": "Update the permission details and save.",
+        "view": "Permission details."
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "module": "Module"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The permissions could not be loaded.",
+        "loadRecord": "The permission could not be loaded.",
+        "save": "The permission could not be saved."
+      }
+    },
+    "lookupValues": {
+      "title": "Lookup Values",
+      "description": "Reference values used in forms, such as gender, religion and position.",
+      "add": "Add lookup value",
+      "search": "Search",
+      "searchPlaceholder": "Search by label",
+      "emptyMessage": "No lookup values match the current filters.",
+      "details": "Lookup value details",
+      "singular": "Lookup value",
+      "saved": "Lookup value saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the lookup value details and save.",
+        "edit": "Update the lookup value details and save.",
+        "view": "Lookup value details."
+      },
+      "fields": {
+        "type": "Lookup type",
+        "label": "Label",
+        "status": "Status"
+      },
+      "types": {
+        "GENDER": "Gender",
+        "MARITAL_STATUS": "Marital status",
+        "RELIGION": "Religion",
+        "EDUCATION": "Education",
+        "POSITION": "Position",
+        "PRODUCT_TYPE": "Product type",
+        "CITY": "City"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The lookup values could not be loaded.",
+        "loadRecord": "The lookup value could not be loaded.",
+        "save": "The lookup value could not be saved."
+      }
+    },
+    "notificationTemplates": {
+      "title": "Notification Templates",
+      "description": "Plain-text messages sent by SMS and in-app notification. Email has its own page under Email Templates.",
+      "add": "Add notification template",
+      "search": "Search",
+      "searchPlaceholder": "Search by code, name or message",
+      "emptyMessage": "No notification templates match the current filters.",
+      "details": "Notification template details",
+      "singular": "Notification template",
+      "saved": "Notification template saved.",
+      "selectPlaceholder": "Select an option",
+      "bodyHelp": "Available variables: {{variables}}",
+      "mode": {
+        "create": "Enter the notification template details and save.",
+        "edit": "Update the notification template details and save.",
+        "view": "Notification template details."
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "channel": "Channel",
+        "body": "Message"
+      },
+      "channels": {
+        "SMS": "SMS",
+        "IN_APP": "In-app"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The notification templates could not be loaded.",
+        "loadRecord": "The notification template could not be loaded.",
+        "save": "The notification template could not be saved."
+      }
+    },
+    "emailTemplates": {
+      "title": "Email Templates",
+      "description": "Styled emails sent for platform events. Use the editor to format the message.",
+      "add": "Add email template",
+      "search": "Search",
+      "searchPlaceholder": "Search by code, name or subject",
+      "emptyMessage": "No email templates match the current filters.",
+      "details": "Email template details",
+      "singular": "Email template",
+      "saved": "Email template saved.",
+      "previewTitle": "Email preview",
+      "bodyHelp": "Use Insert variable to add placeholders that are replaced when the email is sent.",
+      "mode": {
+        "create": "Enter the email template details and save.",
+        "edit": "Update the email template details and save.",
+        "view": "Email template details."
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "subject": "Subject",
+        "body": "Email body"
+      },
+      "validation": {
+        "required": "{{field}} is required."
+      },
+      "errors": {
+        "loadList": "The email templates could not be loaded.",
+        "loadRecord": "The email template could not be loaded.",
+        "save": "The email template could not be saved."
+      }
+    },
+    "richText": {
+      "toolbarLabel": "Text formatting",
+      "linkPrompt": "Link address (leave empty to remove the link)",
+      "insertVariable": "Insert variable",
+      "toolbar": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "color": "Text color",
+        "heading": "Heading",
+        "bulletList": "Bulleted list",
+        "orderedList": "Numbered list",
+        "blockquote": "Quote",
+        "horizontalRule": "Divider line",
+        "alignLeft": "Align left",
+        "alignCenter": "Align center",
+        "alignRight": "Align right",
+        "link": "Add link",
+        "unlink": "Remove link",
+        "undo": "Undo",
+        "redo": "Redo"
       }
     }
   }

@@ -1,0 +1,119 @@
+{
+  "data": [
+    {
+      "id": "cmp-001",
+      "name": "PT Asuransi Nusantara Sejahtera",
+      "address": "Jl. Contoh Raya No. 7, Jakarta Selatan",
+      "city": "Jakarta Selatan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-002",
+      "name": "PT Mitra Jiwa Utama",
+      "address": "Jl. Contoh Raya No. 14, Bandung",
+      "city": "Bandung",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-003",
+      "name": "PT Garuda Lestari Life",
+      "address": "Jl. Contoh Raya No. 21, Surabaya",
+      "city": "Surabaya",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-004",
+      "name": "PT Bumi Cendana Jiwa",
+      "address": "Jl. Contoh Raya No. 28, Medan",
+      "city": "Medan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-005",
+      "name": "PT Samudra Prima Life",
+      "address": "Jl. Contoh Raya No. 35, Semarang",
+      "city": "Semarang",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-006",
+      "name": "PT Kencana Abadi Jiwa",
+      "address": "Jl. Contoh Raya No. 42, Makassar",
+      "city": "Makassar",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-007",
+      "name": "PT Cahaya Mandiri Life",
+      "address": "Jl. Contoh Raya No. 49, Denpasar",
+      "city": "Denpasar",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-008",
+      "name": "PT Dharma Sentosa Jiwa",
+      "address": "Jl. Contoh Raya No. 56, Yogyakarta",
+      "city": "Yogyakarta",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "cmp-009",
+      "name": "PT Harapan Bangsa Life",
+      "address": "Jl. Contoh Raya No. 63, Palembang",
+      "city": "Palembang",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-010",
+      "name": "PT Intan Pertiwi Jiwa",
+      "address": "Jl. Contoh Raya No. 70, Balikpapan",
+      "city": "Balikpapan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-011",
+      "name": "PT Jaya Makmur Life",
+      "address": "Jl. Contoh Raya No. 77, Jakarta Selatan",
+      "city": "Jakarta Selatan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-012",
+      "name": "PT Karya Utama Jiwa",
+      "address": "Jl. Contoh Raya No. 84, Bandung",
+      "city": "Bandung",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-013",
+      "name": "PT Lintas Persada Life",
+      "address": "Jl. Contoh Raya No. 91, Surabaya",
+      "city": "Surabaya",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-014",
+      "name": "PT Mega Sejahtera Jiwa",
+      "address": "Jl. Contoh Raya No. 98, Medan",
+      "city": "Medan",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "cmp-015",
+      "name": "PT Nusa Indah Life",
+      "address": "Jl. Contoh Raya No. 105, Semarang",
+      "city": "Semarang",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmp-016",
+      "name": "PT Orion Lestari Jiwa",
+      "address": "Jl. Contoh Raya No. 112, Makassar",
+      "city": "Makassar",
+      "status": "ACTIVE"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 16
+}

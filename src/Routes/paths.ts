@@ -27,15 +27,50 @@ export const AppPaths = {
   ADMIN_REPORTS: '/admin/reports',
   ADMIN_REPORT_VIEW: '/admin/reports/:reportKey',
   ADMIN_MASTER_COMPANIES: '/admin/master/companies',
+  ADMIN_MASTER_COMPANY_NEW: '/admin/master/companies/new',
+  ADMIN_MASTER_COMPANY_DETAIL: '/admin/master/companies/:id',
+  ADMIN_MASTER_COMPANY_EDIT: '/admin/master/companies/:id/edit',
   ADMIN_MASTER_ASSESSORS: '/admin/master/assessors',
+  ADMIN_MASTER_ASSESSOR_NEW: '/admin/master/assessors/new',
+  ADMIN_MASTER_ASSESSOR_DETAIL: '/admin/master/assessors/:id',
+  ADMIN_MASTER_ASSESSOR_EDIT: '/admin/master/assessors/:id/edit',
   ADMIN_MASTER_ASSESSMENT_CENTERS: '/admin/master/assessment-centers',
+  ADMIN_MASTER_ASSESSMENT_CENTER_NEW: '/admin/master/assessment-centers/new',
+  ADMIN_MASTER_ASSESSMENT_CENTER_DETAIL: '/admin/master/assessment-centers/:id',
+  ADMIN_MASTER_ASSESSMENT_CENTER_EDIT:
+    '/admin/master/assessment-centers/:id/edit',
   ADMIN_MASTER_CERTIFICATION_SCHEMES: '/admin/master/certification-schemes',
+  ADMIN_MASTER_CERTIFICATION_SCHEME_NEW:
+    '/admin/master/certification-schemes/new',
+  ADMIN_MASTER_CERTIFICATION_SCHEME_DETAIL:
+    '/admin/master/certification-schemes/:id',
+  ADMIN_MASTER_CERTIFICATION_SCHEME_EDIT:
+    '/admin/master/certification-schemes/:id/edit',
   ADMIN_MASTER_COMPETENCY_LEVELS: '/admin/master/competency-levels',
+  ADMIN_MASTER_COMPETENCY_LEVEL_NEW: '/admin/master/competency-levels/new',
+  ADMIN_MASTER_COMPETENCY_LEVEL_DETAIL: '/admin/master/competency-levels/:id',
+  ADMIN_MASTER_COMPETENCY_LEVEL_EDIT:
+    '/admin/master/competency-levels/:id/edit',
   ADMIN_MASTER_ROLES: '/admin/master/roles',
   ADMIN_MASTER_PERMISSIONS: '/admin/master/permissions',
+  ADMIN_MASTER_PERMISSION_NEW: '/admin/master/permissions/new',
+  ADMIN_MASTER_PERMISSION_DETAIL: '/admin/master/permissions/:id',
+  ADMIN_MASTER_PERMISSION_EDIT: '/admin/master/permissions/:id/edit',
   ADMIN_MASTER_NOTIFICATION_TEMPLATES: '/admin/master/notification-templates',
+  ADMIN_MASTER_NOTIFICATION_TEMPLATE_NEW:
+    '/admin/master/notification-templates/new',
+  ADMIN_MASTER_NOTIFICATION_TEMPLATE_DETAIL:
+    '/admin/master/notification-templates/:id',
+  ADMIN_MASTER_NOTIFICATION_TEMPLATE_EDIT:
+    '/admin/master/notification-templates/:id/edit',
   ADMIN_MASTER_EMAIL_TEMPLATES: '/admin/master/email-templates',
+  ADMIN_MASTER_EMAIL_TEMPLATE_NEW: '/admin/master/email-templates/new',
+  ADMIN_MASTER_EMAIL_TEMPLATE_DETAIL: '/admin/master/email-templates/:id',
+  ADMIN_MASTER_EMAIL_TEMPLATE_EDIT: '/admin/master/email-templates/:id/edit',
   ADMIN_MASTER_LOOKUP_VALUES: '/admin/master/lookup-values',
+  ADMIN_MASTER_LOOKUP_VALUE_NEW: '/admin/master/lookup-values/new',
+  ADMIN_MASTER_LOOKUP_VALUE_DETAIL: '/admin/master/lookup-values/:id',
+  ADMIN_MASTER_LOOKUP_VALUE_EDIT: '/admin/master/lookup-values/:id/edit',
   ADMIN_SYSTEM_USERS: '/admin/system/users',
   ADMIN_SYSTEM_RBAC: '/admin/system/rbac',
   ADMIN_SYSTEM_AUDIT_LOGS: '/admin/system/audit-logs',
@@ -91,6 +126,93 @@ export const reportPath = (reportKey: string): string =>
   AppPaths.ADMIN_REPORT_VIEW.replace(
     ':reportKey',
     encodeURIComponent(reportKey)
+  )
+
+export const companyDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_COMPANY_DETAIL.replace(':id', encodeURIComponent(id))
+
+export const companyEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_COMPANY_EDIT.replace(':id', encodeURIComponent(id))
+
+export const assessorDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_ASSESSOR_DETAIL.replace(':id', encodeURIComponent(id))
+
+export const assessorEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_ASSESSOR_EDIT.replace(':id', encodeURIComponent(id))
+
+export const assessmentCenterDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_ASSESSMENT_CENTER_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const assessmentCenterEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_ASSESSMENT_CENTER_EDIT.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const competencyLevelDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_COMPETENCY_LEVEL_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const competencyLevelEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_COMPETENCY_LEVEL_EDIT.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const certificationSchemeDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEME_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const certificationSchemeEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_CERTIFICATION_SCHEME_EDIT.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const permissionDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_PERMISSION_DETAIL.replace(':id', encodeURIComponent(id))
+
+export const permissionEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_PERMISSION_EDIT.replace(':id', encodeURIComponent(id))
+
+export const lookupValueDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_LOOKUP_VALUE_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const lookupValueEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_LOOKUP_VALUE_EDIT.replace(':id', encodeURIComponent(id))
+
+export const notificationTemplateDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATE_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const notificationTemplateEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_NOTIFICATION_TEMPLATE_EDIT.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const emailTemplateDetailPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_EMAIL_TEMPLATE_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+export const emailTemplateEditPath = (id: string): string =>
+  AppPaths.ADMIN_MASTER_EMAIL_TEMPLATE_EDIT.replace(
+    ':id',
+    encodeURIComponent(id)
   )
 
 export const getDefaultPathForRole = (role: AppRoleType | null): string =>

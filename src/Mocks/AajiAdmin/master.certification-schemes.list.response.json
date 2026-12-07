@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "id": "sch-jk3",
+      "name": "JK3 Certification Scheme",
+      "competencyLevelId": "lvl-jk3",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sch-jk4",
+      "name": "JK4 Certification Scheme",
+      "competencyLevelId": "lvl-jk4",
+      "status": "ACTIVE"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 2
+}

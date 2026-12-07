@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "id": "lvl-jk3",
+      "name": "JK3",
+      "description": "Jenjang Kompetensi Level 3",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "lvl-jk4",
+      "name": "JK4",
+      "description": "Jenjang Kompetensi Level 4",
+      "status": "ACTIVE"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 2
+}

@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "id": "role-agent",
+      "code": "AGENT"
+    },
+    {
+      "id": "role-company_pic",
+      "code": "COMPANY_PIC"
+    },
+    {
+      "id": "role-admin",
+      "code": "ADMIN"
+    },
+    {
+      "id": "role-finance",
+      "code": "FINANCE"
+    },
+    {
+      "id": "role-lsp_admin",
+      "code": "LSP_ADMIN"
+    },
+    {
+      "id": "role-assessor",
+      "code": "ASSESSOR"
+    },
+    {
+      "id": "role-director",
+      "code": "DIRECTOR"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 7
+}

@@ -302,7 +302,10 @@
       "showing": "Menampilkan {{from}} sampai {{to}} dari {{total}}",
       "pageOf": "Halaman {{page}} dari {{totalPages}}",
       "cancel": "Batal",
-      "close": "Tutup"
+      "close": "Tutup",
+      "view": "Lihat",
+      "edit": "Ubah",
+      "save": "Simpan"
     },
     "nav": {
       "title": "Admin AAJI",
@@ -347,7 +350,9 @@
       "SUBMITTED": "Diajukan",
       "ELIGIBLE": "Layak",
       "ON_HOLD": "Ditahan",
-      "VERIFIED": "Terverifikasi"
+      "VERIFIED": "Terverifikasi",
+      "ACTIVE": "Aktif",
+      "INACTIVE": "Tidak aktif"
     },
     "lookups": {
       "gender": {
@@ -427,7 +432,23 @@
       "eligibilityAlreadyOnHold": "Kasus ini sudah ditahan.",
       "prerequisitesIncomplete": "Persetujuan atau verifikasi keuangan yang diperlukan belum lengkap.",
       "loadEligibilityDetail": "Kasus kelayakan tidak dapat dimuat.",
-      "reportNotFound": "Laporan tidak ditemukan."
+      "reportNotFound": "Laporan tidak ditemukan.",
+      "companyNotFound": "Perusahaan tidak ditemukan.",
+      "companyRequiredMissing": "Kolom wajib belum diisi.",
+      "assessmentCenterNotFound": "Pusat asesmen tidak ditemukan.",
+      "assessmentCenterRequiredMissing": "Kolom wajib belum diisi.",
+      "competencyLevelNotFound": "Jenjang kompetensi tidak ditemukan.",
+      "competencyLevelRequiredMissing": "Kolom wajib belum diisi.",
+      "certificationSchemeNotFound": "Skema sertifikasi tidak ditemukan.",
+      "certificationSchemeRequiredMissing": "Kolom wajib belum diisi.",
+      "permissionNotFound": "Izin tidak ditemukan.",
+      "permissionRequiredMissing": "Kolom wajib belum diisi.",
+      "lookupValueNotFound": "Nilai lookup tidak ditemukan.",
+      "lookupValueRequiredMissing": "Kolom wajib belum diisi.",
+      "notificationTemplateNotFound": "Templat notifikasi tidak ditemukan.",
+      "notificationTemplateRequiredMissing": "Kolom wajib belum diisi.",
+      "emailTemplateNotFound": "Templat email tidak ditemukan.",
+      "emailTemplateRequiredMissing": "Kolom wajib belum diisi."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -857,6 +878,346 @@
           "ADMIN": "Admin AAJI",
           "FINANCE": "Keuangan AAJI"
         }
+      }
+    },
+    "companies": {
+      "title": "Perusahaan",
+      "description": "Perusahaan tempat agen mendaftar. Pengguna PIC perusahaan dikelola di Manajemen Pengguna.",
+      "add": "Tambah perusahaan",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan nama, kota atau alamat",
+      "emptyMessage": "Tidak ada perusahaan yang sesuai dengan filter saat ini.",
+      "details": "Detail perusahaan",
+      "singular": "Perusahaan",
+      "saved": "Perusahaan disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail perusahaan lalu simpan.",
+        "edit": "Perbarui detail perusahaan lalu simpan.",
+        "view": "Detail perusahaan."
+      },
+      "fields": {
+        "name": "Nama",
+        "address": "Alamat",
+        "city": "Kota",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar perusahaan tidak dapat dimuat.",
+        "loadRecord": "Perusahaan tidak dapat dimuat.",
+        "save": "Perusahaan tidak dapat disimpan."
+      }
+    },
+    "assessors": {
+      "title": "Asesor",
+      "description": "Asesor yang melaksanakan asesmen, masing-masing terkait dengan satu perusahaan.",
+      "add": "Tambah asesor",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan nama, email, telepon atau perusahaan",
+      "emptyMessage": "Tidak ada asesor yang sesuai dengan filter saat ini.",
+      "details": "Detail asesor",
+      "singular": "Asesor",
+      "saved": "Asesor disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail asesor lalu simpan.",
+        "edit": "Perbarui detail asesor lalu simpan.",
+        "view": "Detail asesor."
+      },
+      "fields": {
+        "name": "Nama",
+        "email": "Email",
+        "phone": "Telepon",
+        "companyId": "Perusahaan",
+        "companyName": "Perusahaan"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi.",
+        "emailInvalid": "Masukkan alamat email yang valid."
+      },
+      "errors": {
+        "loadList": "Daftar asesor tidak dapat dimuat.",
+        "loadRecord": "Asesor tidak dapat dimuat.",
+        "save": "Asesor tidak dapat disimpan."
+      }
+    },
+    "assessmentCenters": {
+      "title": "Pusat Asesmen",
+      "description": "Lokasi pelaksanaan asesmen.",
+      "add": "Tambah pusat asesmen",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan nama, kota atau alamat",
+      "emptyMessage": "Tidak ada pusat asesmen yang sesuai dengan filter saat ini.",
+      "details": "Detail pusat asesmen",
+      "singular": "Pusat asesmen",
+      "saved": "Pusat asesmen disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail pusat asesmen lalu simpan.",
+        "edit": "Perbarui detail pusat asesmen lalu simpan.",
+        "view": "Detail pusat asesmen."
+      },
+      "fields": {
+        "name": "Nama",
+        "address": "Alamat",
+        "city": "Kota",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar pusat asesmen tidak dapat dimuat.",
+        "loadRecord": "Pusat asesmen tidak dapat dimuat.",
+        "save": "Pusat asesmen tidak dapat disimpan."
+      }
+    },
+    "competencyLevels": {
+      "title": "Jenjang Kompetensi",
+      "description": "Jenjang kompetensi yang ditetapkan BNSP (JK3 dan JK4).",
+      "add": "Tambah jenjang kompetensi",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan nama atau deskripsi",
+      "emptyMessage": "Tidak ada jenjang kompetensi yang sesuai dengan filter saat ini.",
+      "details": "Detail jenjang kompetensi",
+      "singular": "Jenjang kompetensi",
+      "saved": "Jenjang kompetensi disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail jenjang kompetensi lalu simpan.",
+        "edit": "Perbarui detail jenjang kompetensi lalu simpan.",
+        "view": "Detail jenjang kompetensi."
+      },
+      "fields": {
+        "name": "Nama",
+        "description": "Deskripsi",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar jenjang kompetensi tidak dapat dimuat.",
+        "loadRecord": "Jenjang kompetensi tidak dapat dimuat.",
+        "save": "Jenjang kompetensi tidak dapat disimpan."
+      }
+    },
+    "certificationSchemes": {
+      "title": "Skema Sertifikasi",
+      "description": "Skema sertifikasi tempat agen ditugaskan. Setiap skema berada pada satu jenjang kompetensi.",
+      "add": "Tambah skema sertifikasi",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan nama atau jenjang kompetensi",
+      "emptyMessage": "Tidak ada skema sertifikasi yang sesuai dengan filter saat ini.",
+      "details": "Detail skema sertifikasi",
+      "singular": "Skema sertifikasi",
+      "saved": "Skema sertifikasi disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail skema sertifikasi lalu simpan.",
+        "edit": "Perbarui detail skema sertifikasi lalu simpan.",
+        "view": "Detail skema sertifikasi."
+      },
+      "fields": {
+        "name": "Nama",
+        "competencyLevelId": "Jenjang kompetensi",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar skema sertifikasi tidak dapat dimuat.",
+        "loadRecord": "Skema sertifikasi tidak dapat dimuat.",
+        "save": "Skema sertifikasi tidak dapat disimpan."
+      }
+    },
+    "roles": {
+      "title": "Peran",
+      "description": "Tujuh peran platform. Daftar ini hanya dapat dibaca.",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan kode",
+      "emptyMessage": "Tidak ada peran yang sesuai dengan pencarian.",
+      "fields": {
+        "code": "Kode",
+        "name": "Nama",
+        "description": "Deskripsi"
+      },
+      "errors": {
+        "loadList": "Daftar peran tidak dapat dimuat."
+      },
+      "descriptions": {
+        "AGENT": "Melengkapi formulir yang ditugaskan, mengunggah bukti, mengikuti asesmen, mengunduh sertifikat",
+        "COMPANY_PIC": "Mendaftarkan kandidat, memantau progres asesmen",
+        "ADMIN": "Persetujuan kandidat, kelayakan, dan pengawasan alur kerja",
+        "FINANCE": "Verifikasi deposit, potongan, penagihan, dan pemrosesan CORTAX",
+        "LSP_ADMIN": "Menjadwalkan asesmen, memverifikasi formulir, mengelola alur sertifikasi",
+        "ASSESSOR": "Meninjau bukti, melaksanakan asesmen, menyelesaikan evaluasi",
+        "DIRECTOR": "Tanda tangan digital Berita Acara Pleno / Notulen dan Surat Rekomendasi"
+      }
+    },
+    "permissions": {
+      "title": "Izin",
+      "description": "Izin yang dapat diberikan kepada peran.",
+      "add": "Tambah izin",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan kode, nama atau modul",
+      "emptyMessage": "Tidak ada izin yang sesuai dengan pencarian.",
+      "details": "Detail izin",
+      "singular": "Izin",
+      "saved": "Izin disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail izin lalu simpan.",
+        "edit": "Perbarui detail izin lalu simpan.",
+        "view": "Detail izin."
+      },
+      "fields": {
+        "code": "Kode",
+        "name": "Nama",
+        "module": "Modul"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar izin tidak dapat dimuat.",
+        "loadRecord": "Izin tidak dapat dimuat.",
+        "save": "Izin tidak dapat disimpan."
+      }
+    },
+    "lookupValues": {
+      "title": "Nilai Lookup",
+      "description": "Nilai referensi yang dipakai di formulir, seperti jenis kelamin, agama dan posisi.",
+      "add": "Tambah nilai lookup",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan label",
+      "emptyMessage": "Tidak ada nilai lookup yang sesuai dengan filter saat ini.",
+      "details": "Detail nilai lookup",
+      "singular": "Nilai lookup",
+      "saved": "Nilai lookup disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail nilai lookup lalu simpan.",
+        "edit": "Perbarui detail nilai lookup lalu simpan.",
+        "view": "Detail nilai lookup."
+      },
+      "fields": {
+        "type": "Tipe lookup",
+        "label": "Label",
+        "status": "Status"
+      },
+      "types": {
+        "GENDER": "Jenis kelamin",
+        "MARITAL_STATUS": "Status pernikahan",
+        "RELIGION": "Agama",
+        "EDUCATION": "Pendidikan",
+        "POSITION": "Posisi",
+        "PRODUCT_TYPE": "Jenis produk",
+        "CITY": "Kota"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar nilai lookup tidak dapat dimuat.",
+        "loadRecord": "Nilai lookup tidak dapat dimuat.",
+        "save": "Nilai lookup tidak dapat disimpan."
+      }
+    },
+    "notificationTemplates": {
+      "title": "Templat Notifikasi",
+      "description": "Pesan teks biasa yang dikirim lewat SMS dan notifikasi dalam aplikasi. Email memiliki halaman sendiri di Templat Email.",
+      "add": "Tambah templat notifikasi",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan kode, nama atau pesan",
+      "emptyMessage": "Tidak ada templat notifikasi yang sesuai dengan filter saat ini.",
+      "details": "Detail templat notifikasi",
+      "singular": "Templat notifikasi",
+      "saved": "Templat notifikasi disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "bodyHelp": "Variabel yang tersedia: {{variables}}",
+      "mode": {
+        "create": "Isi detail templat notifikasi lalu simpan.",
+        "edit": "Perbarui detail templat notifikasi lalu simpan.",
+        "view": "Detail templat notifikasi."
+      },
+      "fields": {
+        "code": "Kode",
+        "name": "Nama",
+        "channel": "Kanal",
+        "body": "Pesan"
+      },
+      "channels": {
+        "SMS": "SMS",
+        "IN_APP": "Dalam aplikasi"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar templat notifikasi tidak dapat dimuat.",
+        "loadRecord": "Templat notifikasi tidak dapat dimuat.",
+        "save": "Templat notifikasi tidak dapat disimpan."
+      }
+    },
+    "emailTemplates": {
+      "title": "Templat Email",
+      "description": "Email bergaya yang dikirim untuk peristiwa di platform. Gunakan editor untuk memformat pesan.",
+      "add": "Tambah templat email",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan kode, nama atau subjek",
+      "emptyMessage": "Tidak ada templat email yang sesuai dengan filter saat ini.",
+      "details": "Detail templat email",
+      "singular": "Templat email",
+      "saved": "Templat email disimpan.",
+      "previewTitle": "Pratinjau email",
+      "bodyHelp": "Gunakan Sisipkan variabel untuk menambahkan placeholder yang diganti saat email dikirim.",
+      "mode": {
+        "create": "Isi detail templat email lalu simpan.",
+        "edit": "Perbarui detail templat email lalu simpan.",
+        "view": "Detail templat email."
+      },
+      "fields": {
+        "code": "Kode",
+        "name": "Nama",
+        "subject": "Subjek",
+        "body": "Isi email"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi."
+      },
+      "errors": {
+        "loadList": "Daftar templat email tidak dapat dimuat.",
+        "loadRecord": "Templat email tidak dapat dimuat.",
+        "save": "Templat email tidak dapat disimpan."
+      }
+    },
+    "richText": {
+      "toolbarLabel": "Pemformatan teks",
+      "linkPrompt": "Alamat tautan (kosongkan untuk menghapus tautan)",
+      "insertVariable": "Sisipkan variabel",
+      "toolbar": {
+        "bold": "Tebal",
+        "italic": "Miring",
+        "underline": "Garis bawah",
+        "strike": "Coret",
+        "color": "Warna teks",
+        "heading": "Judul",
+        "bulletList": "Daftar berpoin",
+        "orderedList": "Daftar bernomor",
+        "blockquote": "Kutipan",
+        "horizontalRule": "Garis pemisah",
+        "alignLeft": "Rata kiri",
+        "alignCenter": "Rata tengah",
+        "alignRight": "Rata kanan",
+        "link": "Tambah tautan",
+        "unlink": "Hapus tautan",
+        "undo": "Urungkan",
+        "redo": "Ulangi"
       }
     }
   }

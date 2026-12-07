@@ -1,0 +1,112 @@
+{
+  "data": [
+    {
+      "id": "ctr-001",
+      "name": "Assessment Center Jakarta Selatan 1",
+      "city": "Jakarta Selatan",
+      "address": "Jl. Asesmen No. 5, Jakarta Selatan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-002",
+      "name": "Assessment Center Bandung 1",
+      "city": "Bandung",
+      "address": "Jl. Asesmen No. 10, Bandung",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-003",
+      "name": "Assessment Center Surabaya 1",
+      "city": "Surabaya",
+      "address": "Jl. Asesmen No. 15, Surabaya",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-004",
+      "name": "Assessment Center Medan 1",
+      "city": "Medan",
+      "address": "Jl. Asesmen No. 20, Medan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-005",
+      "name": "Assessment Center Semarang 1",
+      "city": "Semarang",
+      "address": "Jl. Asesmen No. 25, Semarang",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-006",
+      "name": "Assessment Center Makassar 1",
+      "city": "Makassar",
+      "address": "Jl. Asesmen No. 30, Makassar",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-007",
+      "name": "Assessment Center Denpasar 1",
+      "city": "Denpasar",
+      "address": "Jl. Asesmen No. 35, Denpasar",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-008",
+      "name": "Assessment Center Yogyakarta 1",
+      "city": "Yogyakarta",
+      "address": "Jl. Asesmen No. 40, Yogyakarta",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-009",
+      "name": "Assessment Center Palembang 1",
+      "city": "Palembang",
+      "address": "Jl. Asesmen No. 45, Palembang",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-010",
+      "name": "Assessment Center Balikpapan 1",
+      "city": "Balikpapan",
+      "address": "Jl. Asesmen No. 50, Balikpapan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-011",
+      "name": "Assessment Center Jakarta Selatan 2",
+      "city": "Jakarta Selatan",
+      "address": "Jl. Asesmen No. 55, Jakarta Selatan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-012",
+      "name": "Assessment Center Bandung 2",
+      "city": "Bandung",
+      "address": "Jl. Asesmen No. 60, Bandung",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-013",
+      "name": "Assessment Center Surabaya 2",
+      "city": "Surabaya",
+      "address": "Jl. Asesmen No. 65, Surabaya",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-014",
+      "name": "Assessment Center Medan 2",
+      "city": "Medan",
+      "address": "Jl. Asesmen No. 70, Medan",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ctr-015",
+      "name": "Assessment Center Semarang 2",
+      "city": "Semarang",
+      "address": "Jl. Asesmen No. 75, Semarang",
+      "status": "INACTIVE"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 15
+}

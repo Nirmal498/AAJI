@@ -13,6 +13,8 @@ const STATUS_STYLES: Record<string, string> = {
   VERIFIED: 'bg-success-100 text-success-800',
   ELIGIBLE: 'bg-success-100 text-success-800',
   ON_HOLD: 'bg-secondary-100 text-secondary-800',
+  ACTIVE: 'bg-success-100 text-success-800',
+  INACTIVE: 'bg-gray-100 text-gray-700',
 }
 
 interface StatusBadgeProps {

@@ -1,0 +1,135 @@
+{
+  "data": [
+    {
+      "id": "asr-001",
+      "name": "Andi Prasetyo",
+      "email": "andi.assessor@example.com",
+      "phone": "08125552011",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera"
+    },
+    {
+      "id": "asr-002",
+      "name": "Bunga Larasati",
+      "email": "bunga.assessor@example.com",
+      "phone": "08125552022",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama"
+    },
+    {
+      "id": "asr-003",
+      "name": "Candra Wijaya",
+      "email": "candra.assessor@example.com",
+      "phone": "08125552033",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life"
+    },
+    {
+      "id": "asr-004",
+      "name": "Dewi Anggraini",
+      "email": "dewi.assessor@example.com",
+      "phone": "08125552044",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa"
+    },
+    {
+      "id": "asr-005",
+      "name": "Eko Suryanto",
+      "email": "eko.assessor@example.com",
+      "phone": "08125552055",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life"
+    },
+    {
+      "id": "asr-006",
+      "name": "Fitri Handayani",
+      "email": "fitri.assessor@example.com",
+      "phone": "08125552066",
+      "companyId": "cmp-006",
+      "companyName": "PT Kencana Abadi Jiwa"
+    },
+    {
+      "id": "asr-007",
+      "name": "Gunawan Saputra",
+      "email": "gunawan.assessor@example.com",
+      "phone": "08125552077",
+      "companyId": "cmp-007",
+      "companyName": "PT Cahaya Mandiri Life"
+    },
+    {
+      "id": "asr-008",
+      "name": "Hana Permata",
+      "email": "hana.assessor@example.com",
+      "phone": "08125552088",
+      "companyId": "cmp-008",
+      "companyName": "PT Dharma Sentosa Jiwa"
+    },
+    {
+      "id": "asr-009",
+      "name": "Indra Kusuma",
+      "email": "indra.assessor@example.com",
+      "phone": "08125552099",
+      "companyId": "cmp-009",
+      "companyName": "PT Harapan Bangsa Life"
+    },
+    {
+      "id": "asr-010",
+      "name": "Jasmine Putri",
+      "email": "jasmine.assessor@example.com",
+      "phone": "08125552110",
+      "companyId": "cmp-010",
+      "companyName": "PT Intan Pertiwi Jiwa"
+    },
+    {
+      "id": "asr-011",
+      "name": "Kurniawan Adi",
+      "email": "kurniawan.assessor@example.com",
+      "phone": "08125552121",
+      "companyId": "cmp-011",
+      "companyName": "PT Jaya Makmur Life"
+    },
+    {
+      "id": "asr-012",
+      "name": "Lestari Ningsih",
+      "email": "lestari.assessor@example.com",
+      "phone": "08125552132",
+      "companyId": "cmp-012",
+      "companyName": "PT Karya Utama Jiwa"
+    },
+    {
+      "id": "asr-013",
+      "name": "Maman Sulaeman",
+      "email": "maman.assessor@example.com",
+      "phone": "08125552143",
+      "companyId": "cmp-013",
+      "companyName": "PT Lintas Persada Life"
+    },
+    {
+      "id": "asr-014",
+      "name": "Novita Sari",
+      "email": "novita.assessor@example.com",
+      "phone": "08125552154",
+      "companyId": "cmp-014",
+      "companyName": "PT Mega Sejahtera Jiwa"
+    },
+    {
+      "id": "asr-015",
+      "name": "Oscar Pratama",
+      "email": "oscar.assessor@example.com",
+      "phone": "08125552165",
+      "companyId": "cmp-015",
+      "companyName": "PT Nusa Indah Life"
+    },
+    {
+      "id": "asr-016",
+      "name": "Putri Maharani",
+      "email": "putri.assessor@example.com",
+      "phone": "08125552176",
+      "companyId": "cmp-016",
+      "companyName": "PT Orion Lestari Jiwa"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 16
+}

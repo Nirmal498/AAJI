@@ -1,0 +1,235 @@
+{
+  "data": [
+    {
+      "id": "lkp-gender-m",
+      "type": "GENDER",
+      "code": "M",
+      "label": "Male"
+    },
+    {
+      "id": "lkp-gender-f",
+      "type": "GENDER",
+      "code": "F",
+      "label": "Female"
+    },
+    {
+      "id": "lkp-marital_status-s",
+      "type": "MARITAL_STATUS",
+      "code": "S",
+      "label": "Single"
+    },
+    {
+      "id": "lkp-marital_status-m",
+      "type": "MARITAL_STATUS",
+      "code": "M",
+      "label": "Married"
+    },
+    {
+      "id": "lkp-religion-islam",
+      "type": "RELIGION",
+      "code": "ISLAM",
+      "label": "Islam"
+    },
+    {
+      "id": "lkp-religion-protestant",
+      "type": "RELIGION",
+      "code": "PROTESTANT",
+      "label": "Protestant Christianity"
+    },
+    {
+      "id": "lkp-religion-catholic",
+      "type": "RELIGION",
+      "code": "CATHOLIC",
+      "label": "Catholic Christianity"
+    },
+    {
+      "id": "lkp-religion-hindu",
+      "type": "RELIGION",
+      "code": "HINDU",
+      "label": "Hinduism"
+    },
+    {
+      "id": "lkp-religion-buddhist",
+      "type": "RELIGION",
+      "code": "BUDDHIST",
+      "label": "Buddhism"
+    },
+    {
+      "id": "lkp-religion-other",
+      "type": "RELIGION",
+      "code": "OTHER",
+      "label": "Other"
+    },
+    {
+      "id": "lkp-education-sd",
+      "type": "EDUCATION",
+      "code": "SD",
+      "label": "SD"
+    },
+    {
+      "id": "lkp-education-sltp",
+      "type": "EDUCATION",
+      "code": "SLTP",
+      "label": "SLTP"
+    },
+    {
+      "id": "lkp-education-slta",
+      "type": "EDUCATION",
+      "code": "SLTA",
+      "label": "SLTA"
+    },
+    {
+      "id": "lkp-education-d1",
+      "type": "EDUCATION",
+      "code": "D1",
+      "label": "D1"
+    },
+    {
+      "id": "lkp-education-d2",
+      "type": "EDUCATION",
+      "code": "D2",
+      "label": "D2"
+    },
+    {
+      "id": "lkp-education-d3",
+      "type": "EDUCATION",
+      "code": "D3",
+      "label": "D3"
+    },
+    {
+      "id": "lkp-education-d4",
+      "type": "EDUCATION",
+      "code": "D4",
+      "label": "D4"
+    },
+    {
+      "id": "lkp-education-s1",
+      "type": "EDUCATION",
+      "code": "S1",
+      "label": "S1"
+    },
+    {
+      "id": "lkp-education-s2",
+      "type": "EDUCATION",
+      "code": "S2",
+      "label": "S2"
+    },
+    {
+      "id": "lkp-education-s3",
+      "type": "EDUCATION",
+      "code": "S3",
+      "label": "S3"
+    },
+    {
+      "id": "lkp-position-t1",
+      "type": "POSITION",
+      "code": "T1",
+      "label": "Entry-Level Marketing Agent"
+    },
+    {
+      "id": "lkp-position-t2",
+      "type": "POSITION",
+      "code": "T2",
+      "label": "Career Marketing Agent"
+    },
+    {
+      "id": "lkp-position-m1",
+      "type": "POSITION",
+      "code": "M1",
+      "label": "Junior Marketing Manager"
+    },
+    {
+      "id": "lkp-position-m2",
+      "type": "POSITION",
+      "code": "M2",
+      "label": "Senior Marketing Manager"
+    },
+    {
+      "id": "lkp-product_type-t",
+      "type": "PRODUCT_TYPE",
+      "code": "T",
+      "label": "Traditional"
+    },
+    {
+      "id": "lkp-product_type-u",
+      "type": "PRODUCT_TYPE",
+      "code": "U",
+      "label": "Unit Link"
+    },
+    {
+      "id": "lkp-product_type-l",
+      "type": "PRODUCT_TYPE",
+      "code": "L",
+      "label": "Limited"
+    },
+    {
+      "id": "lkp-product_type-b",
+      "type": "PRODUCT_TYPE",
+      "code": "B",
+      "label": "Bancassurance"
+    },
+    {
+      "id": "lkp-city-jakarta_selatan",
+      "type": "CITY",
+      "code": "JAKARTA_SELATAN",
+      "label": "Jakarta Selatan"
+    },
+    {
+      "id": "lkp-city-bandung",
+      "type": "CITY",
+      "code": "BANDUNG",
+      "label": "Bandung"
+    },
+    {
+      "id": "lkp-city-surabaya",
+      "type": "CITY",
+      "code": "SURABAYA",
+      "label": "Surabaya"
+    },
+    {
+      "id": "lkp-city-medan",
+      "type": "CITY",
+      "code": "MEDAN",
+      "label": "Medan"
+    },
+    {
+      "id": "lkp-city-semarang",
+      "type": "CITY",
+      "code": "SEMARANG",
+      "label": "Semarang"
+    },
+    {
+      "id": "lkp-city-makassar",
+      "type": "CITY",
+      "code": "MAKASSAR",
+      "label": "Makassar"
+    },
+    {
+      "id": "lkp-city-denpasar",
+      "type": "CITY",
+      "code": "DENPASAR",
+      "label": "Denpasar"
+    },
+    {
+      "id": "lkp-city-yogyakarta",
+      "type": "CITY",
+      "code": "YOGYAKARTA",
+      "label": "Yogyakarta"
+    },
+    {
+      "id": "lkp-city-palembang",
+      "type": "CITY",
+      "code": "PALEMBANG",
+      "label": "Palembang"
+    },
+    {
+      "id": "lkp-city-balikpapan",
+      "type": "CITY",
+      "code": "BALIKPAPAN",
+      "label": "Balikpapan"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 38
+}

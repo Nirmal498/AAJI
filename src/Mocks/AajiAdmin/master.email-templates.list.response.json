@@ -1,0 +1,112 @@
+{
+  "data": [
+    {
+      "id": "eml-001",
+      "code": "EML_REGISTRATION_SUBMITTED",
+      "name": "Registration submitted email",
+      "subject": "AAJI Certification: Registration submitted",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: registration submitted.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-002",
+      "code": "EML_PIC_APPROVED",
+      "name": "Company PIC approved email",
+      "subject": "AAJI Certification: Company PIC approved",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: company pic approved.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-003",
+      "code": "EML_PIC_REJECTED",
+      "name": "Company PIC rejected email",
+      "subject": "AAJI Certification: Company PIC rejected",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: company pic rejected.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-004",
+      "code": "EML_ADMIN_APPROVED",
+      "name": "AAJI Admin approved email",
+      "subject": "AAJI Certification: AAJI Admin approved",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: aaji admin approved.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-005",
+      "code": "EML_ADMIN_REJECTED",
+      "name": "AAJI Admin rejected email",
+      "subject": "AAJI Certification: AAJI Admin rejected",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: aaji admin rejected.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-006",
+      "code": "EML_ADMIN_RETURNED",
+      "name": "Returned for correction email",
+      "subject": "AAJI Certification: Returned for correction",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: returned for correction.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-007",
+      "code": "EML_ELIGIBILITY_CONFIRMED",
+      "name": "Eligibility confirmed email",
+      "subject": "AAJI Certification: Eligibility confirmed",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: eligibility confirmed.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-008",
+      "code": "EML_ELIGIBILITY_ON_HOLD",
+      "name": "Eligibility on hold email",
+      "subject": "AAJI Certification: Eligibility on hold",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: eligibility on hold.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-009",
+      "code": "EML_ELIGIBILITY_REJECTED",
+      "name": "Eligibility rejected email",
+      "subject": "AAJI Certification: Eligibility rejected",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: eligibility rejected.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-010",
+      "code": "EML_ASSESSMENT_SCHEDULED",
+      "name": "Assessment scheduled email",
+      "subject": "AAJI Certification: Assessment scheduled",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: assessment scheduled.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-011",
+      "code": "EML_ASSESSMENT_REMINDER",
+      "name": "Assessment reminder email",
+      "subject": "AAJI Certification: Assessment reminder",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: assessment reminder.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-012",
+      "code": "EML_RESULT_PUBLISHED",
+      "name": "Assessment result published email",
+      "subject": "AAJI Certification: Assessment result published",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: assessment result published.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-013",
+      "code": "EML_CERTIFICATE_ISSUED",
+      "name": "Certificate issued email",
+      "subject": "AAJI Certification: Certificate issued",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: certificate issued.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-014",
+      "code": "EML_PAYMENT_CONFIRMED",
+      "name": "Payment confirmed email",
+      "subject": "AAJI Certification: Payment confirmed",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: payment confirmed.</p><p><strong>AAJI Certification Platform</strong></p>"
+    },
+    {
+      "id": "eml-015",
+      "code": "EML_USER_INVITATION",
+      "name": "User invitation email",
+      "subject": "AAJI Certification: User invitation",
+      "body": "<p>Dear {{agentName}},</p><p>This is an update on your certification process: user invitation.</p><p><strong>AAJI Certification Platform</strong></p>"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 15
+}
