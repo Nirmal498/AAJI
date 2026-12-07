@@ -6,12 +6,7 @@ import type React from 'react'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
-import {
-  FormCombobox,
-  FormInput,
-  FormSelect,
-  FormTextarea,
-} from '@project/Components/Form'
+import { FormInput, FormSelect, FormTextarea } from '@project/Components/Form'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths, assessmentCenterDetailPath } from '@project/Routes/paths'
@@ -104,7 +99,8 @@ const AssessmentCenterForm: React.FC<AssessmentCenterFormProps> = ({
             error={errors.name}
             fullWidth
           />
-          <FormCombobox
+          <FormSelect
+            searchable
             name="city"
             control={control}
             rules={required('city')}

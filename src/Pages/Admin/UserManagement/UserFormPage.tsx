@@ -6,7 +6,7 @@ import type React from 'react'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
-import { FormCombobox, FormInput, FormSelect } from '@project/Components/Form'
+import { FormInput, FormSelect } from '@project/Components/Form'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths, userDetailPath } from '@project/Routes/paths'
@@ -142,7 +142,8 @@ const UserForm: React.FC<UserFormProps> = ({ user }) => {
             fullWidth
           />
           {needsCompany && (
-            <FormCombobox
+            <FormSelect
+              searchable
               name="companyId"
               control={control}
               rules={required('companyId')}

@@ -27,7 +27,7 @@
     "profile": "Profile",
     "settings": "Settings",
     "actions": "Actions",
-    "combobox": {
+    "select": {
       "searchPlaceholder": "Search…",
       "noResults": "No matching options."
     }

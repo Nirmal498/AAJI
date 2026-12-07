@@ -27,7 +27,7 @@
     "profile": "Profil",
     "settings": "Pengaturan",
     "actions": "Aksi",
-    "combobox": {
+    "select": {
       "searchPlaceholder": "Cari…",
       "noResults": "Tidak ada opsi yang cocok."
     }

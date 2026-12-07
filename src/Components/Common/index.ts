@@ -1,6 +1,5 @@
 export { default as Breadcrumb } from './Breadcrumb'
-export { default as Combobox } from './Combobox'
 export { default as ConfirmationDialog } from './ConfirmationDialog'
-export { default as Dropdown } from './Dropdown'
 export { default as Loader } from './Loader'
+export { Select } from './Select'
 export { default as Table } from './Table'

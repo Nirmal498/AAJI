@@ -6,7 +6,7 @@ import type React from 'react'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
-import { FormCombobox, FormInput } from '@project/Components/Form'
+import { FormInput, FormSelect } from '@project/Components/Form'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths, assessorDetailPath } from '@project/Routes/paths'
@@ -125,7 +125,8 @@ const AssessorForm: React.FC<AssessorFormProps> = ({ assessor }) => {
             error={errors.phone}
             fullWidth
           />
-          <FormCombobox
+          <FormSelect
+            searchable
             name="companyId"
             control={control}
             rules={required('companyId')}

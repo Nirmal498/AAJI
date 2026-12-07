@@ -18,7 +18,6 @@ import IconButton from '@project/Components/Admin/IconButton'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
-import Combobox from '@project/Components/Common/Combobox'
 import { Input } from '@project/Components/Common/Input'
 import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
@@ -292,9 +291,10 @@ const EligibilityListPage: React.FC = () => {
   ]
 
   const renderFilter = ({ key, label, options }: FilterField) =>
-    // Long lists use the searchable dropdown, see Components/Common/Combobox
+    // Long lists use the searchable dropdown, see Components/Common/Select
     key === 'companyId' ? (
-      <Combobox
+      <Select
+        searchable
         key={key}
         id={`filter-${key}`}
         label={label}

@@ -5,14 +5,14 @@ import type React from 'react'
 
 import { useAppTranslation } from '@project/i18n'
 
-export interface ComboboxOption {
+export interface SelectOption {
   value: string
   label: string
 }
 
-interface ComboboxProps {
+export interface SearchableSelectProps {
   label?: string | undefined
-  options: ComboboxOption[]
+  options: SelectOption[]
   value: string
   onChange: (value: string) => void
   /** Called when the field loses focus with the list closed (form "touched") */
@@ -32,14 +32,15 @@ interface ComboboxProps {
 const PANEL_HEIGHT = 288
 
 /**
- * Searchable single-select dropdown for long option lists (companies, cities).
+ * Searchable mode of `Select`, for long option lists (companies, cities). Not
+ * used directly: render `<Select searchable />`.
  *
  * A native `<select>` lets the browser place its popup. On some platforms a
  * long list is drawn over the field, so the release of the opening click picks
  * an option and the popup closes at once. This list always opens directly
  * below the field, or above it when there is no room below.
  */
-const Combobox: React.FC<ComboboxProps> = ({
+const SearchableSelect: React.FC<SearchableSelectProps> = ({
   label,
   options,
   value,
@@ -100,7 +101,7 @@ const Combobox: React.FC<ComboboxProps> = ({
     else onBlur?.()
   }
 
-  const choose = (option: ComboboxOption) => {
+  const choose = (option: SelectOption) => {
     onChange(option.value)
     close(true)
   }
@@ -242,8 +243,8 @@ const Combobox: React.FC<ComboboxProps> = ({
                   ? `${fieldId}-option-${String(activeIndex)}`
                   : undefined
               }
-              aria-label={t('common.combobox.searchPlaceholder')}
-              placeholder={t('common.combobox.searchPlaceholder')}
+              aria-label={t('common.select.searchPlaceholder')}
+              placeholder={t('common.select.searchPlaceholder')}
               value={query}
               className="w-full rounded-md border border-gray-300 py-1.5 pr-2 pl-8 text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 focus:outline-none"
               onChange={(event) => {
@@ -262,7 +263,7 @@ const Combobox: React.FC<ComboboxProps> = ({
           >
             {filtered.length === 0 ? (
               <li className="px-4 py-2 text-sm text-gray-500">
-                {t('common.combobox.noResults')}
+                {t('common.select.noResults')}
               </li>
             ) : (
               filtered.map((option, index) => {
@@ -317,4 +318,4 @@ const Combobox: React.FC<ComboboxProps> = ({
   )
 }
 
-export default Combobox
+export default SearchableSelect
