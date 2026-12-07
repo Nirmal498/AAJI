@@ -28,7 +28,7 @@ const MOCK_USER: LoginResponse = {
   refreshTokenExpiryTime: new Date(
     Date.now() + 7 * 24 * 60 * 60 * 1000
   ).toISOString(),
-  role: AppRole.ADMIN,
+  role: AppRole.COMPANY_PIC,
 }
 
 /** Simulates network latency for mock responses */

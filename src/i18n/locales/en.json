@@ -1501,45 +1501,126 @@
         "married": "Married"
       },
       "religions": [
-        { "value": "Islam", "label": "Islam" },
+        {
+          "value": "Islam",
+          "label": "Islam"
+        },
         {
           "value": "Protestant Christianity",
           "label": "Protestant Christianity"
         },
-        { "value": "Catholic Christianity", "label": "Catholic Christianity" },
-        { "value": "Hinduism", "label": "Hinduism" },
-        { "value": "Buddhism", "label": "Buddhism" },
-        { "value": "Other", "label": "Other" }
+        {
+          "value": "Catholic Christianity",
+          "label": "Catholic Christianity"
+        },
+        {
+          "value": "Hinduism",
+          "label": "Hinduism"
+        },
+        {
+          "value": "Buddhism",
+          "label": "Buddhism"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
       ],
       "educationLevels": [
-        { "value": "SD", "label": "Primary School (SD)" },
-        { "value": "SLTP", "label": "Junior Secondary School (SLTP)" },
-        { "value": "SLTA", "label": "Senior Secondary School (SLTA)" },
-        { "value": "D1", "label": "Diploma 1 (D1)" },
-        { "value": "D2", "label": "Diploma 2 (D2)" },
-        { "value": "D3", "label": "Diploma 3 (D3)" },
-        { "value": "D4", "label": "Diploma 4 (D4)" },
-        { "value": "S1", "label": "Bachelor's Degree (S1)" },
-        { "value": "S2", "label": "Master's Degree (S2)" },
-        { "value": "S3", "label": "Doctoral Degree (S3)" }
+        {
+          "value": "SD",
+          "label": "Primary School (SD)"
+        },
+        {
+          "value": "SLTP",
+          "label": "Junior Secondary School (SLTP)"
+        },
+        {
+          "value": "SLTA",
+          "label": "Senior Secondary School (SLTA)"
+        },
+        {
+          "value": "D1",
+          "label": "Diploma 1 (D1)"
+        },
+        {
+          "value": "D2",
+          "label": "Diploma 2 (D2)"
+        },
+        {
+          "value": "D3",
+          "label": "Diploma 3 (D3)"
+        },
+        {
+          "value": "D4",
+          "label": "Diploma 4 (D4)"
+        },
+        {
+          "value": "S1",
+          "label": "Bachelor's Degree (S1)"
+        },
+        {
+          "value": "S2",
+          "label": "Master's Degree (S2)"
+        },
+        {
+          "value": "S3",
+          "label": "Doctoral Degree (S3)"
+        }
       ],
       "positions": [
-        { "value": "T1", "label": "T1 – Entry-Level Marketing Agent" },
-        { "value": "T2", "label": "T2 – Career Marketing Agent" },
-        { "value": "M1", "label": "M1 – Junior Marketing Manager" },
-        { "value": "M2", "label": "M2 – Senior Marketing Manager" }
+        {
+          "value": "T1",
+          "label": "T1 – Entry-Level Marketing Agent"
+        },
+        {
+          "value": "T2",
+          "label": "T2 – Career Marketing Agent"
+        },
+        {
+          "value": "M1",
+          "label": "M1 – Junior Marketing Manager"
+        },
+        {
+          "value": "M2",
+          "label": "M2 – Senior Marketing Manager"
+        }
       ],
       "productTypes": [
-        { "value": "Traditional", "label": "Traditional" },
-        { "value": "Unit Link", "label": "Unit Link" },
-        { "value": "Limited", "label": "Limited" },
-        { "value": "Bancassurance", "label": "Bancassurance" }
+        {
+          "value": "Traditional",
+          "label": "Traditional"
+        },
+        {
+          "value": "Unit Link",
+          "label": "Unit Link"
+        },
+        {
+          "value": "Limited",
+          "label": "Limited"
+        },
+        {
+          "value": "Bancassurance",
+          "label": "Bancassurance"
+        }
       ],
       "certificationTypes": [
-        { "value": "CL", "label": "CL – Competency Level" },
-        { "value": "JK3", "label": "JK3" },
-        { "value": "JK4", "label": "JK4" },
-        { "value": "Portfolio", "label": "Portfolio" }
+        {
+          "value": "CL",
+          "label": "CL – Competency Level"
+        },
+        {
+          "value": "JK3",
+          "label": "JK3"
+        },
+        {
+          "value": "JK4",
+          "label": "JK4"
+        },
+        {
+          "value": "Portfolio",
+          "label": "Portfolio"
+        }
       ]
     },
     "documents": {
@@ -1665,7 +1746,47 @@
       "companyNameLabel": "Company Name",
       "agentMetrics": "Agent Metrics",
       "depositMetrics": "Deposit Metrics",
-      "enrollmentMetrics": "Enrollment Metrics"
+      "enrollmentMetrics": "Enrollment Metrics",
+      "candidateTracking": {
+        "title": "Candidate tracking",
+        "ofSubmitted": "{{percent}}% of submitted",
+        "stages": {
+          "SUBMITTED": "Registration submitted",
+          "PIC_APPROVED": "Company PIC approved",
+          "ADMIN_APPROVED": "AAJI Admin approved",
+          "ELIGIBLE": "Eligible",
+          "ENROLLED": "Enrolled",
+          "ASSESSED": "Assessed",
+          "CERTIFIED": "Certified"
+        }
+      },
+      "assessmentProgress": {
+        "title": "Assessment progress",
+        "scheduled": "Scheduled",
+        "inProgress": "In progress",
+        "completed": "Completed",
+        "results": "Results",
+        "competent": "Competent",
+        "notYetCompetent": "Not yet competent"
+      },
+      "activities": {
+        "AGENT_APPROVED": {
+          "title": "Agent approved",
+          "details": "{{name}} ({{code}}) has been approved"
+        },
+        "AGENT_REJECTED": {
+          "title": "Agent rejected",
+          "details": "{{name}} ({{code}}) has been rejected"
+        },
+        "DEPOSIT_APPROVED": {
+          "title": "Deposit approved",
+          "details": "Top-up {{batch}} ({{amount}}) has been approved"
+        },
+        "ENROLLMENT_CREATED": {
+          "title": "Candidate enrolled",
+          "details": "{{name}} enrolled for {{scheme}} certification"
+        }
+      }
     },
     "agentApprovals": {
       "title": "Agent Approval",

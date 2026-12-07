@@ -3,6 +3,7 @@ import type React from 'react'
 
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { SectionCard } from '@project/Components/Admin/SectionCard'
+import StackedBar from '@project/Components/Admin/StackedBar'
 import StatCard from '@project/Components/Admin/StatCard'
 import { Button } from '@project/Components/Common/Button'
 import Loader from '@project/Components/Common/Loader'
@@ -11,6 +12,7 @@ import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths } from '@project/Routes/paths'
 import { useGetCompanyPicDashboardQuery } from '@project/Store/Api/companyPic.api'
 import { formatDisplayDateTime } from '@project/Utils/dateUtils'
+import { formatCurrency } from '@project/Utils/stringUtils'
 
 const KEY = 'companyPic.dashboard'
 
@@ -92,7 +94,13 @@ const CompanyPicDashboardPage: React.FC = () => {
     )
   }
 
-  const { companyName, metrics, recentActivities } = data
+  const {
+    companyName,
+    metrics,
+    candidateTracking,
+    assessmentProgress,
+    recentActivities,
+  } = data
 
   return (
     <div>
@@ -154,7 +162,7 @@ const CompanyPicDashboardPage: React.FC = () => {
                 {t(`${KEY}.metrics.totalDepositAmount`)}
               </p>
               <p className="mt-1 text-xl font-semibold text-gray-900">
-                IDR {(metrics.totalDepositAmount / 1_000_000).toFixed(1)}M
+                {formatCurrency(metrics.totalDepositAmount, 'IDR')}
               </p>
             </div>
           </div>
@@ -177,10 +185,76 @@ const CompanyPicDashboardPage: React.FC = () => {
         </SectionCard>
       </div>
 
+      {/* Candidate tracking */}
+      <SectionCard title={t(`${KEY}.candidateTracking.title`)} className="mb-6">
+        <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
+          {candidateTracking.map(({ stage, count }, index) => {
+            const first = Math.max(candidateTracking[0]?.count ?? 1, 1)
+            return (
+              <li
+                key={stage}
+                className="rounded-md border border-gray-200 bg-gray-50 p-3"
+              >
+                <p className="text-xs font-medium text-gray-500">
+                  {String(index + 1)}.{' '}
+                  {t(`${KEY}.candidateTracking.stages.${stage}`)}
+                </p>
+                <p className="mt-2 text-2xl font-semibold text-gray-900">
+                  {count.toLocaleString()}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {t(`${KEY}.candidateTracking.ofSubmitted`, {
+                    percent: Math.round((count / first) * 100),
+                  })}
+                </p>
+              </li>
+            )
+          })}
+        </ol>
+      </SectionCard>
+
+      {/* Assessment progress */}
+      <SectionCard
+        title={t(`${KEY}.assessmentProgress.title`)}
+        className="mb-6"
+      >
+        <div className="grid grid-cols-3 gap-3">
+          <MiniStat
+            label={t(`${KEY}.assessmentProgress.scheduled`)}
+            value={assessmentProgress.scheduled}
+          />
+          <MiniStat
+            label={t(`${KEY}.assessmentProgress.inProgress`)}
+            value={assessmentProgress.inProgress}
+          />
+          <MiniStat
+            label={t(`${KEY}.assessmentProgress.completed`)}
+            value={assessmentProgress.completed}
+          />
+        </div>
+        <p className="mt-5 mb-2 text-xs font-medium text-gray-500">
+          {t(`${KEY}.assessmentProgress.results`)}
+        </p>
+        <StackedBar
+          segments={[
+            {
+              label: t(`${KEY}.assessmentProgress.competent`),
+              value: assessmentProgress.competent,
+              className: 'bg-success-500',
+            },
+            {
+              label: t(`${KEY}.assessmentProgress.notYetCompetent`),
+              value: assessmentProgress.notYetCompetent,
+              className: 'bg-danger-500',
+            },
+          ]}
+        />
+      </SectionCard>
+
       {/* Recent Activities */}
       <SectionCard title={t(`${KEY}.recentActivities`)}>
         <div className="space-y-3">
-          {recentActivities && recentActivities.length > 0 ? (
+          {recentActivities.length > 0 ? (
             recentActivities.map((activity) => {
               const activityTypeColor =
                 {
@@ -198,10 +272,16 @@ const CompanyPicDashboardPage: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="font-medium text-gray-900">
-                        {activity.description}
+                        {t(`${KEY}.activities.${activity.type}.title`)}
                       </p>
                       <p className="mt-1 text-sm text-gray-600">
-                        {activity.details}
+                        {t(`${KEY}.activities.${activity.type}.details`, {
+                          ...activity.params,
+                          amount:
+                            activity.params.amount === undefined
+                              ? undefined
+                              : formatCurrency(activity.params.amount, 'IDR'),
+                        })}
                       </p>
                     </div>
                     <time className="text-xs text-gray-500 whitespace-nowrap ml-2">

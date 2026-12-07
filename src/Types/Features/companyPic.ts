@@ -7,6 +7,7 @@
  */
 
 import type {
+  CandidateTrackingStage,
   Classification,
   FormTrack,
   ListQueryArgs,
@@ -37,6 +38,15 @@ export interface CompanyPicDashboardSummary {
   companyCode: string
   totalAgents: number
   metrics: DashboardMetrics
+  /** Same stage codes as the Admin dashboard, scoped to this company */
+  candidateTracking: { stage: CandidateTrackingStage; count: number }[]
+  assessmentProgress: {
+    scheduled: number
+    inProgress: number
+    completed: number
+    competent: number
+    notYetCompetent: number
+  }
   recentActivities: RecentActivity[]
 }
 
@@ -48,8 +58,14 @@ export interface RecentActivity {
     | 'AGENT_REJECTED'
     | 'DEPOSIT_APPROVED'
     | 'ENROLLMENT_CREATED'
-  description: string
-  details: string
+  /** Interpolation values for `companyPic.dashboard.activities.<type>` */
+  params: {
+    name?: string
+    code?: string
+    batch?: string
+    amount?: number
+    scheme?: Scheme
+  }
 }
 
 // ─── Agent Approvals (Company PIC side, Module 2) ────────────────────────────
