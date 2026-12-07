@@ -454,6 +454,7 @@
       "emailTemplateNotFound": "Templat email tidak ditemukan.",
       "emailTemplateRequiredMissing": "Kolom wajib belum diisi.",
       "userNotFound": "Pengguna tidak ditemukan.",
+      "configurationInvalid": "Satu atau lebih pengaturan tidak valid.",
       "userRequiredMissing": "Kolom wajib belum lengkap.",
       "userRoleChangeNotAllowed": "Asesor tidak dapat diubah ke peran lain, dan pengguna lain tidak dapat diubah menjadi asesor."
     },
@@ -1271,6 +1272,38 @@
       "errors": {
         "load": "Matriks akses tidak dapat dimuat.",
         "update": "Izin tidak dapat diperbarui."
+      }
+    },
+    "configuration": {
+      "title": "Konfigurasi Sistem",
+      "description": "Pengaturan prototipe. SOW tidak menentukan pengaturan, sehingga ini hanya contoh. Perubahan hanya disimpan di memori dan hilang saat dimuat ulang.",
+      "groups": {
+        "general": "Umum",
+        "notifications": "Notifikasi",
+        "security": "Keamanan"
+      },
+      "settings": {
+        "systemName": "Nama sistem",
+        "defaultLanguage": "Bahasa default",
+        "emailNotificationsEnabled": "Kirim notifikasi email",
+        "senderEmail": "Alamat email pengirim",
+        "sessionTimeoutMinutes": "Batas waktu sesi (menit)",
+        "maxLoginAttempts": "Maksimum percobaan masuk"
+      },
+      "options": {
+        "en": "English",
+        "id": "Bahasa Indonesia"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi.",
+        "emailInvalid": "Masukkan alamat email yang valid.",
+        "numberRange": "{{field}} harus berupa bilangan bulat dari {{min}} sampai {{max}}."
+      },
+      "saved": "Konfigurasi disimpan.",
+      "reset": "Atur ulang",
+      "errors": {
+        "load": "Konfigurasi tidak dapat dimuat.",
+        "save": "Konfigurasi tidak dapat disimpan."
       }
     },
     "logs": {

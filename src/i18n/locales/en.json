@@ -454,6 +454,7 @@
       "emailTemplateNotFound": "Email template not found.",
       "emailTemplateRequiredMissing": "Required fields are missing.",
       "userNotFound": "User not found.",
+      "configurationInvalid": "One or more settings are invalid.",
       "userRequiredMissing": "Required fields are missing.",
       "userRoleChangeNotAllowed": "An assessor cannot be changed to another role, and another user cannot be changed to an assessor."
     },
@@ -1271,6 +1272,38 @@
       "errors": {
         "load": "The access matrix could not be loaded.",
         "update": "The permission could not be updated."
+      }
+    },
+    "configuration": {
+      "title": "System Configuration",
+      "description": "Prototype settings. The SOW does not define the settings, so these are placeholders. Changes are kept in memory only and are lost on reload.",
+      "groups": {
+        "general": "General",
+        "notifications": "Notifications",
+        "security": "Security"
+      },
+      "settings": {
+        "systemName": "System name",
+        "defaultLanguage": "Default language",
+        "emailNotificationsEnabled": "Send email notifications",
+        "senderEmail": "Sender email address",
+        "sessionTimeoutMinutes": "Session timeout (minutes)",
+        "maxLoginAttempts": "Maximum login attempts"
+      },
+      "options": {
+        "en": "English",
+        "id": "Bahasa Indonesia"
+      },
+      "validation": {
+        "required": "{{field}} is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "numberRange": "{{field}} must be a whole number from {{min}} to {{max}}."
+      },
+      "saved": "Configuration saved.",
+      "reset": "Reset",
+      "errors": {
+        "load": "The configuration could not be loaded.",
+        "save": "The configuration could not be saved."
       }
     },
     "logs": {

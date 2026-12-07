@@ -5,6 +5,7 @@ import {
   getAssessorsDb,
 } from '@project/Mocks/AajiAdmin/assessorsDb'
 import { getCompaniesDb } from '@project/Mocks/AajiAdmin/companiesDb'
+import { getConfigurationDb } from '@project/Mocks/AajiAdmin/configurationDb'
 import {
   getActivityLogsDb,
   getAuditLogsDb,
@@ -32,10 +33,12 @@ import type {
   LogUserOption,
 } from '@project/Types/Features/logs'
 import {
+  type ConfigurationValues,
   isCompanyLinkedRole,
   isSystemRoleCode,
   type RbacMatrix,
   SYSTEM_ROLE_CODES,
+  type SystemConfiguration,
   type SystemUser,
   type ToggleGrantArgs,
   type UpdateUserArgs,
@@ -47,7 +50,7 @@ import {
 // ─── Tags ─────────────────────────────────────────────────────────────────────
 
 export type SystemAdminApiTagType =
-  'User' | 'RbacMatrix' | 'AuditLog' | 'ActivityLog'
+  'User' | 'RbacMatrix' | 'AuditLog' | 'ActivityLog' | 'Configuration'
 
 // ─── Replacement plan ─────────────────────────────────────────────────────────
 //
@@ -155,6 +158,7 @@ const systemAdminApi = createApi({
     'RbacMatrix',
     'AuditLog',
     'ActivityLog',
+    'Configuration',
   ] satisfies SystemAdminApiTagType[],
   keepUnusedDataFor: 60,
   refetchOnFocus: false,
@@ -357,6 +361,69 @@ const systemAdminApi = createApi({
       },
     }),
 
+    // ── System Configuration ─────────────────────────────────────────────────
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
+    getSystemConfiguration: builder.query<SystemConfiguration, void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: structuredClone(getConfigurationDb()) }
+      },
+      providesTags: [{ type: 'Configuration', id: 'ALL' }],
+      keepUnusedDataFor: 0,
+    }),
+
+    updateSystemConfiguration: builder.mutation<
+      SystemConfiguration,
+      ConfigurationValues
+    >({
+      queryFn: async (values) => {
+        await mockDelay()
+        const config = getConfigurationDb()
+        const settings = config.groups.flatMap((group) => group.settings)
+        const isValid = settings.every((setting) => {
+          const value = values[setting.key]
+          switch (setting.type) {
+            case 'boolean':
+              return typeof value === 'boolean'
+            case 'number':
+              return (
+                typeof value === 'number' &&
+                Number.isInteger(value) &&
+                value >= (setting.min ?? -Infinity) &&
+                value <= (setting.max ?? Infinity)
+              )
+            case 'select':
+              return (
+                typeof value === 'string' &&
+                (setting.options ?? []).includes(value)
+              )
+            case 'email':
+              return (
+                typeof value === 'string' && EMAIL_PATTERN.test(value.trim())
+              )
+            default:
+              return typeof value === 'string' && !isBlank(value)
+          }
+        })
+        if (!isValid) {
+          return mockError(
+            400,
+            'configurationInvalid',
+            'One or more settings are invalid.'
+          )
+        }
+        for (const setting of settings) {
+          const value = values[setting.key]
+          if (value !== undefined) {
+            setting.value = typeof value === 'string' ? value.trim() : value
+          }
+        }
+        return { data: structuredClone(config) }
+      },
+      invalidatesTags: [{ type: 'Configuration', id: 'ALL' }],
+    }),
+
     // ── Role-Based Access Control ────────────────────────────────────────────
 
     // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
@@ -423,6 +490,8 @@ export const {
   useGetLogUsersQuery,
   useGetRbacMatrixQuery,
   useToggleRbacGrantMutation,
+  useGetSystemConfigurationQuery,
+  useUpdateSystemConfigurationMutation,
 } = systemAdminApi
 
 export default systemAdminApi

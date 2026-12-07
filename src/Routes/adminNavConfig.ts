@@ -193,7 +193,7 @@ export const adminNav: AdminNavItem[] = [
         path: AppPaths.ADMIN_SYSTEM_CONFIGURATION,
         icon: ListChecks,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
     ],
   },

@@ -94,3 +94,37 @@ export interface ToggleGrantArgs {
   role: SystemRoleCode
   granted: boolean
 }
+
+// ─── System Configuration ─────────────────────────────────────────────────────
+
+/**
+ * The SOW names no settings, so the groups and keys are prototype
+ * placeholders. Labels are translated from the setting `key`.
+ */
+export type ConfigurationValue = string | number | boolean
+
+export type ConfigurationSettingType =
+  'text' | 'email' | 'number' | 'boolean' | 'select'
+
+export interface ConfigurationSetting {
+  key: string
+  type: ConfigurationSettingType
+  value: ConfigurationValue
+  /** Allowed values of a `select` setting */
+  options?: string[]
+  /** Bounds of a `number` setting */
+  min?: number
+  max?: number
+}
+
+export interface ConfigurationGroup {
+  id: string
+  settings: ConfigurationSetting[]
+}
+
+export interface SystemConfiguration {
+  groups: ConfigurationGroup[]
+}
+
+/** Saved values by setting key. */
+export type ConfigurationValues = Record<string, ConfigurationValue>

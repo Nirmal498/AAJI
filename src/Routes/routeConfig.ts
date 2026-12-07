@@ -110,6 +110,10 @@ const AuditLogsPage = lazy(
 const ActivityLogsPage = lazy(
   () => import('@project/Pages/Admin/ActivityLogs/ActivityLogsPage')
 )
+const SystemConfigurationPage = lazy(
+  () =>
+    import('@project/Pages/Admin/SystemConfiguration/SystemConfigurationPage')
+)
 const RolesListPage = lazy(
   () => import('@project/Pages/Admin/MasterData/Roles/RolesListPage')
 )
@@ -599,6 +603,14 @@ const adminRoutes: RouteConfig[] = [
     component: ActivityLogsPage,
     layout: 'admin',
     label: 'Activity Logs',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_CONFIGURATION,
+    component: SystemConfigurationPage,
+    layout: 'admin',
+    label: 'System Configuration',
     showInNav: false,
     roles: ADMIN_ROLES,
   },
