@@ -1,0 +1,931 @@
+{
+  "data": [
+    {
+      "id": "agr-0023",
+      "sequenceNumber": 23,
+      "fullName": "Siti Nurhaliza",
+      "agentCode": "AGT-10023",
+      "nik": "3171010100182137",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-29T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0024",
+      "sequenceNumber": 24,
+      "fullName": "Ahmad Wijaya",
+      "agentCode": "AGT-10024",
+      "nik": "3171010100190056",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Bandung",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-27T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0025",
+      "sequenceNumber": 25,
+      "fullName": "Dewi Lestari",
+      "agentCode": "AGT-10025",
+      "nik": "3171010100197975",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-11-25T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0026",
+      "sequenceNumber": 26,
+      "fullName": "Eko Prasetyo",
+      "agentCode": "AGT-10026",
+      "nik": "3171010100205894",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Medan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-23T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0027",
+      "sequenceNumber": 27,
+      "fullName": "Fitri Handayani",
+      "agentCode": "AGT-10027",
+      "nik": "3171010100213813",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Semarang",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-11-21T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0028",
+      "sequenceNumber": 28,
+      "fullName": "Gunawan Setiadi",
+      "agentCode": "AGT-10028",
+      "nik": "3171010100221732",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Makassar",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-19T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0029",
+      "sequenceNumber": 29,
+      "fullName": "Hana Pertiwi",
+      "agentCode": "AGT-10029",
+      "nik": "3171010100229651",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Denpasar",
+      "position": "M1",
+      "productType": "L",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-17T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0030",
+      "sequenceNumber": 30,
+      "fullName": "Indra Kurniawan",
+      "agentCode": "AGT-10030",
+      "nik": "3171010100237570",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Yogyakarta",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "REJECTED"
+      },
+      "submittedAt": "2026-11-15T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0031",
+      "sequenceNumber": 31,
+      "fullName": "Joko Susilo",
+      "agentCode": "AGT-10031",
+      "nik": "3171010100245489",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Palembang",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "RETURNED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-13T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0032",
+      "sequenceNumber": 32,
+      "fullName": "Kartika Sari",
+      "agentCode": "AGT-10032",
+      "nik": "3171010100253408",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Balikpapan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-11-11T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0033",
+      "sequenceNumber": 33,
+      "fullName": "Lukman Hakim",
+      "agentCode": "AGT-10033",
+      "nik": "3171010100261327",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-09T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0034",
+      "sequenceNumber": 34,
+      "fullName": "Maya Anggraini",
+      "agentCode": "AGT-10034",
+      "nik": "3171010100269246",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Bandung",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-11-07T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0035",
+      "sequenceNumber": 35,
+      "fullName": "Nanda Pratama",
+      "agentCode": "AGT-10035",
+      "nik": "3171010100277165",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Surabaya",
+      "position": "T1",
+      "productType": "T",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-05T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0036",
+      "sequenceNumber": 36,
+      "fullName": "Olivia Tan",
+      "agentCode": "AGT-10036",
+      "nik": "3171010100285084",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Medan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-11-03T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0037",
+      "sequenceNumber": 37,
+      "fullName": "Putra Mahendra",
+      "agentCode": "AGT-10037",
+      "nik": "3171010100293003",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Semarang",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "REJECTED"
+      },
+      "submittedAt": "2026-11-01T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0038",
+      "sequenceNumber": 38,
+      "fullName": "Qori Amalia",
+      "agentCode": "AGT-10038",
+      "nik": "3171010100300922",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Makassar",
+      "position": "M2",
+      "productType": "B",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-30T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0039",
+      "sequenceNumber": 39,
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-10039",
+      "nik": "3171010100308841",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Denpasar",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-10-28T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0040",
+      "sequenceNumber": 40,
+      "fullName": "Sinta Dewi",
+      "agentCode": "AGT-10040",
+      "nik": "3171010100316760",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Yogyakarta",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-10-26T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0041",
+      "sequenceNumber": 41,
+      "fullName": "Taufik Rahman",
+      "agentCode": "AGT-10041",
+      "nik": "3171010100324679",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Palembang",
+      "position": "M1",
+      "productType": "L",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "RETURNED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-24T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0042",
+      "sequenceNumber": 42,
+      "fullName": "Umi Kalsum",
+      "agentCode": "AGT-10042",
+      "nik": "3171010100332598",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Balikpapan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-10-22T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0043",
+      "sequenceNumber": 43,
+      "fullName": "Vina Oktaviani",
+      "agentCode": "AGT-10043",
+      "nik": "3171010100340517",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-20T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0044",
+      "sequenceNumber": 44,
+      "fullName": "Wahyu Nugroho",
+      "agentCode": "AGT-10044",
+      "nik": "3171010100348436",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Bandung",
+      "position": "T2",
+      "productType": "U",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "REJECTED"
+      },
+      "submittedAt": "2026-10-18T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0045",
+      "sequenceNumber": 45,
+      "fullName": "Xavier Halim",
+      "agentCode": "AGT-10045",
+      "nik": "3171010100356355",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-10-16T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0046",
+      "sequenceNumber": 46,
+      "fullName": "Yuni Astuti",
+      "agentCode": "AGT-10046",
+      "nik": "3171010100364274",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Medan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-14T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0047",
+      "sequenceNumber": 47,
+      "fullName": "Zainal Abidin",
+      "agentCode": "AGT-10047",
+      "nik": "3171010100372193",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Semarang",
+      "position": "T1",
+      "productType": "T",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-10-12T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0048",
+      "sequenceNumber": 48,
+      "fullName": "Agus Salim",
+      "agentCode": "AGT-10048",
+      "nik": "3171010100380112",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Makassar",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-10T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0049",
+      "sequenceNumber": 49,
+      "fullName": "Bambang Irawan",
+      "agentCode": "AGT-10049",
+      "nik": "3171010100388031",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Denpasar",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-10-08T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0050",
+      "sequenceNumber": 50,
+      "fullName": "Citra Maharani",
+      "agentCode": "AGT-10050",
+      "nik": "3171010100395950",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Yogyakarta",
+      "position": "M2",
+      "productType": "B",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-06T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0051",
+      "sequenceNumber": 51,
+      "fullName": "Dimas Aditya",
+      "agentCode": "AGT-10051",
+      "nik": "3171010100403869",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Palembang",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "RETURNED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-10-04T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0052",
+      "sequenceNumber": 52,
+      "fullName": "Elsa Permata",
+      "agentCode": "AGT-10052",
+      "nik": "3171010100411788",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Balikpapan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-10-02T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0053",
+      "sequenceNumber": 53,
+      "fullName": "Farhan Maulana",
+      "agentCode": "AGT-10053",
+      "nik": "3171010100419707",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "M1",
+      "productType": "L",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-09-30T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0054",
+      "sequenceNumber": 54,
+      "fullName": "Galuh Ayu",
+      "agentCode": "AGT-10054",
+      "nik": "3171010100427626",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Bandung",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-09-28T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0055",
+      "sequenceNumber": 55,
+      "fullName": "Hendra Wijaya",
+      "agentCode": "AGT-10055",
+      "nik": "3171010100435545",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Surabaya",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-09-26T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0056",
+      "sequenceNumber": 56,
+      "fullName": "Intan Permatasari",
+      "agentCode": "AGT-10056",
+      "nik": "3171010100443464",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Medan",
+      "position": "T2",
+      "productType": "U",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "REJECTED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-09-24T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0057",
+      "sequenceNumber": 57,
+      "fullName": "Jefri Simanjuntak",
+      "agentCode": "AGT-10057",
+      "nik": "3171010100451383",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Semarang",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-09-22T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0058",
+      "sequenceNumber": 58,
+      "fullName": "Kania Putri",
+      "agentCode": "AGT-10058",
+      "nik": "3171010100459302",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Makassar",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-09-20T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0059",
+      "sequenceNumber": 59,
+      "fullName": "Lia Marlina",
+      "agentCode": "AGT-10059",
+      "nik": "3171010100467221",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Denpasar",
+      "position": "T1",
+      "productType": "T",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-09-18T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0060",
+      "sequenceNumber": 60,
+      "fullName": "Michael Chandra",
+      "agentCode": "AGT-10060",
+      "nik": "3171010100475140",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Yogyakarta",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-09-16T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0061",
+      "sequenceNumber": 61,
+      "fullName": "Novi Rahayu",
+      "agentCode": "AGT-10061",
+      "nik": "3171010100483059",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Palembang",
+      "position": "M1",
+      "productType": "L",
+      "classification": "NEW_AGENT",
+      "scheme": "JK3",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-09-14T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0062",
+      "sequenceNumber": 62,
+      "fullName": "Oscar Pangaribuan",
+      "agentCode": "AGT-10062",
+      "nik": "3171010100490978",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Balikpapan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "EXISTING_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "RETURNED"
+      },
+      "submittedAt": "2026-09-12T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0063",
+      "sequenceNumber": 63,
+      "fullName": "Prita Sari",
+      "agentCode": "AGT-10063",
+      "nik": "3171010100498897",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Jakarta Selatan",
+      "position": "T1",
+      "productType": "T",
+      "classification": "NEW_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-09-10T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0064",
+      "sequenceNumber": 64,
+      "fullName": "Rangga Saputra",
+      "agentCode": "AGT-10064",
+      "nik": "3171010100506816",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Bandung",
+      "position": "T2",
+      "productType": "U",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-09-08T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0065",
+      "sequenceNumber": 65,
+      "fullName": "Selvi Utami",
+      "agentCode": "AGT-10065",
+      "nik": "3171010100514735",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "classification": "EXISTING_AGENT",
+      "scheme": null,
+      "picApproval": {
+        "status": "PENDING"
+      },
+      "adminApproval": {
+        "status": "PENDING"
+      },
+      "submittedAt": "2026-09-06T16:59:00.000Z"
+    },
+    {
+      "id": "agr-0066",
+      "sequenceNumber": 66,
+      "fullName": "Tono Wibowo",
+      "agentCode": "AGT-10066",
+      "nik": "3171010100522654",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "officeCity": "Medan",
+      "position": "M2",
+      "productType": "B",
+      "classification": "NEW_AGENT",
+      "scheme": "JK4",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "submittedAt": "2026-09-04T16:59:00.000Z"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 44
+}

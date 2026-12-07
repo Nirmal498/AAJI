@@ -1,6 +1,9 @@
 import detailJson from '@project/Mocks/AajiAdmin/agent-approvals.detail.response.json'
 import historyJson from '@project/Mocks/AajiAdmin/agent-approvals.history.response.json'
 import listJson from '@project/Mocks/AajiAdmin/agent-approvals.list.response.json'
+import picReviewDetailJson from '@project/Mocks/CompanyPic/agent-approvals.pic-review.detail.response.json'
+import picReviewHistoryJson from '@project/Mocks/CompanyPic/agent-approvals.pic-review.history.response.json'
+import picReviewListJson from '@project/Mocks/CompanyPic/agent-approvals.pic-review.list.response.json'
 import type {
   AgentApprovalDetail,
   AgentApprovalListItem,
@@ -23,24 +26,54 @@ interface AgentApprovalsDb {
 let db: AgentApprovalsDb | null = null
 
 export const getAgentApprovalsDb = (): AgentApprovalsDb => {
-  db ??= {
-    list: structuredClone(
-      (listJson as unknown as ListResponse<AgentApprovalListItem>).data
-    ),
-    details: structuredClone(
-      (
-        detailJson as unknown as DetailResponse<
-          Record<string, AgentApprovalDetail>
-        >
-      ).data
-    ),
-    history: structuredClone(
-      (
-        historyJson as unknown as DetailResponse<
-          Record<string, ApprovalHistoryItem[]>
-        >
-      ).data
-    ),
+  if (!db) {
+    db = {
+      list: structuredClone(
+        (listJson as unknown as ListResponse<AgentApprovalListItem>).data
+      ),
+      details: structuredClone(
+        (
+          detailJson as unknown as DetailResponse<
+            Record<string, AgentApprovalDetail>
+          >
+        ).data
+      ),
+      history: structuredClone(
+        (
+          historyJson as unknown as DetailResponse<
+            Record<string, ApprovalHistoryItem[]>
+          >
+        ).data
+      ),
+    }
+    // Registrations awaiting review by the Company PIC (see
+    // Mocks/CompanyPic/agent-approvals.pic-review.*.response.json).
+    db.list.push(
+      ...structuredClone(
+        (picReviewListJson as unknown as ListResponse<AgentApprovalListItem>)
+          .data
+      )
+    )
+    Object.assign(
+      db.details,
+      structuredClone(
+        (
+          picReviewDetailJson as unknown as DetailResponse<
+            Record<string, AgentApprovalDetail>
+          >
+        ).data
+      )
+    )
+    Object.assign(
+      db.history,
+      structuredClone(
+        (
+          picReviewHistoryJson as unknown as DetailResponse<
+            Record<string, ApprovalHistoryItem[]>
+          >
+        ).data
+      )
+    )
   }
   return db
 }

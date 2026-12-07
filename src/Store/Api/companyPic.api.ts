@@ -1,11 +1,21 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
+import { getAgentApprovalsDb } from '@project/Mocks/AajiAdmin/agentApprovalsDb'
 import {
   mockDelay,
   mockError,
   runListQuery,
 } from '@project/Mocks/AajiAdmin/mockEngine'
-import { getCompanyPicDb } from '@project/Mocks/CompanyPic/companyPicDb'
+import {
+  findOwnAgent,
+  getOwnAgentRows,
+  toPicDetail,
+  toPicListItem,
+} from '@project/Mocks/CompanyPic/companyPicAgents'
+import { getCompanyPicDashboard } from '@project/Mocks/CompanyPic/dashboardDb'
+import { getDepositsDb } from '@project/Mocks/CompanyPic/depositsDb'
+import { getEnrollmentsDb } from '@project/Mocks/CompanyPic/enrollmentsDb'
+import { getSchemeAssignmentDb } from '@project/Mocks/CompanyPic/schemeAssignmentDb'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type { ListResponse } from '@project/Types/Features/admin'
@@ -63,13 +73,13 @@ const companyPicApi = createApi({
     getCompanyPicDashboard: builder.query<CompanyPicDashboardSummary, void>({
       queryFn: async () => {
         await mockDelay()
-        const db = getCompanyPicDb()
-        return { data: structuredClone(db.dashboard) }
+        return { data: getCompanyPicDashboard() }
       },
       providesTags: [{ type: 'CompanyPicDashboard', id: 'SUMMARY' }],
     }),
 
     // ── Agent Approvals (Module 2) ──────────────────────────────────────────
+    // Reads and writes the same store as the AAJI Admin (see companyPicAgents).
 
     getCompanyPicAgentApprovals: builder.query<
       ListResponse<CompanyPicAgentApprovalListItem>,
@@ -77,30 +87,44 @@ const companyPicApi = createApi({
     >({
       queryFn: async (args) => {
         await mockDelay()
-        const { list } = getCompanyPicDb().agentApprovals
+        const list = getOwnAgentRows().map(toPicListItem)
 
         const data = runListQuery(list, args, {
-          searchFields: (row) => [row.fullName, row.agentCode, row.nik],
+          searchFields: (row) => [
+            row.fullName,
+            row.agentCode,
+            row.nik,
+            row.officeCity,
+          ],
           sorters: {
             sequenceNumber: (row) => row.sequenceNumber,
             fullName: (row) => row.fullName,
             agentCode: (row) => row.agentCode,
             nik: (row) => row.nik,
+            officeCity: (row) => row.officeCity,
             position: (row) => row.position,
             productType: (row) => row.productType,
             classification: (row) => row.classification,
             scheme: (row) => row.scheme ?? '',
             picApproval: (row) => row.picApproval.status,
+            adminApproval: (row) => row.adminApproval.status,
             submittedAt: (row) => row.submittedAt,
           },
           predicate: (row) =>
             (!args.picApproval ||
               row.picApproval.status === args.picApproval) &&
+            (!args.adminApproval ||
+              row.adminApproval.status === args.adminApproval) &&
             (!args.scheme || row.scheme === args.scheme) &&
             (!args.classification ||
               row.classification === args.classification) &&
             (!args.position || row.position === args.position) &&
-            (!args.productType || row.productType === args.productType),
+            (!args.productType || row.productType === args.productType) &&
+            (!args.officeCity || row.officeCity === args.officeCity) &&
+            (!args.submittedFrom ||
+              row.submittedAt.slice(0, 10) >= args.submittedFrom) &&
+            (!args.submittedTo ||
+              row.submittedAt.slice(0, 10) <= args.submittedTo),
         })
         return { data: structuredClone(data) }
       },
@@ -119,9 +143,9 @@ const companyPicApi = createApi({
     >({
       queryFn: async (id) => {
         await mockDelay()
-        const detail = getCompanyPicDb().agentApprovals.details[id]
-        return detail
-          ? { data: structuredClone(detail) }
+        const own = findOwnAgent(id)
+        return own
+          ? { data: structuredClone(toPicDetail(own.detail)) }
           : mockError(404, 'notFound', 'Agent registration not found.')
       },
       providesTags: (_result, _error, id) => [
@@ -135,7 +159,8 @@ const companyPicApi = createApi({
     >({
       queryFn: async (id) => {
         await mockDelay()
-        const history = getCompanyPicDb().agentApprovals.history[id]
+        const own = findOwnAgent(id)
+        const history = own ? getAgentApprovalsDb().history[id] : undefined
         return history
           ? { data: structuredClone(history) }
           : mockError(404, 'notFound', 'Agent registration not found.')
@@ -149,15 +174,13 @@ const companyPicApi = createApi({
       CompanyPicAgentApprovalDetail,
       DecideCompanyPicAgentApprovalArgs
     >({
-      queryFn: async ({ id, decision, comment }, api) => {
+      queryFn: async ({ id, decision, comment, scheme, formTrack }, api) => {
         await mockDelay()
-        const db = getCompanyPicDb()
-        const detail = db.agentApprovals.details[id]
-        const row = db.agentApprovals.list.find((item) => item.id === id)
-        if (!detail || !row) {
+        const own = findOwnAgent(id)
+        if (!own) {
           return mockError(404, 'notFound', 'Agent registration not found.')
         }
-
+        const { row, detail } = own
         if (detail.picApproval.status !== 'PENDING') {
           return mockError(
             409,
@@ -165,15 +188,21 @@ const companyPicApi = createApi({
             'A decision has already been recorded.'
           )
         }
-
         const trimmed = comment?.trim() ?? ''
         if (decision !== 'APPROVED' && !trimmed) {
           return mockError(400, 'commentRequired', 'A comment is required.')
         }
-
+        if (decision === 'APPROVED' && !scheme) {
+          return mockError(400, 'schemeRequired', 'A scheme is required.')
+        }
         const by = performerName(api.getState())
         const now = new Date().toISOString()
-
+        if (decision === 'APPROVED' && scheme) {
+          detail.scheme = scheme
+          detail.uniqueCode = `UC-${scheme}-${String(detail.sequenceNumber).padStart(4, '0')}-${String(100 + ((detail.sequenceNumber * 37) % 900))}`
+          row.scheme = scheme
+          if (formTrack) detail.formTrack = formTrack
+        }
         detail.picApproval = {
           status: decision,
           decidedBy: by,
@@ -181,32 +210,27 @@ const companyPicApi = createApi({
           comment: trimmed || null,
         }
         row.picApproval = { status: decision }
-
-        db.agentApprovals.history[id] = [
+        const db = getAgentApprovalsDb()
+        db.history[id] = [
           {
             id: `${id}-h${String(Date.now())}`,
             date: now,
-            action:
-              decision === 'APPROVED'
-                ? 'PIC_APPROVED'
-                : decision === 'REJECTED'
-                  ? 'PIC_REJECTED'
-                  : 'PIC_RETURNED',
+            action: `PIC_${decision}`,
             performedBy: by,
             role: 'COMPANY_PIC',
             fromStatus: 'PENDING',
             toStatus: decision,
             comment: trimmed || null,
           },
-          ...(db.agentApprovals.history[id] ?? []),
+          ...(db.history[id] ?? []),
         ]
-
-        return { data: structuredClone(detail) }
+        return { data: structuredClone(toPicDetail(detail)) }
       },
       invalidatesTags: (_result, _error, { id }) => [
         { type: 'CompanyPicAgentApproval', id },
         { type: 'CompanyPicAgentApproval', id: 'LIST' },
         { type: 'CompanyPicAgentApprovalHistory', id },
+        { type: 'CompanyPicDashboard', id: 'SUMMARY' },
       ],
     }),
 
@@ -218,7 +242,7 @@ const companyPicApi = createApi({
     >({
       queryFn: async (args) => {
         await mockDelay()
-        const { list } = getCompanyPicDb().schemeAssignment
+        const { list } = getSchemeAssignmentDb()
 
         const data = runListQuery(list, args, {
           searchFields: (row) => [row.agentCode, row.fullName],
@@ -251,7 +275,7 @@ const companyPicApi = createApi({
     getSchemeAssignment: builder.query<SchemeAssignmentDetail, string>({
       queryFn: async (id) => {
         await mockDelay()
-        const detail = getCompanyPicDb().schemeAssignment.details[id]
+        const detail = getSchemeAssignmentDb().details[id]
         return detail
           ? { data: structuredClone(detail) }
           : mockError(404, 'notFound', 'Scheme assignment not found.')
@@ -273,9 +297,9 @@ const companyPicApi = createApi({
         uniqueCodes,
       }) => {
         await mockDelay()
-        const db = getCompanyPicDb()
-        const detail = db.schemeAssignment.details[id]
-        const row = db.schemeAssignment.list.find((item) => item.id === id)
+        const db = getSchemeAssignmentDb()
+        const detail = db.details[id]
+        const row = db.list.find((item) => item.id === id)
 
         if (!detail || !row) {
           return mockError(404, 'notFound', 'Scheme assignment not found.')
@@ -311,7 +335,7 @@ const companyPicApi = createApi({
       {
         queryFn: async (args) => {
           await mockDelay()
-          const { list } = getCompanyPicDb().deposits
+          const { list } = getDepositsDb()
 
           const data = runListQuery(list, args, {
             searchFields: (row) => [row.batchNumber, row.submittedBy],
@@ -343,7 +367,7 @@ const companyPicApi = createApi({
     getDeposit: builder.query<DepositDetail, string>({
       queryFn: async (id) => {
         await mockDelay()
-        const detail = getCompanyPicDb().deposits.details[id]
+        const detail = getDepositsDb().details[id]
         return detail
           ? { data: structuredClone(detail) }
           : mockError(404, 'notFound', 'Deposit not found.')
@@ -361,7 +385,7 @@ const companyPicApi = createApi({
     >({
       queryFn: async (args) => {
         await mockDelay()
-        const { list } = getCompanyPicDb().enrollments
+        const { list } = getEnrollmentsDb()
 
         const data = runListQuery(list, args, {
           searchFields: (row) => [row.candidateName, row.agentCode],
@@ -398,7 +422,7 @@ const companyPicApi = createApi({
     getEnrollment: builder.query<EnrollmentDetail, string>({
       queryFn: async (id) => {
         await mockDelay()
-        const detail = getCompanyPicDb().enrollments.details[id]
+        const detail = getEnrollmentsDb().details[id]
         return detail
           ? { data: structuredClone(detail) }
           : mockError(404, 'notFound', 'Enrollment not found.')

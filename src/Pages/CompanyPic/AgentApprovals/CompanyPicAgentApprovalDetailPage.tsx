@@ -9,6 +9,7 @@ import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
+import HistoryTable from '@project/Pages/Admin/AgentApprovals/HistoryTable'
 import { AppPaths } from '@project/Routes/paths'
 import {
   useDecideCompanyPicAgentApprovalMutation,
@@ -18,11 +19,14 @@ import {
 import type { UploadedDocument } from '@project/Types/Features/admin'
 import {
   CLASSIFICATION_LABELS,
+  EDUCATION_LABELS,
   FORM_TRACK_LABELS,
+  GENDER_LABELS,
   labelOf,
+  MARITAL_STATUS_LABELS,
   POSITION_LABELS,
   PRODUCT_TYPE_LABELS,
-  SCHEME_LABELS,
+  RELIGION_LABELS,
 } from '@project/Utils/adminLookups'
 import {
   formatDisplayDate,
@@ -33,10 +37,11 @@ import {
   showSuccessToast,
 } from '@project/Utils/notificationPopup'
 
-import DecisionDialog from './DecisionDialog'
-import HistoryDialog from './HistoryDialog'
+import DecisionDialog, { type DecisionPayload } from './DecisionDialog'
 
 const KEY = 'companyPic.agentApprovals'
+/** Field labels and section titles are shared with the Admin module. */
+const F = 'admin.agentApprovals.detail'
 
 // ─── Small pieces ─────────────────────────────────────────────────────────────
 
@@ -136,7 +141,6 @@ const CompanyPicAgentApprovalDetailPage: React.FC = () => {
   const [decision, setDecision] = useState<
     'APPROVED' | 'REJECTED' | 'RETURNED' | null
   >(null)
-  const [historyOpen, setHistoryOpen] = useState(false)
 
   const backLink = (
     <Link
@@ -176,21 +180,30 @@ const CompanyPicAgentApprovalDetailPage: React.FC = () => {
 
   const handleConfirm = async (
     value: 'APPROVED' | 'REJECTED' | 'RETURNED',
-    comment: string
+    { comment, scheme, formTrack }: DecisionPayload
   ) => {
     try {
-      await decide({ id: detail.id, decision: value, comment }).unwrap()
+      await decide({
+        id: detail.id,
+        decision: value,
+        comment,
+        ...(scheme ? { scheme } : {}),
+        ...(formTrack ? { formTrack } : {}),
+      }).unwrap()
       showSuccessToast(
         t(`${KEY}.decision${value}.success`, { name: detail.fullName })
       )
       setDecision(null)
     } catch (err) {
-      showErrorToast(getErrorMessage(t, err, `${KEY}.decision${value}.error`))
+      showErrorToast(
+        getErrorMessage(t, err, `companyPic.errors.decision${value}error`)
+      )
     }
   }
 
-  const { picApproval } = detail
-  const canApprove = picApproval.status === 'PENDING'
+  const { picApproval, adminApproval } = detail
+  /** The PIC decides once; after that the registration is view-only. */
+  const canDecide = picApproval.status === 'PENDING'
 
   return (
     <div>
@@ -206,67 +219,179 @@ const CompanyPicAgentApprovalDetailPage: React.FC = () => {
             {detail.agentCode} · {t(`${KEY}.detail.nik`)}: {detail.nik}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-600">
-            <span>{t(`${KEY}.detail.status`)}</span>
+            <span>{t(`${F}.pic`)}</span>
             <StatusBadge status={picApproval.status} />
-            {picApproval.decidedAt && (
-              <span className="text-gray-500">
-                {t(`${KEY}.detail.decidedAt`, {
-                  date: formatDisplayDateTime(picApproval.decidedAt),
-                })}
-              </span>
-            )}
+            <span>{t(`${F}.aaji`)}</span>
+            <StatusBadge status={adminApproval.status} />
           </div>
         </div>
-        {canApprove && (
-          <div className="flex flex-wrap gap-2">
-            <DecisionButtons onDecide={setDecision} disabled={isDeciding} />
-          </div>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <DecisionButtons
+            onDecide={setDecision}
+            disabled={!canDecide || isDeciding}
+          />
+        </div>
       </header>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
-          {/* 2. Personal Information */}
-          <SectionCard title={t(`${KEY}.detail.sections.personal`)}>
+          {/* 2. Identity */}
+          <SectionCard title={t(`${F}.sections.identity`)}>
             <FieldList
               items={[
                 {
-                  label: t(`${KEY}.table.sequenceNumber`),
-                  value: `#${detail.sequenceNumber}`,
+                  label: t(`${F}.fields.sequenceNumber`),
+                  value: `#${String(detail.sequenceNumber)}`,
+                },
+                { label: t(`${F}.fields.fullName`), value: detail.fullName },
+                { label: t(`${F}.fields.nik`), value: detail.nik },
+                {
+                  label: t(`${F}.fields.placeOfBirth`),
+                  value: detail.placeOfBirth,
                 },
                 {
-                  label: t(`${KEY}.table.fullName`),
-                  value: detail.fullName,
+                  label: t(`${F}.fields.birthDate`),
+                  value: formatDisplayDate(detail.birthDate),
                 },
-                { label: t(`${KEY}.table.nik`), value: detail.nik },
-                { label: t(`${KEY}.detail.email`), value: detail.email },
-                { label: t(`${KEY}.detail.phone`), value: detail.phoneNumber },
                 {
-                  label: t(`${KEY}.detail.submittedAt`),
-                  value: formatDisplayDateTime(detail.submittedAt),
+                  label: t(`${F}.fields.gender`),
+                  value: labelOf(t, GENDER_LABELS, detail.gender),
+                },
+                {
+                  label: t(`${F}.fields.maritalStatus`),
+                  value: labelOf(
+                    t,
+                    MARITAL_STATUS_LABELS,
+                    detail.maritalStatus
+                  ),
+                },
+                {
+                  label: t(`${F}.fields.religion`),
+                  value: labelOf(t, RELIGION_LABELS, detail.religion),
+                },
+                {
+                  label: t(`${F}.fields.educationLevel`),
+                  value: labelOf(t, EDUCATION_LABELS, detail.educationLevel),
                 },
               ]}
             />
           </SectionCard>
 
-          {/* 3. Agent Information */}
-          <SectionCard title={t(`${KEY}.detail.sections.agent`)}>
+          {/* 3. Employment */}
+          <SectionCard title={t(`${F}.sections.employment`)}>
             <FieldList
               items={[
+                { label: t(`${F}.fields.agentCode`), value: detail.agentCode },
                 {
-                  label: t(`${KEY}.table.agentCode`),
-                  value: detail.agentCode,
+                  label: t(`${F}.fields.officeCity`),
+                  value: detail.officeCity,
                 },
                 {
-                  label: t(`${KEY}.table.position`),
+                  label: t(`${F}.fields.position`),
                   value: labelOf(t, POSITION_LABELS, detail.position),
                 },
                 {
-                  label: t(`${KEY}.detail.productType`),
-                  value: labelOf(t, PRODUCT_TYPE_LABELS, detail.productType),
+                  label: t(`${F}.fields.directSupervisorName`),
+                  value: detail.directSupervisorName,
                 },
                 {
-                  label: t(`${KEY}.detail.classification`),
+                  label: t(`${F}.fields.companyJoiningDate`),
+                  value: formatDisplayDate(detail.companyJoiningDate),
+                },
+                {
+                  label: t(`${F}.fields.industryEntryDate`),
+                  value: formatDisplayDate(detail.industryEntryDate),
+                },
+                {
+                  label: t(`${F}.fields.productType`),
+                  value: labelOf(t, PRODUCT_TYPE_LABELS, detail.productType),
+                },
+              ]}
+            />
+          </SectionCard>
+
+          {/* 4. Contact */}
+          <SectionCard title={t(`${F}.sections.contact`)}>
+            <FieldList
+              items={[
+                {
+                  label: t(`${F}.fields.phoneNumber`),
+                  value: detail.phoneNumber,
+                },
+                { label: t(`${F}.fields.email`), value: detail.email },
+              ]}
+            />
+          </SectionCard>
+
+          {/* 5. Address per KTP */}
+          <SectionCard title={t(`${F}.sections.ktpAddress`)}>
+            <FieldList
+              items={[
+                { label: t(`${F}.fields.rt`), value: detail.ktpRt },
+                { label: t(`${F}.fields.rw`), value: detail.ktpRw },
+                {
+                  label: t(`${F}.fields.district`),
+                  value: detail.ktpDistrict,
+                },
+                {
+                  label: t(`${F}.fields.village`),
+                  value: detail.ktpVillage,
+                },
+                {
+                  label: t(`${F}.fields.cityRegency`),
+                  value: detail.ktpCity,
+                },
+                {
+                  label: t(`${F}.fields.province`),
+                  value: detail.ktpProvince,
+                },
+              ]}
+            />
+          </SectionCard>
+
+          {/* 6. Current address */}
+          <SectionCard title={t(`${F}.sections.currentAddress`)}>
+            <FieldList
+              items={[
+                {
+                  label: t(`${F}.fields.residentialAddress`),
+                  value: detail.residentialAddress,
+                  wide: true,
+                },
+                {
+                  label: t(`${F}.fields.residenceCity`),
+                  value: detail.residenceCity,
+                },
+                {
+                  label: t(`${F}.fields.currentAddress`),
+                  value: detail.currentAddress,
+                  wide: true,
+                },
+                { label: t(`${F}.fields.rt`), value: detail.currentRt },
+                { label: t(`${F}.fields.rw`), value: detail.currentRw },
+                {
+                  label: t(`${F}.fields.district`),
+                  value: detail.currentDistrict,
+                },
+                {
+                  label: t(`${F}.fields.village`),
+                  value: detail.currentVillage,
+                },
+                { label: t(`${F}.fields.city`), value: detail.currentCity },
+                {
+                  label: t(`${F}.fields.province`),
+                  value: detail.currentProvince,
+                },
+              ]}
+            />
+          </SectionCard>
+
+          {/* 7. Classification */}
+          <SectionCard title={t(`${F}.sections.classification`)}>
+            <FieldList
+              items={[
+                {
+                  label: t(`${F}.fields.classification`),
                   value: labelOf(
                     t,
                     CLASSIFICATION_LABELS,
@@ -274,29 +399,14 @@ const CompanyPicAgentApprovalDetailPage: React.FC = () => {
                   ),
                 },
                 {
-                  label: t(`${KEY}.detail.classificationBasis`),
-                  value: detail.classificationBasis,
-                },
-                {
-                  label: t(`${KEY}.detail.formTrack`),
+                  label: t(`${F}.fields.formTrack`),
                   value: labelOf(t, FORM_TRACK_LABELS, detail.formTrack),
                 },
-                ...(detail.scheme
-                  ? [
-                      {
-                        label: t(`${KEY}.detail.scheme`),
-                        value: labelOf(t, SCHEME_LABELS, detail.scheme),
-                      },
-                    ]
-                  : []),
-                ...(detail.uniqueCode
-                  ? [
-                      {
-                        label: t(`${KEY}.detail.uniqueCode`),
-                        value: detail.uniqueCode,
-                      },
-                    ]
-                  : []),
+                {
+                  label: t(`${F}.fields.classificationBasis`),
+                  value: detail.classificationBasis,
+                  wide: true,
+                },
               ]}
             />
           </SectionCard>
@@ -318,129 +428,110 @@ const CompanyPicAgentApprovalDetailPage: React.FC = () => {
               />
             </div>
           </SectionCard>
-
-          {/* 5. Quick Reference */}
-          <SectionCard title={t(`${KEY}.detail.sections.recentActivity`)}>
-            {history && history.length > 0 ? (
-              <div className="space-y-2">
-                {history.slice(0, 3).map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-start justify-between border-l-2 border-primary-300 bg-gray-50 px-3 py-2 text-sm"
-                  >
-                    <div>
-                      <p className="font-medium text-gray-900 capitalize">
-                        {item.action.toLowerCase().replace(/_/g, ' ')}
-                      </p>
-                      <p className="text-xs text-gray-600">
-                        {item.performedBy}
-                      </p>
-                    </div>
-                    <time className="text-xs text-gray-500 whitespace-nowrap">
-                      {formatDisplayDateTime(item.date)}
-                    </time>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-gray-500 text-center py-4">
-                {t(`${KEY}.detail.noHistory`)}
-              </p>
-            )}
-          </SectionCard>
         </div>
 
-        {/* 7. Right Sidebar - Decision Section */}
-        <aside className="space-y-4">
-          <SectionCard title={t(`${KEY}.detail.sections.decision`)}>
-            {picApproval.status === 'PENDING' ? (
-              <div className="space-y-3">
-                <p className="text-sm text-gray-600">
-                  {t(`${KEY}.detail.decisionHelp`)}
-                </p>
-                <div className="flex flex-col gap-2">
-                  <DecisionButtons
-                    onDecide={setDecision}
-                    disabled={isDeciding}
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <div className="rounded-md bg-gray-50 p-3">
-                  <p className="text-xs font-medium text-gray-600">
-                    {t(`${KEY}.detail.decidedStatus`)}
-                  </p>
-                  <p className="mt-2 text-sm font-semibold text-gray-900">
-                    {t(`admin.lookups.approvalStatus.${picApproval.status}`)}
-                  </p>
-                </div>
-                {picApproval.decidedBy && (
-                  <div className="rounded-md bg-gray-50 p-3">
-                    <p className="text-xs font-medium text-gray-600">
-                      {t(`${KEY}.detail.decidedBy`)}
-                    </p>
-                    <p className="mt-1 text-sm text-gray-900">
-                      {picApproval.decidedBy}
-                    </p>
-                    {picApproval.decidedAt && (
-                      <p className="mt-1 text-xs text-gray-600">
-                        {formatDisplayDateTime(picApproval.decidedAt)}
-                      </p>
-                    )}
-                  </div>
-                )}
-                {picApproval.comment && (
-                  <div className="rounded-md bg-blue-50 p-3">
-                    <p className="text-xs font-medium text-blue-900">
-                      {t(`${KEY}.detail.remark`)}
-                    </p>
-                    <p className="mt-1 text-sm text-blue-900">
-                      {picApproval.comment}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+        <div className="space-y-4">
+          {/* 8. Company PIC approval (this user's decision) */}
+          <SectionCard title={t(`${F}.sections.picApproval`)}>
+            <div className="mb-3">
+              <StatusBadge status={picApproval.status} />
+            </div>
+            <FieldList
+              items={[
+                {
+                  label: t(`${F}.fields.decidedBy`),
+                  value: picApproval.decidedBy,
+                },
+                {
+                  label: t(`${F}.fields.decidedAt`),
+                  value: formatDisplayDateTime(picApproval.decidedAt),
+                },
+                {
+                  label: t(`${F}.fields.comment`),
+                  value: picApproval.comment,
+                  wide: true,
+                },
+                {
+                  label: t(`${F}.fields.assignedScheme`),
+                  value: detail.scheme,
+                },
+                {
+                  label: t(`${F}.fields.uniqueCode`),
+                  value: detail.uniqueCode,
+                },
+              ]}
+            />
+            <div className="mt-4 border-t border-gray-100 pt-4">
+              {/* <div className="flex flex-wrap gap-2">
+                <DecisionButtons
+                  onDecide={setDecision}
+                  disabled={!canDecide || isDeciding}
+                />
+              </div> */}
+              <p className="mt-3 text-sm text-gray-600">
+                {canDecide
+                  ? t(`${KEY}.detail.decisionHelp`)
+                  : t(`${KEY}.detail.noteDecided`)}
+              </p>
+            </div>
           </SectionCard>
 
-          {/* View full history button */}
-          {history && history.length > 0 && (
-            <Button
-              fullWidth
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setHistoryOpen(true)
-              }}
-            >
-              {t(`${KEY}.detail.viewFullHistory`)}
-            </Button>
-          )}
-        </aside>
+          {/* 9. AAJI Admin decision (read-only for the PIC) */}
+          <SectionCard title={t(`${F}.sections.adminDecision`)}>
+            <div className="mb-3">
+              <StatusBadge status={adminApproval.status} />
+            </div>
+            <FieldList
+              items={[
+                {
+                  label: t(`${F}.fields.decidedBy`),
+                  value: adminApproval.decidedBy,
+                },
+                {
+                  label: t(`${F}.fields.decidedAt`),
+                  value: formatDisplayDateTime(adminApproval.decidedAt),
+                },
+                {
+                  label: t(`${F}.fields.comment`),
+                  value: adminApproval.comment,
+                  wide: true,
+                },
+              ]}
+            />
+            <p className="mt-4 border-t border-gray-100 pt-4 text-sm text-gray-600">
+              {picApproval.status !== 'APPROVED'
+                ? t(`${KEY}.detail.adminAwaitingPic`)
+                : adminApproval.status === 'PENDING'
+                  ? t(`${KEY}.detail.adminPending`)
+                  : t(`${KEY}.detail.adminRecorded`)}
+            </p>
+          </SectionCard>
+        </div>
       </div>
 
+      {/* 10. Approval history */}
+      <SectionCard title={t(`${F}.sections.history`)} className="mt-4">
+        {history ? (
+          <HistoryTable items={history} />
+        ) : (
+          <div className="h-16 animate-pulse rounded bg-gray-100" />
+        )}
+      </SectionCard>
+
       {/* Dialogs */}
-      {decision && detail && (
+      {decision && (
         <DecisionDialog
-          isOpen={decision !== null}
+          isOpen
           onClose={() => {
             setDecision(null)
           }}
           candidate={{ ...detail, picApproval: detail.picApproval }}
+          initialFormTrack={detail.formTrack}
           decision={decision}
-          onSubmit={(comment) => handleConfirm(decision, comment)}
-          isLoading={isDeciding}
-        />
-      )}
-
-      {historyOpen && detail && (
-        <HistoryDialog
-          isOpen={historyOpen}
-          onClose={() => {
-            setHistoryOpen(false)
+          onSubmit={(payload) => {
+            void handleConfirm(decision, payload)
           }}
-          candidate={{ ...detail, picApproval: detail.picApproval }}
+          isLoading={isDeciding}
         />
       )}
     </div>

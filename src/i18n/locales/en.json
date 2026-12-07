@@ -411,6 +411,7 @@
         "SUBMITTED": "Registration submitted",
         "PIC_APPROVED": "Company PIC approved",
         "PIC_REJECTED": "Company PIC rejected",
+        "PIC_RETURNED": "Company PIC returned for correction",
         "ADMIN_APPROVED": "AAJI Admin approved",
         "ADMIN_REJECTED": "AAJI Admin rejected",
         "ADMIN_RETURNED": "AAJI Admin returned for correction"
@@ -457,6 +458,7 @@
       "notFound": "Agent registration not found.",
       "picNotApproved": "The Company PIC has not approved this agent.",
       "alreadyDecided": "A decision has already been recorded.",
+      "schemeRequired": "Select a certification scheme.",
       "commentRequired": "A comment is required.",
       "loadList": "The list could not be loaded.",
       "loadDetail": "The registration could not be loaded.",
@@ -1714,7 +1716,7 @@
       "closeMenu": "Close navigation",
       "items": {
         "dashboard": "Dashboard / Tracking",
-        "agentApproval": "Agent Approval",
+        "agentApproval": "Agent Approvals",
         "schemeAssignment": "Scheme & Form Assignment",
         "depositManagement": "Deposit Management",
         "candidateEnrollment": "Candidate Enrollment"
@@ -1724,7 +1726,9 @@
       "loadDashboard": "The dashboard could not be loaded.",
       "decisionAPPROVEDerror": "The approval could not be saved.",
       "decisionREJECTEDerror": "The rejection could not be saved.",
-      "decisionRETURNEDerror": "The return could not be saved."
+      "decisionRETURNEDerror": "The return could not be saved.",
+      "loadDetail": "The registration could not be loaded.",
+      "loadList": "The registrations could not be loaded."
     },
     "dashboard": {
       "title": "Dashboard / Tracking",
@@ -1789,13 +1793,21 @@
       }
     },
     "agentApprovals": {
-      "title": "Agent Approval",
+      "title": "Agent Approvals",
       "description": "Review agent registrations and approve, reject, or return them for correction. Record your decision as the Company PIC.",
       "search": "Search",
       "searchPlaceholder": "Name, code, NIK",
       "noData": "No registrations found.",
       "filters": {
-        "status": "Approval Status"
+        "status": "Approval Status",
+        "scheme": "Scheme",
+        "classification": "Classification",
+        "position": "Position",
+        "productType": "Product Type",
+        "adminApproval": "AAJI Admin Status",
+        "officeCity": "Office City",
+        "submittedFrom": "Submitted from",
+        "submittedTo": "Submitted to"
       },
       "table": {
         "sequenceNumber": "Seq.",
@@ -1804,28 +1816,35 @@
         "position": "Position",
         "status": "Status",
         "submittedAt": "Submitted",
-        "actions": "Actions"
+        "actions": "Actions",
+        "nik": "NIK",
+        "scheme": "Scheme",
+        "classification": "Classification",
+        "officeCity": "Office City",
+        "productType": "Product Type",
+        "adminApproval": "AAJI Admin"
       },
       "rowActions": {
         "view": "View {{name}}",
         "APPROVED": "Approve {{name}}",
         "REJECTED": "Reject {{name}}",
         "RETURNED": "Return {{name}} for correction",
-        "history": "History of {{name}}"
+        "history": "History of {{name}}",
+        "decided": "Decision already recorded"
       },
       "viewDetails": "View details",
       "viewHistory": "View history",
       "decisionAPPROVED": {
         "title": "Approve Agent Registration",
-        "success": "Agent registration approved successfully."
+        "success": "{{name}} approved and assigned to the selected scheme."
       },
       "decisionREJECTED": {
         "title": "Reject Agent Registration",
-        "success": "Agent registration rejected."
+        "success": "{{name}} rejected."
       },
       "decisionRETURNED": {
         "title": "Return for Correction",
-        "success": "Agent registration returned for correction."
+        "success": "{{name}} returned for correction."
       },
       "decisionCommentLabel": "Comment or Reason",
       "decisionCommentPlaceholder": "Enter your comment or reason for this decision",
@@ -1836,12 +1855,15 @@
           "submitted": "Registration submitted",
           "pic_approved": "Company PIC approved",
           "pic_rejected": "Company PIC rejected",
-          "pic_returned": "Returned for correction"
+          "pic_returned": "Returned for correction",
+          "admin_approved": "AAJI Admin approved",
+          "admin_rejected": "AAJI Admin rejected",
+          "admin_returned": "AAJI Admin returned for correction"
         },
         "empty": "No approval history available."
       },
       "detail": {
-        "back": "← Back to Agent Approvals",
+        "back": "Agent Approvals",
         "status": "Status",
         "decidedAt": "Decided on {{date}}",
         "nik": "NIK",
@@ -1886,7 +1908,11 @@
             "confirm": "Return for Correction"
           }
         },
-        "submittedAt": "Submitted Date"
+        "submittedAt": "Submitted Date",
+        "adminAwaitingPic": "The AAJI Admin reviews this registration after you approve it.",
+        "adminPending": "Awaiting the AAJI Admin decision.",
+        "noteDecided": "A decision has been recorded. Approve, reject and return are no longer available; this registration is view-only.",
+        "adminRecorded": "AAJI Admin decision recorded."
       },
       "dialog": {
         "APPROVED": {
@@ -1898,7 +1924,10 @@
         "RETURNED": {
           "confirm": "Return for Correction"
         }
-      }
+      },
+      "decisionSchemeLabel": "Certification scheme",
+      "decisionSchemePlaceholder": "Select a scheme",
+      "decisionFormTrackHint": "Filled from the agent classification. You can change it."
     },
     "schemeAssignment": {
       "title": "Scheme & Form Assignment",

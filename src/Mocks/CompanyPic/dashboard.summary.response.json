@@ -1,0 +1,91 @@
+{
+  "data": {
+    "companyName": "PT Asuransi Nusantara Sejahtera",
+    "companyId": "cmp-001",
+    "totalAgents": 49,
+    "metrics": {
+      "totalAgents": 49,
+      "agentsPendingApproval": 10,
+      "agentsApproved": 30,
+      "agentsRejected": 6,
+      "candidatesEnrolled": 21,
+      "pendingDepositApprovals": 2,
+      "totalDepositAmount": 125000000
+    },
+    "candidateTracking": [
+      {
+        "stage": "SUBMITTED",
+        "count": 49
+      },
+      {
+        "stage": "PIC_APPROVED",
+        "count": 30
+      },
+      {
+        "stage": "ADMIN_APPROVED",
+        "count": 25
+      },
+      {
+        "stage": "ELIGIBLE",
+        "count": 24
+      },
+      {
+        "stage": "ENROLLED",
+        "count": 21
+      },
+      {
+        "stage": "ASSESSED",
+        "count": 15
+      },
+      {
+        "stage": "CERTIFIED",
+        "count": 12
+      }
+    ],
+    "assessmentProgress": {
+      "scheduled": 9,
+      "inProgress": 4,
+      "completed": 15,
+      "competent": 12,
+      "notYetCompetent": 3
+    },
+    "recentActivities": [
+      {
+        "id": "act-001",
+        "date": "2026-12-03T03:00:00.000Z",
+        "type": "AGENT_APPROVED",
+        "params": {
+          "name": "Budi Santoso",
+          "code": "AGT-10001"
+        }
+      },
+      {
+        "id": "act-002",
+        "date": "2026-12-04T03:00:00.000Z",
+        "type": "DEPOSIT_APPROVED",
+        "params": {
+          "batch": "DP-2024-012",
+          "amount": 50000000
+        }
+      },
+      {
+        "id": "act-003",
+        "date": "2026-12-04T21:00:00.000Z",
+        "type": "ENROLLMENT_CREATED",
+        "params": {
+          "name": "Dedi Kurniawan",
+          "scheme": "JK3"
+        }
+      },
+      {
+        "id": "act-004",
+        "date": "2026-12-01T03:00:00.000Z",
+        "type": "AGENT_REJECTED",
+        "params": {
+          "name": "Ahmad Wijaya",
+          "code": "AGT-10024"
+        }
+      }
+    ]
+  }
+}

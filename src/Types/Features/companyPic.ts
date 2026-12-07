@@ -7,6 +7,10 @@
  */
 
 import type {
+  AdminApprovalStatus,
+  AgentApprovalDetail,
+  AgentApprovalListItem,
+  ApprovalHistoryItem,
   CandidateTrackingStage,
   Classification,
   FormTrack,
@@ -35,7 +39,8 @@ export interface DashboardMetrics {
 
 export interface CompanyPicDashboardSummary {
   companyName: string
-  companyCode: string
+  /** Company master id (Admin Companies master data) */
+  companyId: string
   totalAgents: number
   metrics: DashboardMetrics
   /** Same stage codes as the Admin dashboard, scoped to this company */
@@ -70,72 +75,31 @@ export interface RecentActivity {
 
 // ─── Agent Approvals (Company PIC side, Module 2) ────────────────────────────
 
-export interface CompanyPicAgentApprovalListItem {
-  id: string
-  sequenceNumber: number
-  fullName: string
-  agentCode: string
-  nik: string
-  position: Position
-  productType: ProductType
-  classification: Classification
-  scheme: Scheme | null
-  picApproval: { status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED' }
-  submittedAt: string
-}
+/**
+ * The PIC works on the same registrations the AAJI Admin sees, limited to the
+ * PIC's own company, so the company fields are omitted. The AAJI Admin decision
+ * is read-only for the PIC.
+ */
+export type CompanyPicAgentApprovalListItem = Omit<
+  AgentApprovalListItem,
+  'companyId' | 'companyName'
+>
 
-export interface CompanyPicAgentApprovalDetail {
-  id: string
-  sequenceNumber: number
-  fullName: string
-  agentCode: string
-  nik: string
-  email: string
-  phoneNumber: string
-  position: Position
-  productType: ProductType
-  classification: Classification
-  classificationBasis: string
-  formTrack: FormTrack
-  scheme: Scheme | null
-  uniqueCode: string | null
-  picApproval: {
-    status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED'
-    decidedBy: string | null
-    decidedAt: string | null
-    comment: string | null
-  }
-  idDocument: {
-    fileName: string
-    uploadedAt: string
-    thumbnailUrl: string | null
-  }
-  selfie: {
-    fileName: string
-    uploadedAt: string
-    thumbnailUrl: string | null
-  }
-  signature: {
-    fileName: string
-    uploadedAt: string
-    thumbnailUrl: string | null
-  }
-  submittedAt: string
-}
+export type CompanyPicAgentApprovalDetail = Omit<
+  AgentApprovalDetail,
+  'companyId' | 'companyName'
+>
 
-export interface CompanyPicApprovalHistoryItem {
-  id: string
-  date: string
-  action: 'SUBMITTED' | 'PIC_APPROVED' | 'PIC_REJECTED' | 'PIC_RETURNED'
-  performedBy: string
-  role: string
-  fromStatus: string | null
-  toStatus: string
-  comment: string | null
-}
+export type CompanyPicApprovalHistoryItem = ApprovalHistoryItem
 
 export interface CompanyPicAgentApprovalsQueryArgs extends ListQueryArgs {
-  picApproval?: 'PENDING' | 'APPROVED' | 'REJECTED' | 'RETURNED'
+  picApproval?: AdminApprovalStatus
+  adminApproval?: AdminApprovalStatus
+  officeCity?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  submittedFrom?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  submittedTo?: string
   scheme?: Scheme
   classification?: Classification
   position?: Position
@@ -145,7 +109,12 @@ export interface CompanyPicAgentApprovalsQueryArgs extends ListQueryArgs {
 export interface DecideCompanyPicAgentApprovalArgs {
   id: string
   decision: 'APPROVED' | 'REJECTED' | 'RETURNED'
+  /** Mandatory for REJECTED and RETURNED */
   comment?: string
+  /** Mandatory for APPROVED: the PIC assigns the certification scheme */
+  scheme?: Scheme
+  /** APPROVED only: overrides the form track derived from the classification */
+  formTrack?: FormTrack
 }
 
 // ─── Scheme & Form Assignment (Module 10) ────────────────────────────────────

@@ -1,0 +1,58 @@
+{
+  "data": {
+    "cp-sa-001": {
+      "id": "cp-sa-001",
+      "agentCode": "AGT-10001",
+      "fullName": "Budi Santoso",
+      "nik": "3171010101761000",
+      "email": "budi.1@example.com",
+      "currentScheme": "JK3",
+      "currentCompetencyLevel": "JK3",
+      "currentFormTrack": "CL",
+      "currentUniqueCodes": ["UC-JK3-0001-138"],
+      "newScheme": "JK3",
+      "newCompetencyLevel": "JK3",
+      "newFormTrack": "CL",
+      "newUniqueCodes": ["UC-JK3-0001-138"],
+      "applicableForms": [
+        {
+          "formName": "Form JK3-CL-001: Competency Assessment",
+          "isRequired": true,
+          "isApplicable": true
+        },
+        {
+          "formName": "Form JK3-CL-002: Written Test",
+          "isRequired": true,
+          "isApplicable": true
+        },
+        {
+          "formName": "Form JK3-CL-003: Interview",
+          "isRequired": true,
+          "isApplicable": true
+        }
+      ],
+      "status": "ASSIGNED",
+      "createdAt": "2026-11-27T03:00:00.000Z",
+      "submittedAt": "2026-12-01T03:00:00.000Z"
+    },
+    "cp-sa-002": {
+      "id": "cp-sa-002",
+      "agentCode": "AGT-10006",
+      "fullName": "Lestari Handayani",
+      "nik": "7371065902831185",
+      "email": "lestari.6@example.com",
+      "currentScheme": null,
+      "currentCompetencyLevel": null,
+      "currentFormTrack": null,
+      "currentUniqueCodes": [],
+      "newScheme": null,
+      "newCompetencyLevel": null,
+      "newFormTrack": null,
+      "newUniqueCodes": [],
+      "applicableForms": [],
+      "status": "DRAFT",
+      "createdAt": "2026-12-02T03:00:00.000Z",
+      "submittedAt": null
+    }
+  }
+}

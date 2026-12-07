@@ -92,6 +92,7 @@ export const PIC_APPROVAL_LABELS: Record<PicApprovalStatus, string> = {
   PENDING: 'admin.status.PENDING',
   APPROVED: 'admin.status.APPROVED',
   REJECTED: 'admin.status.REJECTED',
+  RETURNED: 'admin.status.RETURNED',
 }
 
 export const ADMIN_APPROVAL_LABELS: Record<AdminApprovalStatus, string> = {
@@ -155,6 +156,7 @@ export const HISTORY_ACTION_LABELS: Record<ApprovalHistoryAction, string> = {
   SUBMITTED: 'admin.lookups.historyAction.SUBMITTED',
   PIC_APPROVED: 'admin.lookups.historyAction.PIC_APPROVED',
   PIC_REJECTED: 'admin.lookups.historyAction.PIC_REJECTED',
+  PIC_RETURNED: 'admin.lookups.historyAction.PIC_RETURNED',
   ADMIN_APPROVED: 'admin.lookups.historyAction.ADMIN_APPROVED',
   ADMIN_REJECTED: 'admin.lookups.historyAction.ADMIN_REJECTED',
   ADMIN_RETURNED: 'admin.lookups.historyAction.ADMIN_RETURNED',
