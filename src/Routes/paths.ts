@@ -80,6 +80,19 @@ export const AppPaths = {
   ADMIN_SYSTEM_ACTIVITY_LOGS: '/admin/system/activity-logs',
   ADMIN_SYSTEM_CONFIGURATION: '/admin/system/configuration',
 
+  // Company PIC panel (Module 2, 4, 8)
+  COMPANY_PIC: '/company-pic',
+  COMPANY_PIC_DASHBOARD: '/company-pic/dashboard',
+  COMPANY_PIC_AGENT_APPROVALS: '/company-pic/agent-approvals',
+  COMPANY_PIC_AGENT_APPROVAL_DETAIL: '/company-pic/agent-approvals/:id',
+  COMPANY_PIC_SCHEME_ASSIGNMENT: '/company-pic/scheme-assignment',
+  COMPANY_PIC_SCHEME_ASSIGNMENT_DETAIL: '/company-pic/scheme-assignment/:id',
+  COMPANY_PIC_DEPOSIT_MANAGEMENT: '/company-pic/deposit-management',
+  COMPANY_PIC_DEPOSIT_DETAIL: '/company-pic/deposit-management/:id',
+  COMPANY_PIC_CANDIDATE_ENROLLMENT: '/company-pic/candidate-enrollment',
+  COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL:
+    '/company-pic/candidate-enrollment/:id',
+
   // Errors
   UNAUTHORIZED: '/unauthorized',
   NOT_FOUND: '*',
@@ -108,7 +121,7 @@ export type AppPathType = (typeof AppPaths)[keyof typeof AppPaths]
  */
 export const ROLE_DEFAULT_PATHS: Record<AppRoleType, string> = {
   [AppRole.AGENT]: AppPaths.DASHBOARD, // Agent portal
-  [AppRole.COMPANY_PIC]: AppPaths.DASHBOARD, // Company PIC dashboard (future)
+  [AppRole.COMPANY_PIC]: AppPaths.COMPANY_PIC_DASHBOARD, // Company PIC dashboard
   [AppRole.ADMIN]: AppPaths.ADMIN_DASHBOARD, // AAJI Admin dashboard
   [AppRole.FINANCE]: AppPaths.DASHBOARD, // Finance dashboard (future)
   [AppRole.LSP_ADMIN]: AppPaths.DASHBOARD, // LSP admin dashboard (future)
@@ -119,6 +132,31 @@ export const ROLE_DEFAULT_PATHS: Record<AppRoleType, string> = {
 /** Builds the Agent Approval detail URL for a registration id. */
 export const agentApprovalDetailPath = (id: string): string =>
   AppPaths.ADMIN_AGENT_APPROVAL_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the Company PIC Agent Approval detail URL for a registration id. */
+export const companyPicAgentApprovalDetailPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_AGENT_APPROVAL_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+/** Builds the Company PIC Scheme Assignment detail URL for a registration id. */
+export const companyPicSchemeAssignmentDetailPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_SCHEME_ASSIGNMENT_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+/** Builds the Company PIC Deposit detail URL for a deposit id. */
+export const companyPicDepositDetailPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_DEPOSIT_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the Company PIC Candidate Enrollment detail URL for an enrollment id. */
+export const companyPicCandidateEnrollmentDetailPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
 
 /** Builds the Eligibility detail URL for a case id. */
 export const eligibilityDetailPath = (id: string): string =>
