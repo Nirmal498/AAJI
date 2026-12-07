@@ -92,6 +92,18 @@ const CertificationSchemeFormPage = lazy(
   () =>
     import('@project/Pages/Admin/MasterData/CertificationSchemes/CertificationSchemeFormPage')
 )
+const UsersListPage = lazy(
+  () => import('@project/Pages/Admin/UserManagement/UsersListPage')
+)
+const UserDetailPage = lazy(
+  () => import('@project/Pages/Admin/UserManagement/UserDetailPage')
+)
+const UserFormPage = lazy(
+  () => import('@project/Pages/Admin/UserManagement/UserFormPage')
+)
+const RbacMatrixPage = lazy(
+  () => import('@project/Pages/Admin/RoleBasedAccessControl/RbacMatrixPage')
+)
 const RolesListPage = lazy(
   () => import('@project/Pages/Admin/MasterData/Roles/RolesListPage')
 )
@@ -525,6 +537,46 @@ const adminRoutes: RouteConfig[] = [
     component: EmailTemplateFormPage,
     layout: 'admin',
     label: 'Edit Email Template',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_USERS,
+    component: UsersListPage,
+    layout: 'admin',
+    label: 'User Management',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_USER_NEW,
+    component: UserFormPage,
+    layout: 'admin',
+    label: 'Add User',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_USER_DETAIL,
+    component: UserDetailPage,
+    layout: 'admin',
+    label: 'User',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_USER_EDIT,
+    component: UserFormPage,
+    layout: 'admin',
+    label: 'Edit User',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_RBAC,
+    component: RbacMatrixPage,
+    layout: 'admin',
+    label: 'Role-Based Access Control',
     showInNav: false,
     roles: ADMIN_ROLES,
   },

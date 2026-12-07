@@ -153,44 +153,6 @@
       "eligibilityStatus": "ON_HOLD"
     },
     {
-      "id": "agr-0009",
-      "sequenceNumber": 9,
-      "fullName": "Eko Prasetyo",
-      "agentCode": "AGT-40009",
-      "nik": "3371091905761296",
-      "companyId": "cmp-004",
-      "companyName": "PT Bumi Cendana Jiwa",
-      "scheme": "JK3",
-      "classification": "NEW_AGENT",
-      "picApproval": {
-        "status": "APPROVED"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING"
-    },
-    {
-      "id": "agr-0010",
-      "sequenceNumber": 10,
-      "fullName": "Fitri Rahmawati",
-      "agentCode": "AGT-50010",
-      "nik": "3471014110831333",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "scheme": "JK4",
-      "classification": "NEW_AGENT",
-      "picApproval": {
-        "status": "APPROVED"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING"
-    },
-    {
       "id": "agr-0011",
       "sequenceNumber": 11,
       "fullName": "Dedi Kurniawan",
@@ -229,46 +191,8 @@
       "eligibilityStatus": "PENDING"
     },
     {
-      "id": "agr-0013",
-      "sequenceNumber": 13,
-      "fullName": "Hadi Gunawan",
-      "agentCode": "AGT-30013",
-      "nik": "5171040101761444",
-      "companyId": "cmp-003",
-      "companyName": "PT Garuda Lestari Life",
-      "scheme": null,
-      "classification": "NEW_AGENT",
-      "picApproval": {
-        "status": "PENDING"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING"
-    },
-    {
-      "id": "agr-0015",
-      "sequenceNumber": 15,
-      "fullName": "Joko Susilo",
-      "agentCode": "AGT-50015",
-      "nik": "3571061911901518",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "scheme": null,
-      "classification": "NEW_AGENT",
-      "picApproval": {
-        "status": "REJECTED"
-      },
-      "adminApproval": {
-        "status": "PENDING"
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING"
-    },
-    {
       "id": "agr-0017",
-      "sequenceNumber": 17,
+      "sequenceNumber": 13,
       "fullName": "Bagas Ramadhan",
       "agentCode": "AGT-20017",
       "nik": "1671081009761592",
@@ -287,7 +211,7 @@
     },
     {
       "id": "agr-0018",
-      "sequenceNumber": 18,
+      "sequenceNumber": 14,
       "fullName": "Citra Kirana Ayu",
       "agentCode": "AGT-30018",
       "nik": "3271095902831629",
@@ -306,7 +230,7 @@
     },
     {
       "id": "agr-0019",
-      "sequenceNumber": 19,
+      "sequenceNumber": 15,
       "fullName": "Fajar Nugroho",
       "agentCode": "AGT-40019",
       "nik": "3371010107901666",
@@ -324,46 +248,8 @@
       "eligibilityStatus": "PENDING"
     },
     {
-      "id": "agr-0020",
-      "sequenceNumber": 20,
-      "fullName": "Lina Marlina",
-      "agentCode": "AGT-50020",
-      "nik": "1671025012971703",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "scheme": "JK4",
-      "classification": "EXISTING_AGENT",
-      "picApproval": {
-        "status": "APPROVED"
-      },
-      "adminApproval": {
-        "status": "REJECTED"
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING"
-    },
-    {
-      "id": "agr-0021",
-      "sequenceNumber": 21,
-      "fullName": "Tono Sumarno",
-      "agentCode": "AGT-10021",
-      "nik": "3171031905761740",
-      "companyId": "cmp-001",
-      "companyName": "PT Asuransi Nusantara Sejahtera",
-      "scheme": "JK3",
-      "classification": "NEW_AGENT",
-      "picApproval": {
-        "status": "APPROVED"
-      },
-      "adminApproval": {
-        "status": "RETURNED"
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING"
-    },
-    {
       "id": "agr-0022",
-      "sequenceNumber": 22,
+      "sequenceNumber": 18,
       "fullName": "Yuni Astuti",
       "agentCode": "AGT-20022",
       "nik": "1271044110831777",
@@ -383,5 +269,5 @@
   ],
   "page": 1,
   "pageSize": 10,
-  "total": 20
+  "total": 14
 }

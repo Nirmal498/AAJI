@@ -165,14 +165,14 @@ export const adminNav: AdminNavItem[] = [
         path: AppPaths.ADMIN_SYSTEM_USERS,
         icon: UserCog,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.rbac',
         path: AppPaths.ADMIN_SYSTEM_RBAC,
         icon: ShieldHalf,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.auditLogs',

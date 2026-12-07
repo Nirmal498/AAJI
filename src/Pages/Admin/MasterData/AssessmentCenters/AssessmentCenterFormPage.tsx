@@ -6,7 +6,12 @@ import type React from 'react'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
-import { FormInput, FormSelect, FormTextarea } from '@project/Components/Form'
+import {
+  FormCombobox,
+  FormInput,
+  FormSelect,
+  FormTextarea,
+} from '@project/Components/Form'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths, assessmentCenterDetailPath } from '@project/Routes/paths'
@@ -47,6 +52,7 @@ const AssessmentCenterForm: React.FC<AssessmentCenterFormProps> = ({
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<AssessmentCenterValues>({
     defaultValues: {
@@ -98,10 +104,11 @@ const AssessmentCenterForm: React.FC<AssessmentCenterFormProps> = ({
             error={errors.name}
             fullWidth
           />
-          <FormSelect
+          <FormCombobox
+            name="city"
+            control={control}
+            rules={required('city')}
             label={`${t(`${KEY}.fields.city`)} *`}
-            registration={register('city', required('city'))}
-            error={errors.city}
             options={CITY_OPTIONS}
             placeholder={t(`${KEY}.selectPlaceholder`)}
             fullWidth

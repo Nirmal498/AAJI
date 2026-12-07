@@ -1,4 +1,5 @@
 export { default as FormCheckbox } from './FormCheckbox'
+export { default as FormCombobox } from './FormCombobox'
 export { default as FormDatePicker } from './FormDatePicker'
 export { default as FormFileUpload } from './FormFileUpload'
 export { default as FormInput } from './FormInput'

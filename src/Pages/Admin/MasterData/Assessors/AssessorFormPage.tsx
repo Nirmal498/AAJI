@@ -6,7 +6,7 @@ import type React from 'react'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
-import { FormInput, FormSelect } from '@project/Components/Form'
+import { FormCombobox, FormInput } from '@project/Components/Form'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import { AppPaths, assessorDetailPath } from '@project/Routes/paths'
@@ -51,6 +51,7 @@ const AssessorForm: React.FC<AssessorFormProps> = ({ assessor }) => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<AssessorValues>({
     defaultValues: {
@@ -124,10 +125,11 @@ const AssessorForm: React.FC<AssessorFormProps> = ({ assessor }) => {
             error={errors.phone}
             fullWidth
           />
-          <FormSelect
+          <FormCombobox
+            name="companyId"
+            control={control}
+            rules={required('companyId')}
             label={`${t(`${KEY}.fields.companyId`)} *`}
-            registration={register('companyId', required('companyId'))}
-            error={errors.companyId}
             options={(companies?.data ?? []).map((company) => ({
               value: company.id,
               label: company.name,

@@ -8,8 +8,8 @@ import DataTable, { type Column } from '@project/Components/Admin/DataTable'
 import IconButton from '@project/Components/Admin/IconButton'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import { Button } from '@project/Components/Common/Button'
+import Combobox from '@project/Components/Common/Combobox'
 import { Input } from '@project/Components/Common/Input'
-import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import {
@@ -181,14 +181,15 @@ const AssessorsListPage: React.FC = () => {
             />
           </div>
           {filterFields.map(({ key, label, options }) => (
-            <Select
+            <Combobox
               key={key}
+              id={`filter-${key}`}
               label={label}
               fullWidth
               options={options}
               value={values[key]}
-              onChange={(event) => {
-                filters.setFilter(key, event.target.value)
+              onChange={(value) => {
+                filters.setFilter(key, value)
               }}
             />
           ))}

@@ -9,6 +9,7 @@ import IconButton from '@project/Components/Admin/IconButton'
 import PageHeader from '@project/Components/Admin/PageHeader'
 import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
+import Combobox from '@project/Components/Common/Combobox'
 import { Input } from '@project/Components/Common/Input'
 import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
@@ -181,18 +182,32 @@ const CompaniesListPage: React.FC = () => {
               aria-hidden="true"
             />
           </div>
-          {filterFields.map(({ key, label, options }) => (
-            <Select
-              key={key}
-              label={label}
-              fullWidth
-              options={options}
-              value={values[key]}
-              onChange={(event) => {
-                filters.setFilter(key, event.target.value)
-              }}
-            />
-          ))}
+          {filterFields.map(({ key, label, options }) =>
+            key === 'city' ? (
+              <Combobox
+                key={key}
+                id={`filter-${key}`}
+                label={label}
+                fullWidth
+                options={options}
+                value={values[key]}
+                onChange={(value) => {
+                  filters.setFilter(key, value)
+                }}
+              />
+            ) : (
+              <Select
+                key={key}
+                label={label}
+                fullWidth
+                options={options}
+                value={values[key]}
+                onChange={(event) => {
+                  filters.setFilter(key, event.target.value)
+                }}
+              />
+            )
+          )}
           {!filters.isDefaultView && <div>{resetButton}</div>}
         </div>
       </div>

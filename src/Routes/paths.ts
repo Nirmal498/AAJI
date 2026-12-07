@@ -72,6 +72,9 @@ export const AppPaths = {
   ADMIN_MASTER_LOOKUP_VALUE_DETAIL: '/admin/master/lookup-values/:id',
   ADMIN_MASTER_LOOKUP_VALUE_EDIT: '/admin/master/lookup-values/:id/edit',
   ADMIN_SYSTEM_USERS: '/admin/system/users',
+  ADMIN_SYSTEM_USER_NEW: '/admin/system/users/new',
+  ADMIN_SYSTEM_USER_DETAIL: '/admin/system/users/:id',
+  ADMIN_SYSTEM_USER_EDIT: '/admin/system/users/:id/edit',
   ADMIN_SYSTEM_RBAC: '/admin/system/rbac',
   ADMIN_SYSTEM_AUDIT_LOGS: '/admin/system/audit-logs',
   ADMIN_SYSTEM_ACTIVITY_LOGS: '/admin/system/activity-logs',
@@ -214,6 +217,12 @@ export const emailTemplateEditPath = (id: string): string =>
     ':id',
     encodeURIComponent(id)
   )
+
+export const userDetailPath = (id: string): string =>
+  AppPaths.ADMIN_SYSTEM_USER_DETAIL.replace(':id', encodeURIComponent(id))
+
+export const userEditPath = (id: string): string =>
+  AppPaths.ADMIN_SYSTEM_USER_EDIT.replace(':id', encodeURIComponent(id))
 
 export const getDefaultPathForRole = (role: AppRoleType | null): string =>
   role ? ROLE_DEFAULT_PATHS[role] : AppPaths.DASHBOARD

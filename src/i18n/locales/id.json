@@ -26,7 +26,11 @@
     "logout": "Keluar",
     "profile": "Profil",
     "settings": "Pengaturan",
-    "actions": "Aksi"
+    "actions": "Aksi",
+    "combobox": {
+      "searchPlaceholder": "Cari…",
+      "noResults": "Tidak ada opsi yang cocok."
+    }
   },
   "buttons": {
     "submit": "Kirim",
@@ -448,7 +452,10 @@
       "notificationTemplateNotFound": "Templat notifikasi tidak ditemukan.",
       "notificationTemplateRequiredMissing": "Kolom wajib belum diisi.",
       "emailTemplateNotFound": "Templat email tidak ditemukan.",
-      "emailTemplateRequiredMissing": "Kolom wajib belum diisi."
+      "emailTemplateRequiredMissing": "Kolom wajib belum diisi.",
+      "userNotFound": "Pengguna tidak ditemukan.",
+      "userRequiredMissing": "Kolom wajib belum lengkap.",
+      "userRoleChangeNotAllowed": "Asesor tidak dapat diubah ke peran lain, dan pengguna lain tidak dapat diubah menjadi asesor."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -462,7 +469,6 @@
       "emptyMessage": "Tidak ada pendaftaran yang sesuai dengan filter saat ini.",
       "filters": {
         "adminApproval": "Persetujuan AAJI",
-        "picApproval": "Persetujuan PIC",
         "company": "Perusahaan",
         "scheme": "Skema",
         "classification": "Klasifikasi",
@@ -1218,6 +1224,53 @@
         "unlink": "Hapus tautan",
         "undo": "Urungkan",
         "redo": "Ulangi"
+      }
+    },
+    "users": {
+      "title": "Manajemen Pengguna",
+      "description": "Akun PIC Perusahaan, Administrator LSP, asesor dan staf AAJI.",
+      "add": "Tambah pengguna",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan nama, email atau perusahaan",
+      "emptyMessage": "Tidak ada pengguna yang sesuai dengan filter saat ini.",
+      "details": "Detail pengguna",
+      "singular": "Pengguna",
+      "saved": "Pengguna disimpan.",
+      "selectPlaceholder": "Pilih salah satu",
+      "mode": {
+        "create": "Isi detail pengguna lalu simpan.",
+        "edit": "Perbarui detail pengguna lalu simpan.",
+        "view": "Detail pengguna."
+      },
+      "fields": {
+        "name": "Nama",
+        "email": "Email",
+        "role": "Peran",
+        "companyId": "Perusahaan",
+        "companyName": "Perusahaan",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi.",
+        "emailInvalid": "Masukkan alamat email yang valid."
+      },
+      "errors": {
+        "loadList": "Daftar pengguna tidak dapat dimuat.",
+        "loadRecord": "Pengguna tidak dapat dimuat.",
+        "save": "Pengguna tidak dapat disimpan."
+      },
+      "roleLocked": "Peran akun yang sudah ada tidak dapat diubah menjadi atau dari Asesor."
+    },
+    "rbac": {
+      "title": "Kontrol Akses Berbasis Peran",
+      "description": "Izin yang dimiliki setiap peran. Perubahan hanya disimpan di memori dan hilang saat dimuat ulang.",
+      "permission": "Izin",
+      "module": "Modul",
+      "toggleLabel": "{{role}}: {{permission}}",
+      "emptyMessage": "Tidak ada izin yang tersedia.",
+      "errors": {
+        "load": "Matriks akses tidak dapat dimuat.",
+        "update": "Izin tidak dapat diperbarui."
       }
     }
   }

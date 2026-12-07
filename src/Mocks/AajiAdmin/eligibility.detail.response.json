@@ -272,74 +272,6 @@
         "comment": "Financial verification not yet completed."
       }
     },
-    "agr-0009": {
-      "id": "agr-0009",
-      "sequenceNumber": 9,
-      "fullName": "Eko Prasetyo",
-      "agentCode": "AGT-40009",
-      "nik": "3371091905761296",
-      "companyId": "cmp-004",
-      "companyName": "PT Bumi Cendana Jiwa",
-      "scheme": "JK3",
-      "classification": "NEW_AGENT",
-      "formTrack": "CL",
-      "officeCity": "Semarang",
-      "position": "T1",
-      "productType": "T",
-      "picApproval": {
-        "status": "APPROVED",
-        "decidedBy": "Yoga Pratama",
-        "decidedAt": "2026-10-28T05:56:00.000Z",
-        "comment": "Data verified against company records."
-      },
-      "adminApproval": {
-        "status": "PENDING",
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING",
-      "eligibilityDecision": {
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      }
-    },
-    "agr-0010": {
-      "id": "agr-0010",
-      "sequenceNumber": 10,
-      "fullName": "Fitri Rahmawati",
-      "agentCode": "AGT-50010",
-      "nik": "3471014110831333",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "scheme": "JK4",
-      "classification": "NEW_AGENT",
-      "formTrack": "CL",
-      "officeCity": "Yogyakarta",
-      "position": "T2",
-      "productType": "U",
-      "picApproval": {
-        "status": "APPROVED",
-        "decidedBy": "Dewi Safitri",
-        "decidedAt": "2026-10-05T06:03:00.000Z",
-        "comment": "Data verified against company records."
-      },
-      "adminApproval": {
-        "status": "PENDING",
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING",
-      "eligibilityDecision": {
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      }
-    },
     "agr-0011": {
       "id": "agr-0011",
       "sequenceNumber": 11,
@@ -408,77 +340,9 @@
         "comment": null
       }
     },
-    "agr-0013": {
-      "id": "agr-0013",
-      "sequenceNumber": 13,
-      "fullName": "Hadi Gunawan",
-      "agentCode": "AGT-30013",
-      "nik": "5171040101761444",
-      "companyId": "cmp-003",
-      "companyName": "PT Garuda Lestari Life",
-      "scheme": null,
-      "classification": "NEW_AGENT",
-      "formTrack": "CL",
-      "officeCity": "Denpasar",
-      "position": "T1",
-      "productType": "T",
-      "picApproval": {
-        "status": "PENDING",
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      },
-      "adminApproval": {
-        "status": "PENDING",
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING",
-      "eligibilityDecision": {
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      }
-    },
-    "agr-0015": {
-      "id": "agr-0015",
-      "sequenceNumber": 15,
-      "fullName": "Joko Susilo",
-      "agentCode": "AGT-50015",
-      "nik": "3571061911901518",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "scheme": null,
-      "classification": "NEW_AGENT",
-      "formTrack": "CL",
-      "officeCity": "Surabaya",
-      "position": "M1",
-      "productType": "L",
-      "picApproval": {
-        "status": "REJECTED",
-        "decidedBy": "Hendra Kusuma",
-        "decidedAt": "2026-11-26T07:00:00.000Z",
-        "comment": "Incomplete supporting data."
-      },
-      "adminApproval": {
-        "status": "PENDING",
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING",
-      "eligibilityDecision": {
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      }
-    },
     "agr-0017": {
       "id": "agr-0017",
-      "sequenceNumber": 17,
+      "sequenceNumber": 13,
       "fullName": "Bagas Ramadhan",
       "agentCode": "AGT-20017",
       "nik": "1671081009761592",
@@ -512,7 +376,7 @@
     },
     "agr-0018": {
       "id": "agr-0018",
-      "sequenceNumber": 18,
+      "sequenceNumber": 14,
       "fullName": "Citra Kirana Ayu",
       "agentCode": "AGT-30018",
       "nik": "3271095902831629",
@@ -546,7 +410,7 @@
     },
     "agr-0019": {
       "id": "agr-0019",
-      "sequenceNumber": 19,
+      "sequenceNumber": 15,
       "fullName": "Fajar Nugroho",
       "agentCode": "AGT-40019",
       "nik": "3371010107901666",
@@ -578,77 +442,9 @@
         "comment": null
       }
     },
-    "agr-0020": {
-      "id": "agr-0020",
-      "sequenceNumber": 20,
-      "fullName": "Lina Marlina",
-      "agentCode": "AGT-50020",
-      "nik": "1671025012971703",
-      "companyId": "cmp-005",
-      "companyName": "PT Samudra Prima Life",
-      "scheme": "JK4",
-      "classification": "EXISTING_AGENT",
-      "formTrack": "PORTFOLIO",
-      "officeCity": "Yogyakarta",
-      "position": "M2",
-      "productType": "B",
-      "picApproval": {
-        "status": "APPROVED",
-        "decidedBy": "Dewi Safitri",
-        "decidedAt": "2026-11-09T04:13:00.000Z",
-        "comment": "Data verified against company records."
-      },
-      "adminApproval": {
-        "status": "REJECTED",
-        "decidedBy": "Anita Pramesti",
-        "decidedAt": "2026-11-28T08:00:00.000Z",
-        "comment": "NIK on ID document does not match the registration form."
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING",
-      "eligibilityDecision": {
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      }
-    },
-    "agr-0021": {
-      "id": "agr-0021",
-      "sequenceNumber": 21,
-      "fullName": "Tono Sumarno",
-      "agentCode": "AGT-10021",
-      "nik": "3171031905761740",
-      "companyId": "cmp-001",
-      "companyName": "PT Asuransi Nusantara Sejahtera",
-      "scheme": "JK3",
-      "classification": "NEW_AGENT",
-      "formTrack": "CL",
-      "officeCity": "Jakarta Selatan",
-      "position": "T1",
-      "productType": "T",
-      "picApproval": {
-        "status": "APPROVED",
-        "decidedBy": "Rina Wulandari",
-        "decidedAt": "2026-11-12T05:20:00.000Z",
-        "comment": "Data verified against company records."
-      },
-      "adminApproval": {
-        "status": "RETURNED",
-        "decidedBy": "Anita Pramesti",
-        "decidedAt": "2026-11-28T08:00:00.000Z",
-        "comment": "Selfie is unclear. Please re-upload a clear photo."
-      },
-      "financialVerificationStatus": "PENDING",
-      "eligibilityStatus": "PENDING",
-      "eligibilityDecision": {
-        "decidedBy": null,
-        "decidedAt": null,
-        "comment": null
-      }
-    },
     "agr-0022": {
       "id": "agr-0022",
-      "sequenceNumber": 22,
+      "sequenceNumber": 18,
       "fullName": "Yuni Astuti",
       "agentCode": "AGT-20022",
       "nik": "1271044110831777",

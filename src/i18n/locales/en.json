@@ -26,7 +26,11 @@
     "logout": "Logout",
     "profile": "Profile",
     "settings": "Settings",
-    "actions": "Actions"
+    "actions": "Actions",
+    "combobox": {
+      "searchPlaceholder": "Search…",
+      "noResults": "No matching options."
+    }
   },
   "buttons": {
     "submit": "Submit",
@@ -448,7 +452,10 @@
       "notificationTemplateNotFound": "Notification template not found.",
       "notificationTemplateRequiredMissing": "Required fields are missing.",
       "emailTemplateNotFound": "Email template not found.",
-      "emailTemplateRequiredMissing": "Required fields are missing."
+      "emailTemplateRequiredMissing": "Required fields are missing.",
+      "userNotFound": "User not found.",
+      "userRequiredMissing": "Required fields are missing.",
+      "userRoleChangeNotAllowed": "An assessor cannot be changed to another role, and another user cannot be changed to an assessor."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -462,7 +469,6 @@
       "emptyMessage": "No registrations match the current filters.",
       "filters": {
         "adminApproval": "AAJI Approval",
-        "picApproval": "PIC Approval",
         "company": "Company",
         "scheme": "Scheme",
         "classification": "Classification",
@@ -1218,6 +1224,53 @@
         "unlink": "Remove link",
         "undo": "Undo",
         "redo": "Redo"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "description": "Company PIC, LSP Admin, Assessor and AAJI staff accounts.",
+      "add": "Add user",
+      "search": "Search",
+      "searchPlaceholder": "Search by name, email or company",
+      "emptyMessage": "No users match the current filters.",
+      "details": "User details",
+      "singular": "User",
+      "saved": "User saved.",
+      "selectPlaceholder": "Select an option",
+      "mode": {
+        "create": "Enter the user details and save.",
+        "edit": "Update the user details and save.",
+        "view": "User details."
+      },
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "companyId": "Company",
+        "companyName": "Company",
+        "status": "Status"
+      },
+      "validation": {
+        "required": "{{field}} is required.",
+        "emailInvalid": "Enter a valid email address."
+      },
+      "errors": {
+        "loadList": "The users could not be loaded.",
+        "loadRecord": "The user could not be loaded.",
+        "save": "The user could not be saved."
+      },
+      "roleLocked": "The role of an existing account cannot be switched to or from Assessor."
+    },
+    "rbac": {
+      "title": "Role-Based Access Control",
+      "description": "Permissions held by each role. Changes are kept in memory only and are lost on reload.",
+      "permission": "Permission",
+      "module": "Module",
+      "toggleLabel": "{{role}}: {{permission}}",
+      "emptyMessage": "No permissions are available.",
+      "errors": {
+        "load": "The access matrix could not be loaded.",
+        "update": "The permission could not be updated."
       }
     }
   }
