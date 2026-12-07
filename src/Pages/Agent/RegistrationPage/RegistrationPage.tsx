@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -11,6 +11,7 @@ import { Input } from '@project/Components/Common/Input'
 import { Select } from '@project/Components/Common/Select'
 import { SignaturePad } from '@project/Components/Common/SignaturePad'
 import Textarea from '@project/Components/Common/Textarea'
+import { useAppTranslation } from '@project/i18n'
 import { AppPaths } from '@project/Routes/paths'
 import {
   type AgentRegistrationRequest,
@@ -27,15 +28,6 @@ import {
   showSuccessToast,
 } from '@project/Utils/notificationPopup'
 import { type SignatureData } from '@project/Utils/signatureUtils'
-
-// ── Dropdown Options ──────────────────────────────────────────────────────
-
-const CERTIFICATION_TYPES = [
-  { value: 'CL', label: 'CL – Competency Level' },
-  { value: 'JK3', label: 'JK3' },
-  { value: 'JK4', label: 'JK4' },
-  { value: 'Portfolio', label: 'Portfolio' },
-]
 
 // Insurance companies list (in production, this would come from an API)
 const INSURANCE_COMPANIES = [
@@ -64,42 +56,6 @@ const CITIES = [
   { value: 'Denpasar', label: 'Denpasar' },
 ]
 
-const POSITIONS = [
-  { value: 'T1', label: 'T1 – Entry-Level Marketing Agent' },
-  { value: 'T2', label: 'T2 – Career Marketing Agent' },
-  { value: 'M1', label: 'M1 – Junior Marketing Manager' },
-  { value: 'M2', label: 'M2 – Senior Marketing Manager' },
-]
-
-const RELIGIONS = [
-  { value: 'Islam', label: 'Islam' },
-  { value: 'Protestant Christianity', label: 'Protestant Christianity' },
-  { value: 'Catholic Christianity', label: 'Catholic Christianity' },
-  { value: 'Hinduism', label: 'Hinduism' },
-  { value: 'Buddhism', label: 'Buddhism' },
-  { value: 'Other', label: 'Other' },
-]
-
-const EDUCATION_LEVELS = [
-  { value: 'SD', label: 'Primary School (SD)' },
-  { value: 'SLTP', label: 'Junior Secondary School (SLTP)' },
-  { value: 'SLTA', label: 'Senior Secondary School (SLTA)' },
-  { value: 'D1', label: 'Diploma 1 (D1)' },
-  { value: 'D2', label: 'Diploma 2 (D2)' },
-  { value: 'D3', label: 'Diploma 3 (D3)' },
-  { value: 'D4', label: 'Diploma 4 (D4)' },
-  { value: 'S1', label: "Bachelor's Degree (S1)" },
-  { value: 'S2', label: "Master's Degree (S2)" },
-  { value: 'S3', label: 'Doctoral Degree (S3)' },
-]
-
-const PRODUCT_TYPES = [
-  { value: 'Traditional', label: 'Traditional' },
-  { value: 'Unit Link', label: 'Unit Link' },
-  { value: 'Limited', label: 'Limited' },
-  { value: 'Bancassurance', label: 'Bancassurance' },
-]
-
 const PROVINCES = [
   { value: 'DKI Jakarta', label: 'DKI Jakarta' },
   { value: 'West Java', label: 'West Java' },
@@ -112,67 +68,104 @@ const PROVINCES = [
 ]
 
 // ── Zod Schema ────────────────────────────────────────────────────────────
+// Schema is created dynamically in the component to access i18n translations
 
-const registrationSchema = z.object({
-  // Certification & Company
-  certificationType: z.string().min(1, 'Certification type is required'),
-  companyPIC: z.string().min(1, 'Company PIC is required'),
+type RegistrationFormValues = z.infer<
+  ReturnType<typeof createRegistrationSchema>
+>
 
-  // Personal Information
-  name: z.string().min(1, 'Agent name is required'),
-  code: z.string().min(1, 'Agent code is required'),
-  address: z.string().min(1, 'Residential address is required'),
-  city: z.string().min(1, 'City is required'),
-  phone: z
-    .string()
-    .min(1, 'Phone number is required')
-    .regex(/^\d+$/, 'Digits only'),
-  idCardNumber: z
-    .string()
-    .min(1, 'ID Card number is required')
-    .regex(/^\d+$/, 'Digits only'),
-  placeOfBirth: z.string().min(1, 'Place of birth is required'),
-  dateOfBirth: z.string().min(1, 'Date of birth is required'),
-  gender: z.string().min(1, 'Gender is required'),
-  maritalStatus: z.string().min(1, 'Marital status is required'),
-  religion: z.string().min(1, 'Religion is required'),
-  education: z.string().min(1, 'Education level is required'),
+// Create schema with i18n messages
+const createRegistrationSchema = (t: (key: string) => string) => {
+  return z.object({
+    // Certification & Company
+    certificationType: z
+      .string()
+      .min(1, t('agentRegistration.validation.certificationType')),
+    companyPIC: z.string().min(1, t('agentRegistration.validation.companyPIC')),
 
-  // Employment Information
-  officeCity: z.string().min(1, 'Office city is required'),
-  position: z.string().min(1, 'Position is required'),
-  supervisorName: z.string().min(1, 'Supervisor name is required'),
-  companyJoiningDate: z.string().min(1, 'Company joining date is required'),
-  insuranceIndustryDate: z
-    .string()
-    .min(1, 'Insurance industry date is required'),
-  productType: z.string().min(1, 'Product type is required'),
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  email: z.string().email('Invalid email address'),
+    // Personal Information
+    name: z.string().min(1, t('agentRegistration.validation.name')),
+    code: z.string().min(1, t('agentRegistration.validation.code')),
+    address: z.string().min(1, t('agentRegistration.validation.address')),
+    city: z.string().min(1, t('agentRegistration.validation.city')),
+    phone: z
+      .string()
+      .min(1, t('agentRegistration.validation.phone'))
+      .regex(/^\d+$/, t('agentRegistration.validation.phoneDigits')),
+    idCardNumber: z
+      .string()
+      .min(1, t('agentRegistration.validation.idCardNumber')),
+    placeOfBirth: z
+      .string()
+      .min(1, t('agentRegistration.validation.placeOfBirth')),
+    dateOfBirth: z
+      .string()
+      .min(1, t('agentRegistration.validation.dateOfBirth')),
+    gender: z.string().min(1, t('agentRegistration.validation.gender')),
+    maritalStatus: z
+      .string()
+      .min(1, t('agentRegistration.validation.maritalStatus')),
+    religion: z.string().min(1, t('agentRegistration.validation.religion')),
+    education: z.string().min(1, t('agentRegistration.validation.education')),
 
-  // ID Card Address
-  idCardRt: z.string().min(1, 'RT is required'),
-  idCardRw: z.string().min(1, 'RW is required'),
-  idCardDistrict: z.string().min(1, 'District is required'),
-  idCardVillage: z.string().min(1, 'Village is required'),
-  idCardCity: z.string().min(1, 'City is required'),
-  idCardProvince: z.string().min(1, 'Province is required'),
+    // Employment Information
+    officeCity: z.string().min(1, t('agentRegistration.validation.officeCity')),
+    position: z.string().min(1, t('agentRegistration.validation.position')),
+    supervisorName: z
+      .string()
+      .min(1, t('agentRegistration.validation.supervisorName')),
+    companyJoiningDate: z
+      .string()
+      .min(1, t('agentRegistration.validation.companyJoiningDate')),
+    insuranceIndustryDate: z
+      .string()
+      .min(1, t('agentRegistration.validation.insuranceIndustryDate')),
+    productType: z
+      .string()
+      .min(1, t('agentRegistration.validation.productType')),
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
+    email: z.string().email(t('agentRegistration.validation.email')),
 
-  // Current Address
-  currentAddress: z.string().min(1, 'Current address is required'),
-  currentRt: z.string().min(1, 'RT is required'),
-  currentRw: z.string().min(1, 'RW is required'),
-  currentDistrict: z.string().min(1, 'District is required'),
-  currentVillage: z.string().min(1, 'Village is required'),
-  currentCity: z.string().min(1, 'City is required'),
-  currentProvince: z.string().min(1, 'Province is required'),
+    // ID Card Address
+    idCardRt: z.string().min(1, t('agentRegistration.validation.idCardRt')),
+    idCardRw: z.string().min(1, t('agentRegistration.validation.idCardRw')),
+    idCardDistrict: z
+      .string()
+      .min(1, t('agentRegistration.validation.idCardDistrict')),
+    idCardVillage: z
+      .string()
+      .min(1, t('agentRegistration.validation.idCardVillage')),
+    idCardCity: z.string().min(1, t('agentRegistration.validation.idCardCity')),
+    idCardProvince: z
+      .string()
+      .min(1, t('agentRegistration.validation.idCardProvince')),
 
-  // Documents & Declaration
-  declaration: z.boolean().refine((val) => val, 'Declaration must be checked'),
-  signature: z.string().min(1, 'Electronic signature is required'),
-})
+    // Current Address
+    currentAddress: z
+      .string()
+      .min(1, t('agentRegistration.validation.currentAddress')),
+    currentRt: z.string().min(1, t('agentRegistration.validation.currentRt')),
+    currentRw: z.string().min(1, t('agentRegistration.validation.currentRw')),
+    currentDistrict: z
+      .string()
+      .min(1, t('agentRegistration.validation.currentDistrict')),
+    currentVillage: z
+      .string()
+      .min(1, t('agentRegistration.validation.currentVillage')),
+    currentCity: z
+      .string()
+      .min(1, t('agentRegistration.validation.currentCity')),
+    currentProvince: z
+      .string()
+      .min(1, t('agentRegistration.validation.currentProvince')),
 
-type RegistrationFormValues = z.infer<typeof registrationSchema>
+    // Documents & Declaration
+    declaration: z
+      .boolean()
+      .refine((val) => val, t('agentRegistration.validation.declaration')),
+    signature: z.string().min(1, t('agentRegistration.validation.signature')),
+  })
+}
 
 // ── Helper ────────────────────────────────────────────────────────────────
 
@@ -205,10 +198,12 @@ const FieldRow = ({ children }: { children: React.ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>
 )
 
-// ── RegistrationPage ────────────────────────────────────────────────
+// ── RegistrationPage ────────────────────────────────────────────────────
 
 export const RegistrationPage: React.FC = () => {
   const navigate = useNavigate()
+  const { t } = useAppTranslation()
+
   const [isOCRProcessing, setIsOCRProcessing] = useState(false)
   const [ocrProgress, setOcrProgress] = useState(0)
   const [extractedData, setExtractedData] = useState<Record<string, string>>({})
@@ -228,8 +223,164 @@ export const RegistrationPage: React.FC = () => {
   const [saveDraftMutation, { isLoading: isSavingDraft }] =
     useSaveDraftMutation()
 
+  // Build dropdown options with translated labels
+  const certificationTypes = useMemo(
+    () => [
+      {
+        value: 'CL',
+        label: t('agentRegistration.options.certificationTypes.0.label'),
+      },
+      {
+        value: 'JK3',
+        label: t('agentRegistration.options.certificationTypes.1.label'),
+      },
+      {
+        value: 'JK4',
+        label: t('agentRegistration.options.certificationTypes.2.label'),
+      },
+      {
+        value: 'Portfolio',
+        label: t('agentRegistration.options.certificationTypes.3.label'),
+      },
+    ],
+    [t]
+  )
+
+  const educationLevels = useMemo(
+    () => [
+      {
+        value: 'SD',
+        label: t('agentRegistration.options.educationLevels.0.label'),
+      },
+      {
+        value: 'SLTP',
+        label: t('agentRegistration.options.educationLevels.1.label'),
+      },
+      {
+        value: 'SLTA',
+        label: t('agentRegistration.options.educationLevels.2.label'),
+      },
+      {
+        value: 'D1',
+        label: t('agentRegistration.options.educationLevels.3.label'),
+      },
+      {
+        value: 'D2',
+        label: t('agentRegistration.options.educationLevels.4.label'),
+      },
+      {
+        value: 'D3',
+        label: t('agentRegistration.options.educationLevels.5.label'),
+      },
+      {
+        value: 'D4',
+        label: t('agentRegistration.options.educationLevels.6.label'),
+      },
+      {
+        value: 'S1',
+        label: t('agentRegistration.options.educationLevels.7.label'),
+      },
+      {
+        value: 'S2',
+        label: t('agentRegistration.options.educationLevels.8.label'),
+      },
+      {
+        value: 'S3',
+        label: t('agentRegistration.options.educationLevels.9.label'),
+      },
+    ],
+    [t]
+  )
+
+  const positions = useMemo(
+    () => [
+      { value: 'T1', label: t('agentRegistration.options.positions.0.label') },
+      { value: 'T2', label: t('agentRegistration.options.positions.1.label') },
+      { value: 'M1', label: t('agentRegistration.options.positions.2.label') },
+      { value: 'M2', label: t('agentRegistration.options.positions.3.label') },
+    ],
+    [t]
+  )
+
+  const productTypes = useMemo(
+    () => [
+      {
+        value: 'Traditional',
+        label: t('agentRegistration.options.productTypes.0.label'),
+      },
+      {
+        value: 'Unit Link',
+        label: t('agentRegistration.options.productTypes.1.label'),
+      },
+      {
+        value: 'Limited',
+        label: t('agentRegistration.options.productTypes.2.label'),
+      },
+      {
+        value: 'Bancassurance',
+        label: t('agentRegistration.options.productTypes.3.label'),
+      },
+    ],
+    [t]
+  )
+
+  const religions = useMemo(
+    () => [
+      {
+        value: 'Islam',
+        label: t('agentRegistration.options.religions.0.label'),
+      },
+      {
+        value: 'Protestant Christianity',
+        label: t('agentRegistration.options.religions.1.label'),
+      },
+      {
+        value: 'Catholic Christianity',
+        label: t('agentRegistration.options.religions.2.label'),
+      },
+      {
+        value: 'Hinduism',
+        label: t('agentRegistration.options.religions.3.label'),
+      },
+      {
+        value: 'Buddhism',
+        label: t('agentRegistration.options.religions.4.label'),
+      },
+      {
+        value: 'Other',
+        label: t('agentRegistration.options.religions.5.label'),
+      },
+    ],
+    [t]
+  )
+
+  const genderOptions = useMemo(
+    () => [
+      { value: 'male', label: t('agentRegistration.options.gender.male') },
+      { value: 'female', label: t('agentRegistration.options.gender.female') },
+    ],
+    [t]
+  )
+
+  const maritalStatusOptions = useMemo(
+    () => [
+      {
+        value: 'single',
+        label: t('agentRegistration.options.maritalStatus.single'),
+      },
+      {
+        value: 'married',
+        label: t('agentRegistration.options.maritalStatus.married'),
+      },
+    ],
+    [t]
+  )
+
+  // Create schema with translated messages
+  const schema = useMemo(() => createRegistrationSchema(t), [t])
+
   const form = useForm<RegistrationFormValues>({
-    resolver: zodResolver(registrationSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       certificationType: '',
       companyPIC: '',
@@ -327,7 +478,7 @@ export const RegistrationPage: React.FC = () => {
         form.setValue('idCardCity', extractedOCRData.city ?? '')
       }
 
-      showSuccessToast('OCR extraction completed successfully')
+      showSuccessToast(t('agentRegistration.messages.ocrSuccess'))
 
       setTimeout(() => {
         setOcrProgress(0)
@@ -360,7 +511,7 @@ export const RegistrationPage: React.FC = () => {
 
       if (result.verified) {
         setSelfieVerified(true)
-        showSuccessToast('Selfie verification successful')
+        showSuccessToast(t('agentRegistration.messages.selfieVerifySuccess'))
       } else {
         showErrorToast(`Selfie issues detected:\n${result.issues.join('\n')}`)
       }
@@ -383,33 +534,33 @@ export const RegistrationPage: React.FC = () => {
   const handleSignatureCapture = (dataUrl: string) => {
     form.setValue('signature', dataUrl)
     setSignatureConfirmed(true)
-    showSuccessToast('Signature captured successfully')
+    showSuccessToast(t('agentRegistration.messages.confirmSignature'))
   }
 
   const onSubmit = async (values: RegistrationFormValues) => {
     // Validate all document requirements before submission
     if (!idCardImage) {
-      showErrorToast('Please upload your ID Card')
+      showErrorToast(t('agentRegistration.validation.idCardUpload'))
       return
     }
 
     if (!Object.keys(extractedData).length) {
-      showErrorToast('Please run OCR extraction on your ID Card')
+      showErrorToast(t('agentRegistration.validation.ocrExtraction'))
       return
     }
 
     if (!selfieImage) {
-      showErrorToast('Please upload a selfie')
+      showErrorToast(t('agentRegistration.validation.selfieUpload'))
       return
     }
 
     if (!selfieVerified) {
-      showErrorToast('Please verify your selfie')
+      showErrorToast(t('agentRegistration.validation.selfieVerify'))
       return
     }
 
     if (!signatureConfirmed) {
-      showErrorToast('Please confirm your electronic signature')
+      showErrorToast(t('agentRegistration.validation.signature'))
       return
     }
 
@@ -476,7 +627,7 @@ export const RegistrationPage: React.FC = () => {
 
   const handleSaveDraft = async () => {
     if (!form.getValues('name')) {
-      showErrorToast('Please fill in at least the agent name before saving')
+      showErrorToast(t('agentRegistration.messages.fillRequiredFields'))
       return
     }
 
@@ -536,11 +687,9 @@ export const RegistrationPage: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">
-          Agent Registration Form
+          {t('agentRegistration.title')}
         </h1>
-        <p className="text-gray-600 mt-1">
-          Please complete all fields below to register as an insurance agent.
-        </p>
+        <p className="text-gray-600 mt-1">{t('agentRegistration.subtitle')}</p>
       </div>
 
       <form
@@ -553,20 +702,24 @@ export const RegistrationPage: React.FC = () => {
         noValidate
       >
         {/* Section 1: Certification & Company */}
-        <Section title="Certification & Company">
+        <Section
+          title={t('agentRegistration.sections.certificationAndCompany')}
+        >
           <FieldRow>
             <Select
-              label="Certification Type"
-              options={CERTIFICATION_TYPES}
-              placeholder="Select certification type"
+              label={t('agentRegistration.fields.certificationType')}
+              options={certificationTypes}
+              placeholder={t(
+                'agentRegistration.placeholders.certificationType'
+              )}
               {...form.register('certificationType')}
               error={err(form.formState.errors, 'certificationType')}
               fullWidth
             />
             <Select
-              label="Insurance Company"
+              label={t('agentRegistration.fields.companyPIC')}
               options={INSURANCE_COMPANIES}
-              placeholder="Select insurance company"
+              placeholder={t('agentRegistration.placeholders.companyPIC')}
               {...form.register('companyPIC')}
               error={err(form.formState.errors, 'companyPIC')}
               fullWidth
@@ -575,43 +728,43 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 2: Personal Information */}
-        <Section title="Personal Information">
+        <Section title={t('agentRegistration.sections.personalInformation')}>
           <FieldRow>
             <Input
-              label="Marketing Agent Name"
-              placeholder="Full name as per National ID Card (KTP)"
+              label={t('agentRegistration.fields.name')}
+              placeholder={t('agentRegistration.placeholders.name')}
               {...form.register('name')}
               error={err(form.formState.errors, 'name')}
               fullWidth
             />
             <Input
-              label="Marketing Agent Code"
-              placeholder="Code assigned by insurance company"
+              label={t('agentRegistration.fields.code')}
+              placeholder={t('agentRegistration.placeholders.code')}
               {...form.register('code')}
               error={err(form.formState.errors, 'code')}
               fullWidth
             />
           </FieldRow>
           <Input
-            label="Residential Address (as per ID Card)"
-            placeholder="Enter your complete residential address"
+            label={t('agentRegistration.fields.address')}
+            placeholder={t('agentRegistration.placeholders.address')}
             {...form.register('address')}
             error={err(form.formState.errors, 'address')}
             fullWidth
           />
           <FieldRow>
             <Select
-              label="City of Residence"
+              label={t('agentRegistration.fields.city')}
               options={CITIES}
-              placeholder="Select city"
+              placeholder={t('agentRegistration.placeholders.city')}
               {...form.register('city')}
               error={err(form.formState.errors, 'city')}
               fullWidth
             />
             <Input
               type="tel"
-              label="Mobile Phone Number"
-              placeholder="Digits only"
+              label={t('agentRegistration.fields.phone')}
+              placeholder={t('agentRegistration.placeholders.phone')}
               {...form.register('phone')}
               error={err(form.formState.errors, 'phone')}
               fullWidth
@@ -619,15 +772,15 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Input
-              label="National ID Card Number"
-              placeholder="Without special characters"
+              label={t('agentRegistration.fields.idCardNumber')}
+              placeholder={t('agentRegistration.placeholders.idCardNumber')}
               {...form.register('idCardNumber')}
               error={err(form.formState.errors, 'idCardNumber')}
               fullWidth
             />
             <Input
-              label="Place of Birth"
-              placeholder="City of birth as per KTP"
+              label={t('agentRegistration.fields.placeOfBirth')}
+              placeholder={t('agentRegistration.placeholders.placeOfBirth')}
               {...form.register('placeOfBirth')}
               error={err(form.formState.errors, 'placeOfBirth')}
               fullWidth
@@ -636,18 +789,15 @@ export const RegistrationPage: React.FC = () => {
           <FieldRow>
             <Input
               type="date"
-              label="Date of Birth"
+              label={t('agentRegistration.fields.dateOfBirth')}
               {...form.register('dateOfBirth')}
               error={err(form.formState.errors, 'dateOfBirth')}
               fullWidth
             />
             <Select
-              label="Gender"
-              options={[
-                { value: 'male', label: 'Male' },
-                { value: 'female', label: 'Female' },
-              ]}
-              placeholder="Select gender"
+              label={t('agentRegistration.fields.gender')}
+              options={genderOptions}
+              placeholder={t('agentRegistration.placeholders.gender')}
               {...form.register('gender')}
               error={err(form.formState.errors, 'gender')}
               fullWidth
@@ -655,29 +805,26 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Select
-              label="Marital Status"
-              options={[
-                { value: 'single', label: 'Single' },
-                { value: 'married', label: 'Married' },
-              ]}
-              placeholder="Select marital status"
+              label={t('agentRegistration.fields.maritalStatus')}
+              options={maritalStatusOptions}
+              placeholder={t('agentRegistration.placeholders.maritalStatus')}
               {...form.register('maritalStatus')}
               error={err(form.formState.errors, 'maritalStatus')}
               fullWidth
             />
             <Select
-              label="Religion"
-              options={RELIGIONS}
-              placeholder="Select religion"
+              label={t('agentRegistration.fields.religion')}
+              options={religions}
+              placeholder={t('agentRegistration.placeholders.religion')}
               {...form.register('religion')}
               error={err(form.formState.errors, 'religion')}
               fullWidth
             />
           </FieldRow>
           <Select
-            label="Highest Level of Education"
-            options={EDUCATION_LEVELS}
-            placeholder="Select education level"
+            label={t('agentRegistration.fields.education')}
+            options={educationLevels}
+            placeholder={t('agentRegistration.placeholders.education')}
             {...form.register('education')}
             error={err(form.formState.errors, 'education')}
             fullWidth
@@ -685,28 +832,28 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 3: Employment Information */}
-        <Section title="Employment & Company Information">
+        <Section title={t('agentRegistration.sections.employmentInformation')}>
           <FieldRow>
             <Select
-              label="Office City"
+              label={t('agentRegistration.fields.officeCity')}
               options={CITIES}
-              placeholder="Select office city"
+              placeholder={t('agentRegistration.placeholders.officeCity')}
               {...form.register('officeCity')}
               error={err(form.formState.errors, 'officeCity')}
               fullWidth
             />
             <Select
-              label="Position"
-              options={POSITIONS}
-              placeholder="Select position"
+              label={t('agentRegistration.fields.position')}
+              options={positions}
+              placeholder={t('agentRegistration.placeholders.position')}
               {...form.register('position')}
               error={err(form.formState.errors, 'position')}
               fullWidth
             />
           </FieldRow>
           <Input
-            label="Direct Supervisor's Name"
-            placeholder="Supervisor's full name"
+            label={t('agentRegistration.fields.supervisorName')}
+            placeholder={t('agentRegistration.placeholders.supervisorName')}
             {...form.register('supervisorName')}
             error={err(form.formState.errors, 'supervisorName')}
             fullWidth
@@ -714,14 +861,14 @@ export const RegistrationPage: React.FC = () => {
           <FieldRow>
             <Input
               type="date"
-              label="Company Joining Date"
+              label={t('agentRegistration.fields.companyJoiningDate')}
               {...form.register('companyJoiningDate')}
               error={err(form.formState.errors, 'companyJoiningDate')}
               fullWidth
             />
             <Input
               type="date"
-              label="Date of Entry into Insurance Industry"
+              label={t('agentRegistration.fields.insuranceIndustryDate')}
               {...form.register('insuranceIndustryDate')}
               error={err(form.formState.errors, 'insuranceIndustryDate')}
               fullWidth
@@ -729,17 +876,17 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Select
-              label="Product Type"
-              options={PRODUCT_TYPES}
-              placeholder="Select product type"
+              label={t('agentRegistration.fields.productType')}
+              options={productTypes}
+              placeholder={t('agentRegistration.placeholders.productType')}
               {...form.register('productType')}
               error={err(form.formState.errors, 'productType')}
               fullWidth
             />
             <Input
               type="email"
-              label="Agent Email Address"
-              placeholder="Valid email address"
+              label={t('agentRegistration.fields.email')}
+              placeholder={t('agentRegistration.placeholders.email')}
               {...form.register('email')}
               error={err(form.formState.errors, 'email')}
               fullWidth
@@ -748,18 +895,18 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 4: ID Card Address */}
-        <Section title="National ID Card Address">
+        <Section title={t('agentRegistration.sections.idCardAddress')}>
           <FieldRow>
             <Input
-              label="RT (Neighborhood Unit) – ID Card Address"
-              placeholder="e.g. 001"
+              label={t('agentRegistration.fields.idCardRt')}
+              placeholder={t('agentRegistration.placeholders.idCardRt')}
               {...form.register('idCardRt')}
               error={err(form.formState.errors, 'idCardRt')}
               fullWidth
             />
             <Input
-              label="RW (Community Unit) – ID Card Address"
-              placeholder="e.g. 005"
+              label={t('agentRegistration.fields.idCardRw')}
+              placeholder={t('agentRegistration.placeholders.idCardRw')}
               {...form.register('idCardRw')}
               error={err(form.formState.errors, 'idCardRw')}
               fullWidth
@@ -767,15 +914,15 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Input
-              label="District – ID Card Address"
-              placeholder="District"
+              label={t('agentRegistration.fields.idCardDistrict')}
+              placeholder={t('agentRegistration.placeholders.idCardDistrict')}
               {...form.register('idCardDistrict')}
               error={err(form.formState.errors, 'idCardDistrict')}
               fullWidth
             />
             <Input
-              label="Village/Sub-district – ID Card Address"
-              placeholder="Village"
+              label={t('agentRegistration.fields.idCardVillage')}
+              placeholder={t('agentRegistration.placeholders.idCardVillage')}
               {...form.register('idCardVillage')}
               error={err(form.formState.errors, 'idCardVillage')}
               fullWidth
@@ -783,17 +930,17 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Select
-              label="City/Regency – ID Card Address"
+              label={t('agentRegistration.fields.idCardCity')}
               options={CITIES}
-              placeholder="Select city"
+              placeholder={t('agentRegistration.placeholders.idCardCity')}
               {...form.register('idCardCity')}
               error={err(form.formState.errors, 'idCardCity')}
               fullWidth
             />
             <Select
-              label="Province – ID Card Address"
+              label={t('agentRegistration.fields.idCardProvince')}
               options={PROVINCES}
-              placeholder="Select province"
+              placeholder={t('agentRegistration.placeholders.idCardProvince')}
               {...form.register('idCardProvince')}
               error={err(form.formState.errors, 'idCardProvince')}
               fullWidth
@@ -802,10 +949,12 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 5: Current Residential Address */}
-        <Section title="Current Residential Address">
+        <Section
+          title={t('agentRegistration.sections.currentResidentialAddress')}
+        >
           <Textarea
-            label="Current Residential Address"
-            placeholder="Enter your current address"
+            label={t('agentRegistration.fields.currentAddress')}
+            placeholder={t('agentRegistration.placeholders.currentAddress')}
             {...form.register('currentAddress')}
             error={err(form.formState.errors, 'currentAddress')}
             fullWidth
@@ -813,15 +962,15 @@ export const RegistrationPage: React.FC = () => {
           />
           <FieldRow>
             <Input
-              label="RT (Neighborhood Unit) – Current Address"
-              placeholder="e.g. 001"
+              label={t('agentRegistration.fields.currentRt')}
+              placeholder={t('agentRegistration.placeholders.currentRt')}
               {...form.register('currentRt')}
               error={err(form.formState.errors, 'currentRt')}
               fullWidth
             />
             <Input
-              label="RW (Community Unit) – Current Address"
-              placeholder="e.g. 005"
+              label={t('agentRegistration.fields.currentRw')}
+              placeholder={t('agentRegistration.placeholders.currentRw')}
               {...form.register('currentRw')}
               error={err(form.formState.errors, 'currentRw')}
               fullWidth
@@ -829,15 +978,15 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Input
-              label="District – Current Address"
-              placeholder="District"
+              label={t('agentRegistration.fields.currentDistrict')}
+              placeholder={t('agentRegistration.placeholders.currentDistrict')}
               {...form.register('currentDistrict')}
               error={err(form.formState.errors, 'currentDistrict')}
               fullWidth
             />
             <Input
-              label="Village/Sub-district – Current Address"
-              placeholder="Village"
+              label={t('agentRegistration.fields.currentVillage')}
+              placeholder={t('agentRegistration.placeholders.currentVillage')}
               {...form.register('currentVillage')}
               error={err(form.formState.errors, 'currentVillage')}
               fullWidth
@@ -845,17 +994,17 @@ export const RegistrationPage: React.FC = () => {
           </FieldRow>
           <FieldRow>
             <Select
-              label="City/Regency – Current Address"
+              label={t('agentRegistration.fields.currentCity')}
               options={CITIES}
-              placeholder="Select city"
+              placeholder={t('agentRegistration.placeholders.currentCity')}
               {...form.register('currentCity')}
               error={err(form.formState.errors, 'currentCity')}
               fullWidth
             />
             <Select
-              label="Province – Current Address"
+              label={t('agentRegistration.fields.currentProvince')}
               options={PROVINCES}
-              placeholder="Select province"
+              placeholder={t('agentRegistration.placeholders.currentProvince')}
               {...form.register('currentProvince')}
               error={err(form.formState.errors, 'currentProvince')}
               fullWidth
@@ -864,11 +1013,11 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 6: Document Upload & OCR */}
-        <Section title="Document Upload & OCR Verification">
+        <Section title={t('agentRegistration.sections.documentUpload')}>
           <div className="mb-6">
             <DocumentUpload
-              label="National ID Card (KTP) Upload"
-              accept="image/jpeg,image/png,image/webp"
+              label={t('agentRegistration.documents.idCardLabel')}
+              accept={t('agentRegistration.documents.idCardAccept')}
               onUpload={handleIDCardUpload}
               previewUrl={idCardImage}
               showPreview
@@ -882,7 +1031,9 @@ export const RegistrationPage: React.FC = () => {
                   disabled={isOCRProcessing}
                   className="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
                 >
-                  {isOCRProcessing ? 'Processing OCR…' : 'Run OCR Extraction'}
+                  {isOCRProcessing
+                    ? t('agentRegistration.buttons.submitting')
+                    : t('agentRegistration.documents.runOCR')}
                 </button>
               </div>
             )}
@@ -891,7 +1042,7 @@ export const RegistrationPage: React.FC = () => {
               <div className="mt-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-gray-700">
-                    OCR Extraction
+                    {t('agentRegistration.documents.ocrExtraction')}
                   </span>
                   <span className="text-sm font-medium text-primary-600">
                     {ocrProgress}%
@@ -909,7 +1060,7 @@ export const RegistrationPage: React.FC = () => {
             {Object.keys(extractedData).length > 0 && (
               <div className="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
                 <h3 className="text-sm font-semibold text-gray-900 mb-3">
-                  ✓ OCR Extracted Information
+                  {t('agentRegistration.documents.ocrExtractedInfo')}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                   {Object.entries(extractedData).map(([key, value]) => (
@@ -920,8 +1071,7 @@ export const RegistrationPage: React.FC = () => {
                   ))}
                 </div>
                 <p className="text-xs text-gray-600 mt-3">
-                  OCR data has been populated into the form above. Please review
-                  and edit if needed.
+                  {t('agentRegistration.documents.ocrExtractedNote')}
                 </p>
               </div>
             )}
@@ -929,11 +1079,13 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 7: Selfie Capture */}
-        <Section title="Agent Selfie Capture & Verification">
+        <Section
+          title={t('agentRegistration.sections.selfieCaptureVerification')}
+        >
           <div className="mb-6">
             <DocumentUpload
-              label="Upload or Capture Selfie"
-              accept="image/jpeg,image/png,image/webp"
+              label={t('agentRegistration.documents.selfieLabel')}
+              accept={t('agentRegistration.documents.selfieAccept')}
               onUpload={handleSelfieUpload}
               previewUrl={selfieImage}
               showPreview
@@ -947,7 +1099,9 @@ export const RegistrationPage: React.FC = () => {
                   disabled={selfieVerifying}
                   className="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
                 >
-                  {selfieVerifying ? 'Verifying…' : 'Verify Selfie'}
+                  {selfieVerifying
+                    ? t('agentRegistration.documents.selfieVerifying')
+                    : t('agentRegistration.buttons.verifySelfie')}
                 </button>
               </div>
             )}
@@ -965,7 +1119,9 @@ export const RegistrationPage: React.FC = () => {
                     selfieVerified ? 'text-green-900' : 'text-yellow-900'
                   }`}
                 >
-                  {selfieVerified ? '✓ Selfie Verified' : '⚠ Selfie Issues'}
+                  {selfieVerified
+                    ? t('agentRegistration.documents.selfieVerified')
+                    : t('agentRegistration.documents.selfieIssues')}
                 </h4>
                 {selfieVerificationResult.issues.length > 0 && (
                   <ul className="text-sm space-y-1 list-disc list-inside">
@@ -987,10 +1143,10 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 8: Electronic Signature */}
-        <Section title="Electronic Signature">
+        <Section title={t('agentRegistration.sections.electronicSignature')}>
           <div className="mb-6">
             <p className="text-sm text-gray-600 mb-4">
-              Draw your electronic signature using your mouse or touchscreen.
+              {t('agentRegistration.documents.signatureLabel')}
             </p>
             <SignaturePad
               onSignatureChange={handleSignatureChange}
@@ -1013,7 +1169,7 @@ export const RegistrationPage: React.FC = () => {
                   />
                 </svg>
                 <span className="text-sm text-green-700 font-medium">
-                  Signature captured successfully
+                  {t('agentRegistration.messages.signatureCapture')}
                 </span>
               </div>
             )}
@@ -1027,7 +1183,9 @@ export const RegistrationPage: React.FC = () => {
         </Section>
 
         {/* Section 9: Declaration */}
-        <Section title="Registration Declaration">
+        <Section
+          title={t('agentRegistration.sections.registrationDeclaration')}
+        >
           <div className="flex items-start gap-3">
             <input
               type="checkbox"
@@ -1035,15 +1193,12 @@ export const RegistrationPage: React.FC = () => {
               className="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
             />
             <label className="text-sm text-gray-700 cursor-pointer leading-relaxed">
-              I hereby declare that all information provided in this
-              registration form is true, accurate, and complete to the best of
-              my knowledge. I understand that any false information may result
-              in rejection of my application.
+              {t('agentRegistration.declaration')}
             </label>
           </div>
           {form.formState.errors.declaration && (
             <p className="mt-1 text-sm text-danger-600">
-              Please confirm the declaration to proceed.
+              {t('agentRegistration.confirmDeclaration')}
             </p>
           )}
         </Section>
@@ -1056,7 +1211,9 @@ export const RegistrationPage: React.FC = () => {
             onClick={() => void handleSaveDraft()}
             disabled={isSubmitting || isSavingDraft}
           >
-            {isSavingDraft ? 'Saving…' : 'Save as Draft'}
+            {isSavingDraft
+              ? t('agentRegistration.buttons.saving')
+              : t('agentRegistration.buttons.saveAsDraft')}
           </Button>
           <Button
             type="submit"
@@ -1064,7 +1221,9 @@ export const RegistrationPage: React.FC = () => {
             fullWidth={false}
             disabled={isSubmitting || isSavingDraft}
           >
-            {isSubmitting ? 'Submitting…' : 'Submit Registration'}
+            {isSubmitting
+              ? t('agentRegistration.buttons.submitting')
+              : t('agentRegistration.buttons.submitRegistration')}
           </Button>
         </div>
       </form>
