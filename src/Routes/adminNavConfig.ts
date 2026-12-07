@@ -179,14 +179,14 @@ export const adminNav: AdminNavItem[] = [
         path: AppPaths.ADMIN_SYSTEM_AUDIT_LOGS,
         icon: ScrollText,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.activityLogs',
         path: AppPaths.ADMIN_SYSTEM_ACTIVITY_LOGS,
         icon: Activity,
         sowModule: 18,
-        implemented: false,
+        implemented: true,
       },
       {
         labelKey: 'admin.nav.items.systemConfiguration',

@@ -104,6 +104,12 @@ const UserFormPage = lazy(
 const RbacMatrixPage = lazy(
   () => import('@project/Pages/Admin/RoleBasedAccessControl/RbacMatrixPage')
 )
+const AuditLogsPage = lazy(
+  () => import('@project/Pages/Admin/AuditLogs/AuditLogsPage')
+)
+const ActivityLogsPage = lazy(
+  () => import('@project/Pages/Admin/ActivityLogs/ActivityLogsPage')
+)
 const RolesListPage = lazy(
   () => import('@project/Pages/Admin/MasterData/Roles/RolesListPage')
 )
@@ -577,6 +583,22 @@ const adminRoutes: RouteConfig[] = [
     component: RbacMatrixPage,
     layout: 'admin',
     label: 'Role-Based Access Control',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_AUDIT_LOGS,
+    component: AuditLogsPage,
+    layout: 'admin',
+    label: 'Audit Logs',
+    showInNav: false,
+    roles: ADMIN_ROLES,
+  },
+  {
+    path: AppPaths.ADMIN_SYSTEM_ACTIVITY_LOGS,
+    component: ActivityLogsPage,
+    layout: 'admin',
+    label: 'Activity Logs',
     showInNav: false,
     roles: ADMIN_ROLES,
   },

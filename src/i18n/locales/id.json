@@ -1272,6 +1272,86 @@
         "load": "Matriks akses tidak dapat dimuat.",
         "update": "Izin tidak dapat diperbarui."
       }
+    },
+    "logs": {
+      "dateFrom": "Dari tanggal",
+      "dateTo": "Sampai tanggal"
+    },
+    "auditLogs": {
+      "title": "Log Audit",
+      "description": "Riwayat read-only untuk pendaftaran, dokumen, persetujuan, catatan keuangan dan asesmen.",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan pengguna, ID entitas atau nilai",
+      "emptyMessage": "Tidak ada log audit yang sesuai dengan filter saat ini.",
+      "fields": {
+        "timestamp": "Waktu",
+        "user": "Pengguna",
+        "role": "Peran",
+        "action": "Aksi",
+        "entityType": "Jenis entitas",
+        "entityId": "ID entitas",
+        "oldValue": "Nilai lama",
+        "newValue": "Nilai baru"
+      },
+      "actions": {
+        "REGISTRATION_SUBMITTED": "Pendaftaran diajukan",
+        "CLASSIFICATION_ASSIGNED": "Klasifikasi ditetapkan",
+        "DOCUMENT_UPLOADED": "Dokumen diunggah",
+        "PIC_APPROVED": "Disetujui PIC Perusahaan",
+        "ADMIN_APPROVED": "Disetujui Admin AAJI",
+        "ADMIN_REJECTED": "Ditolak Admin AAJI",
+        "ADMIN_RETURNED": "Dikembalikan Admin AAJI",
+        "PAYMENT_STATUS_UPDATED": "Status pembayaran diperbarui",
+        "DEPOSIT_VERIFIED": "Deposit diverifikasi",
+        "ELIGIBILITY_CONFIRMED": "Kelayakan dikonfirmasi",
+        "INVOICE_PROCESSED": "Faktur diproses",
+        "ASSESSMENT_RESULT_RECORDED": "Hasil asesmen dicatat"
+      },
+      "entityTypes": {
+        "REGISTRATION": "Pendaftaran",
+        "CLASSIFICATION": "Klasifikasi",
+        "DOCUMENT": "Dokumen",
+        "APPROVAL": "Persetujuan",
+        "PAYMENT": "Pembayaran",
+        "ELIGIBILITY": "Kelayakan",
+        "INVOICE": "Faktur",
+        "ASSESSMENT": "Asesmen"
+      },
+      "errors": {
+        "loadList": "Log audit tidak dapat dimuat."
+      }
+    },
+    "activityLogs": {
+      "title": "Log Aktivitas",
+      "description": "Daftar read-only aktivitas pengguna seperti masuk, melihat dan ekspor.",
+      "search": "Cari",
+      "searchPlaceholder": "Cari berdasarkan pengguna atau alamat IP",
+      "emptyMessage": "Tidak ada log aktivitas yang sesuai dengan filter saat ini.",
+      "fields": {
+        "timestamp": "Waktu",
+        "user": "Pengguna",
+        "role": "Peran",
+        "activity": "Aktivitas",
+        "module": "Modul",
+        "ipAddress": "Alamat IP"
+      },
+      "activities": {
+        "LOGIN": "Masuk",
+        "VIEW": "Lihat",
+        "EXPORT": "Ekspor"
+      },
+      "modules": {
+        "AUTHENTICATION": "Autentikasi",
+        "DASHBOARD": "Dasbor",
+        "AGENT_APPROVALS": "Persetujuan Agen",
+        "ELIGIBILITY": "Kelayakan",
+        "REPORTS": "Laporan",
+        "MASTER_DATA": "Data Master",
+        "SYSTEM_ADMINISTRATION": "Administrasi Sistem"
+      },
+      "errors": {
+        "loadList": "Log aktivitas tidak dapat dimuat."
+      }
     }
   }
 }

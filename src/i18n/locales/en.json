@@ -1272,6 +1272,86 @@
         "load": "The access matrix could not be loaded.",
         "update": "The permission could not be updated."
       }
+    },
+    "logs": {
+      "dateFrom": "From date",
+      "dateTo": "To date"
+    },
+    "auditLogs": {
+      "title": "Audit Logs",
+      "description": "Read-only history of registrations, documents, approvals, financial and assessment records.",
+      "search": "Search",
+      "searchPlaceholder": "Search by user, entity ID or value",
+      "emptyMessage": "No audit log entries match the current filters.",
+      "fields": {
+        "timestamp": "Timestamp",
+        "user": "User",
+        "role": "Role",
+        "action": "Action",
+        "entityType": "Entity type",
+        "entityId": "Entity ID",
+        "oldValue": "Old value",
+        "newValue": "New value"
+      },
+      "actions": {
+        "REGISTRATION_SUBMITTED": "Registration submitted",
+        "CLASSIFICATION_ASSIGNED": "Classification assigned",
+        "DOCUMENT_UPLOADED": "Document uploaded",
+        "PIC_APPROVED": "Company PIC approved",
+        "ADMIN_APPROVED": "AAJI Admin approved",
+        "ADMIN_REJECTED": "AAJI Admin rejected",
+        "ADMIN_RETURNED": "AAJI Admin returned",
+        "PAYMENT_STATUS_UPDATED": "Payment status updated",
+        "DEPOSIT_VERIFIED": "Deposit verified",
+        "ELIGIBILITY_CONFIRMED": "Eligibility confirmed",
+        "INVOICE_PROCESSED": "Invoice processed",
+        "ASSESSMENT_RESULT_RECORDED": "Assessment result recorded"
+      },
+      "entityTypes": {
+        "REGISTRATION": "Registration",
+        "CLASSIFICATION": "Classification",
+        "DOCUMENT": "Document",
+        "APPROVAL": "Approval",
+        "PAYMENT": "Payment",
+        "ELIGIBILITY": "Eligibility",
+        "INVOICE": "Invoice",
+        "ASSESSMENT": "Assessment"
+      },
+      "errors": {
+        "loadList": "The audit logs could not be loaded."
+      }
+    },
+    "activityLogs": {
+      "title": "Activity Logs",
+      "description": "Read-only list of user activity such as login, view and export.",
+      "search": "Search",
+      "searchPlaceholder": "Search by user or IP address",
+      "emptyMessage": "No activity log entries match the current filters.",
+      "fields": {
+        "timestamp": "Timestamp",
+        "user": "User",
+        "role": "Role",
+        "activity": "Activity",
+        "module": "Module",
+        "ipAddress": "IP address"
+      },
+      "activities": {
+        "LOGIN": "Login",
+        "VIEW": "View",
+        "EXPORT": "Export"
+      },
+      "modules": {
+        "AUTHENTICATION": "Authentication",
+        "DASHBOARD": "Dashboard",
+        "AGENT_APPROVALS": "Agent Approvals",
+        "ELIGIBILITY": "Eligibility",
+        "REPORTS": "Reports",
+        "MASTER_DATA": "Master Data",
+        "SYSTEM_ADMINISTRATION": "System Administration"
+      },
+      "errors": {
+        "loadList": "The activity logs could not be loaded."
+      }
     }
   }
 }

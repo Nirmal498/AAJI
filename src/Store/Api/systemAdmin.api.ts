@@ -6,6 +6,10 @@ import {
 } from '@project/Mocks/AajiAdmin/assessorsDb'
 import { getCompaniesDb } from '@project/Mocks/AajiAdmin/companiesDb'
 import {
+  getActivityLogsDb,
+  getAuditLogsDb,
+} from '@project/Mocks/AajiAdmin/logsDb'
+import {
   mockDelay,
   mockError,
   runListQuery,
@@ -19,6 +23,14 @@ import {
 } from '@project/Mocks/AajiAdmin/usersDb'
 import masterDataApi from '@project/Store/Api/masterData.api'
 import type { ListResponse } from '@project/Types/Features/admin'
+import type {
+  ActivityLogEntry,
+  ActivityLogsQueryArgs,
+  AuditLogEntry,
+  AuditLogsQueryArgs,
+  LogKind,
+  LogUserOption,
+} from '@project/Types/Features/logs'
 import {
   isCompanyLinkedRole,
   isSystemRoleCode,
@@ -34,7 +46,8 @@ import {
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
 
-export type SystemAdminApiTagType = 'User' | 'RbacMatrix'
+export type SystemAdminApiTagType =
+  'User' | 'RbacMatrix' | 'AuditLog' | 'ActivityLog'
 
 // ─── Replacement plan ─────────────────────────────────────────────────────────
 //
@@ -120,10 +133,29 @@ const refreshAssessors = async (
   }
 }
 
+interface LogDayRange {
+  dateFrom?: string | undefined
+  dateTo?: string | undefined
+}
+
+/** Date range on the entry day (yyyy-mm-dd), both ends inclusive. */
+const inDayRange = (timestamp: string, args: LogDayRange): boolean => {
+  const day = timestamp.slice(0, 10)
+  return (
+    (!args.dateFrom || day >= args.dateFrom) &&
+    (!args.dateTo || day <= args.dateTo)
+  )
+}
+
 const systemAdminApi = createApi({
   reducerPath: 'systemAdminApi',
   baseQuery,
-  tagTypes: ['User', 'RbacMatrix'] satisfies SystemAdminApiTagType[],
+  tagTypes: [
+    'User',
+    'RbacMatrix',
+    'AuditLog',
+    'ActivityLog',
+  ] satisfies SystemAdminApiTagType[],
   keepUnusedDataFor: 60,
   refetchOnFocus: false,
   refetchOnReconnect: true,
@@ -248,6 +280,83 @@ const systemAdminApi = createApi({
       ],
     }),
 
+    // ── Audit Logs and Activity Logs (read-only) ─────────────────────────────
+
+    getAuditLogs: builder.query<
+      ListResponse<AuditLogEntry>,
+      AuditLogsQueryArgs
+    >({
+      queryFn: async (args) => {
+        await mockDelay()
+        const data = runListQuery(getAuditLogsDb(), args, {
+          searchFields: (row) => [
+            row.userName,
+            row.entityId,
+            row.oldValue,
+            row.newValue,
+          ],
+          sorters: {
+            timestamp: (row) => row.timestamp,
+            userName: (row) => row.userName,
+            role: (row) => row.role,
+            action: (row) => row.action,
+            entityType: (row) => row.entityType,
+            entityId: (row) => row.entityId,
+          },
+          predicate: (row) =>
+            inDayRange(row.timestamp, args) &&
+            (!args.userId || row.userId === args.userId) &&
+            (!args.role || row.role === args.role) &&
+            (!args.action || row.action === args.action) &&
+            (!args.entityType || row.entityType === args.entityType),
+        })
+        return { data: structuredClone(data) }
+      },
+      providesTags: [{ type: 'AuditLog', id: 'LIST' }],
+    }),
+
+    getActivityLogs: builder.query<
+      ListResponse<ActivityLogEntry>,
+      ActivityLogsQueryArgs
+    >({
+      queryFn: async (args) => {
+        await mockDelay()
+        const data = runListQuery(getActivityLogsDb(), args, {
+          searchFields: (row) => [row.userName, row.ipAddress],
+          sorters: {
+            timestamp: (row) => row.timestamp,
+            userName: (row) => row.userName,
+            role: (row) => row.role,
+            activity: (row) => row.activity,
+            module: (row) => row.module,
+            ipAddress: (row) => row.ipAddress,
+          },
+          predicate: (row) =>
+            inDayRange(row.timestamp, args) &&
+            (!args.userId || row.userId === args.userId) &&
+            (!args.module || row.module === args.module),
+        })
+        return { data: structuredClone(data) }
+      },
+      providesTags: [{ type: 'ActivityLog', id: 'LIST' }],
+    }),
+
+    /** Users that appear in a log, for the User filter. */
+    getLogUsers: builder.query<LogUserOption[], LogKind>({
+      queryFn: async (kind) => {
+        await mockDelay()
+        const rows = kind === 'audit' ? getAuditLogsDb() : getActivityLogsDb()
+        const byId = new Map<string, LogUserOption>()
+        for (const { userId, userName } of rows) {
+          byId.set(userId, { userId, userName })
+        }
+        const users = [...byId.values()].sort((a, b) =>
+          a.userName.localeCompare(b.userName)
+        )
+        return { data: users }
+      },
+    }),
+
     // ── Role-Based Access Control ────────────────────────────────────────────
 
     // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
@@ -309,6 +418,9 @@ export const {
   useGetSystemUserQuery,
   useCreateSystemUserMutation,
   useUpdateSystemUserMutation,
+  useGetAuditLogsQuery,
+  useGetActivityLogsQuery,
+  useGetLogUsersQuery,
   useGetRbacMatrixQuery,
   useToggleRbacGrantMutation,
 } = systemAdminApi
