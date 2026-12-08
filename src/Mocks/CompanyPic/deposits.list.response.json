@@ -2,39 +2,46 @@
   "data": [
     {
       "id": "cp-dp-001",
-      "batchNumber": "DP-2024-010",
-      "submittedDate": "2026-11-20T03:00:00.000Z",
-      "submittedBy": "Rina Wulandari",
-      "amount": 50000000,
+      "submittedAt": "2026-11-19T03:10:00.000Z",
+      "transferDate": "2026-11-18",
+      "amount": 15000000,
       "currency": "IDR",
-      "transactionId": "TRX-2024-00050",
+      "bankReference": "TRF-20261118-0457",
       "status": "APPROVED",
       "remark": null
     },
     {
       "id": "cp-dp-002",
-      "batchNumber": "DP-2024-011",
-      "submittedDate": "2026-11-27T03:00:00.000Z",
-      "submittedBy": "Rina Wulandari",
-      "amount": 40000000,
+      "submittedAt": "2026-11-26T02:45:00.000Z",
+      "transferDate": "2026-11-25",
+      "amount": 10000000,
       "currency": "IDR",
-      "transactionId": "TRX-2024-00051",
+      "bankReference": "BCA-88120934",
       "status": "APPROVED",
       "remark": null
     },
     {
       "id": "cp-dp-003",
-      "batchNumber": "DP-2024-012",
-      "submittedDate": "2026-12-02T03:00:00.000Z",
-      "submittedBy": "Rina Wulandari",
-      "amount": 35000000,
+      "submittedAt": "2026-12-02T03:20:00.000Z",
+      "transferDate": "2026-12-01",
+      "amount": 20000000,
       "currency": "IDR",
-      "transactionId": null,
+      "bankReference": "MDR-5530021",
+      "status": "RETURNED",
+      "remark": "The transfer proof is unreadable. Please upload a clear copy."
+    },
+    {
+      "id": "cp-dp-004",
+      "submittedAt": "2026-12-06T03:05:00.000Z",
+      "transferDate": "2026-12-05",
+      "amount": 12500000,
+      "currency": "IDR",
+      "bankReference": "BNI-7712004",
       "status": "PENDING",
       "remark": null
     }
   ],
   "page": 1,
   "pageSize": 10,
-  "total": 3
+  "total": 4
 }
