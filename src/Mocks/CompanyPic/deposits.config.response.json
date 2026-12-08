@@ -1,0 +1,12 @@
+{
+  "data": {
+    "currency": "IDR",
+    "feePerCandidate": 2500000,
+    "settledCandidates": 4,
+    "transferAccount": {
+      "bankName": "[Bank name to be confirmed]",
+      "accountNumber": "[Account number to be confirmed]",
+      "accountName": "Asosiasi Asuransi Jiwa Indonesia (AAJI)"
+    }
+  }
+}

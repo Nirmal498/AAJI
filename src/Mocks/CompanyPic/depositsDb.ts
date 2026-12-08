@@ -1,3 +1,4 @@
+import configJson from '@project/Mocks/CompanyPic/deposits.config.response.json'
 import detailJson from '@project/Mocks/CompanyPic/deposits.detail.response.json'
 import listJson from '@project/Mocks/CompanyPic/deposits.list.response.json'
 import type {
@@ -7,16 +8,29 @@ import type {
 import type {
   DepositDetail,
   DepositListItem,
+  TransferAccount,
 } from '@project/Types/Features/companyPic'
 
 /**
- * In-memory copy of the Company PIC Deposit Management mock data.
+ * In-memory copy of the Company PIC Deposit Top-Up mock data.
  * Mutations update this copy so the UI reflects changes until a page reload.
  * Nothing is persisted.
  */
 interface DepositsDb {
   list: DepositListItem[]
   details: Record<string, DepositDetail>
+}
+
+/**
+ * Finance data (SOW Module 5) that has no source yet: the fee charged per
+ * candidate and how many candidates' fees Finance has already deducted.
+ */
+export interface DepositConfig {
+  currency: 'IDR'
+  feePerCandidate: number
+  settledCandidates: number
+  /** Placeholder until AAJI Finance confirms the receiving account */
+  transferAccount: TransferAccount
 }
 
 let db: DepositsDb | null = null
@@ -33,3 +47,6 @@ export const getDepositsDb = (): DepositsDb => {
   }
   return db
 }
+
+export const getDepositConfig = (): DepositConfig =>
+  (configJson as unknown as DetailResponse<DepositConfig>).data

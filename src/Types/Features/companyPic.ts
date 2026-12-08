@@ -22,7 +22,6 @@ import type {
 
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
-export type DepositStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 export type EnrollmentStatus = 'DRAFT' | 'PENDING' | 'ENROLLED' | 'REJECTED'
 
 // ─── Dashboard (Module 2) ──────────────────────────────────────────────────────
@@ -67,7 +66,7 @@ export interface RecentActivity {
   params: {
     name?: string
     code?: string
-    batch?: string
+    reference?: string
     amount?: number
     scheme?: Scheme
   }
@@ -189,59 +188,104 @@ export interface SchemeAssignmentQueryArgs extends ListQueryArgs {
   adminApproval?: AdminApprovalStatus
 }
 
-// ─── Deposit Management (Module 4) ────────────────────────────────────────────
+// ─── Deposit Top-Up (Module 4) ───────────────────────────────────────────────
+
+/**
+ * PENDING: waiting for AAJI Finance. APPROVED: counted in the balance.
+ * RETURNED: sent back with a remark (the SOW treats reject and return as one
+ * outcome), the PIC corrects and resubmits it.
+ */
+export type DepositStatus = 'PENDING' | 'APPROVED' | 'RETURNED'
+
+/** Transfer proof metadata. A real API would receive the file itself. */
+export interface TransferProof {
+  fileName: string
+  sizeBytes: number
+  mimeType: string
+}
 
 export interface DepositListItem {
   id: string
-  batchNumber: string
-  submittedDate: string
-  submittedBy: string
+  /** ISO 8601 */
+  submittedAt: string
+  /** ISO date (yyyy-mm-dd) */
+  transferDate: string
   amount: number
   currency: 'IDR'
-  transactionId: string | null
+  bankReference: string
   status: DepositStatus
+  /** Finance remark, set when the top-up is returned */
   remark: string | null
 }
 
-export interface DepositDetail {
+export type DepositHistoryAction =
+  'SUBMITTED' | 'RESUBMITTED' | 'APPROVED' | 'RETURNED'
+
+export interface DepositHistoryItem {
   id: string
-  batchNumber: string
-  amount: number
-  currency: 'IDR'
-  numberOfCandidates: number
-  amountPerCandidate: number
-  submittedDate: string
+  /** ISO 8601 */
+  date: string
+  action: DepositHistoryAction
+  performedBy: string
+  comment: string | null
+}
+
+export interface DepositDetail extends DepositListItem {
   submittedBy: string
-  submittedEmail: string
-  bankAccount: {
-    bankName: string
-    accountNumber: string
-    accountHolder: string
-  }
-  transferProofFileName: string | null
-  transferProofUploadedAt: string | null
-  transactionId: string | null
-  status: DepositStatus
-  verifiedDate: string | null
+  proof: TransferProof
   verifiedBy: string | null
-  remark: string | null
+  /** ISO 8601 */
+  verifiedAt: string | null
+  /** Newest first */
+  history: DepositHistoryItem[]
+}
+
+/**
+ * The three cards above the form.
+ * `balance` = approved top-ups minus the fees Finance already deducted.
+ * `feesDue` = approved candidates not yet deducted × fee per candidate.
+ * `shortfall` = what is still missing to cover `feesDue` (0 when covered).
+ */
+export interface DepositSummary {
+  currency: 'IDR'
+  balance: number
+  feePerCandidate: number
+  /** Candidates approved by the PIC and the AAJI Admin whose fee is not deducted yet */
+  candidatesDue: number
+  feesDue: number
+  shortfall: number
+  /** Submitted top-ups still waiting for AAJI Finance */
+  pendingCount: number
+  pendingAmount: number
+  /** Top-ups Finance returned that the PIC still has to correct */
+  returnedCount: number
+  /** Number of top-ups per status, for the history tabs */
+  statusCounts: Record<DepositStatus, number>
+  /** Where the PIC transfers the money (AAJI's receiving account) */
+  transferAccount: TransferAccount
+}
+
+/** AAJI's receiving bank account, shown in the top-up instructions. */
+export interface TransferAccount {
+  bankName: string
+  accountNumber: string
+  accountName: string
 }
 
 export interface SubmitDepositArgs {
   amount: number
-  numberOfCandidates: number
-  bankAccount: {
-    bankName: string
-    accountNumber: string
-    accountHolder: string
-  }
-  transferProofFile: File
+  /** ISO date (yyyy-mm-dd) */
+  transferDate: string
+  bankReference: string
+  proof: TransferProof
+}
+
+export interface ResubmitDepositArgs extends SubmitDepositArgs {
+  id: string
 }
 
 export interface DepositQueryArgs extends ListQueryArgs {
   status?: DepositStatus
-  submittedFrom?: string
-  submittedTo?: string
 }
 
 // ─── Candidate Enrollment (Module 8) ──────────────────────────────────────────

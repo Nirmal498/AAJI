@@ -13,6 +13,10 @@ import {
   toPicListItem,
 } from '@project/Mocks/CompanyPic/companyPicAgents'
 import {
+  getDepositSummary,
+  validateTopUp,
+} from '@project/Mocks/CompanyPic/companyPicDeposits'
+import {
   getActiveSchemeCodes,
   getApplicableForms,
   getSchemeAssignmentItems,
@@ -35,13 +39,16 @@ import type {
   DepositDetail,
   DepositListItem,
   DepositQueryArgs,
+  DepositSummary,
   EnrollmentDetail,
   EnrollmentListItem,
   EnrollmentQueryArgs,
+  ResubmitDepositArgs,
   SchemeAssignmentDetail,
   SchemeAssignmentFormsArgs,
   SchemeAssignmentItem,
   SchemeAssignmentQueryArgs,
+  SubmitDepositArgs,
   UpdateSchemeAssignmentArgs,
 } from '@project/Types/Features/companyPic'
 
@@ -369,28 +376,31 @@ const companyPicApi = createApi({
       ],
     }),
 
-    // ── Deposit Management (Module 4) ────────────────────────────────────────
+    // ── Deposit Top-Up (Module 4) ────────────────────────────────────────────
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    getDepositSummary: builder.query<DepositSummary, void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: getDepositSummary() }
+      },
+      providesTags: [{ type: 'CompanyPicDeposit', id: 'SUMMARY' }],
+    }),
 
     getDeposits: builder.query<ListResponse<DepositListItem>, DepositQueryArgs>(
       {
         queryFn: async (args) => {
           await mockDelay()
-          const { list } = getDepositsDb()
-
-          const data = runListQuery(list, args, {
-            searchFields: (row) => [row.batchNumber, row.submittedBy],
+          const data = runListQuery(getDepositsDb().list, args, {
+            searchFields: (row) => [row.bankReference],
             sorters: {
-              batchNumber: (row) => row.batchNumber,
-              submittedDate: (row) => row.submittedDate,
+              submittedAt: (row) => row.submittedAt,
+              transferDate: (row) => row.transferDate,
               amount: (row) => row.amount,
+              bankReference: (row) => row.bankReference,
               status: (row) => row.status,
             },
-            predicate: (row) =>
-              (!args.status || row.status === args.status) &&
-              (!args.submittedFrom ||
-                row.submittedDate.slice(0, 10) >= args.submittedFrom) &&
-              (!args.submittedTo ||
-                row.submittedDate.slice(0, 10) <= args.submittedTo),
+            predicate: (row) => !args.status || row.status === args.status,
           })
           return { data: structuredClone(data) }
         },
@@ -410,10 +420,119 @@ const companyPicApi = createApi({
         const detail = getDepositsDb().details[id]
         return detail
           ? { data: structuredClone(detail) }
-          : mockError(404, 'notFound', 'Deposit not found.')
+          : mockError(404, 'depositNotFound', 'Top-up not found.')
       },
       providesTags: (_result, _error, id) => [
         { type: 'CompanyPicDeposit', id },
+      ],
+    }),
+
+    submitDeposit: builder.mutation<DepositDetail, SubmitDepositArgs>({
+      queryFn: async (args, api) => {
+        await mockDelay()
+        const checked = validateTopUp(args)
+        if ('error' in checked) {
+          const { status, code, message } = checked.error
+          return mockError(status, code, message)
+        }
+        const { values } = checked
+        const db = getDepositsDb()
+        const now = new Date().toISOString()
+        const by = performerName(api.getState())
+        const id = `cp-dp-${String(Date.now())}`
+        const item: DepositListItem = {
+          id,
+          submittedAt: now,
+          transferDate: values.transferDate,
+          amount: values.amount,
+          currency: 'IDR',
+          bankReference: values.bankReference,
+          status: 'PENDING',
+          remark: null,
+        }
+        const detail: DepositDetail = {
+          ...item,
+          submittedBy: by,
+          proof: values.proof,
+          verifiedBy: null,
+          verifiedAt: null,
+          history: [
+            {
+              id: `${id}-h1`,
+              date: now,
+              action: 'SUBMITTED',
+              performedBy: by,
+              comment: null,
+            },
+          ],
+        }
+        db.list.unshift(item)
+        db.details[id] = detail
+        return { data: structuredClone(detail) }
+      },
+      invalidatesTags: [
+        { type: 'CompanyPicDeposit', id: 'LIST' },
+        { type: 'CompanyPicDeposit', id: 'SUMMARY' },
+        { type: 'CompanyPicDashboard', id: 'SUMMARY' },
+      ],
+    }),
+
+    /** SOW Module 4: correct and resubmit a top-up Finance returned. */
+    resubmitDeposit: builder.mutation<DepositDetail, ResubmitDepositArgs>({
+      queryFn: async ({ id, ...args }, api) => {
+        await mockDelay()
+        const db = getDepositsDb()
+        const detail = db.details[id]
+        const row = db.list.find((item) => item.id === id)
+        if (!detail || !row) {
+          return mockError(404, 'depositNotFound', 'Top-up not found.')
+        }
+        if (detail.status !== 'RETURNED') {
+          return mockError(
+            409,
+            'depositNotReturned',
+            'Only a returned top-up can be resubmitted.'
+          )
+        }
+        const checked = validateTopUp(args, id)
+        if ('error' in checked) {
+          const { status, code, message } = checked.error
+          return mockError(status, code, message)
+        }
+        const { values } = checked
+        const now = new Date().toISOString()
+        const by = performerName(api.getState())
+        Object.assign(row, {
+          submittedAt: now,
+          transferDate: values.transferDate,
+          amount: values.amount,
+          bankReference: values.bankReference,
+          status: 'PENDING',
+          remark: null,
+        } satisfies Partial<DepositListItem>)
+        Object.assign(detail, row, {
+          submittedBy: by,
+          proof: values.proof,
+          verifiedBy: null,
+          verifiedAt: null,
+        })
+        detail.history = [
+          {
+            id: `${id}-h${String(Date.now())}`,
+            date: now,
+            action: 'RESUBMITTED',
+            performedBy: by,
+            comment: null,
+          },
+          ...detail.history,
+        ]
+        return { data: structuredClone(detail) }
+      },
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: 'CompanyPicDeposit', id },
+        { type: 'CompanyPicDeposit', id: 'LIST' },
+        { type: 'CompanyPicDeposit', id: 'SUMMARY' },
+        { type: 'CompanyPicDashboard', id: 'SUMMARY' },
       ],
     }),
 
@@ -484,8 +603,11 @@ export const {
   useGetSchemeAssignmentQuery,
   useGetSchemeAssignmentFormsQuery,
   useUpdateSchemeAssignmentMutation,
+  useGetDepositSummaryQuery,
   useGetDepositsQuery,
   useGetDepositQuery,
+  useSubmitDepositMutation,
+  useResubmitDepositMutation,
   useGetEnrollmentsQuery,
   useGetEnrollmentQuery,
 } = companyPicApi

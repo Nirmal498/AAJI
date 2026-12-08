@@ -1717,10 +1717,10 @@
       "collapse": "Collapse sidebar",
       "closeMenu": "Close navigation",
       "items": {
-        "dashboard": "Dashboard / Tracking",
+        "dashboard": "Dashboard",
         "agentApproval": "Agent Approvals",
         "schemeAssignment": "Scheme & Form Assignment",
-        "depositManagement": "Deposit Management",
+        "depositManagement": "Deposit Top-Up",
         "candidateEnrollment": "Candidate Enrollment"
       }
     },
@@ -1733,7 +1733,7 @@
       "loadList": "The registrations could not be loaded."
     },
     "dashboard": {
-      "title": "Dashboard / Tracking",
+      "title": "Dashboard",
       "description": "Monitor agent approval status, candidate progression, and assessment progress.",
       "refresh": "Refresh",
       "companyInfo": "Company Information",
@@ -1785,8 +1785,8 @@
           "details": "{{name}} ({{code}}) has been rejected"
         },
         "DEPOSIT_APPROVED": {
-          "title": "Deposit approved",
-          "details": "Top-up {{batch}} ({{amount}}) has been approved"
+          "title": "Top-up approved",
+          "details": "Top-up {{reference}} ({{amount}}) has been approved"
         },
         "ENROLLMENT_CREATED": {
           "title": "Candidate enrolled",
@@ -2019,25 +2019,128 @@
       }
     },
     "depositManagement": {
-      "title": "Deposit Management",
-      "description": "View deposit and top-up requirements, submit deposits, track transaction status, and resubmit rejected transactions.",
-      "search": "Search",
-      "searchPlaceholder": "Batch number or batch",
-      "noData": "No deposits found.",
-      "viewDetails": "View details",
+      "title": "Deposit Top-Up",
+      "description": "Check whether your deposit covers the certification fees of approved candidates, submit top-ups and follow AAJI Finance verification.",
+      "noData": "No top-ups yet. Submit your first top-up after transferring the deposit.",
+      "summary": {
+        "balance": "Current deposit balance",
+        "balanceHint": "Approved top-ups minus fees already deducted by AAJI Finance.",
+        "feesDue": "Fees due for approved candidates",
+        "feesDueBreakdown": "{{count}} × {{fee}}",
+        "coverage": "Balance covers {{percent}}% of the fees due",
+        "pending": "Pending verification",
+        "pendingHint_one": "{{count}} top-up waiting for AAJI Finance",
+        "pendingHint_other": "{{count}} top-ups waiting for AAJI Finance",
+        "pendingNone": "Nothing waiting for verification.",
+        "shortfall": "Shortfall",
+        "shortfallHint": "Top up at least this amount to cover the fees due.",
+        "covered": "The balance covers the fees due.",
+        "pendingCovers": "Your pending top-ups cover this once AAJI Finance approves them.",
+        "topUpShortfall": "Top up this amount"
+      },
+      "form": {
+        "title": "New top-up",
+        "amount": "Amount (Rp)",
+        "amountHint": "Whole rupiah, for example 5000000.",
+        "transferDate": "Transfer date",
+        "bankReference": "Bank reference",
+        "bankReferencePlaceholder": "Transfer reference",
+        "bankReferenceHint": "The reference printed on the bank transfer receipt.",
+        "proof": "Transfer proof",
+        "uploadProof": "Upload transfer proof",
+        "proofHint": "PDF, JPG or PNG, up to 5 MB. Click or drop a file here.",
+        "removeProof": "Remove file",
+        "submit": "Submit top-up",
+        "useShortfall": "Use shortfall ({{amount}})"
+      },
       "filters": {
         "status": "Status"
       },
       "table": {
-        "batchNumber": "Batch Number",
-        "submittedDate": "Submitted Date",
+        "submittedAt": "Submitted",
+        "transferDate": "Transfer date",
+        "bankReference": "Bank reference",
         "amount": "Amount",
         "status": "Status",
-        "remark": "Remark",
+        "remark": "Finance remark",
         "actions": "Actions"
       },
       "rowActions": {
-        "view": "View {{name}}"
+        "view": "View top-up {{reference}}",
+        "correct": "Correct and resubmit {{reference}}",
+        "correctUnavailable": "Only returned top-ups can be corrected"
+      },
+      "detail": {
+        "title": "Top-up details",
+        "resubmitTitle": "Correct and resubmit top-up",
+        "financeRemark": "AAJI Finance remark",
+        "submittedBy": "Submitted by",
+        "submittedAt": "Submitted at",
+        "verifiedBy": "Verified by",
+        "verifiedAt": "Verified at",
+        "history": "History",
+        "correct": "Correct and resubmit",
+        "resubmit": "Resubmit top-up"
+      },
+      "historyAction": {
+        "SUBMITTED": "Submitted",
+        "RESUBMITTED": "Resubmitted",
+        "APPROVED": "Approved by AAJI Finance",
+        "RETURNED": "Returned by AAJI Finance"
+      },
+      "toast": {
+        "submitted": "Top-up submitted. AAJI Finance will verify it.",
+        "resubmitted": "Top-up resubmitted. AAJI Finance will verify it again."
+      },
+      "validation": {
+        "required": "{{field}} is required.",
+        "amountTooLarge": "The amount is too large."
+      },
+      "errors": {
+        "loadSummary": "The deposit balance could not be loaded.",
+        "loadList": "The top-up history could not be loaded.",
+        "load": "The top-up could not be loaded.",
+        "save": "The top-up could not be submitted.",
+        "amountInvalid": "Enter an amount greater than 0, in whole rupiah.",
+        "transferDateInvalid": "Enter a valid date.",
+        "transferDateFuture": "The transfer date cannot be in the future.",
+        "bankReferenceInvalid": "Use 3 to 50 letters, digits or - / _ .",
+        "bankReferenceTaken": "This bank reference was already used for another top-up.",
+        "proofRequired": "Upload the transfer proof.",
+        "proofTypeInvalid": "Upload a PDF, JPG or PNG file.",
+        "proofTooLarge": "The file must be 5 MB or smaller.",
+        "depositNotFound": "This top-up was not found.",
+        "depositNotReturned": "Only a returned top-up can be resubmitted."
+      },
+      "search": "Search",
+      "searchPlaceholder": "Bank reference",
+      "noMatches": "No top-ups match the current filters.",
+      "returnedBanner": {
+        "title_one": "{{count}} top-up was returned by AAJI Finance",
+        "title_other": "{{count}} top-ups were returned by AAJI Finance",
+        "text": "Read the remark, correct the details and resubmit so it can be verified.",
+        "action": "Review returned"
+      },
+      "steps": {
+        "transfer": {
+          "title": "Transfer the deposit",
+          "text": "Transfer the amount to the AAJI account below from your company's bank account."
+        },
+        "record": {
+          "title": "Record the transfer",
+          "text": "Enter the amount, date and bank reference exactly as on the receipt, and upload the receipt."
+        },
+        "verify": {
+          "title": "AAJI Finance verifies",
+          "text": "The balance increases once Finance approves. If something is wrong it is returned with a remark."
+        }
+      },
+      "account": {
+        "title": "Transfer to"
+      },
+      "dialog": {
+        "pendingNote_one": "You already have {{count}} top-up waiting for verification. Check it before transferring again.",
+        "pendingNote_other": "You already have {{count}} top-ups waiting for verification. Check them before transferring again."
       }
     },
     "candidateEnrollment": {
