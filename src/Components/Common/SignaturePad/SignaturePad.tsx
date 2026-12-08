@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { useAppTranslation } from '@project/i18n'
 import {
   isSignatureValid,
   SignatureCanvas,
@@ -23,6 +24,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({
   lineColor = '#1f2937',
   className = '',
 }) => {
+  const { t } = useAppTranslation()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const signatureCanvasRef = useRef<SignatureCanvas | null>(null)
   const [isValid, setIsValid] = useState(false)
@@ -132,8 +134,8 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({
             }`}
           />
           {isValid
-            ? 'Signature valid. Ready to confirm.'
-            : 'Continue drawing to create a valid signature.'}
+            ? t('common.signaturePad.valid')
+            : t('common.signaturePad.keepDrawing')}
         </div>
       )}
 
@@ -143,17 +145,17 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({
           onClick={handleUndo}
           disabled={disabled || isEmpty}
           className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
-          title="Undo last stroke"
+          title={t('common.signaturePad.undoTitle')}
         >
-          Undo
+          {t('common.signaturePad.undo')}
         </button>
         <button
           onClick={handleClear}
           disabled={disabled || isEmpty}
           className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
-          title="Clear entire signature"
+          title={t('common.signaturePad.clearTitle')}
         >
-          Clear
+          {t('common.signaturePad.clear')}
         </button>
         <button
           onClick={() => {
@@ -161,16 +163,18 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({
           }}
           disabled={disabled || !isValid}
           className="ml-auto px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
-          title="Confirm and capture signature"
+          title={t('common.signaturePad.confirmTitle')}
         >
-          {isValid ? 'Confirm Signature' : 'Draw Signature'}
+          {isValid
+            ? t('common.signaturePad.confirm')
+            : t('common.signaturePad.draw')}
         </button>
       </div>
 
       {/* Instructions */}
       {isEmpty && (
         <p className="mt-3 text-xs text-gray-500 text-center">
-          Draw your signature using your mouse or touchscreen
+          {t('common.signaturePad.instructions')}
         </p>
       )}
     </div>

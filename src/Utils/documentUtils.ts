@@ -3,9 +3,17 @@
  * Handles file validation, image processing, and OCR simulation
  */
 
+/** Why a file was refused. Translated on screen (`common.documentUpload.errors.<code>`). */
+export type DocumentErrorCode =
+  'noFile' | 'invalidType' | 'tooSmall' | 'tooLarge'
+
 export interface DocumentValidationResult {
   isValid: boolean
+  /** English description, for logs only. Show `errorCode` to users. */
   error?: string
+  errorCode?: DocumentErrorCode
+  /** Values for the translated message, for example the file type or size */
+  errorParams?: Record<string, string>
   fileSize: number
   mimeType: string
 }
@@ -32,6 +40,7 @@ export const validateDocumentFile = (file: File): DocumentValidationResult => {
     return {
       isValid: false,
       error: 'No file selected',
+      errorCode: 'noFile',
       fileSize: 0,
       mimeType: '',
     }
@@ -43,6 +52,8 @@ export const validateDocumentFile = (file: File): DocumentValidationResult => {
     return {
       isValid: false,
       error: `Invalid file type. Allowed: JPEG, PNG, WebP. Got: ${type}`,
+      errorCode: 'invalidType',
+      errorParams: { type: type || '?' },
       fileSize: size,
       mimeType: type,
     }
@@ -52,6 +63,8 @@ export const validateDocumentFile = (file: File): DocumentValidationResult => {
     return {
       isValid: false,
       error: `File too small. Minimum: 100KB. Got: ${(size / 1024).toFixed(1)}KB`,
+      errorCode: 'tooSmall',
+      errorParams: { size: `${(size / 1024).toFixed(1)} KB` },
       fileSize: size,
       mimeType: type,
     }
@@ -61,6 +74,8 @@ export const validateDocumentFile = (file: File): DocumentValidationResult => {
     return {
       isValid: false,
       error: `File too large. Maximum: 5MB. Got: ${(size / 1024 / 1024).toFixed(1)}MB`,
+      errorCode: 'tooLarge',
+      errorParams: { size: `${(size / 1024 / 1024).toFixed(1)} MB` },
       fileSize: size,
       mimeType: type,
     }
@@ -147,10 +162,14 @@ export const extractOCRDataFromImage = async (
 
 // ── Selfie Verification ───────────────────────────────────────────────────
 
+/** Selfie problems. Translated on screen (`agentRegistration.selfieIssues.<code>`). */
+export type SelfieIssue =
+  'processingFailed' | 'landscape' | 'lowResolution' | 'tooDark' | 'tooBright'
+
 export interface SelfieVerificationResult {
   verified: boolean
   confidence: number
-  issues: string[]
+  issues: SelfieIssue[]
 }
 
 /**
@@ -167,16 +186,16 @@ export const verifySelfieQuality = async (
       const img = new Image()
       img.onload = () => {
         // Basic heuristic checks
-        const issues: string[] = []
+        const issues: SelfieIssue[] = []
 
         // // Check image dimensions (selfie typically portrait)
         // if (img.width > img.height * 1.2) {
-        //   issues.push('Image appears to be landscape. Portrait preferred.')
+        //   issues.push('landscape')
         // }
 
         // // Check minimum resolution
         // if (img.width < 640 || img.height < 640) {
-        //   issues.push('Image resolution too low. Minimum 640x640 recommended.')
+        //   issues.push('lowResolution')
         // }
 
         // // Check canvas brightness (very basic)
@@ -198,9 +217,9 @@ export const verifySelfieQuality = async (
         //   }
 
         //   if (brightness < 50) {
-        //     issues.push('Image too dark. Better lighting needed.')
+        //     issues.push('tooDark')
         //   } else if (brightness > 240) {
-        //     issues.push('Image too bright. Reduce glare.')
+        //     issues.push('tooBright')
         //   }
         // }
 
@@ -214,7 +233,7 @@ export const verifySelfieQuality = async (
         resolve({
           verified: false,
           confidence: 0,
-          issues: ['Failed to process image'],
+          issues: ['processingFailed'],
         })
       }
       img.src = imageData

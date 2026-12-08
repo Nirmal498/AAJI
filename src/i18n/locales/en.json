@@ -30,6 +30,36 @@
     "select": {
       "searchPlaceholder": "Search…",
       "noResults": "No matching options."
+    },
+    "documentUpload": {
+      "label": "Upload document",
+      "dropzone": "Click to upload or drag and drop",
+      "hint": "JPG, PNG or WebP, 100 KB to 5 MB",
+      "previewAlt": "Document preview",
+      "uploaded": "Uploaded",
+      "remove": "Remove",
+      "replace": "Replace",
+      "processing": "Processing…",
+      "errors": {
+        "noFile": "No file selected.",
+        "invalidType": "This file type is not allowed ({{type}}). Use JPG, PNG or WebP.",
+        "tooSmall": "The file is too small ({{size}}). The minimum is 100 KB.",
+        "tooLarge": "The file is too large ({{size}}). The maximum is 5 MB.",
+        "invalid": "This file cannot be used.",
+        "uploadFailed": "The file could not be uploaded. Please try again."
+      }
+    },
+    "signaturePad": {
+      "valid": "Signature valid. Ready to confirm.",
+      "keepDrawing": "Continue drawing to create a valid signature.",
+      "undo": "Undo",
+      "undoTitle": "Undo last stroke",
+      "clear": "Clear",
+      "clearTitle": "Clear entire signature",
+      "confirm": "Confirm signature",
+      "confirmTitle": "Confirm and capture signature",
+      "draw": "Draw signature",
+      "instructions": "Draw your signature using your mouse or touchscreen"
     }
   },
   "buttons": {
@@ -1519,7 +1549,19 @@
       "supervisorName": "Supervisor's full name",
       "productType": "Select product type",
       "email": "Valid email address",
-      "currentAddress": "Enter your current address"
+      "currentAddress": "Enter your current address",
+      "idCardRt": "e.g. 001",
+      "idCardRw": "e.g. 005",
+      "idCardDistrict": "Enter district (Kecamatan)",
+      "idCardVillage": "Enter village / sub-district (Kelurahan)",
+      "idCardCity": "Select city / regency",
+      "idCardProvince": "Select province",
+      "currentRt": "e.g. 001",
+      "currentRw": "e.g. 005",
+      "currentDistrict": "Enter district (Kecamatan)",
+      "currentVillage": "Enter village / sub-district (Kelurahan)",
+      "currentCity": "Select city / regency",
+      "currentProvince": "Select province"
     },
     "options": {
       "gender": {
@@ -1727,10 +1769,22 @@
       "draftSaved": "Draft saved successfully",
       "registrationSubmitted": "Registration submitted successfully",
       "fillRequiredFields": "Please fill in at least the agent name before saving",
-      "confirmSignature": "Signature captured successfully"
+      "confirmSignature": "Signature captured successfully",
+      "ocrFailed": "The ID card could not be read. Check the photo and try again.",
+      "selfieIssuesDetected": "Selfie issues found: {{issues}}",
+      "selfieVerifyFailed": "The selfie could not be verified. Please try again.",
+      "submitFailed": "The registration could not be submitted. Please try again.",
+      "draftFailed": "The draft could not be saved. Please try again."
     },
     "declaration": "I hereby declare that all information provided in this registration form is true, accurate, and complete to the best of my knowledge. I understand that any false information may result in rejection of my application.",
-    "confirmDeclaration": "Please confirm the declaration to proceed."
+    "confirmDeclaration": "Please confirm the declaration to proceed.",
+    "selfieIssues": {
+      "processingFailed": "The image could not be processed.",
+      "landscape": "The photo is landscape. Use a portrait photo.",
+      "lowResolution": "The resolution is too low. Use at least 640 × 640 pixels.",
+      "tooDark": "The photo is too dark. Use better lighting.",
+      "tooBright": "The photo is too bright. Reduce glare."
+    }
   },
   "companyPic": {
     "common": {

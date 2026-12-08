@@ -30,6 +30,36 @@
     "select": {
       "searchPlaceholder": "Cari…",
       "noResults": "Tidak ada opsi yang cocok."
+    },
+    "documentUpload": {
+      "label": "Unggah dokumen",
+      "dropzone": "Klik untuk mengunggah atau seret dan lepas",
+      "hint": "JPG, PNG, atau WebP, 100 KB sampai 5 MB",
+      "previewAlt": "Pratinjau dokumen",
+      "uploaded": "Terunggah",
+      "remove": "Hapus",
+      "replace": "Ganti",
+      "processing": "Memproses…",
+      "errors": {
+        "noFile": "Tidak ada file yang dipilih.",
+        "invalidType": "Jenis file tidak diizinkan ({{type}}). Gunakan JPG, PNG, atau WebP.",
+        "tooSmall": "Ukuran file terlalu kecil ({{size}}). Minimal 100 KB.",
+        "tooLarge": "Ukuran file terlalu besar ({{size}}). Maksimal 5 MB.",
+        "invalid": "File ini tidak dapat digunakan.",
+        "uploadFailed": "File tidak dapat diunggah. Silakan coba lagi."
+      }
+    },
+    "signaturePad": {
+      "valid": "Tanda tangan valid. Siap dikonfirmasi.",
+      "keepDrawing": "Lanjutkan menggambar untuk membuat tanda tangan yang valid.",
+      "undo": "Urungkan",
+      "undoTitle": "Urungkan goresan terakhir",
+      "clear": "Hapus",
+      "clearTitle": "Hapus seluruh tanda tangan",
+      "confirm": "Konfirmasi tanda tangan",
+      "confirmTitle": "Konfirmasi dan simpan tanda tangan",
+      "draw": "Gambar tanda tangan",
+      "instructions": "Gambar tanda tangan Anda menggunakan mouse atau layar sentuh"
     }
   },
   "buttons": {
@@ -1487,14 +1517,14 @@
       "email": "Alamat Email Agen",
       "idCardRt": "RT (Rukun Tetangga) – Alamat Kartu Identitas",
       "idCardRw": "RW (Rukun Warga) – Alamat Kartu Identitas",
-      "idCardDistrict": "Kelurahan – Alamat Kartu Identitas",
+      "idCardDistrict": "Kecamatan – Alamat Kartu Identitas",
       "idCardVillage": "Desa/Kelurahan – Alamat Kartu Identitas",
       "idCardCity": "Kota/Kabupaten – Alamat Kartu Identitas",
       "idCardProvince": "Provinsi – Alamat Kartu Identitas",
       "currentAddress": "Alamat Tempat Tinggal Saat Ini",
       "currentRt": "RT (Rukun Tetangga) – Alamat Saat Ini",
       "currentRw": "RW (Rukun Warga) – Alamat Saat Ini",
-      "currentDistrict": "Kelurahan – Alamat Saat Ini",
+      "currentDistrict": "Kecamatan – Alamat Saat Ini",
       "currentVillage": "Desa/Kelurahan – Alamat Saat Ini",
       "currentCity": "Kota/Kabupaten – Alamat Saat Ini",
       "currentProvince": "Provinsi – Alamat Saat Ini",
@@ -1519,7 +1549,19 @@
       "supervisorName": "Nama lengkap atasan",
       "productType": "Pilih jenis produk",
       "email": "Alamat email yang valid",
-      "currentAddress": "Masukkan alamat tempat tinggal Anda saat ini"
+      "currentAddress": "Masukkan alamat tempat tinggal Anda saat ini",
+      "idCardRt": "mis. 001",
+      "idCardRw": "mis. 005",
+      "idCardDistrict": "Masukkan kecamatan",
+      "idCardVillage": "Masukkan kelurahan / desa",
+      "idCardCity": "Pilih kota / kabupaten",
+      "idCardProvince": "Pilih provinsi",
+      "currentRt": "mis. 001",
+      "currentRw": "mis. 005",
+      "currentDistrict": "Masukkan kecamatan",
+      "currentVillage": "Masukkan kelurahan / desa",
+      "currentCity": "Pilih kota / kabupaten",
+      "currentProvince": "Pilih provinsi"
     },
     "options": {
       "gender": {
@@ -1702,14 +1744,14 @@
       "email": "Alamat email tidak valid",
       "idCardRt": "RT diperlukan",
       "idCardRw": "RW diperlukan",
-      "idCardDistrict": "Kelurahan diperlukan",
+      "idCardDistrict": "Kecamatan diperlukan",
       "idCardVillage": "Desa diperlukan",
       "idCardCity": "Kota diperlukan",
       "idCardProvince": "Provinsi diperlukan",
       "currentAddress": "Alamat saat ini diperlukan",
       "currentRt": "RT diperlukan",
       "currentRw": "RW diperlukan",
-      "currentDistrict": "Kelurahan diperlukan",
+      "currentDistrict": "Kecamatan diperlukan",
       "currentVillage": "Desa diperlukan",
       "currentCity": "Kota diperlukan",
       "currentProvince": "Provinsi diperlukan",
@@ -1727,10 +1769,22 @@
       "draftSaved": "Draf berhasil disimpan",
       "registrationSubmitted": "Pendaftaran berhasil dikirim",
       "fillRequiredFields": "Silakan isi setidaknya nama agen sebelum menyimpan",
-      "confirmSignature": "Tanda tangan berhasil ditangkap"
+      "confirmSignature": "Tanda tangan berhasil ditangkap",
+      "ocrFailed": "KTP tidak dapat dibaca. Periksa foto lalu coba lagi.",
+      "selfieIssuesDetected": "Masalah pada swafoto: {{issues}}",
+      "selfieVerifyFailed": "Swafoto tidak dapat diverifikasi. Silakan coba lagi.",
+      "submitFailed": "Registrasi tidak dapat dikirim. Silakan coba lagi.",
+      "draftFailed": "Draf tidak dapat disimpan. Silakan coba lagi."
     },
     "declaration": "Saya dengan ini menyatakan bahwa semua informasi yang diberikan dalam formulir pendaftaran ini adalah benar, akurat, dan lengkap sepengetahuan saya. Saya memahami bahwa informasi yang salah dapat mengakibatkan penolakan aplikasi saya.",
-    "confirmDeclaration": "Silakan konfirmasi deklarasi untuk melanjutkan."
+    "confirmDeclaration": "Silakan konfirmasi deklarasi untuk melanjutkan.",
+    "selfieIssues": {
+      "processingFailed": "Gambar tidak dapat diproses.",
+      "landscape": "Foto berorientasi lanskap. Gunakan foto potret.",
+      "lowResolution": "Resolusi terlalu rendah. Gunakan minimal 640 × 640 piksel.",
+      "tooDark": "Foto terlalu gelap. Gunakan pencahayaan yang lebih baik.",
+      "tooBright": "Foto terlalu terang. Kurangi silau."
+    }
   },
   "companyPic": {
     "common": {
