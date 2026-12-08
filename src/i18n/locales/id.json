@@ -2065,5 +2065,105 @@
         "view": "Lihat {{name}}"
       }
     }
+  },
+  "lsp": {
+    "common": {
+      "retry": "Coba lagi"
+    },
+    "nav": {
+      "title": "Admin LSP",
+      "ariaLabel": "Navigasi Admin LSP",
+      "expand": "Perluas sidebar",
+      "collapse": "Ciutkan sidebar",
+      "closeMenu": "Tutup navigasi",
+      "items": {
+        "dashboard": "Dasbor",
+        "schedules": "Jadwal Asesmen",
+        "enrollments": "Pendaftaran",
+        "aplVerifications": "Verifikasi APL",
+        "candidates": "Pelacakan Kandidat",
+        "assessments": "Progres Asesmen",
+        "certificates": "Sertifikat",
+        "notifications": "Notifikasi",
+        "reports": "Laporan"
+      }
+    },
+    "errors": {
+      "loadDashboard": "Dasbor tidak dapat dimuat."
+    },
+    "dashboard": {
+      "title": "Dasbor",
+      "description": "Verifikasi tertunda, sesi mendatang, progres pendaftaran dan sertifikasi.",
+      "refresh": "Muat ulang",
+      "asOf": "Per {{date}}",
+      "mode": {
+        "ONLINE": "Daring",
+        "OFFLINE": "Luring"
+      },
+      "stats": {
+        "pendingApl": "Verifikasi APL Tertunda",
+        "returnedApl": "Dikembalikan untuk Perbaikan",
+        "upcomingSessions": "Sesi Mendatang (30 hari ke depan)",
+        "seatsAvailable": "Kursi Tersedia (sesi terbuka)",
+        "unassignedSessions": "Sesi Tanpa Asesor",
+        "waitlist": "Kandidat Daftar Tunggu",
+        "inAssessment": "Kandidat dalam Asesmen",
+        "certificatesIssued": "Sertifikat Diterbitkan (bulan ini)"
+      },
+      "upcomingSessions": {
+        "title": "Sesi mendatang",
+        "schedule": "Jadwal",
+        "scheme": "Skema / Jalur",
+        "dateTime": "Tanggal dan waktu",
+        "mode": "Mode",
+        "venue": "Lokasi",
+        "enrolled": "Terdaftar",
+        "assessors": "Asesor",
+        "noAssessor": "Belum ditugaskan",
+        "empty": "Tidak ada sesi mendatang.",
+        "viewAll": "Lihat semua jadwal"
+      },
+      "verificationWorkload": {
+        "title": "Beban verifikasi",
+        "pending": "Verifikasi APL tertunda",
+        "byAge": "Tertunda menurut usia",
+        "buckets": {
+          "D0_2": "0 sampai 2 hari",
+          "D3_7": "3 sampai 7 hari",
+          "D8_14": "8 sampai 14 hari",
+          "D15_PLUS": "15 hari atau lebih"
+        }
+      },
+      "enrollmentCapacity": {
+        "title": "Pendaftaran vs kapasitas",
+        "full": "Penuh"
+      },
+      "assessmentStatistics": {
+        "title": "Statistik asesmen",
+        "scheduled": "Terjadwal",
+        "inProgress": "Sedang berjalan",
+        "completed": "Selesai"
+      },
+      "certificationProgress": {
+        "title": "Progres sertifikasi",
+        "assessed": "Telah diases",
+        "certificatesIssued": "Sertifikat diterbitkan (total)",
+        "awaitingCertificate": "Menunggu sertifikat",
+        "results": "Hasil",
+        "competent": "Kompeten",
+        "notYetCompetent": "Belum kompeten"
+      },
+      "candidateTracking": {
+        "title": "Pelacakan kandidat",
+        "ofTotal": "{{percent}}% dari kandidat",
+        "phases": {
+          "REGISTRATION_APPROVAL": "Registrasi dan persetujuan",
+          "SCHEDULING_ENROLLMENT": "Penjadwalan dan pendaftaran",
+          "APL_MAPA_FORMS": "APL, MAPA dan formulir",
+          "ASSESSMENT_EVALUATION": "Asesmen dan evaluasi",
+          "CERTIFICATION": "Sertifikasi"
+        }
+      }
+    }
   }
 }

@@ -2065,5 +2065,105 @@
         "view": "View {{name}}"
       }
     }
+  },
+  "lsp": {
+    "common": {
+      "retry": "Retry"
+    },
+    "nav": {
+      "title": "LSP Admin",
+      "ariaLabel": "LSP Admin navigation",
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar",
+      "closeMenu": "Close navigation",
+      "items": {
+        "dashboard": "Dashboard",
+        "schedules": "Assessment Schedules",
+        "enrollments": "Enrollments",
+        "aplVerifications": "APL Verification",
+        "candidates": "Candidate Tracking",
+        "assessments": "Assessment Progress",
+        "certificates": "Certificates",
+        "notifications": "Notifications",
+        "reports": "Reports"
+      }
+    },
+    "errors": {
+      "loadDashboard": "The dashboard could not be loaded."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Pending verifications, upcoming sessions, enrollment and certification progress.",
+      "refresh": "Refresh",
+      "asOf": "As of {{date}}",
+      "mode": {
+        "ONLINE": "Online",
+        "OFFLINE": "Offline"
+      },
+      "stats": {
+        "pendingApl": "Pending APL Verifications",
+        "returnedApl": "Returned for Correction",
+        "upcomingSessions": "Upcoming Sessions (next 30 days)",
+        "seatsAvailable": "Seats Available (open sessions)",
+        "unassignedSessions": "Sessions Without Assessor",
+        "waitlist": "Waitlisted Candidates",
+        "inAssessment": "Candidates In Assessment",
+        "certificatesIssued": "Certificates Issued (this month)"
+      },
+      "upcomingSessions": {
+        "title": "Upcoming sessions",
+        "schedule": "Schedule",
+        "scheme": "Scheme / Track",
+        "dateTime": "Date and time",
+        "mode": "Mode",
+        "venue": "Venue",
+        "enrolled": "Enrolled",
+        "assessors": "Assessors",
+        "noAssessor": "None assigned",
+        "empty": "No upcoming sessions.",
+        "viewAll": "View all schedules"
+      },
+      "verificationWorkload": {
+        "title": "Verification workload",
+        "pending": "Pending APL verifications",
+        "byAge": "Pending by age",
+        "buckets": {
+          "D0_2": "0 to 2 days",
+          "D3_7": "3 to 7 days",
+          "D8_14": "8 to 14 days",
+          "D15_PLUS": "15 days or more"
+        }
+      },
+      "enrollmentCapacity": {
+        "title": "Enrollment vs capacity",
+        "full": "Full"
+      },
+      "assessmentStatistics": {
+        "title": "Assessment statistics",
+        "scheduled": "Scheduled",
+        "inProgress": "In progress",
+        "completed": "Completed"
+      },
+      "certificationProgress": {
+        "title": "Certification progress",
+        "assessed": "Assessed",
+        "certificatesIssued": "Certificates issued (total)",
+        "awaitingCertificate": "Awaiting certificate",
+        "results": "Results",
+        "competent": "Competent",
+        "notYetCompetent": "Not yet competent"
+      },
+      "candidateTracking": {
+        "title": "Candidate tracking",
+        "ofTotal": "{{percent}}% of candidates",
+        "phases": {
+          "REGISTRATION_APPROVAL": "Registration and approval",
+          "SCHEDULING_ENROLLMENT": "Scheduling and enrollment",
+          "APL_MAPA_FORMS": "APL, MAPA and forms",
+          "ASSESSMENT_EVALUATION": "Assessment and evaluation",
+          "CERTIFICATION": "Certification"
+        }
+      }
+    }
   }
 }

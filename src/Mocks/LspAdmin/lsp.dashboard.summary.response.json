@@ -1,0 +1,154 @@
+{
+  "data": {
+    "asOf": "2026-12-08T12:00:00+07:00",
+    "stats": {
+      "pendingAplCount": 18,
+      "returnedAplCount": 4,
+      "upcomingSessions": 7,
+      "seatsAvailable": 57,
+      "unassignedSessions": 2,
+      "waitlistCount": 6,
+      "inAssessmentCount": 14,
+      "certificatesIssued": 11
+    },
+    "upcomingSessionList": [
+      {
+        "id": "ses-001",
+        "scheduleCode": "SCH-2027-0001",
+        "scheduleName": "JK3 Computer-Based Assessment Batch 1",
+        "sessionName": "Session 1",
+        "scheme": "JK3",
+        "formTrack": "CL",
+        "date": "2026-12-15",
+        "startTime": "09:00",
+        "endTime": "12:00",
+        "mode": "OFFLINE",
+        "venue": "Assessment Center Jakarta Selatan 1",
+        "enrolledCount": 24,
+        "capacity": 30,
+        "assessorCount": 3
+      },
+      {
+        "id": "ses-002",
+        "scheduleCode": "SCH-2027-0002",
+        "scheduleName": "JK4 Portfolio Assessment Batch 1",
+        "sessionName": "Session 1",
+        "scheme": "JK4",
+        "formTrack": "PORTFOLIO",
+        "date": "2026-12-17",
+        "startTime": "13:00",
+        "endTime": "16:00",
+        "mode": "ONLINE",
+        "venue": null,
+        "enrolledCount": 25,
+        "capacity": 25,
+        "assessorCount": 2
+      },
+      {
+        "id": "ses-003",
+        "scheduleCode": "SCH-2027-0003",
+        "scheduleName": "JK3 Computer-Based Assessment Batch 2",
+        "sessionName": "Session 1",
+        "scheme": "JK3",
+        "formTrack": "CL",
+        "date": "2026-12-22",
+        "startTime": "09:00",
+        "endTime": "12:00",
+        "mode": "OFFLINE",
+        "venue": "Assessment Center Bandung 1",
+        "enrolledCount": 18,
+        "capacity": 40,
+        "assessorCount": 0
+      },
+      {
+        "id": "ses-004",
+        "scheduleCode": "SCH-2027-0004",
+        "scheduleName": "JK3 Portfolio Assessment Batch 1",
+        "sessionName": "Session 2",
+        "scheme": "JK3",
+        "formTrack": "PORTFOLIO",
+        "date": "2026-12-29",
+        "startTime": "10:00",
+        "endTime": "14:00",
+        "mode": "ONLINE",
+        "venue": null,
+        "enrolledCount": 9,
+        "capacity": 20,
+        "assessorCount": 2
+      },
+      {
+        "id": "ses-005",
+        "scheduleCode": "SCH-2027-0005",
+        "scheduleName": "JK4 Computer-Based Assessment Batch 1",
+        "sessionName": "Session 1",
+        "scheme": "JK4",
+        "formTrack": "CL",
+        "date": "2027-01-05",
+        "startTime": "09:00",
+        "endTime": "12:00",
+        "mode": "OFFLINE",
+        "venue": "Assessment Center Surabaya 1",
+        "enrolledCount": 12,
+        "capacity": 30,
+        "assessorCount": 3
+      }
+    ],
+    "verificationWorkload": [
+      { "bucket": "D0_2", "count": 7 },
+      { "bucket": "D3_7", "count": 6 },
+      { "bucket": "D8_14", "count": 4 },
+      { "bucket": "D15_PLUS", "count": 1 }
+    ],
+    "enrollmentCapacity": [
+      {
+        "scheduleCode": "SCH-2027-0001",
+        "scheduleName": "JK3 Computer-Based Assessment Batch 1",
+        "enrolledCount": 24,
+        "capacity": 30
+      },
+      {
+        "scheduleCode": "SCH-2027-0002",
+        "scheduleName": "JK4 Portfolio Assessment Batch 1",
+        "enrolledCount": 25,
+        "capacity": 25
+      },
+      {
+        "scheduleCode": "SCH-2027-0003",
+        "scheduleName": "JK3 Computer-Based Assessment Batch 2",
+        "enrolledCount": 18,
+        "capacity": 40
+      },
+      {
+        "scheduleCode": "SCH-2027-0004",
+        "scheduleName": "JK3 Portfolio Assessment Batch 1",
+        "enrolledCount": 9,
+        "capacity": 20
+      },
+      {
+        "scheduleCode": "SCH-2027-0005",
+        "scheduleName": "JK4 Computer-Based Assessment Batch 1",
+        "enrolledCount": 12,
+        "capacity": 30
+      }
+    ],
+    "assessmentStatistics": {
+      "scheduled": 9,
+      "inProgress": 14,
+      "completed": 36
+    },
+    "certificationProgress": {
+      "assessed": 36,
+      "competent": 29,
+      "notYetCompetent": 7,
+      "certificatesIssued": 24,
+      "awaitingCertificate": 5
+    },
+    "candidateTracking": [
+      { "phase": "REGISTRATION_APPROVAL", "count": 38 },
+      { "phase": "SCHEDULING_ENROLLMENT", "count": 31 },
+      { "phase": "APL_MAPA_FORMS", "count": 22 },
+      { "phase": "ASSESSMENT_EVALUATION", "count": 14 },
+      { "phase": "CERTIFICATION", "count": 29 }
+    ]
+  }
+}

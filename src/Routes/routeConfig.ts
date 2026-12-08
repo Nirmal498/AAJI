@@ -2,6 +2,7 @@ import { lazy } from 'react'
 
 import { adminNavLeaves } from '@project/Routes/adminNavConfig'
 import { companyPicNavLeaves } from '@project/Routes/companyPicNavConfig'
+import { lspNavLeaves } from '@project/Routes/lspNavConfig'
 import { AppRole } from '@project/Types/Features/auth'
 import type { RouteConfig } from '@project/Types/Features/routes'
 
@@ -164,6 +165,12 @@ const EmailTemplateDetailPage = lazy(
 const EmailTemplateFormPage = lazy(
   () =>
     import('@project/Pages/Admin/MasterData/EmailTemplates/EmailTemplateFormPage')
+)
+
+// LSP Admin pages
+const LspDashboardPage = lazy(() => import('@project/Pages/LSP/Dashboard'))
+const LspPlaceholderPage = lazy(
+  () => import('@project/Pages/LSP/LspPlaceholderPage')
 )
 
 // Company PIC pages
@@ -724,6 +731,32 @@ const companyPicRoutes: RouteConfig[] = [
   ...companyPicPlaceholderRoutes,
 ]
 
+// ─── LSP Admin routes ───────────────────────────────────────────────────────
+
+const LSP_ROLES = [AppRole.LSP_ADMIN]
+
+const lspPlaceholderRoutes: RouteConfig[] = lspNavLeaves
+  .filter((leaf) => !leaf.implemented)
+  .map((leaf) => ({
+    path: leaf.path,
+    component: LspPlaceholderPage,
+    layout: 'lsp',
+    showInNav: false,
+    roles: LSP_ROLES,
+  }))
+
+const lspRoutes: RouteConfig[] = [
+  {
+    path: AppPaths.LSP_DASHBOARD,
+    component: LspDashboardPage,
+    layout: 'lsp',
+    label: 'Dashboard',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  ...lspPlaceholderRoutes,
+]
+
 // ─── Protected Routes — require authentication ────────────────────────────────
 
 export const protectedRoutes: RouteConfig[] = [
@@ -743,6 +776,9 @@ export const protectedRoutes: RouteConfig[] = [
 
   // ── Company PIC only ────────────────────────────────────────────────────────
   ...companyPicRoutes,
+
+  // ── LSP Admin only ──────────────────────────────────────────────────────────
+  ...lspRoutes,
 ]
 
 // ─── Public Routes — no authentication required ─────────────────────────────

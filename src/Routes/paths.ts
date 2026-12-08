@@ -93,6 +93,18 @@ export const AppPaths = {
   COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL:
     '/company-pic/candidate-enrollment/:id',
 
+  // LSP Admin panel (Modules 7 to 17)
+  LSP: '/lsp',
+  LSP_DASHBOARD: '/lsp/dashboard',
+  LSP_SCHEDULES: '/lsp/schedules',
+  LSP_ENROLLMENTS: '/lsp/enrollments',
+  LSP_APL_VERIFICATIONS: '/lsp/apl-verifications',
+  LSP_CANDIDATES: '/lsp/candidates',
+  LSP_ASSESSMENTS: '/lsp/assessments',
+  LSP_CERTIFICATES: '/lsp/certificates',
+  LSP_NOTIFICATIONS: '/lsp/notifications',
+  LSP_REPORTS: '/lsp/reports',
+
   // Errors
   UNAUTHORIZED: '/unauthorized',
   NOT_FOUND: '*',
@@ -124,7 +136,7 @@ export const ROLE_DEFAULT_PATHS: Record<AppRoleType, string> = {
   [AppRole.COMPANY_PIC]: AppPaths.COMPANY_PIC_DASHBOARD, // Company PIC dashboard
   [AppRole.ADMIN]: AppPaths.ADMIN_DASHBOARD, // AAJI Admin dashboard
   [AppRole.FINANCE]: AppPaths.DASHBOARD, // Finance dashboard (future)
-  [AppRole.LSP_ADMIN]: AppPaths.DASHBOARD, // LSP admin dashboard (future)
+  [AppRole.LSP_ADMIN]: AppPaths.LSP_DASHBOARD, // LSP Admin dashboard
   [AppRole.ASSESSOR]: AppPaths.DASHBOARD, // Assessor dashboard (future)
   [AppRole.DIRECTOR]: AppPaths.ADMIN_DASHBOARD, // AAJI Director dashboard
 }
