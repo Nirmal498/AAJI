@@ -16,6 +16,8 @@ export type LspTrackingPhase =
   | 'CERTIFICATION'
 
 export interface LspDashboardStats {
+  /** Enrollment requests from Company PICs waiting for approval */
+  pendingEnrollmentCount: number
   pendingAplCount: number
   returnedAplCount: number
   /** Sessions in the next 30 days */
@@ -313,4 +315,101 @@ export interface SetLspScheduleOpenStateArgs {
   id: string
   /** true = reopen, false = close */
   open: boolean
+}
+
+// ─── Enrollments (Modules 8 and 9) ───────────────────────────────────────────
+
+/** Enrollment statuses are a placeholder, the SOW does not name them. */
+export const LSP_ENROLLMENT_STATUSES = [
+  'PENDING_APPROVAL',
+  'ENROLLED',
+  'WAITLISTED',
+  'TRANSFERRED',
+  'CANCELLED',
+  'REJECTED',
+  'ATTENDED',
+  'NO_SHOW',
+] as const
+export type LspEnrollmentStatus = (typeof LSP_ENROLLMENT_STATUSES)[number]
+
+/** Invitation statuses are a placeholder (SOW Module 9 only says "delivery status"). */
+export const LSP_INVITATION_STATUSES = [
+  'NOT_SENT',
+  'SENT',
+  'DELIVERED',
+  'FAILED',
+] as const
+export type LspInvitationStatus = (typeof LSP_INVITATION_STATUSES)[number]
+
+export type LspEnrolledByRole = 'COMPANY_PIC' | 'LSP_ADMIN' | 'AAJI_ADMIN'
+
+/** Enrollment as stored. Schedule and session details are joined in on read. */
+export interface LspEnrollmentRecord {
+  id: string
+  /** e.g. ENR-2027-0001 */
+  enrollmentNo: string
+  fullName: string
+  agentCode: string
+  /** Full national ID. The list masks it. */
+  nik: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  scheduleId: string
+  sessionId: string
+  enrolledBy: { name: string; role: LspEnrolledByRole }
+  enrollmentStatus: LspEnrollmentStatus
+  /** ISO 8601 date-time */
+  enrolledAt: string
+}
+
+/** One row of the enrollment list. */
+export interface LspEnrollmentListItem extends LspEnrollmentRecord {
+  scheduleCode: string
+  scheduleName: string
+  sessionName: string
+  /** ISO 8601 date */
+  sessionDate: string
+}
+
+export interface LspEnrollmentsQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  scheduleId?: string
+  enrollmentStatus?: LspEnrollmentStatus
+  companyId?: string
+  scheme?: Scheme
+  formTrack?: FormTrack
+  /** ISO date, inclusive. Applies to the session date. */
+  dateFrom?: string
+  dateTo?: string
+}
+
+export type LspEnrollmentHistoryAction =
+  'CREATED' | 'ENROLLED' | 'APPROVED' | 'REJECTED' | 'CANCELLED'
+
+export interface LspEnrollmentHistoryItem {
+  id: string
+  /** ISO 8601 date-time */
+  date: string
+  action: LspEnrollmentHistoryAction
+  performedBy: string
+  fromStatus: LspEnrollmentStatus | null
+  toStatus: LspEnrollmentStatus
+  comment: string | null
+}
+
+export interface ApproveLspEnrollmentArgs {
+  id: string
+  /** Optional comment on approval */
+  comment?: string
+}
+
+export interface RejectLspEnrollmentArgs {
+  id: string
+  /** Mandatory */
+  reason: string
 }

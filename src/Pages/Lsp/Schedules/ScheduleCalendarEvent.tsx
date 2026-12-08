@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { AlertTriangle } from 'lucide-react'
 import type React from 'react'
 
 import { useAppTranslation } from '@project/i18n'
@@ -25,7 +24,6 @@ const ScheduleCalendarEvent: React.FC<ScheduleCalendarEventProps> = ({
   compact = false,
 }) => {
   const { t } = useAppTranslation()
-  const noAssessor = event.assessorIds.length === 0
   const full = isFull(event.capacity, event.enrolledCount)
   const mode = lspLabel(t, LSP_SESSION_MODE_LABELS, event.mode)
 
@@ -38,12 +36,6 @@ const ScheduleCalendarEvent: React.FC<ScheduleCalendarEventProps> = ({
       } ${full ? 'ring-2 ring-danger-400' : ''}`}
     >
       <span className="flex items-center gap-1 font-semibold">
-        {noAssessor && (
-          <AlertTriangle
-            className="h-3 w-3 shrink-0 text-warning-600"
-            aria-label={t('lsp.schedules.calendar.noAssessor')}
-          />
-        )}
         {event.startTime}-{event.endTime}
       </span>
       <span className="block truncate">

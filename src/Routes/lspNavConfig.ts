@@ -48,7 +48,7 @@ export const lspNav: LspNavLeaf[] = [
     path: AppPaths.LSP_ENROLLMENTS,
     icon: Users,
     sowModule: 8,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'lsp.nav.items.aplVerifications',

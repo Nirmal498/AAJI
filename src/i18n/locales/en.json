@@ -363,7 +363,13 @@
       "CLOSED": "Closed",
       "IN_PROGRESS": "In progress",
       "COMPLETED": "Completed",
-      "CANCELLED": "Cancelled"
+      "CANCELLED": "Cancelled",
+      "PENDING_APPROVAL": "Pending approval",
+      "ENROLLED": "Enrolled",
+      "WAITLISTED": "Waitlisted",
+      "TRANSFERRED": "Transferred",
+      "ATTENDED": "Attended",
+      "NO_SHOW": "No show"
     },
     "lookups": {
       "gender": {
@@ -507,7 +513,11 @@
       "rescheduleRequired": "Use Reschedule to change the date, time or venue of a session with enrolled candidates.",
       "sessionHasEnrollments": "A session with enrolled candidates cannot be removed.",
       "scheduleStateInvalid": "The schedule is not in a state that allows this action.",
-      "reasonRequired": "A reason is required."
+      "reasonRequired": "A reason is required.",
+      "enrollmentNotFound": "Enrollment not found.",
+      "enrollmentStateInvalid": "The enrollment is not in a state that allows this action.",
+      "scheduleNotOpen": "The schedule is not open for enrollment.",
+      "sessionFull": "The session has no available seats."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -2123,7 +2133,8 @@
         "unassignedSessions": "Sessions Without Assessor",
         "waitlist": "Waitlisted Candidates",
         "inAssessment": "Candidates In Assessment",
-        "certificatesIssued": "Certificates Issued (this month)"
+        "certificatesIssued": "Certificates Issued (this month)",
+        "pendingEnrollment": "Pending Enrollment Requests"
       },
       "upcomingSessions": {
         "title": "Upcoming sessions",
@@ -2447,6 +2458,95 @@
         }
       },
       "centerAddress": "Address"
+    },
+    "enrollments": {
+      "title": "Enrollments",
+      "description": "Track and decide on candidate enrollment requests raised by Company PICs.",
+      "search": "Search",
+      "searchPlaceholder": "Name, agent code, NIK, company, enrollment no.",
+      "emptyMessage": "No enrollments match the current filters.",
+      "filters": {
+        "schedule": "Schedule",
+        "enrollmentStatus": "Enrollment status",
+        "company": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "dateFrom": "Session date from",
+        "dateTo": "Session date to"
+      },
+      "columns": {
+        "enrollmentNo": "Enrollment no.",
+        "fullName": "Agent name",
+        "agentCode": "Agent code",
+        "nik": "National ID (NIK)",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "scheduleCode": "Schedule",
+        "sessionName": "Session",
+        "sessionDate": "Session date",
+        "enrolledBy": "Enrolled by",
+        "enrollmentStatus": "Enrollment status",
+        "actions": "Actions"
+      },
+      "enrolledByRole": {
+        "COMPANY_PIC": "Company PIC",
+        "LSP_ADMIN": "LSP Admin",
+        "AAJI_ADMIN": "AAJI Admin"
+      },
+      "historyAction": {
+        "CREATED": "Created",
+        "ENROLLED": "Enrolled",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Cancelled",
+        "APPROVED": "Approved"
+      },
+      "rowActions": {
+        "view": "View enrollment of {{name}}",
+        "approve": "Approve enrollment of {{name}}",
+        "reject": "Reject enrollment of {{name}}"
+      },
+      "viewDialog": {
+        "title": "Enrollment details",
+        "enrolledAt": "Enrolled at"
+      },
+      "history": {
+        "title": "History",
+        "empty": "No history yet.",
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "fromStatus": "From",
+          "toStatus": "To",
+          "comment": "Comment"
+        }
+      },
+      "validation": {
+        "reasonRequired": "Enter a reason.",
+        "reasonMax": "The reason can be at most {{max}} characters."
+      },
+      "toast": {
+        "approved": "Enrollment {{no}} was approved.",
+        "rejected": "Enrollment {{no}} was rejected."
+      },
+      "errors": {
+        "loadList": "The enrollments could not be loaded.",
+        "loadHistory": "The history could not be loaded.",
+        "approve": "The enrollment could not be approved.",
+        "reject": "The enrollment could not be rejected."
+      },
+      "approveDialog": {
+        "title": "Approve enrollment",
+        "message": "Approve {{no}} for {{name}}? The candidate takes a seat in {{session}}.",
+        "confirm": "Approve"
+      },
+      "rejectDialog": {
+        "title": "Reject enrollment",
+        "enrollment": "{{no}} - {{name}} ({{schedule}}, {{session}})",
+        "reason": "Reason",
+        "confirm": "Reject enrollment"
+      }
     }
   }
 }

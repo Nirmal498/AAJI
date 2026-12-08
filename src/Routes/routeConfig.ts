@@ -181,6 +181,9 @@ const LspScheduleFormPage = lazy(
 const LspScheduleDetailPage = lazy(
   () => import('@project/Pages/Lsp/Schedules/ScheduleDetailPage')
 )
+const LspEnrollmentsListPage = lazy(
+  () => import('@project/Pages/Lsp/Enrollments')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -804,6 +807,15 @@ const lspRoutes: RouteConfig[] = [
     component: LspScheduleFormPage,
     layout: 'lsp',
     label: 'Edit Schedule',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Enrollments (Modules 8 and 9)
+  {
+    path: AppPaths.LSP_ENROLLMENTS,
+    component: LspEnrollmentsListPage,
+    layout: 'lsp',
+    label: 'Enrollments',
     showInNav: false,
     roles: LSP_ROLES,
   },

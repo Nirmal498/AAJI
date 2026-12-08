@@ -363,7 +363,13 @@
       "CLOSED": "Ditutup",
       "IN_PROGRESS": "Berlangsung",
       "COMPLETED": "Selesai",
-      "CANCELLED": "Dibatalkan"
+      "CANCELLED": "Dibatalkan",
+      "PENDING_APPROVAL": "Menunggu persetujuan",
+      "ENROLLED": "Terdaftar",
+      "WAITLISTED": "Daftar tunggu",
+      "TRANSFERRED": "Dipindahkan",
+      "ATTENDED": "Hadir",
+      "NO_SHOW": "Tidak hadir"
     },
     "lookups": {
       "gender": {
@@ -507,7 +513,11 @@
       "rescheduleRequired": "Gunakan Jadwalkan Ulang untuk mengubah tanggal, jam, atau lokasi sesi yang memiliki kandidat terdaftar.",
       "sessionHasEnrollments": "Sesi yang memiliki kandidat terdaftar tidak dapat dihapus.",
       "scheduleStateInvalid": "Status jadwal tidak mengizinkan aksi ini.",
-      "reasonRequired": "Alasan wajib diisi."
+      "reasonRequired": "Alasan wajib diisi.",
+      "enrollmentNotFound": "Pendaftaran tidak ditemukan.",
+      "enrollmentStateInvalid": "Status pendaftaran tidak memungkinkan tindakan ini.",
+      "scheduleNotOpen": "Jadwal tidak dibuka untuk pendaftaran.",
+      "sessionFull": "Sesi tidak memiliki kursi tersedia."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -2123,7 +2133,8 @@
         "unassignedSessions": "Sesi Tanpa Asesor",
         "waitlist": "Kandidat Daftar Tunggu",
         "inAssessment": "Kandidat dalam Asesmen",
-        "certificatesIssued": "Sertifikat Diterbitkan (bulan ini)"
+        "certificatesIssued": "Sertifikat Diterbitkan (bulan ini)",
+        "pendingEnrollment": "Permintaan Pendaftaran Menunggu"
       },
       "upcomingSessions": {
         "title": "Sesi mendatang",
@@ -2447,6 +2458,95 @@
         }
       },
       "centerAddress": "Alamat"
+    },
+    "enrollments": {
+      "title": "Pendaftaran",
+      "description": "Pantau dan putuskan permintaan pendaftaran kandidat yang diajukan PIC Perusahaan.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode agen, NIK, perusahaan, no. pendaftaran",
+      "emptyMessage": "Tidak ada pendaftaran yang sesuai dengan filter.",
+      "filters": {
+        "schedule": "Jadwal",
+        "enrollmentStatus": "Status pendaftaran",
+        "company": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "dateFrom": "Tanggal sesi dari",
+        "dateTo": "Tanggal sesi sampai"
+      },
+      "columns": {
+        "enrollmentNo": "No. pendaftaran",
+        "fullName": "Nama agen",
+        "agentCode": "Kode agen",
+        "nik": "NIK",
+        "companyName": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "scheduleCode": "Jadwal",
+        "sessionName": "Sesi",
+        "sessionDate": "Tanggal sesi",
+        "enrolledBy": "Didaftarkan oleh",
+        "enrollmentStatus": "Status pendaftaran",
+        "actions": "Aksi"
+      },
+      "enrolledByRole": {
+        "COMPANY_PIC": "PIC Perusahaan",
+        "LSP_ADMIN": "Admin LSP",
+        "AAJI_ADMIN": "Admin AAJI"
+      },
+      "historyAction": {
+        "CREATED": "Dibuat",
+        "ENROLLED": "Didaftarkan",
+        "REJECTED": "Ditolak",
+        "CANCELLED": "Dibatalkan",
+        "APPROVED": "Disetujui"
+      },
+      "rowActions": {
+        "view": "Lihat pendaftaran {{name}}",
+        "approve": "Setujui pendaftaran {{name}}",
+        "reject": "Tolak pendaftaran {{name}}"
+      },
+      "viewDialog": {
+        "title": "Detail pendaftaran",
+        "enrolledAt": "Waktu pendaftaran"
+      },
+      "history": {
+        "title": "Riwayat",
+        "empty": "Belum ada riwayat.",
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "fromStatus": "Dari",
+          "toStatus": "Ke",
+          "comment": "Komentar"
+        }
+      },
+      "validation": {
+        "reasonRequired": "Masukkan alasan.",
+        "reasonMax": "Alasan maksimal {{max}} karakter."
+      },
+      "toast": {
+        "approved": "Pendaftaran {{no}} disetujui.",
+        "rejected": "Pendaftaran {{no}} ditolak."
+      },
+      "errors": {
+        "loadList": "Pendaftaran tidak dapat dimuat.",
+        "loadHistory": "Riwayat tidak dapat dimuat.",
+        "approve": "Pendaftaran tidak dapat disetujui.",
+        "reject": "Pendaftaran tidak dapat ditolak."
+      },
+      "approveDialog": {
+        "title": "Setujui pendaftaran",
+        "message": "Setujui {{no}} untuk {{name}}? Kandidat mendapat kursi di {{session}}.",
+        "confirm": "Setujui"
+      },
+      "rejectDialog": {
+        "title": "Tolak pendaftaran",
+        "enrollment": "{{no}} - {{name}} ({{schedule}}, {{session}})",
+        "reason": "Alasan",
+        "confirm": "Tolak pendaftaran"
+      }
     }
   }
 }

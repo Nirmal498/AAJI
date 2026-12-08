@@ -4,6 +4,9 @@
  */
 import type {
   LspAssessmentType,
+  LspEnrolledByRole,
+  LspEnrollmentHistoryAction,
+  LspEnrollmentStatus,
   LspScheduleHistoryAction,
   LspScheduleMode,
   LspScheduleStatus,
@@ -68,4 +71,35 @@ export const lspLabel = (
 ): string => {
   const key = labels[code]
   return key ? t(key) : code
+}
+
+// ─── Enrollments ─────────────────────────────────────────────────────────────
+
+export const LSP_ENROLLMENT_STATUS_LABELS: Record<LspEnrollmentStatus, string> =
+  {
+    PENDING_APPROVAL: 'admin.status.PENDING_APPROVAL',
+    ENROLLED: 'admin.status.ENROLLED',
+    WAITLISTED: 'admin.status.WAITLISTED',
+    TRANSFERRED: 'admin.status.TRANSFERRED',
+    CANCELLED: 'admin.status.CANCELLED',
+    REJECTED: 'admin.status.REJECTED',
+    ATTENDED: 'admin.status.ATTENDED',
+    NO_SHOW: 'admin.status.NO_SHOW',
+  }
+
+export const LSP_ENROLLED_BY_ROLE_LABELS: Record<LspEnrolledByRole, string> = {
+  COMPANY_PIC: 'lsp.enrollments.enrolledByRole.COMPANY_PIC',
+  LSP_ADMIN: 'lsp.enrollments.enrolledByRole.LSP_ADMIN',
+  AAJI_ADMIN: 'lsp.enrollments.enrolledByRole.AAJI_ADMIN',
+}
+
+export const LSP_ENROLLMENT_HISTORY_ACTION_LABELS: Record<
+  LspEnrollmentHistoryAction,
+  string
+> = {
+  CREATED: 'lsp.enrollments.historyAction.CREATED',
+  ENROLLED: 'lsp.enrollments.historyAction.ENROLLED',
+  APPROVED: 'lsp.enrollments.historyAction.APPROVED',
+  REJECTED: 'lsp.enrollments.historyAction.REJECTED',
+  CANCELLED: 'lsp.enrollments.historyAction.CANCELLED',
 }

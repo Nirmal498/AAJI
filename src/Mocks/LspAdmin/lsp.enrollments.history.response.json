@@ -1,0 +1,114 @@
+{
+  "data": {
+    "enr-0001": [
+      {
+        "id": "enr-0001-h1",
+        "date": "2026-12-02T03:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Budi Hartanto",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0002": [
+      {
+        "id": "enr-0002-h1",
+        "date": "2026-12-03T04:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Sari Indah",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0003": [
+      {
+        "id": "enr-0003-h1",
+        "date": "2026-12-04T05:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Ayu Wulandari",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0009": [
+      {
+        "id": "enr-0009-h1",
+        "date": "2026-12-03T04:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Maya Kusuma",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0010": [
+      {
+        "id": "enr-0010-h1",
+        "date": "2026-12-04T05:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Ayu Wulandari",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0014": [
+      {
+        "id": "enr-0014-h1",
+        "date": "2026-12-01T02:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Ayu Wulandari",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0019": [
+      {
+        "id": "enr-0019-h1",
+        "date": "2026-12-06T07:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Budi Hartanto",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0020": [
+      {
+        "id": "enr-0020-h1",
+        "date": "2026-12-07T08:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Dwi Nugroho",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0027": [
+      {
+        "id": "enr-0027-h1",
+        "date": "2026-12-07T08:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Budi Hartanto",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ],
+    "enr-0032": [
+      {
+        "id": "enr-0032-h1",
+        "date": "2026-12-05T06:30:00.000Z",
+        "action": "CREATED",
+        "performedBy": "Ayu Wulandari",
+        "fromStatus": null,
+        "toStatus": "PENDING_APPROVAL",
+        "comment": null
+      }
+    ]
+  }
+}

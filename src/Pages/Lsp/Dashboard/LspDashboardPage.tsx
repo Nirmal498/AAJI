@@ -97,7 +97,12 @@ const LspDashboardPage: React.FC = () => {
       </p>
 
       {/* Pending approvals and key counts (each card links to its list) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <StatCard
+          label={t(`${KEY}.stats.pendingEnrollment`)}
+          value={stats.pendingEnrollmentCount}
+          to={`${AppPaths.LSP_ENROLLMENTS}?enrollmentStatus=PENDING_APPROVAL`}
+        />
         <StatCard
           label={t(`${KEY}.stats.pendingApl`)}
           value={stats.pendingAplCount}
@@ -166,11 +171,6 @@ const LspDashboardPage: React.FC = () => {
                     <p className="text-gray-900">
                       {session.enrolledCount}/{session.capacity}
                     </p>
-                    {session.assessorCount === 0 && (
-                      <p className="text-xs font-medium text-danger-700">
-                        {t(`${KEY}.upcomingSessions.noAssessor`)}
-                      </p>
-                    )}
                   </div>
                 </li>
               ))}

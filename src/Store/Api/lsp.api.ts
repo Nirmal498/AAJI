@@ -9,11 +9,13 @@ import {
   runListQuery,
 } from '@project/Mocks/AajiAdmin/mockEngine'
 import { getLspDashboard } from '@project/Mocks/LspAdmin/dashboardDb'
+import { getEnrollmentsDb } from '@project/Mocks/LspAdmin/enrollmentsDb'
 import {
   getSchedulesDb,
   nextScheduleCode,
 } from '@project/Mocks/LspAdmin/schedulesDb'
 import { syncZoomMeeting } from '@project/Mocks/LspAdmin/zoomMeetings'
+import { canDecideEnrollment } from '@project/Pages/Lsp/Enrollments/enrollmentRules'
 import {
   buildBookings,
   canCancel,
@@ -30,11 +32,18 @@ import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type { ListResponse, Scheme } from '@project/Types/Features/admin'
 import type {
+  ApproveLspEnrollmentArgs,
   CancelLspScheduleArgs,
   LspAssessorBooking,
   LspCalendarEvent,
   LspCalendarQueryArgs,
   LspDashboardSummary,
+  LspEnrollmentHistoryAction,
+  LspEnrollmentHistoryItem,
+  LspEnrollmentListItem,
+  LspEnrollmentRecord,
+  LspEnrollmentsQueryArgs,
+  LspEnrollmentStatus,
   LspSchedule,
   LspScheduleHistoryAction,
   LspScheduleHistoryItem,
@@ -42,6 +51,7 @@ import type {
   LspSchedulesQueryArgs,
   LspScheduleStatus,
   LspScheduleValues,
+  RejectLspEnrollmentArgs,
   RescheduleLspSessionArgs,
   SaveLspScheduleArgs,
   SetLspScheduleOpenStateArgs,
@@ -55,6 +65,8 @@ export type LspApiTagType =
   | 'LspScheduleHistory'
   | 'LspScheduleCalendar'
   | 'LspAssessorBookings'
+  | 'LspEnrollment'
+  | 'LspEnrollmentHistory'
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -199,6 +211,77 @@ const validateScheduleValues = (
   return null
 }
 
+// ─── Enrollment helpers ───────────────────────────────────────────────────────
+
+/** Joins the schedule and session of an enrollment, as the real list endpoint will. */
+const toEnrollmentListItem = (
+  record: LspEnrollmentRecord
+): LspEnrollmentListItem => {
+  const schedule = getSchedulesDb().schedules.find(
+    (item) => item.id === record.scheduleId
+  )
+  const session = schedule?.sessions.find(
+    (item) => item.id === record.sessionId
+  )
+  return {
+    ...record,
+    scheduleCode: schedule?.scheduleCode ?? '',
+    scheduleName: schedule?.name ?? '',
+    sessionName: session?.name ?? '',
+    sessionDate: session?.date ?? '',
+  }
+}
+
+const addEnrollmentHistory = (
+  enrollmentId: string,
+  action: LspEnrollmentHistoryAction,
+  by: string,
+  from: LspEnrollmentStatus | null,
+  to: LspEnrollmentStatus,
+  comment: string | null
+): void => {
+  const { history } = getEnrollmentsDb()
+  history[enrollmentId] = [
+    {
+      id: `${enrollmentId}-h${String(Date.now())}-${action}`,
+      date: new Date().toISOString(),
+      action,
+      performedBy: by,
+      fromStatus: from,
+      toStatus: to,
+      comment,
+    } satisfies LspEnrollmentHistoryItem,
+    ...(history[enrollmentId] ?? []),
+  ]
+}
+
+/** Keeps the seat count of a session in step. */
+const adjustSessionSeats = (
+  scheduleId: string,
+  sessionId: string,
+  delta: number
+): void => {
+  const schedule = getSchedulesDb().schedules.find(
+    (item) => item.id === scheduleId
+  )
+  const session = schedule?.sessions.find((item) => item.id === sessionId)
+  if (!session) return
+  session.enrolledCount = Math.max(0, session.enrolledCount + delta)
+}
+
+const enrollmentInvalidations = (
+  ids: string[]
+): { type: LspApiTagType; id: string }[] => [
+  { type: 'LspEnrollment', id: 'LIST' },
+  ...ids.flatMap((id) => [
+    { type: 'LspEnrollment' as const, id },
+    { type: 'LspEnrollmentHistory' as const, id },
+  ]),
+  { type: 'LspSchedule', id: 'LIST' },
+  { type: 'LspScheduleCalendar', id: 'LIST' },
+  { type: 'LspDashboard', id: 'SUMMARY' },
+]
+
 const lspApi = createApi({
   reducerPath: 'lspApi',
   baseQuery,
@@ -208,6 +291,8 @@ const lspApi = createApi({
     'LspScheduleHistory',
     'LspScheduleCalendar',
     'LspAssessorBookings',
+    'LspEnrollment',
+    'LspEnrollmentHistory',
   ] satisfies LspApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -654,17 +739,183 @@ const lspApi = createApi({
         { type: 'LspScheduleCalendar', id: 'LIST' },
       ],
     }),
+
+    // ── Enrollments (Modules 8 and 9) ───────────────────────────────────────
+
+    getLspEnrollments: builder.query<
+      ListResponse<LspEnrollmentListItem>,
+      LspEnrollmentsQueryArgs
+    >({
+      queryFn: async (args) => {
+        await mockDelay()
+        const rows = getEnrollmentsDb().enrollments.map(toEnrollmentListItem)
+        const result = runListQuery(rows, args, {
+          searchFields: (row) => [
+            row.fullName,
+            row.agentCode,
+            row.nik,
+            row.companyName,
+            row.enrollmentNo,
+          ],
+          sorters: {
+            enrollmentNo: (row) => row.enrollmentNo,
+            fullName: (row) => row.fullName,
+            agentCode: (row) => row.agentCode,
+            companyName: (row) => row.companyName,
+            scheme: (row) => row.scheme,
+            formTrack: (row) => row.formTrack,
+            scheduleCode: (row) => row.scheduleCode,
+            sessionName: (row) => row.sessionName,
+            sessionDate: (row) => row.sessionDate,
+            enrolledBy: (row) => row.enrolledBy.name,
+            enrollmentStatus: (row) => row.enrollmentStatus,
+          },
+          predicate: (row) =>
+            (!args.scheduleId || row.scheduleId === args.scheduleId) &&
+            (!args.enrollmentStatus ||
+              row.enrollmentStatus === args.enrollmentStatus) &&
+            (!args.companyId || row.companyId === args.companyId) &&
+            (!args.scheme || row.scheme === args.scheme) &&
+            (!args.formTrack || row.formTrack === args.formTrack) &&
+            (!args.dateFrom || row.sessionDate >= args.dateFrom) &&
+            (!args.dateTo || row.sessionDate <= args.dateTo),
+        })
+        return { data: structuredClone(result) }
+      },
+      providesTags: (result) => [
+        { type: 'LspEnrollment', id: 'LIST' },
+        ...(result?.data ?? []).map(({ id }) => ({
+          type: 'LspEnrollment' as const,
+          id,
+        })),
+      ],
+    }),
+
+    getLspEnrollmentHistory: builder.query<LspEnrollmentHistoryItem[], string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const { enrollments, history } = getEnrollmentsDb()
+        return enrollments.some((item) => item.id === id)
+          ? { data: structuredClone(history[id] ?? []) }
+          : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'LspEnrollmentHistory', id },
+      ],
+    }),
+
+    approveEnrollment: builder.mutation<
+      LspEnrollmentListItem,
+      ApproveLspEnrollmentArgs
+    >({
+      queryFn: async (args, api) => {
+        await mockDelay()
+        const target = getEnrollmentsDb().enrollments.find(
+          (item) => item.id === args.id
+        )
+        if (!target) {
+          return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+        }
+        if (!canDecideEnrollment(target.enrollmentStatus)) {
+          return mockError(
+            409,
+            'enrollmentStateInvalid',
+            'The enrollment is not in a state that allows this action.'
+          )
+        }
+        const schedule = getSchedulesDb().schedules.find(
+          (item) => item.id === target.scheduleId
+        )
+        const session = schedule?.sessions.find(
+          (item) => item.id === target.sessionId
+        )
+        if (!schedule || !session) {
+          return mockError(404, 'sessionNotFound', 'Session not found.')
+        }
+        // SOW: closed schedules accept no enrollments, capacity cannot be exceeded
+        if (schedule.status !== 'OPEN') {
+          return mockError(
+            409,
+            'scheduleNotOpen',
+            'The schedule is not open for enrollment.'
+          )
+        }
+        if (session.enrolledCount >= session.capacity) {
+          return mockError(
+            409,
+            'sessionFull',
+            'The session has no available seats.'
+          )
+        }
+        const by = performerName(api.getState())
+        target.enrollmentStatus = 'ENROLLED'
+        adjustSessionSeats(target.scheduleId, target.sessionId, 1)
+        addEnrollmentHistory(
+          target.id,
+          'APPROVED',
+          by,
+          'PENDING_APPROVAL',
+          'ENROLLED',
+          args.comment?.trim() ?? null
+        )
+        return { data: structuredClone(toEnrollmentListItem(target)) }
+      },
+      invalidatesTags: (_result, _error, { id }) =>
+        enrollmentInvalidations([id]),
+    }),
+
+    rejectEnrollment: builder.mutation<
+      LspEnrollmentListItem,
+      RejectLspEnrollmentArgs
+    >({
+      queryFn: async (args, api) => {
+        await mockDelay()
+        const target = getEnrollmentsDb().enrollments.find(
+          (item) => item.id === args.id
+        )
+        if (!target) {
+          return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+        }
+        if (!canDecideEnrollment(target.enrollmentStatus)) {
+          return mockError(
+            409,
+            'enrollmentStateInvalid',
+            'The enrollment is not in a state that allows this action.'
+          )
+        }
+        const reason = args.reason.trim()
+        if (!reason) {
+          return mockError(400, 'reasonRequired', 'A reason is required.')
+        }
+        target.enrollmentStatus = 'REJECTED'
+        addEnrollmentHistory(
+          target.id,
+          'REJECTED',
+          performerName(api.getState()),
+          'PENDING_APPROVAL',
+          'REJECTED',
+          reason
+        )
+        return { data: structuredClone(toEnrollmentListItem(target)) }
+      },
+      invalidatesTags: (_result, _error, { id }) =>
+        enrollmentInvalidations([id]),
+    }),
   }),
 })
 
 export const {
+  useApproveEnrollmentMutation,
   useCancelScheduleMutation,
   useGetAssessorBookingsQuery,
+  useGetLspEnrollmentHistoryQuery,
+  useGetLspEnrollmentsQuery,
   useGetLspDashboardQuery,
   useGetScheduleCalendarQuery,
   useGetScheduleHistoryQuery,
   useGetScheduleQuery,
   useGetSchedulesQuery,
+  useRejectEnrollmentMutation,
   useRescheduleSessionMutation,
   useSaveScheduleMutation,
   useSetScheduleOpenStateMutation,
