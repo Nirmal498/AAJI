@@ -42,8 +42,9 @@ const ALL_ROLES = Object.values(AppRole) as AppRoleType[]
  * MOCK_USER's default role.
  */
 const resolveMockRole = (username: string): AppRoleType =>
-  ALL_ROLES.find((r) => r === username.split('@')[0].trim().toLowerCase()) ??
-  MOCK_USER.role
+  ALL_ROLES.find(
+    (r) => r === (username.split('@')[0] ?? '').trim().toLowerCase()
+  ) ?? MOCK_USER.role
 
 /** Simulates network latency for mock responses */
 const mockDelay = (ms = 600): Promise<void> =>
@@ -90,7 +91,7 @@ const authApi = createApi({
 
         const data: LoginResponse = {
           ...MOCK_USER,
-          username: request.username.split('@')[0],
+          username: request.username.split('@')[0] ?? request.username,
           email: request.username,
           role: resolveMockRole(request.username),
         }
