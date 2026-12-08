@@ -1,12 +1,10 @@
-import { Laptop, MapPin, UserX } from 'lucide-react'
+import { Laptop, MapPin, Shuffle, UserX } from 'lucide-react'
 import type React from 'react'
 
 import { useAppTranslation } from '@project/i18n'
 import type { AssessmentSchedule } from '@project/Types/Features/companyPic'
-import {
-  formatDisplayDate,
-  formatDisplayDateTime,
-} from '@project/Utils/dateUtils'
+import { FORM_TRACK_LABELS, labelOf } from '@project/Utils/adminLookups'
+import { formatDisplayDate } from '@project/Utils/dateUtils'
 
 const KEY = 'companyPic.candidateEnrollment'
 
@@ -18,9 +16,18 @@ interface ScheduleCardProps {
   onSelect: () => void
 }
 
+const ModeIcon: React.FC<{ mode: AssessmentSchedule['mode'] }> = ({ mode }) =>
+  mode === 'ONLINE' ? (
+    <Laptop className="h-4 w-4 text-gray-400" aria-hidden="true" />
+  ) : mode === 'OFFLINE' ? (
+    <MapPin className="h-4 w-4 text-gray-400" aria-hidden="true" />
+  ) : (
+    <Shuffle className="h-4 w-4 text-gray-400" aria-hidden="true" />
+  )
+
 /**
- * One assessment schedule as a selectable card: dates, mode and venue, how
- * many seats this company can still use, and the waitlist.
+ * One LSP assessment schedule as a selectable card: name, dates, sessions with
+ * their mode and venue, the seats this company can still use, and the waitlist.
  */
 const ScheduleCard: React.FC<ScheduleCardProps> = ({
   schedule,
@@ -37,7 +44,7 @@ const ScheduleCard: React.FC<ScheduleCardProps> = ({
     schedule.startDate === schedule.endDate
       ? formatDisplayDate(schedule.startDate)
       : `${formatDisplayDate(schedule.startDate)} – ${formatDisplayDate(schedule.endDate)}`
-  const blockedSeats = schedule.seatsLeft - schedule.usableSeats
+  const conflictSessions = schedule.sessions.filter((item) => item.conflict)
 
   return (
     <button
@@ -55,34 +62,42 @@ const ScheduleCard: React.FC<ScheduleCardProps> = ({
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-gray-900">{dates}</p>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-gray-900">
+            {schedule.name}
+          </p>
           <p className="mt-0.5 font-mono text-xs text-gray-500">
-            {schedule.code}
+            {schedule.code} · {dates}
           </p>
         </div>
-        <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">
-          {schedule.scheme}
+        <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">
+          {schedule.scheme} ·{' '}
+          {labelOf(t, FORM_TRACK_LABELS, schedule.formTrack)}
         </span>
       </div>
 
-      <p className="mt-3 flex items-center gap-1.5 text-sm text-gray-700">
-        {schedule.mode === 'ONLINE' ? (
-          <Laptop className="h-4 w-4 text-gray-400" aria-hidden="true" />
-        ) : (
-          <MapPin className="h-4 w-4 text-gray-400" aria-hidden="true" />
-        )}
-        {schedule.venue
-          ? `${schedule.venue.name}, ${schedule.venue.city}`
-          : t(`${KEY}.mode.ONLINE`)}
-      </p>
-      <p className="mt-1 text-xs text-gray-500">
-        {t(`${KEY}.schedule.sessions`, { count: schedule.sessions.length })}
-        {' · '}
-        {t(`${KEY}.schedule.closes`, {
-          date: formatDisplayDateTime(schedule.registrationClosesAt),
-        })}
-      </p>
+      <ul className="mt-3 space-y-1">
+        {schedule.sessions.map((session) => (
+          <li
+            key={session.id}
+            className={`flex flex-wrap items-center gap-x-2 text-xs ${session.conflict ? 'text-gray-400 line-through' : 'text-gray-700'}`}
+          >
+            <ModeIcon mode={session.mode} />
+            <span className="font-medium">
+              {formatDisplayDate(session.date)} {session.startTime}–
+              {session.endTime}
+            </span>
+            <span>
+              {session.venue
+                ? `${session.venue.name}, ${session.venue.city}`
+                : t(`${KEY}.mode.ONLINE`)}
+            </span>
+            <span className="text-gray-500">
+              {t(`${KEY}.schedule.sessionSeats`, { count: session.seatsLeft })}
+            </span>
+          </li>
+        ))}
+      </ul>
 
       <div className="mt-3">
         <div className="flex justify-between text-xs">
@@ -110,10 +125,12 @@ const ScheduleCard: React.FC<ScheduleCardProps> = ({
             {t(`${KEY}.schedule.waitlist`, { count: schedule.waitlistCount })}
           </p>
         )}
-        {!disabled && blockedSeats > 0 && (
+        {conflictSessions.length > 0 && (
           <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
             <UserX className="h-3.5 w-3.5" aria-hidden="true" />
-            {t(`${KEY}.schedule.conflictSeats`, { count: blockedSeats })}
+            {t(`${KEY}.schedule.conflictSessions`, {
+              count: conflictSessions.length,
+            })}
           </p>
         )}
       </div>

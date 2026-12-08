@@ -357,11 +357,16 @@ export interface LspEnrollmentRecord {
   scheme: Scheme
   formTrack: FormTrack
   scheduleId: string
-  sessionId: string
+  /** `null` while WAITLISTED: no seat yet */
+  sessionId: string | null
   enrolledBy: { name: string; role: LspEnrolledByRole }
   enrollmentStatus: LspEnrollmentStatus
   /** ISO 8601 date-time */
   enrolledAt: string
+  /** Position on the schedule's waitlist, set while WAITLISTED */
+  waitlistPosition?: number | null
+  /** Reason given when the enrollment was cancelled */
+  cancellationReason?: string | null
 }
 
 /** One row of the enrollment list. */
@@ -389,7 +394,14 @@ export interface LspEnrollmentsQueryArgs {
 }
 
 export type LspEnrollmentHistoryAction =
-  'CREATED' | 'ENROLLED' | 'APPROVED' | 'REJECTED' | 'CANCELLED'
+  | 'CREATED'
+  | 'ENROLLED'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'CANCELLED'
+  | 'WAITLISTED'
+  | 'PROMOTED'
+  | 'TRANSFERRED'
 
 export interface LspEnrollmentHistoryItem {
   id: string

@@ -17,17 +17,17 @@ import {
   validateTopUp,
 } from '@project/Mocks/CompanyPic/companyPicDeposits'
 import {
+  cancelEnrollment,
+  createEnrollments,
   type EnrollmentError,
   getEligibleCandidates,
   getEnrollmentSummary,
   getOwnEnrollments,
-  isOpenForEnrollment,
-  planPlacements,
-  promoteWaitlist,
+  getVisibleSchedules,
+  previewPlacements,
   toEnrollmentDetail,
   toEnrollmentListItem,
-  toPublicPlacement,
-  toSchedule,
+  transferEnrollment,
   validateEnrollment,
 } from '@project/Mocks/CompanyPic/companyPicEnrollments'
 import {
@@ -38,7 +38,6 @@ import {
 } from '@project/Mocks/CompanyPic/companyPicSchemeAssignments'
 import { getCompanyPicDashboard } from '@project/Mocks/CompanyPic/dashboardDb'
 import { getDepositsDb } from '@project/Mocks/CompanyPic/depositsDb'
-import { getEnrollmentsDb } from '@project/Mocks/CompanyPic/enrollmentsDb'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type { ListResponse } from '@project/Types/Features/admin'
@@ -587,7 +586,7 @@ const companyPicApi = createApi({
     }),
 
     // ── Candidate Enrollment (Module 8) ─────────────────────────────────────
-    // Rules live in companyPicEnrollments; schedules belong to the LSP Admin.
+    // Same schedules and enrollment store as the LSP Admin (enrollmentSeats).
 
     // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
     getEnrollmentSummary: builder.query<EnrollmentSummary, void>({
@@ -611,22 +610,12 @@ const companyPicApi = createApi({
       AssessmentSchedule[],
       ScheduleQueryArgs
     >({
-      queryFn: async ({ scheme, mode }) => {
+      queryFn: async ({ scheme, formTrack, mode }) => {
         await mockDelay()
-        const data = getEnrollmentsDb()
-          .schedules.filter(
-            (item) =>
-              (!scheme || item.scheme === scheme) &&
-              (!mode || item.mode === mode)
-          )
-          .map((item) => ({
-            ...toSchedule(item),
-            // Past the registration deadline counts as closed for enrollment
-            status: isOpenForEnrollment(item)
-              ? item.status
-              : ('CLOSED' as const),
-          }))
-          .sort((x, y) => x.startDate.localeCompare(y.startDate))
+        const data = getVisibleSchedules({ scheme, formTrack }).filter(
+          (item) =>
+            !mode || item.sessions.some((session) => session.mode === mode)
+        )
         return { data }
       },
       providesTags: [{ type: 'CompanyPicEnrollment', id: 'SCHEDULES' }],
@@ -638,22 +627,20 @@ const companyPicApi = createApi({
     >({
       queryFn: async (args) => {
         await mockDelay()
-        const rows = getOwnEnrollments().flatMap((record) => {
-          const item = toEnrollmentListItem(record)
-          return item ? [item] : []
-        })
+        const rows = getOwnEnrollments().map(toEnrollmentListItem)
         const data = runListQuery(rows, args, {
           searchFields: (row) => [
             row.fullName,
             row.agentCode,
             row.scheduleCode,
+            row.enrollmentNo,
           ],
           sorters: {
+            enrollmentNo: (row) => row.enrollmentNo,
             fullName: (row) => row.fullName,
             scheme: (row) => row.scheme,
             scheduleCode: (row) => row.scheduleCode,
             sessionDate: (row) => row.sessionDate ?? '9999',
-            assessorName: (row) => row.assessorName ?? '',
             status: (row) => row.status,
             enrolledAt: (row) => row.enrolledAt,
           },
@@ -676,9 +663,8 @@ const companyPicApi = createApi({
       queryFn: async (id) => {
         await mockDelay()
         const record = getOwnEnrollments().find((item) => item.id === id)
-        const detail = record ? toEnrollmentDetail(record) : null
-        return detail
-          ? { data: detail }
+        return record
+          ? { data: toEnrollmentDetail(record) }
           : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
       },
       providesTags: (_result, _error, id) => [
@@ -695,10 +681,9 @@ const companyPicApi = createApi({
         await mockDelay()
         const checked = validateEnrollment(scheduleId, agentIds)
         if ('error' in checked) return enrollmentError(checked.error)
-        const placements = planPlacements(checked.record, checked.agents).map(
-          toPublicPlacement
-        )
-        return { data: summarise(placements) }
+        return {
+          data: summarise(previewPlacements(checked.schedule, checked.agents)),
+        }
       },
       providesTags: [{ type: 'CompanyPicEnrollment', id: 'PREVIEW' }],
     }),
@@ -711,40 +696,16 @@ const companyPicApi = createApi({
         await mockDelay()
         const checked = validateEnrollment(scheduleId, agentIds)
         if ('error' in checked) return enrollmentError(checked.error)
-        const by = performerName(api.getState())
-        const now = new Date().toISOString()
-        const planned = planPlacements(checked.record, checked.agents)
-        const db = getEnrollmentsDb()
-        planned.forEach((placement, index) => {
-          const id = `cp-en-${String(Date.now())}-${String(index)}`
-          const waitlisted = placement.sessionId === null
-          db.enrollments.push({
-            id,
-            agentId: placement.agentId,
-            scheduleId,
-            sessionId: placement.sessionId,
-            assessorId: placement.assessorId,
-            status: waitlisted ? 'WAITLISTED' : 'PENDING_APPROVAL',
-            enrolledAt: now,
-            waitlistPosition: placement.waitlistPosition,
-            cancellationReason: null,
-            history: [
-              {
-                id: `${id}-h1`,
-                date: now,
-                action: waitlisted ? 'WAITLISTED' : 'ENROLLED',
-                performedBy: by,
-                comment: null,
-              },
-            ],
-          })
-        })
-        return { data: summarise(planned.map(toPublicPlacement)) }
+        const placements = createEnrollments(
+          checked.schedule,
+          checked.agents,
+          performerName(api.getState())
+        )
+        return { data: summarise(placements) }
       },
       invalidatesTags: ENROLLMENT_CHANGED,
     }),
 
-    /** SOW Module 8: move an enrollment to another schedule of the same scheme. */
     transferEnrollment: builder.mutation<
       EnrollmentDetail,
       TransferEnrollmentArgs
@@ -752,68 +713,16 @@ const companyPicApi = createApi({
       queryFn: async ({ id, scheduleId }, api) => {
         await mockDelay()
         const record = getOwnEnrollments().find((item) => item.id === id)
-        const current = record ? toEnrollmentListItem(record) : null
-        if (!record || !current) {
+        if (!record) {
           return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
         }
-        if (!current.changeable) {
-          return mockError(
-            409,
-            'enrollmentLocked',
-            'This enrollment can no longer be changed.'
-          )
-        }
-        if (scheduleId === record.scheduleId) {
-          return mockError(400, 'sameSchedule', 'Choose another schedule.')
-        }
-        const target = getEnrollmentsDb().schedules.find(
-          (item) => item.id === scheduleId
+        const result = transferEnrollment(
+          record,
+          scheduleId,
+          performerName(api.getState())
         )
-        if (!target) {
-          return mockError(404, 'scheduleNotFound', 'Schedule not found.')
-        }
-        if (!isOpenForEnrollment(target)) {
-          return mockError(409, 'scheduleClosed', 'This schedule is closed.')
-        }
-        if (target.scheme !== current.scheme) {
-          return mockError(
-            400,
-            'schemeMismatch',
-            'The agent scheme does not match the schedule.'
-          )
-        }
-        const [placement] = planPlacements(target, [
-          {
-            id: record.agentId,
-            fullName: current.fullName,
-            agentCode: current.agentCode,
-          },
-        ])
-        if (!placement?.sessionId) {
-          return mockError(409, 'noSeats', 'No seat is free in this schedule.')
-        }
-        const by = performerName(api.getState())
-        const now = new Date().toISOString()
-        const from = current.scheduleCode
-        const releasedFrom = record.scheduleId
-        record.scheduleId = target.id
-        record.sessionId = placement.sessionId
-        record.assessorId = placement.assessorId
-        record.status = 'PENDING_APPROVAL'
-        record.waitlistPosition = null
-        record.history.unshift({
-          id: `${id}-h${String(Date.now())}`,
-          date: now,
-          action: 'TRANSFERRED',
-          performedBy: by,
-          comment: `${from} → ${target.code}`,
-        })
-        // The old schedule may now have a free seat for its waitlist
-        promoteWaitlist(releasedFrom, by, now)
-        const detail = toEnrollmentDetail(record)
-        return detail
-          ? { data: detail }
-          : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+        if ('error' in result) return enrollmentError(result.error)
+        return { data: toEnrollmentDetail(result.record) }
       },
       invalidatesTags: (_result, _error, { id }) => [
         ...ENROLLMENT_CHANGED,
@@ -825,41 +734,16 @@ const companyPicApi = createApi({
       queryFn: async ({ id, reason }, api) => {
         await mockDelay()
         const record = getOwnEnrollments().find((item) => item.id === id)
-        const current = record ? toEnrollmentListItem(record) : null
-        if (!record || !current) {
+        if (!record) {
           return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
         }
-        if (!current.changeable) {
-          return mockError(
-            409,
-            'enrollmentLocked',
-            'This enrollment can no longer be changed.'
-          )
-        }
-        const trimmed = reason.trim()
-        if (trimmed === '') {
-          return mockError(400, 'reasonRequired', 'A reason is required.')
-        }
-        const by = performerName(api.getState())
-        const now = new Date().toISOString()
-        const wasSeated = record.sessionId !== null
-        record.status = 'CANCELLED'
-        record.cancellationReason = trimmed
-        record.waitlistPosition = null
-        record.history.unshift({
-          id: `${id}-h${String(Date.now())}`,
-          date: now,
-          action: 'CANCELLED',
-          performedBy: by,
-          comment: trimmed,
-        })
-        // A released seat goes to the first agent on the waitlist
-        if (wasSeated) promoteWaitlist(record.scheduleId, by, now)
-        else promoteWaitlist(record.scheduleId, by, now)
-        const detail = toEnrollmentDetail(record)
-        return detail
-          ? { data: detail }
-          : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+        const result = cancelEnrollment(
+          record,
+          reason,
+          performerName(api.getState())
+        )
+        if ('error' in result) return enrollmentError(result.error)
+        return { data: toEnrollmentDetail(result.record) }
       },
       invalidatesTags: (_result, _error, { id }) => [
         ...ENROLLMENT_CHANGED,

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 
+import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeftRight,
   Eye,
@@ -22,6 +23,11 @@ import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import {
+  AppPaths,
+  companyPicCandidateEnrollmentDetailPath,
+  companyPicCandidateEnrollmentTransferPath,
+} from '@project/Routes/paths'
+import {
   useGetEnrollmentsQuery,
   useGetEnrollmentSummaryQuery,
 } from '@project/Store/Api/companyPic.api'
@@ -43,9 +49,6 @@ import {
 } from '@project/Utils/dateUtils'
 
 import CancelDialog from './CancelDialog'
-import EnrollmentDetailDialog from './EnrollmentDetailDialog'
-import EnrolWizard from './EnrolWizard'
-import TransferDialog from './TransferDialog'
 import {
   ENROLLMENT_STATUSES,
   useEnrollmentFilters,
@@ -114,10 +117,10 @@ const SummaryStrip: React.FC<{
       />
       <SummaryCard
         label={t(`${KEY}.summary.confirmed`)}
-        value={summary.statusCounts.CONFIRMED}
+        value={summary.statusCounts.ENROLLED}
         hint={t(`${KEY}.summary.confirmedHint`)}
         onClick={() => {
-          onShowStatus('CONFIRMED')
+          onShowStatus('ENROLLED')
         }}
       />
       <SummaryCard
@@ -146,10 +149,17 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
   const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined
   )
-  const [wizard, setWizard] = useState<{ scheme?: Scheme } | null>(null)
-  const [viewId, setViewId] = useState<string | null>(null)
-  const [transferTarget, setTransferTarget] =
-    useState<EnrollmentListItem | null>(null)
+  const navigate = useNavigate()
+  const openEnrol = (scheme?: Scheme) => {
+    void navigate(
+      scheme
+        ? `${AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_NEW}?scheme=${scheme}`
+        : AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_NEW
+    )
+  }
+  const openDetail = (id: string) => {
+    void navigate(companyPicCandidateEnrollmentDetailPath(id))
+  }
   const [cancelTarget, setCancelTarget] = useState<EnrollmentListItem | null>(
     null
   )
@@ -158,9 +168,11 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
     data: summary,
     isError: isSummaryError,
     refetch: refetchSummary,
-  } = useGetEnrollmentSummaryQuery()
+  } = useGetEnrollmentSummaryQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+  })
   const { data, isLoading, isFetching, isError, error, refetch } =
-    useGetEnrollmentsQuery(filters.args)
+    useGetEnrollmentsQuery(filters.args, { refetchOnMountOrArgChange: true })
 
   const handleSearchChange = (value: string) => {
     setSearchText(value)
@@ -186,7 +198,9 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
       cell: (row) => (
         <div>
           <p className="font-medium text-gray-900">{row.fullName}</p>
-          <p className="text-xs text-gray-500">{row.agentCode}</p>
+          <p className="text-xs text-gray-500">
+            {row.agentCode} · {row.enrollmentNo}
+          </p>
         </div>
       ),
     },
@@ -204,14 +218,17 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
       sortable: true,
       cell: (row) => (
         <div>
-          <p className="font-mono text-xs text-gray-800">{row.scheduleCode}</p>
+          <p className="text-sm text-gray-900">{row.scheduleName}</p>
+          <p className="font-mono text-xs text-gray-500">{row.scheduleCode}</p>
           <p className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
-            {row.mode === 'ONLINE' ? (
+            {row.mode === null ? null : row.mode === 'ONLINE' ? (
               <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-            {row.venueName ?? t(`${KEY}.mode.ONLINE`)}
+            {row.mode === null
+              ? '–'
+              : (row.venueName ?? t(`${KEY}.mode.ONLINE`))}
           </p>
         </div>
       ),
@@ -240,10 +257,14 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
         ),
     },
     {
-      key: 'assessorName',
+      key: 'assessors',
       header: t(`${KEY}.table.assessor`),
-      sortable: true,
-      cell: (row) => row.assessorName ?? '–',
+      cell: (row) =>
+        row.sessionId === null
+          ? '–'
+          : row.assessorNames.length > 0
+            ? row.assessorNames.join(', ')
+            : t(`${KEY}.assessorsPending`),
     },
     {
       key: 'status',
@@ -273,7 +294,7 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
             label={t(`${KEY}.rowActions.view`, { name: row.fullName })}
             icon={Eye}
             onClick={() => {
-              setViewId(row.id)
+              openDetail(row.id)
             }}
           />
           <IconButton
@@ -285,7 +306,7 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
             icon={ArrowLeftRight}
             disabled={!row.changeable}
             onClick={() => {
-              setTransferTarget(row)
+              void navigate(companyPicCandidateEnrollmentTransferPath(row.id))
             }}
           />
           <IconButton
@@ -330,7 +351,7 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
             disabled={summary !== undefined && ready === 0}
             title={ready === 0 ? t(`${KEY}.noneReady`) : undefined}
             onClick={() => {
-              setWizard({})
+              openEnrol()
             }}
           >
             <UserPlus className="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -358,7 +379,7 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
                   size="sm"
                   variant="secondary"
                   onClick={() => {
-                    setWizard({ scheme: value })
+                    openEnrol(value)
                   }}
                 >
                   {t(`${KEY}.readyBanner.action`, {
@@ -419,7 +440,14 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
           aria-label={t(`${KEY}.filters.status`)}
         >
           {([''] as (EnrollmentStatus | '')[])
-            .concat(ENROLLMENT_STATUSES)
+            .concat(
+              ENROLLMENT_STATUSES.filter(
+                (value) =>
+                  !['TRANSFERRED', 'ATTENDED', 'NO_SHOW'].includes(value) ||
+                  (summary?.statusCounts[value] ?? 0) > 0 ||
+                  filters.status === value
+              )
+            )
             .map((value) => {
               const active = filters.status === value
               const count = value ? summary?.statusCounts[value] : total
@@ -508,7 +536,7 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
           sort={filters.sort}
           onSortChange={filters.setSort}
           onRowClick={(row) => {
-            setViewId(row.id)
+            openDetail(row.id)
           }}
           emptyMessage={
             filters.isDefaultView ? t(`${KEY}.noData`) : t(`${KEY}.noMatches`)
@@ -519,7 +547,7 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setWizard({})
+                    openEnrol()
                   }}
                 >
                   {t(`${KEY}.enrol`)}
@@ -538,39 +566,6 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
         />
       )}
 
-      {wizard && (
-        <EnrolWizard
-          summary={summary}
-          initialScheme={wizard.scheme}
-          onClose={() => {
-            setWizard(null)
-          }}
-        />
-      )}
-      {viewId && (
-        <EnrollmentDetailDialog
-          id={viewId}
-          onClose={() => {
-            setViewId(null)
-          }}
-          onTransfer={(enrollment) => {
-            setViewId(null)
-            setTransferTarget(enrollment)
-          }}
-          onCancel={(enrollment) => {
-            setViewId(null)
-            setCancelTarget(enrollment)
-          }}
-        />
-      )}
-      {transferTarget && (
-        <TransferDialog
-          enrollment={transferTarget}
-          onClose={() => {
-            setTransferTarget(null)
-          }}
-        />
-      )}
       {cancelTarget && (
         <CancelDialog
           enrollment={cancelTarget}

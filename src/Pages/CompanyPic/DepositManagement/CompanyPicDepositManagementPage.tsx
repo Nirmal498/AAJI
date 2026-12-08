@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 
+import { useNavigate } from 'react-router-dom'
 import {
   AlertTriangle,
   Eye,
@@ -19,6 +20,11 @@ import { Input } from '@project/Components/Common/Input'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import {
+  AppPaths,
+  companyPicDepositDetailPath,
+  companyPicDepositResubmitPath,
+} from '@project/Routes/paths'
+import {
   useGetDepositsQuery,
   useGetDepositSummaryQuery,
 } from '@project/Store/Api/companyPic.api'
@@ -33,8 +39,6 @@ import {
 } from '@project/Utils/dateUtils'
 import { formatCurrency } from '@project/Utils/stringUtils'
 
-import TopUpDetailDialog from './TopUpDetailDialog'
-import TopUpFormDialog, { type TopUpDialogMode } from './TopUpFormDialog'
 import { DEPOSIT_STATUSES, useDepositFilters } from './useDepositFilters'
 
 const KEY = 'companyPic.depositManagement'
@@ -183,16 +187,25 @@ const CompanyPicDepositManagementPage: React.FC = () => {
   const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined
   )
-  const [formMode, setFormMode] = useState<TopUpDialogMode | null>(null)
-  const [viewId, setViewId] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const openNew = (amount?: number) => {
+    void navigate(
+      amount
+        ? `${AppPaths.COMPANY_PIC_DEPOSIT_NEW}?amount=${String(amount)}`
+        : AppPaths.COMPANY_PIC_DEPOSIT_NEW
+    )
+  }
+  const openDetail = (id: string) => {
+    void navigate(companyPicDepositDetailPath(id))
+  }
 
   const {
     data: summary,
     isError: isSummaryError,
     refetch: refetchSummary,
-  } = useGetDepositSummaryQuery()
+  } = useGetDepositSummaryQuery(undefined, { refetchOnMountOrArgChange: true })
   const { data, isLoading, isFetching, isError, error, refetch } =
-    useGetDepositsQuery(filters.args)
+    useGetDepositsQuery(filters.args, { refetchOnMountOrArgChange: true })
 
   const handleSearchChange = (value: string) => {
     setSearchText(value)
@@ -209,8 +222,7 @@ const CompanyPicDepositManagementPage: React.FC = () => {
   }
 
   const openCorrection = (id: string) => {
-    setViewId(null)
-    setFormMode({ kind: 'resubmit', id })
+    void navigate(companyPicDepositResubmitPath(id))
   }
 
   const columns: Column<DepositListItem>[] = [
@@ -281,7 +293,7 @@ const CompanyPicDepositManagementPage: React.FC = () => {
             })}
             icon={Eye}
             onClick={() => {
-              setViewId(row.id)
+              openDetail(row.id)
             }}
           />
           <IconButton
@@ -335,7 +347,7 @@ const CompanyPicDepositManagementPage: React.FC = () => {
         actions={
           <Button
             onClick={() => {
-              setFormMode({ kind: 'new' })
+              openNew()
             }}
           >
             <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -401,7 +413,7 @@ const CompanyPicDepositManagementPage: React.FC = () => {
         <SummaryStrip
           summary={summary}
           onTopUp={(amount) => {
-            setFormMode({ kind: 'new', amount })
+            openNew(amount)
           }}
         />
       ) : (
@@ -498,7 +510,7 @@ const CompanyPicDepositManagementPage: React.FC = () => {
           sort={filters.sort}
           onSortChange={filters.setSort}
           onRowClick={(row) => {
-            setViewId(row.id)
+            openDetail(row.id)
           }}
           emptyMessage={
             filters.isDefaultView ? t(`${KEY}.noData`) : t(`${KEY}.noMatches`)
@@ -508,7 +520,7 @@ const CompanyPicDepositManagementPage: React.FC = () => {
               <Button
                 size="sm"
                 onClick={() => {
-                  setFormMode({ kind: 'new' })
+                  openNew()
                 }}
               >
                 {t(`${KEY}.form.title`)}
@@ -523,26 +535,6 @@ const CompanyPicDepositManagementPage: React.FC = () => {
           total={data?.total ?? 0}
           onPageChange={filters.setPage}
           onPageSizeChange={filters.setPageSize}
-        />
-      )}
-
-      {formMode && (
-        <TopUpFormDialog
-          mode={formMode}
-          summary={summary}
-          onClose={() => {
-            setFormMode(null)
-          }}
-        />
-      )}
-
-      {viewId && (
-        <TopUpDetailDialog
-          id={viewId}
-          onClose={() => {
-            setViewId(null)
-          }}
-          onCorrect={openCorrection}
         />
       )}
     </div>

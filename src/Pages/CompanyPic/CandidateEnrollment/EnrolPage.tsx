@@ -1,24 +1,24 @@
 import { useMemo, useState } from 'react'
 
-import { Check, Info, Search } from 'lucide-react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, Check, Info, Search } from 'lucide-react'
 import type React from 'react'
 
+import PageHeader from '@project/Components/Admin/PageHeader'
+import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
 import { Input } from '@project/Components/Common/Input'
 import Loader from '@project/Components/Common/Loader'
-import { Modal } from '@project/Components/Common/Modal'
 import { useAppTranslation } from '@project/i18n'
+import { AppPaths } from '@project/Routes/paths'
 import {
   useEnrollCandidatesMutation,
   useGetAssessmentSchedulesQuery,
   useGetEligibleCandidatesQuery,
   usePreviewEnrollmentQuery,
 } from '@project/Store/Api/companyPic.api'
-import type { Scheme } from '@project/Types/Features/admin'
-import type {
-  AssessmentMode,
-  EnrollmentSummary,
-} from '@project/Types/Features/companyPic'
+import type { FormTrack, Scheme } from '@project/Types/Features/admin'
+import type { LspSessionMode } from '@project/Types/Features/lsp'
 import { FORM_TRACK_LABELS, labelOf } from '@project/Utils/adminLookups'
 import { formatDisplayDate } from '@project/Utils/dateUtils'
 import {
@@ -30,14 +30,13 @@ import { enrollmentErrorMessage } from './enrollmentErrors'
 import ScheduleCard from './ScheduleCard'
 
 const KEY = 'companyPic.candidateEnrollment'
-const SCHEMES: Scheme[] = ['JK3', 'JK4']
+const TRACKS: { scheme: Scheme; formTrack: FormTrack }[] = [
+  { scheme: 'JK3', formTrack: 'CL' },
+  { scheme: 'JK3', formTrack: 'PORTFOLIO' },
+  { scheme: 'JK4', formTrack: 'CL' },
+  { scheme: 'JK4', formTrack: 'PORTFOLIO' },
+]
 type Step = 1 | 2 | 3
-
-interface EnrolWizardProps {
-  summary: EnrollmentSummary | undefined
-  initialScheme?: Scheme | undefined
-  onClose: () => void
-}
 
 const Stepper: React.FC<{ step: Step }> = ({ step }) => {
   const { t } = useAppTranslation()
@@ -47,7 +46,7 @@ const Stepper: React.FC<{ step: Step }> = ({ step }) => {
     { value: 3, label: t(`${KEY}.wizard.steps.review`) },
   ]
   return (
-    <ol className="mb-5 flex flex-wrap items-center gap-2 text-sm">
+    <ol className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 bg-white p-4 text-sm shadow-sm">
       {steps.map((item, index) => {
         const done = item.value < step
         const current = item.value === step
@@ -87,31 +86,52 @@ const Stepper: React.FC<{ step: Step }> = ({ step }) => {
 }
 
 /**
- * Enrol eligible agents (SOW Module 8). Schedule first, because its scheme
- * decides which agents can join; then the agents; then a preview of the
- * session and assessor the system assigns to each one, before saving.
+ * Enrol eligible agents (SOW Module 8) on a page. Schedule first, because its
+ * scheme and form track decide which agents can join; then the agents; then a
+ * preview of the session the system assigns, before the requests are sent to
+ * the LSP Admin for approval.
  */
-const EnrolWizard: React.FC<EnrolWizardProps> = ({
-  summary,
-  initialScheme,
-  onClose,
-}) => {
+const EnrolPage: React.FC = () => {
   const { t } = useAppTranslation()
-  const firstScheme: Scheme =
-    initialScheme ??
-    (summary?.readyByScheme.JK3 === 0 && summary.readyByScheme.JK4 > 0
-      ? 'JK4'
-      : 'JK3')
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const { data: candidates, isLoading: isLoadingCandidates } =
+    useGetEligibleCandidatesQuery(undefined, {
+      refetchOnMountOrArgChange: true,
+    })
+
+  const countFor = (scheme: Scheme, formTrack: FormTrack) =>
+    (candidates ?? []).filter(
+      (item) => item.scheme === scheme && item.formTrack === formTrack
+    ).length
+
+  const requested = params.get('scheme')
+  const firstTrack = TRACKS.find(
+    (item) =>
+      (requested === null || item.scheme === requested) &&
+      countFor(item.scheme, item.formTrack) > 0
+  ) ?? { scheme: 'JK3' as Scheme, formTrack: 'CL' as FormTrack }
+
+  const [track, setTrack] = useState<{
+    scheme: Scheme
+    formTrack: FormTrack
+  } | null>(null)
+  const active = track ?? firstTrack
   const [step, setStep] = useState<Step>(1)
-  const [scheme, setScheme] = useState<Scheme>(firstScheme)
-  const [mode, setMode] = useState<AssessmentMode | ''>('')
+  const [mode, setMode] = useState<LspSessionMode | ''>('')
   const [scheduleId, setScheduleId] = useState<string | null>(null)
   const [selected, setSelected] = useState<string[]>([])
   const [search, setSearch] = useState('')
 
   const { data: schedules, isFetching: isLoadingSchedules } =
-    useGetAssessmentSchedulesQuery({ scheme, ...(mode ? { mode } : {}) })
-  const { data: candidates } = useGetEligibleCandidatesQuery()
+    useGetAssessmentSchedulesQuery(
+      {
+        scheme: active.scheme,
+        formTrack: active.formTrack,
+        ...(mode ? { mode } : {}),
+      },
+      { refetchOnMountOrArgChange: true }
+    )
   const {
     data: preview,
     isFetching: isPreviewing,
@@ -124,8 +144,12 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
 
   const schedule = schedules?.find((item) => item.id === scheduleId)
   const pool = useMemo(
-    () => (candidates ?? []).filter((item) => item.scheme === scheme),
-    [candidates, scheme]
+    () =>
+      (candidates ?? []).filter(
+        (item) =>
+          item.scheme === active.scheme && item.formTrack === active.formTrack
+      ),
+    [candidates, active.scheme, active.formTrack]
   )
   const term = search.trim().toLowerCase()
   const visible = pool.filter(
@@ -140,8 +164,8 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
     ? Math.max(selected.length - schedule.usableSeats, 0)
     : 0
 
-  const chooseScheme = (value: Scheme) => {
-    setScheme(value)
+  const chooseTrack = (value: { scheme: Scheme; formTrack: FormTrack }) => {
+    setTrack(value)
     setScheduleId(null)
     setSelected([])
   }
@@ -173,43 +197,51 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
             })
           : t(`${KEY}.toast.enrolled`, { count: result.enrolled })
       )
-      onClose()
+      void navigate(AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT)
     } catch (error) {
       showErrorToast(enrollmentErrorMessage(t, error, `${KEY}.errors.enrol`))
     }
   }
 
+  const segment = (pressed: boolean) =>
+    `rounded-md px-3 py-1.5 text-sm font-medium focus:ring-2 focus:ring-primary-300 focus:outline-none ${
+      pressed
+        ? 'bg-white text-gray-900 shadow-sm'
+        : 'text-gray-600 hover:text-gray-900'
+    }`
+
   // ── Step 1 · schedule ──────────────────────────────────────────────────────
   const stepSchedule = (
-    <div>
+    <SectionCard title={t(`${KEY}.wizard.steps.schedule`)}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
-          aria-label={t(`${KEY}.wizard.scheme`)}
-          className="flex gap-1 rounded-lg bg-gray-100 p-1"
+          aria-label={t(`${KEY}.wizard.track`)}
+          className="flex flex-wrap gap-1 rounded-lg bg-gray-100 p-1"
         >
-          {SCHEMES.map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={scheme === value}
-              onClick={() => {
-                chooseScheme(value)
-              }}
-              className={`rounded-md px-3 py-1.5 text-sm font-medium focus:ring-2 focus:ring-primary-300 focus:outline-none ${
-                scheme === value
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {value}
-              <span className="ml-1.5 rounded-full bg-gray-200 px-1.5 text-xs text-gray-700">
-                {t(`${KEY}.wizard.waiting`, {
-                  count: summary?.readyByScheme[value] ?? 0,
-                })}
-              </span>
-            </button>
-          ))}
+          {TRACKS.map((item) => {
+            const pressed =
+              item.scheme === active.scheme &&
+              item.formTrack === active.formTrack
+            return (
+              <button
+                key={`${item.scheme}-${item.formTrack}`}
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => {
+                  chooseTrack(item)
+                }}
+                className={segment(pressed)}
+              >
+                {item.scheme} · {labelOf(t, FORM_TRACK_LABELS, item.formTrack)}
+                <span className="ml-1.5 rounded-full bg-gray-200 px-1.5 text-xs text-gray-700">
+                  {t(`${KEY}.wizard.waiting`, {
+                    count: countFor(item.scheme, item.formTrack),
+                  })}
+                </span>
+              </button>
+            )
+          })}
         </div>
         <div
           role="group"
@@ -225,11 +257,7 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
                 setMode(value)
                 setScheduleId(null)
               }}
-              className={`rounded-md px-3 py-1.5 text-sm font-medium focus:ring-2 focus:ring-primary-300 focus:outline-none ${
-                mode === value
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+              className={segment(mode === value)}
             >
               {value ? t(`${KEY}.mode.${value}`) : t('admin.common.all')}
             </button>
@@ -243,13 +271,16 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
         </div>
       ) : (schedules ?? []).length === 0 ? (
         <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-sm text-gray-600">
-          {t(`${KEY}.wizard.noSchedules`, { scheme })}
+          {t(`${KEY}.wizard.noSchedules`, {
+            scheme: active.scheme,
+            track: labelOf(t, FORM_TRACK_LABELS, active.formTrack),
+          })}
         </p>
       ) : (
         <div
           role="radiogroup"
           aria-label={t(`${KEY}.wizard.steps.schedule`)}
-          className="grid grid-cols-1 gap-3 md:grid-cols-2"
+          className="grid grid-cols-1 gap-3 lg:grid-cols-2"
         >
           {(schedules ?? []).map((item) => (
             <ScheduleCard
@@ -257,9 +288,11 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
               schedule={item}
               selected={item.id === scheduleId}
               disabledReason={
-                item.status === 'CLOSED'
-                  ? t(`${KEY}.schedule.closed`)
-                  : undefined
+                item.openForEnrollment
+                  ? undefined
+                  : t(`${KEY}.schedule.notOpen`, {
+                      status: t(`admin.status.${item.status}`),
+                    })
               }
               onSelect={() => {
                 setScheduleId(item.id)
@@ -268,12 +301,12 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
           ))}
         </div>
       )}
-    </div>
+    </SectionCard>
   )
 
   // ── Step 2 · agents ────────────────────────────────────────────────────────
   const stepAgents = (
-    <div>
+    <SectionCard title={t(`${KEY}.wizard.steps.agents`)}>
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div className="relative w-full sm:w-72">
           <Input
@@ -307,9 +340,16 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
         </div>
       )}
 
-      {pool.length === 0 ? (
+      {isLoadingCandidates ? (
+        <div className="flex justify-center py-10 text-primary-600">
+          <Loader size="lg" />
+        </div>
+      ) : pool.length === 0 ? (
         <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-sm text-gray-600">
-          {t(`${KEY}.wizard.noAgents`, { scheme })}
+          {t(`${KEY}.wizard.noAgents`, {
+            scheme: active.scheme,
+            track: labelOf(t, FORM_TRACK_LABELS, active.formTrack),
+          })}
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-gray-200">
@@ -365,6 +405,7 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
                       <p className="text-xs text-gray-500">{item.agentCode}</p>
                     </td>
                     <td className="px-3 py-2 text-gray-700">
+                      {item.scheme} ·{' '}
                       {labelOf(t, FORM_TRACK_LABELS, item.formTrack)}
                     </td>
                     <td className="px-3 py-2 text-gray-700">
@@ -382,17 +423,17 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
           </table>
         </div>
       )}
-    </div>
+    </SectionCard>
   )
 
   // ── Step 3 · review ────────────────────────────────────────────────────────
   const stepReview = (
-    <div>
+    <SectionCard title={t(`${KEY}.wizard.steps.review`)}>
       {schedule && (
         <p className="mb-3 text-sm text-gray-700">
           {t(`${KEY}.wizard.reviewIntro`, {
             count: selected.length,
-            code: schedule.code,
+            code: `${schedule.code} · ${schedule.name}`,
           })}
         </p>
       )}
@@ -410,7 +451,7 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-gray-200">
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[560px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wide text-gray-600 uppercase">
                 <th className="px-3 py-2">{t(`${KEY}.table.agent`)}</th>
@@ -425,9 +466,15 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
                     <p className="font-medium text-gray-900">{item.fullName}</p>
                     <p className="text-xs text-gray-500">{item.agentCode}</p>
                   </td>
-                  <td className="px-3 py-2 whitespace-nowrap text-gray-700">
+                  <td className="px-3 py-2 text-gray-700">
                     {item.sessionDate ? (
-                      `${formatDisplayDate(item.sessionDate)} · ${item.startTime ?? ''}–${item.endTime ?? ''}`
+                      <>
+                        <p>{item.sessionName}</p>
+                        <p className="text-xs whitespace-nowrap text-gray-500">
+                          {formatDisplayDate(item.sessionDate)} ·{' '}
+                          {item.startTime ?? ''}–{item.endTime ?? ''}
+                        </p>
+                      </>
                     ) : (
                       <span className="rounded-full bg-secondary-100 px-2 py-0.5 text-xs font-semibold text-secondary-800">
                         {t(`${KEY}.waitlistPosition`, {
@@ -437,7 +484,11 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
                     )}
                   </td>
                   <td className="px-3 py-2 text-gray-700">
-                    {item.assessorName ?? '–'}
+                    {item.sessionId
+                      ? item.assessorNames.length > 0
+                        ? item.assessorNames.join(', ')
+                        : t(`${KEY}.assessorsPending`)
+                      : '–'}
                   </td>
                 </tr>
               ))}
@@ -456,66 +507,76 @@ const EnrolWizard: React.FC<EnrolWizardProps> = ({
       <p className="mt-2 text-xs text-gray-500">
         {t(`${KEY}.wizard.nextStep`)}
       </p>
-    </div>
+    </SectionCard>
   )
 
   const canContinue =
-    (step === 1 && schedule?.status === 'OPEN') ||
+    (step === 1 && schedule?.openForEnrollment === true) ||
     (step === 2 && selected.length > 0)
 
-  const footer = (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <Button variant="secondary" onClick={onClose} disabled={isEnrolling}>
-        {t('admin.common.cancel')}
-      </Button>
-      <div className="flex gap-2">
-        {step > 1 && (
-          <Button
-            variant="ghost"
-            disabled={isEnrolling}
-            onClick={() => {
-              setStep((prev) => (prev === 3 ? 2 : 1))
-            }}
-          >
-            {t(`${KEY}.wizard.back`)}
-          </Button>
-        )}
-        {step < 3 ? (
-          <Button
-            disabled={!canContinue}
-            onClick={() => {
-              setStep((prev) => (prev === 1 ? 2 : 3))
-            }}
-          >
-            {t(`${KEY}.wizard.next`)}
-          </Button>
-        ) : (
-          <Button
-            isLoading={isEnrolling}
-            disabled={isPreviewing || !preview}
-            onClick={() => {
-              void confirm()
-            }}
-          >
-            {t(`${KEY}.wizard.confirm`, { count: selected.length })}
-          </Button>
-        )}
+  return (
+    <div>
+      <Link
+        to={AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT}
+        className="mb-3 inline-flex items-center gap-1 text-sm text-primary-700 hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        {t(`${KEY}.back`)}
+      </Link>
+      <PageHeader
+        title={t(`${KEY}.wizard.title`)}
+        description={t(`${KEY}.wizard.description`)}
+      />
+      <Stepper step={step} />
+
+      {step === 1 ? stepSchedule : step === 2 ? stepAgents : stepReview}
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+        <Button
+          variant="secondary"
+          disabled={isEnrolling}
+          onClick={() => {
+            void navigate(AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT)
+          }}
+        >
+          {t('admin.common.cancel')}
+        </Button>
+        <div className="flex gap-2">
+          {step > 1 && (
+            <Button
+              variant="ghost"
+              disabled={isEnrolling}
+              onClick={() => {
+                setStep((prev) => (prev === 3 ? 2 : 1))
+              }}
+            >
+              {t(`${KEY}.wizard.back`)}
+            </Button>
+          )}
+          {step < 3 ? (
+            <Button
+              disabled={!canContinue}
+              onClick={() => {
+                setStep((prev) => (prev === 1 ? 2 : 3))
+              }}
+            >
+              {t(`${KEY}.wizard.next`)}
+            </Button>
+          ) : (
+            <Button
+              isLoading={isEnrolling}
+              disabled={isPreviewing || !preview}
+              onClick={() => {
+                void confirm()
+              }}
+            >
+              {t(`${KEY}.wizard.confirm`, { count: selected.length })}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   )
-
-  return (
-    <Modal
-      isOpen
-      onClose={onClose}
-      size="4xl"
-      title={t(`${KEY}.wizard.title`)}
-      footer={footer}
-    >
-      <Stepper step={step} />
-      {step === 1 ? stepSchedule : step === 2 ? stepAgents : stepReview}
-    </Modal>
-  )
 }
 
-export default EnrolWizard
+export default EnrolPage

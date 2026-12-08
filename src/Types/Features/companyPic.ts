@@ -19,6 +19,15 @@ import type {
   ProductType,
   Scheme,
 } from './admin'
+import type {
+  LspEnrolledByRole,
+  LspEnrollmentHistoryItem,
+  LspEnrollmentStatus,
+  LspOnlineMeeting,
+  LspScheduleMode,
+  LspScheduleStatus,
+  LspSessionMode,
+} from './lsp'
 
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
@@ -287,29 +296,13 @@ export interface DepositQueryArgs extends ListQueryArgs {
 }
 
 // ─── Candidate Enrollment (Module 8) ──────────────────────────────────────────
+// One store with the LSP Admin: the PIC raises enrollment requests on LSP
+// schedules and the LSP Admin approves or rejects them (step 9).
 
-/**
- * PENDING_APPROVAL: enrolled by the PIC, waiting for the LSP Admin (step 9).
- * CONFIRMED: the LSP Admin approved, the seat is confirmed.
- * WAITLISTED: no seat was free; promoted when a seat is released.
- * REJECTED: the LSP Admin rejected the enrollment.
- * CANCELLED: cancelled by the PIC, the seat is released.
- */
-export type EnrollmentStatus =
-  'PENDING_APPROVAL' | 'CONFIRMED' | 'WAITLISTED' | 'REJECTED' | 'CANCELLED'
+/** Same statuses as the LSP Admin sees. */
+export type EnrollmentStatus = LspEnrollmentStatus
 
-/** Statuses that hold a place (a seat or a waitlist position). */
-export const ACTIVE_ENROLLMENT_STATUSES: EnrollmentStatus[] = [
-  'PENDING_APPROVAL',
-  'CONFIRMED',
-  'WAITLISTED',
-]
-
-export type AssessmentMode = 'ONLINE' | 'OFFLINE'
-export type ScheduleStatus = 'OPEN' | 'CLOSED'
-
-export interface ScheduleVenue {
-  centerId: string
+export interface SessionVenue {
   name: string
   city: string
   address: string
@@ -317,47 +310,53 @@ export interface ScheduleVenue {
 
 export interface AssessmentSession {
   id: string
+  name: string
   /** ISO date (yyyy-mm-dd) */
   date: string
-  /** HH:mm, local time */
+  /** HH:mm */
   startTime: string
   endTime: string
+  mode: LspSessionMode
+  /** `null` for online sessions */
+  venue: SessionVenue | null
   capacity: number
-  seatsTaken: number
+  /** Approved candidates (all companies) */
+  enrolledCount: number
+  /** Requests waiting for LSP approval (all companies) */
+  pendingCount: number
   seatsLeft: number
   assessors: { id: string; name: string }[]
-  /**
-   * Seats this company's agents can use: free seats in a session that has at
-   * least one assessor from another company (SOW Module 7 conflict rule).
-   */
+  /** An assessor of this session belongs to the PIC's company (SOW Module 7) */
+  conflict: boolean
+  /** Seats the PIC's agents can use: upcoming, conflict-free sessions only */
   usableSeats: number
 }
 
-/** Assessment schedule created by the LSP Admin (SOW Module 7). */
+/** An LSP assessment schedule, as the Company PIC sees it. */
 export interface AssessmentSchedule {
   id: string
   code: string
+  name: string
   scheme: Scheme
-  mode: AssessmentMode
-  /** `null` for online schedules */
-  venue: ScheduleVenue | null
-  status: ScheduleStatus
-  /** ISO 8601 */
-  registrationClosesAt: string
-  /** ISO date of the first and last session */
+  formTrack: FormTrack
+  mode: LspScheduleMode
+  status: LspScheduleStatus
+  /** OPEN and has an upcoming session */
+  openForEnrollment: boolean
+  /** ISO dates of the first and last session */
   startDate: string
   endDate: string
   sessions: AssessmentSession[]
   capacity: number
   seatsLeft: number
-  /** Seats this company's agents can take, see `AssessmentSession.usableSeats` */
   usableSeats: number
   waitlistCount: number
 }
 
 export interface ScheduleQueryArgs {
   scheme?: Scheme
-  mode?: AssessmentMode
+  formTrack?: FormTrack
+  mode?: LspSessionMode
 }
 
 /** An agent marked "Eligible for Scheduling" with no active enrollment. */
@@ -375,56 +374,39 @@ export interface EligibleCandidate {
 
 export interface EnrollmentListItem {
   id: string
-  agentId: string
+  enrollmentNo: string
   agentCode: string
   fullName: string
   scheme: Scheme
   formTrack: FormTrack
   scheduleId: string
   scheduleCode: string
-  mode: AssessmentMode
+  scheduleName: string
   sessionId: string | null
-  /** ISO date (yyyy-mm-dd), `null` while waitlisted */
+  sessionName: string | null
+  /** ISO date, `null` while waitlisted */
   sessionDate: string | null
   startTime: string | null
   endTime: string | null
+  mode: LspSessionMode | null
   venueName: string | null
-  assessorName: string | null
+  assessorNames: string[]
   status: EnrollmentStatus
   /** ISO 8601 */
   enrolledAt: string
+  enrolledBy: { name: string; role: LspEnrolledByRole }
   waitlistPosition: number | null
   /** Transfer and cancel are possible (active, session not started) */
   changeable: boolean
 }
 
-export type EnrollmentHistoryAction =
-  | 'ENROLLED'
-  | 'WAITLISTED'
-  | 'PROMOTED'
-  | 'APPROVED'
-  | 'REJECTED'
-  | 'TRANSFERRED'
-  | 'CANCELLED'
-
-export interface EnrollmentHistoryItem {
-  id: string
-  /** ISO 8601 */
-  date: string
-  action: EnrollmentHistoryAction
-  performedBy: string
-  comment: string | null
-}
-
 export interface EnrollmentDetail extends EnrollmentListItem {
   nik: string
-  email: string
-  phoneNumber: string
-  classification: Classification
   venueAddress: string | null
+  meeting: LspOnlineMeeting | null
   cancellationReason: string | null
-  /** Newest first */
-  history: EnrollmentHistoryItem[]
+  /** Newest first, shared with the LSP Admin */
+  history: LspEnrollmentHistoryItem[]
 }
 
 export interface EnrollmentSummary {
@@ -450,10 +432,11 @@ export interface EnrollmentPlacement {
   agentCode: string
   /** `null` when waitlisted */
   sessionId: string | null
+  sessionName: string | null
   sessionDate: string | null
   startTime: string | null
   endTime: string | null
-  assessorName: string | null
+  assessorNames: string[]
   waitlistPosition: number | null
 }
 

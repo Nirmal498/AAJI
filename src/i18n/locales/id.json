@@ -2130,7 +2130,9 @@
         "proofHint": "PDF, JPG, atau PNG, maksimal 5 MB. Klik atau letakkan file di sini.",
         "removeProof": "Hapus file",
         "submit": "Ajukan top-up",
-        "useShortfall": "Gunakan kekurangan ({{amount}})"
+        "useShortfall": "Gunakan kekurangan ({{amount}})",
+        "description": "Catat transfer bank untuk deposit sertifikasi. Keuangan AAJI memverifikasinya sebelum ditambahkan ke saldo.",
+        "details": "Detail transfer"
       },
       "filters": {
         "status": "Status"
@@ -2159,7 +2161,12 @@
         "verifiedAt": "Diverifikasi pada",
         "history": "Riwayat",
         "correct": "Perbaiki dan ajukan ulang",
-        "resubmit": "Ajukan ulang top-up"
+        "resubmit": "Ajukan ulang top-up",
+        "back": "Kembali ke detail top-up",
+        "sections": {
+          "transfer": "Transfer",
+          "verification": "Verifikasi"
+        }
       },
       "historyAction": {
         "SUBMITTED": "Diajukan",
@@ -2218,7 +2225,8 @@
       },
       "dialog": {
         "pendingNote_other": "Anda sudah memiliki {{count}} top-up yang menunggu verifikasi. Periksa sebelum mentransfer lagi."
-      }
+      },
+      "back": "Kembali ke Top-Up Deposit"
     },
     "candidateEnrollment": {
       "title": "Pendaftaran Kandidat",
@@ -2244,8 +2252,8 @@
         "readyHint": "JK3: {{jk3}} · JK4: {{jk4}}",
         "awaiting": "Menunggu persetujuan LSP",
         "awaitingHint": "Admin LSP mengonfirmasi kursi.",
-        "confirmed": "Dikonfirmasi",
-        "confirmedHint": "Kursi dikonfirmasi, undangan dikirim.",
+        "confirmed": "Terdaftar",
+        "confirmedHint": "Disetujui Admin LSP, kursi dikonfirmasi.",
         "waitlisted": "Daftar tunggu",
         "waitlistedHint": "Naik otomatis saat ada kursi yang dilepas."
       },
@@ -2283,7 +2291,10 @@
         "waitlist_other": "{{count}} agen di daftar tunggu",
         "conflictSeats_other": "{{count}} kursi hanya untuk asesor dari perusahaan Anda dan tidak dapat dipakai",
         "closed": "Ditutup: pendaftaran telah berakhir",
-        "noSeatsForTransfer": "Tidak ada kursi kosong untuk pemindahan"
+        "noSeatsForTransfer": "Tidak ada kursi kosong untuk pemindahan",
+        "sessionSeats_other": "{{count}} kursi tersisa",
+        "conflictSessions_other": "{{count}} sesi memiliki asesor dari perusahaan Anda dan tidak dapat dipakai",
+        "notOpen": "Tidak dibuka untuk pendaftaran ({{status}})"
       },
       "wizard": {
         "title": "Daftarkan kandidat",
@@ -2295,27 +2306,31 @@
         "scheme": "Skema",
         "mode": "Mode",
         "waiting": "{{count}} menunggu",
-        "noSchedules": "Belum ada jadwal {{scheme}} untuk mode ini.",
+        "noSchedules": "Belum ada jadwal {{scheme}} · {{track}} untuk mode ini.",
         "searchAgents": "Nama atau kode agen",
         "selectedOfSeats": "{{selected}} dipilih · {{seats}} kursi tersedia",
         "overflow_other": "{{count}} agen akan masuk daftar tunggu karena kursi jadwal tidak cukup.",
-        "noAgents": "Tidak ada agen {{scheme}} memenuhi syarat yang menunggu didaftarkan.",
+        "noAgents": "Tidak ada agen {{scheme}} · {{track}} memenuhi syarat yang menunggu didaftarkan.",
         "selectAll": "Pilih semua",
         "selectAgent": "Pilih {{name}}",
         "reviewIntro_other": "{{count}} agen akan didaftarkan di {{code}}.",
-        "assignmentRule": "Sistem menempatkan setiap agen ke sesi dan asesor. Asesor dari perusahaan Anda sendiri tidak pernah ditugaskan.",
+        "assignmentRule": "Sistem menempatkan setiap agen di sesi yang masih memiliki kursi. Sesi dengan asesor dari perusahaan Anda sendiri tidak pernah dipakai.",
         "reviewTotals": "{{enrolled}} mendapat kursi · {{waitlisted}} masuk daftar tunggu",
         "nextStep": "Admin LSP kemudian menyetujui setiap pendaftaran, dan agen menerima undangan.",
         "back": "Kembali",
         "next": "Lanjut",
-        "confirm_other": "Daftarkan {{count}} agen"
+        "confirm_other": "Daftarkan {{count}} agen",
+        "description": "Pilih jadwal asesmen LSP, pilih agen yang memenuhi syarat dengan skema dan jalur formulir yang sama, lalu tinjau penempatannya. Permintaan dikirim ke Admin LSP untuk disetujui.",
+        "track": "Skema dan jalur formulir"
       },
       "transfer": {
         "title": "Pindahkan {{name}}",
         "intro": "Saat ini di {{code}}. Pilih jadwal {{scheme}} lain yang masih dibuka.",
         "none": "Tidak ada jadwal lain yang dibuka untuk skema ini.",
         "note": "Setelah dipindahkan, Admin LSP menyetujui kursi baru lagi. Kursi lama diberikan ke agen berikutnya di daftar tunggu.",
-        "confirm": "Pindahkan"
+        "confirm": "Pindahkan",
+        "back": "Kembali ke pendaftaran",
+        "choose": "Pilih jadwal baru"
       },
       "cancel": {
         "title": "Batalkan pendaftaran",
@@ -2335,14 +2350,30 @@
         "email": "Email",
         "phone": "Telepon",
         "cancellationReason": "Alasan pembatalan",
-        "history": "Riwayat"
+        "history": "Riwayat",
+        "sections": {
+          "assessment": "Asesmen",
+          "agent": "Agen",
+          "request": "Permintaan"
+        },
+        "session": "Sesi",
+        "dateTime": "Tanggal dan waktu",
+        "mode": "Mode",
+        "meetingLater": "Tautan pertemuan dikirim bersama undangan.",
+        "noHistory": "Belum ada riwayat.",
+        "agentCode": "Kode agen",
+        "enrollmentNo": "Nomor pendaftaran",
+        "enrolledBy": "Diajukan oleh"
       },
       "statusHelp": {
         "PENDING_APPROVAL": "Menunggu Admin LSP menyetujui pendaftaran dan mengonfirmasi kursi.",
-        "CONFIRMED": "Kursi dikonfirmasi. Agen menerima undangan dan detail tempat.",
         "WAITLISTED": "Tidak ada kursi kosong. Agen masuk ke kursi pertama yang dilepas.",
         "REJECTED": "Admin LSP menolak pendaftaran.",
-        "CANCELLED": "Pendaftaran dibatalkan dan kursi dilepas."
+        "CANCELLED": "Pendaftaran dibatalkan dan kursi dilepas.",
+        "ENROLLED": "Admin LSP menyetujui pendaftaran. Agen menerima undangan dan detail tempat.",
+        "TRANSFERRED": "Pendaftaran ini dipindahkan ke jadwal lain. Lihat pendaftaran yang baru.",
+        "ATTENDED": "Agen menghadiri asesmen.",
+        "NO_SHOW": "Agen tidak menghadiri asesmen."
       },
       "historyAction": {
         "ENROLLED": "Didaftarkan",
@@ -2378,6 +2409,15 @@
         "sameSchedule": "Pilih jadwal yang berbeda.",
         "noSeats": "Tidak ada kursi kosong di jadwal ini.",
         "reasonRequired": "Masukkan alasan."
+      },
+      "back": "Kembali ke Pendaftaran Kandidat",
+      "assessorsPending": "Akan ditetapkan oleh LSP",
+      "history": {
+        "date": "Tanggal",
+        "action": "Aksi",
+        "performedBy": "Oleh",
+        "toStatus": "Status",
+        "comment": "Komentar"
       }
     }
   },
@@ -2606,7 +2646,9 @@
         "reason": "Alasan",
         "notify": "Beri tahu kandidat terdaftar dan asesor",
         "notifyCount": "{{candidates}} kandidat terdaftar dan {{assessors}} asesor akan diberi tahu.",
-        "confirm": "Jadwalkan ulang"
+        "confirm": "Jadwalkan ulang",
+        "back": "Kembali ke jadwal",
+        "sessionSection": "Sesi"
       },
       "assessorPicker": {
         "selected": "{{count}} dipilih",
@@ -2789,7 +2831,10 @@
         "ENROLLED": "Didaftarkan",
         "REJECTED": "Ditolak",
         "CANCELLED": "Dibatalkan",
-        "APPROVED": "Disetujui"
+        "APPROVED": "Disetujui",
+        "WAITLISTED": "Masuk daftar tunggu",
+        "PROMOTED": "Naik dari daftar tunggu ke kursi",
+        "TRANSFERRED": "Dipindahkan"
       },
       "rowActions": {
         "view": "Lihat pendaftaran {{name}}",
@@ -2824,7 +2869,8 @@
         "loadList": "Pendaftaran tidak dapat dimuat.",
         "loadHistory": "Riwayat tidak dapat dimuat.",
         "approve": "Pendaftaran tidak dapat disetujui.",
-        "reject": "Pendaftaran tidak dapat ditolak."
+        "reject": "Pendaftaran tidak dapat ditolak.",
+        "loadDetail": "Pendaftaran tidak dapat dimuat."
       },
       "approveDialog": {
         "title": "Setujui pendaftaran",
@@ -2836,6 +2882,16 @@
         "enrollment": "{{no}} - {{name}} ({{schedule}}, {{session}})",
         "reason": "Alasan",
         "confirm": "Tolak pendaftaran"
+      },
+      "detail": {
+        "back": "Kembali ke Pendaftaran",
+        "sections": {
+          "session": "Jadwal dan sesi",
+          "candidate": "Kandidat",
+          "request": "Permintaan"
+        },
+        "waitlistPosition": "Posisi daftar tunggu",
+        "cancellationReason": "Alasan pembatalan"
       }
     }
   }

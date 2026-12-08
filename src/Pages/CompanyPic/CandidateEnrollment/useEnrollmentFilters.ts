@@ -10,12 +10,16 @@ import type {
 
 const DEFAULT_PAGE_SIZE = 10
 export const DEFAULT_SORT = 'sessionDate:asc'
+/** Tabs, in workflow order. Same statuses as the LSP Admin. */
 export const ENROLLMENT_STATUSES: EnrollmentStatus[] = [
   'PENDING_APPROVAL',
-  'CONFIRMED',
+  'ENROLLED',
   'WAITLISTED',
   'REJECTED',
+  'TRANSFERRED',
   'CANCELLED',
+  'ATTENDED',
+  'NO_SHOW',
 ]
 const SCHEMES: Scheme[] = ['JK3', 'JK4']
 

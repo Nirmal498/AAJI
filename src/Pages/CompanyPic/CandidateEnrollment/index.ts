@@ -1,1 +1,5 @@
 export { default } from './CompanyPicCandidateEnrollmentPage'
+export { default as CompanyPicCandidateEnrollmentPage } from './CompanyPicCandidateEnrollmentPage'
+export { default as CompanyPicEnrollmentDetailPage } from './EnrollmentDetailPage'
+export { default as CompanyPicEnrolPage } from './EnrolPage'
+export { default as CompanyPicEnrollmentTransferPage } from './TransferPage'
