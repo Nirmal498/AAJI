@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 import { useRef, useState } from 'react'
 
+import { useAppTranslation } from '@project/i18n'
 import {
   type DocumentValidationResult,
   fileToDataURL,
@@ -21,7 +22,7 @@ export interface DocumentUploadProps {
 }
 
 export const DocumentUpload: React.FC<DocumentUploadProps> = ({
-  label = 'Upload Document',
+  label,
   accept = 'image/*',
   onUpload,
   onValidation,
@@ -31,6 +32,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
   previewUrl,
   showPreview = true,
 }) => {
+  const { t } = useAppTranslation()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [preview, setPreview] = useState<string | null>(previewUrl ?? null)
   const [isProcessing, setIsProcessing] = useState(false)
@@ -51,7 +53,14 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
       onValidation?.(validationResult)
 
       if (!validationResult.isValid) {
-        setLocalError(validationResult.error ?? 'File validation failed')
+        setLocalError(
+          validationResult.errorCode
+            ? t(
+                `common.documentUpload.errors.${validationResult.errorCode}`,
+                validationResult.errorParams
+              )
+            : t('common.documentUpload.errors.invalid')
+        )
         setIsProcessing(false)
         return
       }
@@ -61,7 +70,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
       setPreview(dataUrl)
       onUpload?.(file, dataUrl)
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Upload failed'
+      const message = t('common.documentUpload.errors.uploadFailed')
       setLocalError(message)
       console.error('Document upload error:', err)
     } finally {
@@ -107,9 +116,9 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
   return (
     <div className={className}>
-      {label && (
+      {(label ?? t('common.documentUpload.label')) && (
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          {label}
+          {label ?? t('common.documentUpload.label')}
         </label>
       )}
 
@@ -143,7 +152,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
               <>
                 <div className="w-8 h-8 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
                 <span className="text-sm text-gray-600 font-medium">
-                  Processing…
+                  {t('common.documentUpload.processing')}
                 </span>
               </>
             ) : (
@@ -163,10 +172,10 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
                 </svg>
                 <div className="text-center">
                   <span className="text-sm text-gray-600 font-medium">
-                    Click to upload or drag and drop
+                    {t('common.documentUpload.dropzone')}
                   </span>
                   <p className="text-xs text-gray-500 mt-1">
-                    JPG, PNG, WebP — up to 5MB
+                    {t('common.documentUpload.hint')}
                   </p>
                 </div>
               </>
@@ -179,7 +188,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
           <div className="relative bg-gray-100 rounded-lg border border-gray-200 overflow-hidden">
             <img
               src={preview}
-              alt="Document preview"
+              alt={t('common.documentUpload.previewAlt')}
               className="w-full h-auto max-h-64 object-cover"
             />
             {/* Uploaded Badge */}
@@ -191,7 +200,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
                   clipRule="evenodd"
                 />
               </svg>
-              Uploaded
+              {t('common.documentUpload.uploaded')}
             </div>
           </div>
 
@@ -202,14 +211,14 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
               disabled={disabled || isProcessing}
               className="flex-1 px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
             >
-              Remove
+              {t('common.documentUpload.remove')}
             </button>
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={disabled || isProcessing}
               className="flex-1 px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
             >
-              Replace
+              {t('common.documentUpload.replace')}
             </button>
           </div>
         </div>

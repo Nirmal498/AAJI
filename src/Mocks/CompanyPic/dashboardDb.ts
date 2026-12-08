@@ -1,5 +1,6 @@
 import { getCompaniesDb } from '@project/Mocks/AajiAdmin/companiesDb'
 import { getOwnAgentRows } from '@project/Mocks/CompanyPic/companyPicAgents'
+import { getEnrollmentSummary } from '@project/Mocks/CompanyPic/companyPicEnrollments'
 import dashboardJson from '@project/Mocks/CompanyPic/dashboard.summary.response.json'
 import { getDepositsDb } from '@project/Mocks/CompanyPic/depositsDb'
 import type {
@@ -25,6 +26,7 @@ export const getCompanyPicDashboard = (): CompanyPicDashboardSummary => {
 
   const rows = getOwnAgentRows()
   const deposits = getDepositsDb().list
+  const enrolment = getEnrollmentSummary()
   const count = (status: string) =>
     rows.filter((row) => row.picApproval.status === status).length
   const total = rows.length
@@ -52,7 +54,10 @@ export const getCompanyPicDashboard = (): CompanyPicDashboardSummary => {
       agentsPendingApproval: count('PENDING'),
       agentsApproved: approved,
       agentsRejected: count('REJECTED'),
-      candidatesEnrolled: stageCounts.ENROLLED,
+      // Live from Candidate Enrollment: seats awaiting approval or confirmed
+      candidatesEnrolled:
+        enrolment.statusCounts.PENDING_APPROVAL +
+        enrolment.statusCounts.ENROLLED,
       // Live from the Deposit Top-Up records
       pendingDepositApprovals: deposits.filter(
         (item) => item.status === 'PENDING'

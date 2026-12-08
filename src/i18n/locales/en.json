@@ -30,6 +30,36 @@
     "select": {
       "searchPlaceholder": "Search…",
       "noResults": "No matching options."
+    },
+    "documentUpload": {
+      "label": "Upload document",
+      "dropzone": "Click to upload or drag and drop",
+      "hint": "JPG, PNG or WebP, 100 KB to 5 MB",
+      "previewAlt": "Document preview",
+      "uploaded": "Uploaded",
+      "remove": "Remove",
+      "replace": "Replace",
+      "processing": "Processing…",
+      "errors": {
+        "noFile": "No file selected.",
+        "invalidType": "This file type is not allowed ({{type}}). Use JPG, PNG or WebP.",
+        "tooSmall": "The file is too small ({{size}}). The minimum is 100 KB.",
+        "tooLarge": "The file is too large ({{size}}). The maximum is 5 MB.",
+        "invalid": "This file cannot be used.",
+        "uploadFailed": "The file could not be uploaded. Please try again."
+      }
+    },
+    "signaturePad": {
+      "valid": "Signature valid. Ready to confirm.",
+      "keepDrawing": "Continue drawing to create a valid signature.",
+      "undo": "Undo",
+      "undoTitle": "Undo last stroke",
+      "clear": "Clear",
+      "clearTitle": "Clear entire signature",
+      "confirm": "Confirm signature",
+      "confirmTitle": "Confirm and capture signature",
+      "draw": "Draw signature",
+      "instructions": "Draw your signature using your mouse or touchscreen"
     }
   },
   "buttons": {
@@ -369,7 +399,8 @@
       "WAITLISTED": "Waitlisted",
       "TRANSFERRED": "Transferred",
       "ATTENDED": "Attended",
-      "NO_SHOW": "No show"
+      "NO_SHOW": "No show",
+      "CONFIRMED": "Confirmed"
     },
     "lookups": {
       "gender": {
@@ -1518,7 +1549,19 @@
       "supervisorName": "Supervisor's full name",
       "productType": "Select product type",
       "email": "Valid email address",
-      "currentAddress": "Enter your current address"
+      "currentAddress": "Enter your current address",
+      "idCardRt": "e.g. 001",
+      "idCardRw": "e.g. 005",
+      "idCardDistrict": "Enter district (Kecamatan)",
+      "idCardVillage": "Enter village / sub-district (Kelurahan)",
+      "idCardCity": "Select city / regency",
+      "idCardProvince": "Select province",
+      "currentRt": "e.g. 001",
+      "currentRw": "e.g. 005",
+      "currentDistrict": "Enter district (Kecamatan)",
+      "currentVillage": "Enter village / sub-district (Kelurahan)",
+      "currentCity": "Select city / regency",
+      "currentProvince": "Select province"
     },
     "options": {
       "gender": {
@@ -1726,10 +1769,22 @@
       "draftSaved": "Draft saved successfully",
       "registrationSubmitted": "Registration submitted successfully",
       "fillRequiredFields": "Please fill in at least the agent name before saving",
-      "confirmSignature": "Signature captured successfully"
+      "confirmSignature": "Signature captured successfully",
+      "ocrFailed": "The ID card could not be read. Check the photo and try again.",
+      "selfieIssuesDetected": "Selfie issues found: {{issues}}",
+      "selfieVerifyFailed": "The selfie could not be verified. Please try again.",
+      "submitFailed": "The registration could not be submitted. Please try again.",
+      "draftFailed": "The draft could not be saved. Please try again."
     },
     "declaration": "I hereby declare that all information provided in this registration form is true, accurate, and complete to the best of my knowledge. I understand that any false information may result in rejection of my application.",
-    "confirmDeclaration": "Please confirm the declaration to proceed."
+    "confirmDeclaration": "Please confirm the declaration to proceed.",
+    "selfieIssues": {
+      "processingFailed": "The image could not be processed.",
+      "landscape": "The photo is landscape. Use a portrait photo.",
+      "lowResolution": "The resolution is too low. Use at least 640 × 640 pixels.",
+      "tooDark": "The photo is too dark. Use better lighting.",
+      "tooBright": "The photo is too bright. Reduce glare."
+    }
   },
   "companyPic": {
     "common": {
@@ -2076,7 +2131,9 @@
         "proofHint": "PDF, JPG or PNG, up to 5 MB. Click or drop a file here.",
         "removeProof": "Remove file",
         "submit": "Submit top-up",
-        "useShortfall": "Use shortfall ({{amount}})"
+        "useShortfall": "Use shortfall ({{amount}})",
+        "description": "Record a bank transfer of the certification deposit. AAJI Finance verifies it before it is added to the balance.",
+        "details": "Transfer details"
       },
       "filters": {
         "status": "Status"
@@ -2105,7 +2162,12 @@
         "verifiedAt": "Verified at",
         "history": "History",
         "correct": "Correct and resubmit",
-        "resubmit": "Resubmit top-up"
+        "resubmit": "Resubmit top-up",
+        "back": "Back to top-up details",
+        "sections": {
+          "transfer": "Transfer",
+          "verification": "Verification"
+        }
       },
       "historyAction": {
         "SUBMITTED": "Submitted",
@@ -2166,31 +2228,210 @@
       "dialog": {
         "pendingNote_one": "You already have {{count}} top-up waiting for verification. Check it before transferring again.",
         "pendingNote_other": "You already have {{count}} top-ups waiting for verification. Check them before transferring again."
-      }
+      },
+      "back": "Back to Deposit Top-Up"
     },
     "candidateEnrollment": {
       "title": "Candidate Enrollment",
-      "description": "Enroll approved candidates in certification activities, track enrollment status, and manage scheduling.",
+      "description": "Enrol agents who are eligible for scheduling into an assessment, and follow each enrollment until the LSP confirms the seat.",
+      "enrol": "Enrol candidates",
+      "noneReady": "No eligible agents are waiting to be enrolled.",
       "search": "Search",
-      "searchPlaceholder": "Candidate name or agent code",
-      "noData": "No enrollments found.",
-      "viewDetails": "View details",
+      "searchPlaceholder": "Agent name, code or schedule",
+      "noData": "No enrollments yet.",
+      "noMatches": "No enrollments match the current filters.",
+      "waitlistPosition": "Waitlist #{{position}}",
+      "mode": {
+        "ONLINE": "Online",
+        "OFFLINE": "Offline"
+      },
+      "readyBanner": {
+        "title_one": "{{count}} eligible agent is ready to enrol",
+        "title_other": "{{count}} eligible agents are ready to enrol",
+        "text": "AAJI Admin has confirmed their eligibility. Enrol them into an assessment schedule.",
+        "action": "Enrol {{scheme}} ({{count}})"
+      },
+      "summary": {
+        "ready": "Ready to enrol",
+        "readyHint": "JK3: {{jk3}} · JK4: {{jk4}}",
+        "awaiting": "Awaiting LSP approval",
+        "awaitingHint": "The LSP Admin confirms the seat.",
+        "confirmed": "Enrolled",
+        "confirmedHint": "Approved by the LSP Admin, seat confirmed.",
+        "waitlisted": "Waitlisted",
+        "waitlistedHint": "Moved up automatically when a seat is released."
+      },
       "filters": {
-        "scheme": "Scheme",
-        "competencyLevel": "Competency Level",
-        "status": "Status"
+        "status": "Status",
+        "scheme": "Scheme"
       },
       "table": {
-        "candidateName": "Candidate Name",
-        "agentCode": "Agent Code",
-        "scheme": "Scheme",
-        "competencyLevel": "Competency Level",
-        "enrollmentDate": "Enrollment Date",
+        "agent": "Agent",
+        "formTrack": "Scheme · form track",
+        "schedule": "Schedule",
+        "session": "Session",
+        "assessor": "Assessor",
         "status": "Status",
-        "actions": "Actions"
+        "enrolledAt": "Enrolled",
+        "actions": "Actions",
+        "officeCity": "Office city",
+        "eligibleSince": "Eligible since"
       },
       "rowActions": {
-        "view": "View {{name}}"
+        "view": "View enrollment of {{name}}",
+        "transfer": "Transfer {{name}}",
+        "cancel": "Cancel enrollment of {{name}}",
+        "locked": "Not available: the enrollment is closed or the session has started"
+      },
+      "actions": {
+        "transfer": "Transfer",
+        "cancel": "Cancel enrollment"
+      },
+      "schedule": {
+        "sessions_one": "{{count}} session",
+        "sessions_other": "{{count}} sessions",
+        "closes": "registration closes {{date}}",
+        "seatsLeft_one": "{{count}} seat left for your agents",
+        "seatsLeft_other": "{{count}} seats left for your agents",
+        "waitlistOnly": "Full: new agents join the waitlist",
+        "waitlist_one": "{{count}} agent on the waitlist",
+        "waitlist_other": "{{count}} agents on the waitlist",
+        "conflictSeats_one": "{{count}} seat is held for assessors from your company and cannot be used",
+        "conflictSeats_other": "{{count}} seats are held for assessors from your company and cannot be used",
+        "closed": "Closed: registration has ended",
+        "noSeatsForTransfer": "No seat free for a transfer",
+        "sessionSeats_one": "{{count}} seat left",
+        "sessionSeats_other": "{{count}} seats left",
+        "conflictSessions_one": "{{count}} session has an assessor from your company and cannot be used",
+        "conflictSessions_other": "{{count}} sessions have an assessor from your company and cannot be used",
+        "notOpen": "Not open for enrollment ({{status}})"
+      },
+      "wizard": {
+        "title": "Enrol candidates",
+        "steps": {
+          "schedule": "Choose schedule",
+          "agents": "Choose agents",
+          "review": "Review assignment"
+        },
+        "scheme": "Scheme",
+        "mode": "Mode",
+        "waiting": "{{count}} waiting",
+        "noSchedules": "There is no {{scheme}} · {{track}} schedule for this mode.",
+        "searchAgents": "Name or agent code",
+        "selectedOfSeats": "{{selected}} selected · {{seats}} seats available",
+        "overflow_one": "{{count}} agent will join the waitlist because the schedule does not have enough seats.",
+        "overflow_other": "{{count}} agents will join the waitlist because the schedule does not have enough seats.",
+        "noAgents": "No eligible {{scheme}} · {{track}} agents are waiting to be enrolled.",
+        "selectAll": "Select all",
+        "selectAgent": "Select {{name}}",
+        "reviewIntro_one": "{{count}} agent will be enrolled in {{code}}.",
+        "reviewIntro_other": "{{count}} agents will be enrolled in {{code}}.",
+        "assignmentRule": "The system places each agent in a session with free seats. Sessions with an assessor from your own company are never used.",
+        "reviewTotals": "{{enrolled}} get a seat · {{waitlisted}} join the waitlist",
+        "nextStep": "The LSP Admin then approves each enrollment, and the agent receives the invitation.",
+        "back": "Back",
+        "next": "Next",
+        "confirm_one": "Enrol {{count}} agent",
+        "confirm_other": "Enrol {{count}} agents",
+        "description": "Choose an LSP assessment schedule, select eligible agents with the same scheme and form track, and review where each one is placed. The requests go to the LSP Admin for approval.",
+        "track": "Scheme and form track"
+      },
+      "transfer": {
+        "title": "Transfer {{name}}",
+        "intro": "Currently in {{code}}. Choose another open {{scheme}} schedule.",
+        "none": "There is no other open schedule for this scheme.",
+        "note": "After a transfer the LSP Admin approves the new seat again. The old seat goes to the next agent on the waitlist.",
+        "confirm": "Transfer",
+        "back": "Back to enrollment",
+        "choose": "Choose the new schedule"
+      },
+      "cancel": {
+        "title": "Cancel enrollment",
+        "intro": "Cancel the enrollment of {{name}} in {{code}} on {{date}}?",
+        "introWaitlist": "Remove {{name}} from the waitlist of {{code}}?",
+        "note": "The seat goes to the next agent on the waitlist. The agent can be enrolled again later.",
+        "reason": "Reason",
+        "reasonPlaceholder": "Why is the enrollment cancelled?",
+        "keep": "Keep enrollment",
+        "confirm": "Cancel enrollment"
+      },
+      "detail": {
+        "title": "Enrollment details",
+        "nik": "National ID (NIK)",
+        "classification": "Classification",
+        "venue": "Venue",
+        "email": "Email",
+        "phone": "Phone",
+        "cancellationReason": "Cancellation reason",
+        "history": "History",
+        "sections": {
+          "assessment": "Assessment",
+          "agent": "Agent",
+          "request": "Request"
+        },
+        "session": "Session",
+        "dateTime": "Date and time",
+        "mode": "Mode",
+        "meetingLater": "The meeting link is sent with the invitation.",
+        "noHistory": "No history yet.",
+        "agentCode": "Agent code",
+        "enrollmentNo": "Enrollment number",
+        "enrolledBy": "Requested by"
+      },
+      "statusHelp": {
+        "PENDING_APPROVAL": "Waiting for the LSP Admin to approve the enrollment and confirm the seat.",
+        "WAITLISTED": "No seat was free. The agent moves into the first seat that is released.",
+        "REJECTED": "The LSP Admin rejected the enrollment.",
+        "CANCELLED": "The enrollment was cancelled and the seat released.",
+        "ENROLLED": "The LSP Admin approved the enrollment. The agent receives the invitation and venue details.",
+        "TRANSFERRED": "This enrollment was moved to another schedule. See the new enrollment.",
+        "ATTENDED": "The agent attended the assessment.",
+        "NO_SHOW": "The agent did not attend the assessment."
+      },
+      "historyAction": {
+        "ENROLLED": "Enrolled",
+        "WAITLISTED": "Added to the waitlist",
+        "PROMOTED": "Moved from the waitlist to a seat",
+        "APPROVED": "Approved by the LSP Admin",
+        "REJECTED": "Rejected by the LSP Admin",
+        "TRANSFERRED": "Transferred",
+        "CANCELLED": "Cancelled"
+      },
+      "toast": {
+        "enrolled_one": "{{count}} agent enrolled. The LSP Admin will confirm the seat.",
+        "enrolled_other": "{{count}} agents enrolled. The LSP Admin will confirm the seats.",
+        "enrolledWithWaitlist": "{{enrolled}} enrolled and {{waitlisted}} added to the waitlist.",
+        "transferred": "{{name}} transferred.",
+        "cancelled": "Enrollment of {{name}} cancelled."
+      },
+      "errors": {
+        "loadSummary": "The enrollment summary could not be loaded.",
+        "loadList": "The enrollments could not be loaded.",
+        "load": "The enrollment could not be loaded.",
+        "enrol": "The agents could not be enrolled.",
+        "preview": "The assignment could not be prepared.",
+        "transfer": "The enrollment could not be transferred.",
+        "cancel": "The enrollment could not be cancelled.",
+        "scheduleNotFound": "This schedule no longer exists.",
+        "scheduleClosed": "Registration for this schedule has closed.",
+        "noAgents": "Select at least one agent.",
+        "alreadyEnrolled": "Already enrolled: {{names}}.",
+        "notEligible": "Not eligible for scheduling: {{names}}.",
+        "schemeMismatch": "The scheme does not match the schedule: {{names}}.",
+        "enrollmentNotFound": "This enrollment was not found.",
+        "enrollmentLocked": "This enrollment can no longer be changed.",
+        "sameSchedule": "Choose a different schedule.",
+        "noSeats": "No seat is free in this schedule.",
+        "reasonRequired": "Enter a reason."
+      },
+      "back": "Back to Candidate Enrollment",
+      "assessorsPending": "To be assigned by the LSP",
+      "history": {
+        "date": "Date",
+        "action": "Action",
+        "performedBy": "By",
+        "toStatus": "Status",
+        "comment": "Comment"
       }
     }
   },
@@ -2419,7 +2660,9 @@
         "reason": "Reason",
         "notify": "Notify enrolled candidates and assessors",
         "notifyCount": "{{candidates}} enrolled candidates and {{assessors}} assessors will be notified.",
-        "confirm": "Reschedule"
+        "confirm": "Reschedule",
+        "back": "Back to schedule",
+        "sessionSection": "Session"
       },
       "assessorPicker": {
         "selected": "{{count}} selected",
@@ -2602,7 +2845,10 @@
         "ENROLLED": "Enrolled",
         "REJECTED": "Rejected",
         "CANCELLED": "Cancelled",
-        "APPROVED": "Approved"
+        "APPROVED": "Approved",
+        "WAITLISTED": "Added to the waitlist",
+        "PROMOTED": "Moved from the waitlist to a seat",
+        "TRANSFERRED": "Transferred"
       },
       "rowActions": {
         "view": "View enrollment of {{name}}",
@@ -2637,7 +2883,8 @@
         "loadList": "The enrollments could not be loaded.",
         "loadHistory": "The history could not be loaded.",
         "approve": "The enrollment could not be approved.",
-        "reject": "The enrollment could not be rejected."
+        "reject": "The enrollment could not be rejected.",
+        "loadDetail": "The enrollment could not be loaded."
       },
       "approveDialog": {
         "title": "Approve enrollment",
@@ -2649,6 +2896,16 @@
         "enrollment": "{{no}} - {{name}} ({{schedule}}, {{session}})",
         "reason": "Reason",
         "confirm": "Reject enrollment"
+      },
+      "detail": {
+        "back": "Back to Enrollments",
+        "sections": {
+          "session": "Schedule and session",
+          "candidate": "Candidate",
+          "request": "Request"
+        },
+        "waitlistPosition": "Waitlist position",
+        "cancellationReason": "Cancellation reason"
       }
     }
   }

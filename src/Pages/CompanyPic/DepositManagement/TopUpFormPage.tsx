@@ -1,11 +1,16 @@
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import type React from 'react'
 
+import PageHeader from '@project/Components/Admin/PageHeader'
+import { SectionCard } from '@project/Components/Admin/SectionCard'
 import Loader from '@project/Components/Common/Loader'
-import { Modal } from '@project/Components/Common/Modal'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
+import { AppPaths, companyPicDepositDetailPath } from '@project/Routes/paths'
 import {
   useGetDepositQuery,
+  useGetDepositSummaryQuery,
   useResubmitDepositMutation,
   useSubmitDepositMutation,
 } from '@project/Store/Api/companyPic.api'
@@ -23,15 +28,6 @@ import { errorCodeOf, FIELD_OF_ERROR } from './topUpErrors'
 import TopUpForm from './TopUpForm'
 
 const KEY = 'companyPic.depositManagement'
-
-export type TopUpDialogMode =
-  { kind: 'new'; amount?: number } | { kind: 'resubmit'; id: string }
-
-interface TopUpFormDialogProps {
-  mode: TopUpDialogMode
-  summary: DepositSummary | undefined
-  onClose: () => void
-}
 
 /** Left column: what to do before and after submitting. */
 const Instructions: React.FC<{ summary: DepositSummary | undefined }> = ({
@@ -104,17 +100,27 @@ const Instructions: React.FC<{ summary: DepositSummary | undefined }> = ({
 }
 
 /**
- * New top-up and the correction of a returned top-up share this dialog. The
- * Finance remark is shown while correcting, so the PIC knows what to fix.
+ * New top-up (`/new`) and the correction of a returned top-up
+ * (`/:id/resubmit`) share this page. The Finance remark is shown while
+ * correcting, so the PIC knows what to fix.
  */
-const TopUpFormDialog: React.FC<TopUpFormDialogProps> = ({
-  mode,
-  summary,
-  onClose,
-}) => {
+const TopUpFormPage: React.FC = () => {
   const { t } = useAppTranslation()
-  const isResubmit = mode.kind === 'resubmit'
-  const resubmitId = isResubmit ? mode.id : ''
+  const navigate = useNavigate()
+  const { id } = useParams<{ id: string }>()
+  const [params] = useSearchParams()
+  const isResubmit = id !== undefined
+  const resubmitId = id ?? ''
+  const prefill = Number(params.get('amount'))
+  const { data: summary } = useGetDepositSummaryQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+  })
+  const backPath = isResubmit
+    ? companyPicDepositDetailPath(resubmitId)
+    : AppPaths.COMPANY_PIC_DEPOSIT_MANAGEMENT
+  const onClose = () => {
+    void navigate(backPath)
+  }
   const {
     data: existing,
     isLoading,
@@ -135,7 +141,11 @@ const TopUpFormDialog: React.FC<TopUpFormDialogProps> = ({
         await submitDeposit(values).unwrap()
         showSuccessToast(t(`${KEY}.toast.submitted`))
       }
-      onClose()
+      void navigate(
+        isResubmit
+          ? companyPicDepositDetailPath(resubmitId)
+          : AppPaths.COMPANY_PIC_DEPOSIT_MANAGEMENT
+      )
       return null
     } catch (err) {
       const code = errorCodeOf(err) ?? 'save'
@@ -182,8 +192,8 @@ const TopUpFormDialog: React.FC<TopUpFormDialogProps> = ({
                   bankReference: existing.bankReference,
                   proof: null,
                 }
-              : mode.kind === 'new' && mode.amount
-                ? { amount: String(mode.amount) }
+              : Number.isInteger(prefill) && prefill > 0
+                ? { amount: String(prefill) }
                 : {}
           }
           suggestedAmount={isResubmit ? 0 : (summary?.shortfall ?? 0)}
@@ -199,22 +209,30 @@ const TopUpFormDialog: React.FC<TopUpFormDialogProps> = ({
   }
 
   return (
-    <Modal
-      isOpen
-      onClose={onClose}
-      size="4xl"
-      title={
-        isResubmit ? t(`${KEY}.detail.resubmitTitle`) : t(`${KEY}.form.title`)
-      }
-    >
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
-        <div className="md:col-span-2">
+    <div>
+      <Link
+        to={backPath}
+        className="mb-3 inline-flex items-center gap-1 text-sm text-primary-700 hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        {isResubmit ? t(`${KEY}.detail.back`) : t(`${KEY}.back`)}
+      </Link>
+      <PageHeader
+        title={
+          isResubmit ? t(`${KEY}.detail.resubmitTitle`) : t(`${KEY}.form.title`)
+        }
+        description={t(`${KEY}.form.description`)}
+      />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+          <SectionCard title={t(`${KEY}.form.details`)}>{form}</SectionCard>
+        </div>
+        <div className="lg:col-span-2">
           <Instructions summary={summary} />
         </div>
-        <div className="md:col-span-3">{form}</div>
       </div>
-    </Modal>
+    </div>
   )
 }
 
-export default TopUpFormDialog
+export default TopUpFormPage

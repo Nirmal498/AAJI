@@ -102,4 +102,7 @@ export const LSP_ENROLLMENT_HISTORY_ACTION_LABELS: Record<
   APPROVED: 'lsp.enrollments.historyAction.APPROVED',
   REJECTED: 'lsp.enrollments.historyAction.REJECTED',
   CANCELLED: 'lsp.enrollments.historyAction.CANCELLED',
+  WAITLISTED: 'lsp.enrollments.historyAction.WAITLISTED',
+  PROMOTED: 'lsp.enrollments.historyAction.PROMOTED',
+  TRANSFERRED: 'lsp.enrollments.historyAction.TRANSFERRED',
 }

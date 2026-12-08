@@ -88,10 +88,15 @@ export const AppPaths = {
   COMPANY_PIC_SCHEME_ASSIGNMENT: '/company-pic/scheme-assignment',
   COMPANY_PIC_SCHEME_ASSIGNMENT_DETAIL: '/company-pic/scheme-assignment/:id',
   COMPANY_PIC_DEPOSIT_MANAGEMENT: '/company-pic/deposit-management',
+  COMPANY_PIC_DEPOSIT_NEW: '/company-pic/deposit-management/new',
   COMPANY_PIC_DEPOSIT_DETAIL: '/company-pic/deposit-management/:id',
+  COMPANY_PIC_DEPOSIT_RESUBMIT: '/company-pic/deposit-management/:id/resubmit',
   COMPANY_PIC_CANDIDATE_ENROLLMENT: '/company-pic/candidate-enrollment',
+  COMPANY_PIC_CANDIDATE_ENROLLMENT_NEW: '/company-pic/candidate-enrollment/new',
   COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL:
     '/company-pic/candidate-enrollment/:id',
+  COMPANY_PIC_CANDIDATE_ENROLLMENT_TRANSFER:
+    '/company-pic/candidate-enrollment/:id/transfer',
 
   // LSP Admin panel (Modules 7 to 17)
   LSP: '/lsp',
@@ -170,6 +175,17 @@ export const companyPicDepositDetailPath = (id: string): string =>
 /** Builds the Company PIC Candidate Enrollment detail URL for an enrollment id. */
 export const companyPicCandidateEnrollmentDetailPath = (id: string): string =>
   AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL.replace(
+    ':id',
+    encodeURIComponent(id)
+  )
+
+/** Builds the Company PIC top-up resubmission URL for a returned top-up. */
+export const companyPicDepositResubmitPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_DEPOSIT_RESUBMIT.replace(':id', encodeURIComponent(id))
+
+/** Builds the Company PIC transfer URL for an enrollment id. */
+export const companyPicCandidateEnrollmentTransferPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_TRANSFER.replace(
     ':id',
     encodeURIComponent(id)
   )

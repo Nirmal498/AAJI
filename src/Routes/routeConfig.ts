@@ -219,6 +219,31 @@ const CompanyPicCandidateEnrollmentPage = lazy(
   () => import('@project/Pages/CompanyPic/CandidateEnrollment')
 )
 
+const CompanyPicEnrolPage = lazy(() =>
+  import('@project/Pages/CompanyPic/CandidateEnrollment').then((m) => ({
+    default: m.CompanyPicEnrolPage,
+  }))
+)
+const CompanyPicEnrollmentDetailPage = lazy(() =>
+  import('@project/Pages/CompanyPic/CandidateEnrollment').then((m) => ({
+    default: m.CompanyPicEnrollmentDetailPage,
+  }))
+)
+const CompanyPicEnrollmentTransferPage = lazy(() =>
+  import('@project/Pages/CompanyPic/CandidateEnrollment').then((m) => ({
+    default: m.CompanyPicEnrollmentTransferPage,
+  }))
+)
+const CompanyPicTopUpDetailPage = lazy(() =>
+  import('@project/Pages/CompanyPic/DepositManagement').then((m) => ({
+    default: m.CompanyPicTopUpDetailPage,
+  }))
+)
+const CompanyPicTopUpFormPage = lazy(() =>
+  import('@project/Pages/CompanyPic/DepositManagement').then((m) => ({
+    default: m.CompanyPicTopUpFormPage,
+  }))
+)
 const NotFoundPage = lazy(() => import('@project/Pages/Errors/NotFoundPage'))
 const UnauthorizedPage = lazy(
   () => import('@project/Pages/Errors/UnauthorizedPage')
@@ -740,6 +765,54 @@ const companyPicRoutes: RouteConfig[] = [
     component: CompanyPicCandidateEnrollmentPage,
     layout: 'companyPic',
     label: 'Candidate Enrollment',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_DEPOSIT_NEW,
+    component: CompanyPicTopUpFormPage,
+    layout: 'companyPic',
+    label: 'New Top-Up',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_DEPOSIT_DETAIL,
+    component: CompanyPicTopUpDetailPage,
+    layout: 'companyPic',
+    label: 'Top-Up Details',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_DEPOSIT_RESUBMIT,
+    component: CompanyPicTopUpFormPage,
+    layout: 'companyPic',
+    label: 'Resubmit Top-Up',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_NEW,
+    component: CompanyPicEnrolPage,
+    layout: 'companyPic',
+    label: 'Enrol Candidates',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL,
+    component: CompanyPicEnrollmentDetailPage,
+    layout: 'companyPic',
+    label: 'Enrollment Details',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_TRANSFER,
+    component: CompanyPicEnrollmentTransferPage,
+    layout: 'companyPic',
+    label: 'Transfer Enrollment',
     showInNav: false,
     roles: COMPANY_PIC_ROLES,
   },

@@ -189,9 +189,93 @@
       },
       "enrollmentStatus": "PENDING_APPROVAL",
       "enrolledAt": "2026-12-05T06:30:00.000Z"
+    },
+    {
+      "id": "enr-0033",
+      "enrollmentNo": "ENR-2027-0033",
+      "fullName": "Budi Santoso",
+      "agentCode": "AGT-10001",
+      "nik": "3171010101761000",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "sessionId": "ses-001",
+      "enrolledBy": {
+        "name": "Rina Wulandari",
+        "role": "COMPANY_PIC"
+      },
+      "enrollmentStatus": "ENROLLED",
+      "enrolledAt": "2026-12-02T03:00:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": null
+    },
+    {
+      "id": "enr-0034",
+      "enrollmentNo": "ENR-2027-0034",
+      "fullName": "Dewi Lestari",
+      "agentCode": "AGT-10025",
+      "nik": "3171010100197975",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "sessionId": "ses-006",
+      "enrolledBy": {
+        "name": "Rina Wulandari",
+        "role": "COMPANY_PIC"
+      },
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledAt": "2026-12-06T02:30:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": null
+    },
+    {
+      "id": "enr-0035",
+      "enrollmentNo": "ENR-2027-0035",
+      "fullName": "Maya Anggraini",
+      "agentCode": "AGT-10034",
+      "nik": "3171010100269246",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "scheduleId": "sch-005",
+      "sessionId": "ses-005",
+      "enrolledBy": {
+        "name": "Rina Wulandari",
+        "role": "COMPANY_PIC"
+      },
+      "enrollmentStatus": "ENROLLED",
+      "enrolledAt": "2026-12-04T05:00:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": null
+    },
+    {
+      "id": "enr-0036",
+      "enrollmentNo": "ENR-2027-0036",
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-10039",
+      "nik": "3171010100308841",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "sessionId": "ses-001",
+      "enrolledBy": {
+        "name": "Rina Wulandari",
+        "role": "COMPANY_PIC"
+      },
+      "enrollmentStatus": "CANCELLED",
+      "enrolledAt": "2026-12-01T03:00:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": "Agent is on leave on the assessment date."
     }
   ],
   "page": 1,
   "pageSize": 10,
-  "total": 10
+  "total": 14
 }

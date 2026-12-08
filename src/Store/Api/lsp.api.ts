@@ -829,7 +829,7 @@ const lspApi = createApi({
         const session = schedule?.sessions.find(
           (item) => item.id === target.sessionId
         )
-        if (!schedule || !session) {
+        if (!schedule || !session || !target.sessionId) {
           return mockError(404, 'sessionNotFound', 'Session not found.')
         }
         // SOW: closed schedules accept no enrollments, capacity cannot be exceeded

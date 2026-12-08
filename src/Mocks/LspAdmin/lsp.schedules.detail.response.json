@@ -21,7 +21,7 @@
           "centerId": "ctr-001",
           "meeting": null,
           "capacity": 30,
-          "enrolledCount": 24,
+          "enrolledCount": 25,
           "enrolledCompanyIds": ["cmp-001", "cmp-002", "cmp-003", "cmp-004"],
           "assessorIds": ["asr-004", "asr-005", "asr-006"]
         },
@@ -36,7 +36,7 @@
           "meeting": null,
           "capacity": 30,
           "enrolledCount": 6,
-          "enrolledCompanyIds": ["cmp-002", "cmp-005"],
+          "enrolledCompanyIds": ["cmp-002", "cmp-005", "cmp-001"],
           "assessorIds": ["asr-004", "asr-005"]
         }
       ],
@@ -180,7 +180,7 @@
           "centerId": "ctr-003",
           "meeting": null,
           "capacity": 30,
-          "enrolledCount": 12,
+          "enrolledCount": 13,
           "enrolledCompanyIds": ["cmp-001", "cmp-003"],
           "assessorIds": ["asr-009", "asr-010", "asr-011"]
         }

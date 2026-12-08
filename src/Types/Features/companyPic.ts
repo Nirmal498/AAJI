@@ -19,10 +19,17 @@ import type {
   ProductType,
   Scheme,
 } from './admin'
+import type {
+  LspEnrolledByRole,
+  LspEnrollmentHistoryItem,
+  LspEnrollmentStatus,
+  LspOnlineMeeting,
+  LspScheduleMode,
+  LspScheduleStatus,
+  LspSessionMode,
+} from './lsp'
 
 // ─── Shared ───────────────────────────────────────────────────────────────────
-
-export type EnrollmentStatus = 'DRAFT' | 'PENDING' | 'ENROLLED' | 'REJECTED'
 
 // ─── Dashboard (Module 2) ──────────────────────────────────────────────────────
 
@@ -289,51 +296,162 @@ export interface DepositQueryArgs extends ListQueryArgs {
 }
 
 // ─── Candidate Enrollment (Module 8) ──────────────────────────────────────────
+// One store with the LSP Admin: the PIC raises enrollment requests on LSP
+// schedules and the LSP Admin approves or rejects them (step 9).
+
+/** Same statuses as the LSP Admin sees. */
+export type EnrollmentStatus = LspEnrollmentStatus
+
+export interface SessionVenue {
+  name: string
+  city: string
+  address: string
+}
+
+export interface AssessmentSession {
+  id: string
+  name: string
+  /** ISO date (yyyy-mm-dd) */
+  date: string
+  /** HH:mm */
+  startTime: string
+  endTime: string
+  mode: LspSessionMode
+  /** `null` for online sessions */
+  venue: SessionVenue | null
+  capacity: number
+  /** Approved candidates (all companies) */
+  enrolledCount: number
+  /** Requests waiting for LSP approval (all companies) */
+  pendingCount: number
+  seatsLeft: number
+  assessors: { id: string; name: string }[]
+  /** An assessor of this session belongs to the PIC's company (SOW Module 7) */
+  conflict: boolean
+  /** Seats the PIC's agents can use: upcoming, conflict-free sessions only */
+  usableSeats: number
+}
+
+/** An LSP assessment schedule, as the Company PIC sees it. */
+export interface AssessmentSchedule {
+  id: string
+  code: string
+  name: string
+  scheme: Scheme
+  formTrack: FormTrack
+  mode: LspScheduleMode
+  status: LspScheduleStatus
+  /** OPEN and has an upcoming session */
+  openForEnrollment: boolean
+  /** ISO dates of the first and last session */
+  startDate: string
+  endDate: string
+  sessions: AssessmentSession[]
+  capacity: number
+  seatsLeft: number
+  usableSeats: number
+  waitlistCount: number
+}
+
+export interface ScheduleQueryArgs {
+  scheme?: Scheme
+  formTrack?: FormTrack
+  mode?: LspSessionMode
+}
+
+/** An agent marked "Eligible for Scheduling" with no active enrollment. */
+export interface EligibleCandidate {
+  id: string
+  agentCode: string
+  fullName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  classification: Classification
+  officeCity: string
+  /** ISO 8601, when the AAJI Admin confirmed eligibility */
+  eligibleSince: string | null
+}
 
 export interface EnrollmentListItem {
   id: string
-  candidateName: string
+  enrollmentNo: string
   agentCode: string
+  fullName: string
   scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
   formTrack: FormTrack
-  enrollmentDate: string
+  scheduleId: string
+  scheduleCode: string
+  scheduleName: string
+  sessionId: string | null
+  sessionName: string | null
+  /** ISO date, `null` while waitlisted */
+  sessionDate: string | null
+  startTime: string | null
+  endTime: string | null
+  mode: LspSessionMode | null
+  venueName: string | null
+  assessorNames: string[]
   status: EnrollmentStatus
-  assessmentScheduledDate: string | null
+  /** ISO 8601 */
+  enrolledAt: string
+  enrolledBy: { name: string; role: LspEnrolledByRole }
+  waitlistPosition: number | null
+  /** Transfer and cancel are possible (active, session not started) */
+  changeable: boolean
 }
 
-export interface EnrollmentDetail {
-  id: string
-  candidateName: string
-  agentCode: string
+export interface EnrollmentDetail extends EnrollmentListItem {
   nik: string
-  email: string
-  phoneNumber: string
-  scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
-  formTrack: FormTrack
-  uniqueCode: string
-  enrollmentDate: string
-  enrollmentCreatedBy: string
-  status: EnrollmentStatus
-  rejectionReason: string | null
-  assessmentScheduledDate: string | null
-  assessmentCenter: string | null
-  assessmentAddress: string | null
+  venueAddress: string | null
+  meeting: LspOnlineMeeting | null
+  cancellationReason: string | null
+  /** Newest first, shared with the LSP Admin */
+  history: LspEnrollmentHistoryItem[]
 }
 
-export interface CreateEnrollmentArgs {
-  candidateId: string
-  scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
-  formTrack: FormTrack
-  uniqueCodes: string[]
+export interface EnrollmentSummary {
+  readyToEnrol: number
+  readyByScheme: Record<Scheme, number>
+  statusCounts: Record<EnrollmentStatus, number>
 }
 
 export interface EnrollmentQueryArgs extends ListQueryArgs {
-  scheme?: Scheme
-  competencyLevel?: 'JK3' | 'JK4'
   status?: EnrollmentStatus
-  enrollmentFrom?: string
-  enrollmentTo?: string
+  scheme?: Scheme
+}
+
+export interface EnrollCandidatesArgs {
+  scheduleId: string
+  agentIds: string[]
+}
+
+/** Where an agent would go (preview) or went (result). */
+export interface EnrollmentPlacement {
+  agentId: string
+  fullName: string
+  agentCode: string
+  /** `null` when waitlisted */
+  sessionId: string | null
+  sessionName: string | null
+  sessionDate: string | null
+  startTime: string | null
+  endTime: string | null
+  assessorNames: string[]
+  waitlistPosition: number | null
+}
+
+export interface EnrollCandidatesResult {
+  placements: EnrollmentPlacement[]
+  enrolled: number
+  waitlisted: number
+}
+
+export interface TransferEnrollmentArgs {
+  id: string
+  scheduleId: string
+}
+
+export interface CancelEnrollmentArgs {
+  id: string
+  reason: string
 }

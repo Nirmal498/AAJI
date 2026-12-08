@@ -56,13 +56,14 @@ const CITIES = [
   { value: 'Denpasar', label: 'Denpasar' },
 ]
 
+// Official province names are the same in both languages
 const PROVINCES = [
   { value: 'DKI Jakarta', label: 'DKI Jakarta' },
-  { value: 'West Java', label: 'West Java' },
-  { value: 'East Java', label: 'East Java' },
-  { value: 'North Sumatra', label: 'North Sumatra' },
+  { value: 'West Java', label: 'Jawa Barat' },
+  { value: 'East Java', label: 'Jawa Timur' },
+  { value: 'North Sumatra', label: 'Sumatera Utara' },
   { value: 'Banten', label: 'Banten' },
-  { value: 'Central Java', label: 'Central Java' },
+  { value: 'Central Java', label: 'Jawa Tengah' },
   { value: 'DI Yogyakarta', label: 'DI Yogyakarta' },
   { value: 'Bali', label: 'Bali' },
 ]
@@ -486,9 +487,7 @@ export const RegistrationPage: React.FC = () => {
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('OCR extraction failed:', error)
-      showErrorToast(
-        error instanceof Error ? error.message : 'OCR extraction failed'
-      )
+      showErrorToast(t('agentRegistration.messages.ocrFailed'))
       setOcrProgress(0)
     } finally {
       setIsOCRProcessing(false)
@@ -513,14 +512,18 @@ export const RegistrationPage: React.FC = () => {
         setSelfieVerified(true)
         showSuccessToast(t('agentRegistration.messages.selfieVerifySuccess'))
       } else {
-        showErrorToast(`Selfie issues detected:\n${result.issues.join('\n')}`)
+        showErrorToast(
+          t('agentRegistration.messages.selfieIssuesDetected', {
+            issues: result.issues
+              .map((issue) => t(`agentRegistration.selfieIssues.${issue}`))
+              .join(', '),
+          })
+        )
       }
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('Selfie verification failed:', error)
-      showErrorToast(
-        error instanceof Error ? error.message : 'Verification failed'
-      )
+      showErrorToast(t('agentRegistration.messages.selfieVerifyFailed'))
     } finally {
       setSelfieVerifying(false)
     }
@@ -607,21 +610,13 @@ export const RegistrationPage: React.FC = () => {
         declaration: values.declaration,
       }
 
-      const result = await submitRegistrationMutation(payload).unwrap()
-
-      showSuccessToast(result.message)
+      await submitRegistrationMutation(payload).unwrap()
+      showSuccessToast(t('agentRegistration.messages.registrationSubmitted'))
       void navigate(AppPaths.AGENT_REGISTRATION_SUCCESS, { replace: true })
     } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'Registration submission failed'
-      showErrorToast(message)
       // eslint-disable-next-line no-console
       console.error('Submit error:', error)
-      showErrorToast(
-        error instanceof Error ? error.message : 'Submission failed'
-      )
+      showErrorToast(t('agentRegistration.messages.submitFailed'))
     }
   }
 
@@ -674,12 +669,12 @@ export const RegistrationPage: React.FC = () => {
         declaration: values.declaration,
       }
 
-      const result = await saveDraftMutation(payload).unwrap()
-      showSuccessToast(result.message)
+      await saveDraftMutation(payload).unwrap()
+      showSuccessToast(t('agentRegistration.messages.draftSaved'))
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : 'Failed to save draft'
-      showErrorToast(message)
+      // eslint-disable-next-line no-console
+      console.error('Save draft error:', error)
+      showErrorToast(t('agentRegistration.messages.draftFailed'))
     }
   }
 
@@ -1132,7 +1127,7 @@ export const RegistrationPage: React.FC = () => {
                           selfieVerified ? 'text-green-700' : 'text-yellow-700'
                         }
                       >
-                        {issue}
+                        {t(`agentRegistration.selfieIssues.${issue}`)}
                       </li>
                     ))}
                   </ul>
