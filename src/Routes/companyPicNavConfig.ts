@@ -1,10 +1,9 @@
 import {
   Banknote,
-  CheckSquare,
   Gauge,
   type LucideIcon,
+  UserCheck,
   Users,
-  Zap,
 } from 'lucide-react'
 
 import { AppPaths } from '@project/Routes/paths'
@@ -37,17 +36,17 @@ export const companyPicNav: CompanyPicNavItem[] = [
   {
     labelKey: 'companyPic.nav.items.agentApproval',
     path: AppPaths.COMPANY_PIC_AGENT_APPROVALS,
-    icon: CheckSquare,
+    icon: UserCheck,
     sowModule: 2,
     implemented: true,
   },
-  {
-    labelKey: 'companyPic.nav.items.schemeAssignment',
-    path: AppPaths.COMPANY_PIC_SCHEME_ASSIGNMENT,
-    icon: Zap,
-    sowModule: 10,
-    implemented: true,
-  },
+  // {
+  //   labelKey: 'companyPic.nav.items.schemeAssignment',
+  //   path: AppPaths.COMPANY_PIC_SCHEME_ASSIGNMENT,
+  //   icon: Zap,
+  //   sowModule: 10,
+  //   implemented: true,
+  // },
   {
     labelKey: 'companyPic.nav.items.depositManagement',
     path: AppPaths.COMPANY_PIC_DEPOSIT_MANAGEMENT,

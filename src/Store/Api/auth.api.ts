@@ -30,7 +30,7 @@ const MOCK_USER: LoginResponse = {
   refreshTokenExpiryTime: new Date(
     Date.now() + 7 * 24 * 60 * 60 * 1000
   ).toISOString(),
-  role: AppRole.LSP_ADMIN,
+  role: AppRole.ADMIN,
 }
 
 const ALL_ROLES = Object.values(AppRole) as AppRoleType[]

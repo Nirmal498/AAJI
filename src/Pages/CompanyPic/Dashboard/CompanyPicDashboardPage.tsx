@@ -95,7 +95,7 @@ const CompanyPicDashboardPage: React.FC = () => {
   }
 
   const {
-    companyName,
+    // companyName,
     metrics,
     candidateTracking,
     assessmentProgress,
@@ -107,7 +107,7 @@ const CompanyPicDashboardPage: React.FC = () => {
       {header}
 
       {/* Company Info Header */}
-      <SectionCard title={t(`${KEY}.companyInfo`)} className="mb-6">
+      {/* <SectionCard title={t(`${KEY}.companyInfo`)} className="mb-6">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-gray-600">
@@ -118,7 +118,7 @@ const CompanyPicDashboardPage: React.FC = () => {
             </p>
           </div>
         </div>
-      </SectionCard>
+      </SectionCard> */}
 
       {/* Key Metrics Grid */}
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

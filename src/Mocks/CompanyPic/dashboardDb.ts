@@ -1,6 +1,7 @@
 import { getCompaniesDb } from '@project/Mocks/AajiAdmin/companiesDb'
 import { getOwnAgentRows } from '@project/Mocks/CompanyPic/companyPicAgents'
 import dashboardJson from '@project/Mocks/CompanyPic/dashboard.summary.response.json'
+import { getDepositsDb } from '@project/Mocks/CompanyPic/depositsDb'
 import type {
   CandidateTrackingStage,
   DetailResponse,
@@ -23,6 +24,7 @@ export const getCompanyPicDashboard = (): CompanyPicDashboardSummary => {
   const company = getCompaniesDb().find((item) => item.id === base.companyId)
 
   const rows = getOwnAgentRows()
+  const deposits = getDepositsDb().list
   const count = (status: string) =>
     rows.filter((row) => row.picApproval.status === status).length
   const total = rows.length
@@ -51,6 +53,13 @@ export const getCompanyPicDashboard = (): CompanyPicDashboardSummary => {
       agentsApproved: approved,
       agentsRejected: count('REJECTED'),
       candidatesEnrolled: stageCounts.ENROLLED,
+      // Live from the Deposit Top-Up records
+      pendingDepositApprovals: deposits.filter(
+        (item) => item.status === 'PENDING'
+      ).length,
+      totalDepositAmount: deposits
+        .filter((item) => item.status === 'APPROVED')
+        .reduce((sum, item) => sum + item.amount, 0),
     },
     candidateTracking: base.candidateTracking.map((item) => ({
       ...item,

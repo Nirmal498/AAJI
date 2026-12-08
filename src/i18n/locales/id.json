@@ -1742,10 +1742,10 @@
       "collapse": "Ciutkan sidebar",
       "closeMenu": "Tutup navigasi",
       "items": {
-        "dashboard": "Dasbor / Pelacakan",
+        "dashboard": "Dasbor",
         "agentApproval": "Persetujuan Agen",
         "schemeAssignment": "Penetapan Skema & Formulir",
-        "depositManagement": "Manajemen Deposit",
+        "depositManagement": "Top-Up Deposit",
         "candidateEnrollment": "Pendaftaran Kandidat"
       }
     },
@@ -1758,7 +1758,7 @@
       "loadList": "Daftar registrasi tidak dapat dimuat."
     },
     "dashboard": {
-      "title": "Dasbor / Pelacakan",
+      "title": "Dasbor",
       "description": "Pantau status persetujuan agen, kemajuan kandidat, dan progres asesmen.",
       "refresh": "Muat ulang",
       "companyInfo": "Informasi Perusahaan",
@@ -1810,8 +1810,8 @@
           "details": "{{name}} ({{code}}) telah ditolak"
         },
         "DEPOSIT_APPROVED": {
-          "title": "Deposit disetujui",
-          "details": "Top-up {{batch}} ({{amount}}) telah disetujui"
+          "title": "Top-up disetujui",
+          "details": "Top-up {{reference}} ({{amount}}) telah disetujui"
         },
         "ENROLLMENT_CREATED": {
           "title": "Kandidat didaftarkan",
@@ -2044,25 +2044,125 @@
       }
     },
     "depositManagement": {
-      "title": "Manajemen Deposit",
-      "description": "Lihat persyaratan deposit dan top-up, ajukan deposit, lacak status transaksi, dan kirim ulang transaksi yang ditolak.",
-      "search": "Cari",
-      "searchPlaceholder": "Nomor batch atau batch",
-      "noData": "Tidak ada deposit ditemukan.",
-      "viewDetails": "Lihat detail",
+      "title": "Top-Up Deposit",
+      "description": "Periksa apakah deposit Anda menutup biaya sertifikasi kandidat yang disetujui, ajukan top-up, dan pantau verifikasi Keuangan AAJI.",
+      "noData": "Belum ada top-up. Ajukan top-up pertama setelah mentransfer deposit.",
+      "summary": {
+        "balance": "Saldo deposit saat ini",
+        "balanceHint": "Top-up yang disetujui dikurangi biaya yang sudah dipotong Keuangan AAJI.",
+        "feesDue": "Biaya untuk kandidat yang disetujui",
+        "feesDueBreakdown": "{{count}} × {{fee}}",
+        "coverage": "Saldo menutup {{percent}}% dari biaya",
+        "pending": "Menunggu verifikasi",
+        "pendingHint_other": "{{count}} top-up menunggu Keuangan AAJI",
+        "pendingNone": "Tidak ada yang menunggu verifikasi.",
+        "shortfall": "Kekurangan",
+        "shortfallHint": "Lakukan top-up minimal sebesar jumlah ini untuk menutup biaya.",
+        "covered": "Saldo mencukupi biaya yang harus dibayar.",
+        "pendingCovers": "Top-up yang menunggu akan menutup kekurangan ini setelah disetujui Keuangan AAJI.",
+        "topUpShortfall": "Top-up sebesar ini"
+      },
+      "form": {
+        "title": "Top-up baru",
+        "amount": "Jumlah (Rp)",
+        "amountHint": "Rupiah penuh, misalnya 5000000.",
+        "transferDate": "Tanggal transfer",
+        "bankReference": "Referensi bank",
+        "bankReferencePlaceholder": "Referensi transfer",
+        "bankReferenceHint": "Referensi yang tercetak pada bukti transfer bank.",
+        "proof": "Bukti transfer",
+        "uploadProof": "Unggah bukti transfer",
+        "proofHint": "PDF, JPG, atau PNG, maksimal 5 MB. Klik atau letakkan file di sini.",
+        "removeProof": "Hapus file",
+        "submit": "Ajukan top-up",
+        "useShortfall": "Gunakan kekurangan ({{amount}})"
+      },
       "filters": {
         "status": "Status"
       },
       "table": {
-        "batchNumber": "Nomor Batch",
-        "submittedDate": "Tanggal Diajukan",
+        "submittedAt": "Diajukan",
+        "transferDate": "Tanggal transfer",
+        "bankReference": "Referensi bank",
         "amount": "Jumlah",
         "status": "Status",
-        "remark": "Catatan",
+        "remark": "Catatan Keuangan",
         "actions": "Aksi"
       },
       "rowActions": {
-        "view": "Lihat {{name}}"
+        "view": "Lihat top-up {{reference}}",
+        "correct": "Perbaiki dan ajukan ulang {{reference}}",
+        "correctUnavailable": "Hanya top-up yang dikembalikan yang dapat diperbaiki"
+      },
+      "detail": {
+        "title": "Detail top-up",
+        "resubmitTitle": "Perbaiki dan ajukan ulang top-up",
+        "financeRemark": "Catatan Keuangan AAJI",
+        "submittedBy": "Diajukan oleh",
+        "submittedAt": "Diajukan pada",
+        "verifiedBy": "Diverifikasi oleh",
+        "verifiedAt": "Diverifikasi pada",
+        "history": "Riwayat",
+        "correct": "Perbaiki dan ajukan ulang",
+        "resubmit": "Ajukan ulang top-up"
+      },
+      "historyAction": {
+        "SUBMITTED": "Diajukan",
+        "RESUBMITTED": "Diajukan ulang",
+        "APPROVED": "Disetujui Keuangan AAJI",
+        "RETURNED": "Dikembalikan Keuangan AAJI"
+      },
+      "toast": {
+        "submitted": "Top-up diajukan. Keuangan AAJI akan memverifikasinya.",
+        "resubmitted": "Top-up diajukan ulang. Keuangan AAJI akan memverifikasinya kembali."
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi.",
+        "amountTooLarge": "Jumlah terlalu besar."
+      },
+      "errors": {
+        "loadSummary": "Saldo deposit tidak dapat dimuat.",
+        "loadList": "Riwayat top-up tidak dapat dimuat.",
+        "load": "Top-up tidak dapat dimuat.",
+        "save": "Top-up tidak dapat diajukan.",
+        "amountInvalid": "Masukkan jumlah lebih dari 0 dalam rupiah penuh.",
+        "transferDateInvalid": "Masukkan tanggal yang valid.",
+        "transferDateFuture": "Tanggal transfer tidak boleh di masa depan.",
+        "bankReferenceInvalid": "Gunakan 3 sampai 50 huruf, angka, atau - / _ .",
+        "bankReferenceTaken": "Referensi bank ini sudah dipakai untuk top-up lain.",
+        "proofRequired": "Unggah bukti transfer.",
+        "proofTypeInvalid": "Unggah file PDF, JPG, atau PNG.",
+        "proofTooLarge": "Ukuran file maksimal 5 MB.",
+        "depositNotFound": "Top-up ini tidak ditemukan.",
+        "depositNotReturned": "Hanya top-up yang dikembalikan yang dapat diajukan ulang."
+      },
+      "search": "Cari",
+      "searchPlaceholder": "Referensi bank",
+      "noMatches": "Tidak ada top-up yang sesuai filter.",
+      "returnedBanner": {
+        "title_other": "{{count}} top-up dikembalikan oleh Keuangan AAJI",
+        "text": "Baca catatannya, perbaiki data, lalu ajukan ulang agar dapat diverifikasi.",
+        "action": "Tinjau yang dikembalikan"
+      },
+      "steps": {
+        "transfer": {
+          "title": "Transfer deposit",
+          "text": "Transfer jumlahnya ke rekening AAJI di bawah dari rekening bank perusahaan Anda."
+        },
+        "record": {
+          "title": "Catat transfer",
+          "text": "Masukkan jumlah, tanggal, dan referensi bank sesuai bukti transfer, lalu unggah buktinya."
+        },
+        "verify": {
+          "title": "Keuangan AAJI memverifikasi",
+          "text": "Saldo bertambah setelah Keuangan menyetujui. Jika ada kesalahan, top-up dikembalikan dengan catatan."
+        }
+      },
+      "account": {
+        "title": "Transfer ke"
+      },
+      "dialog": {
+        "pendingNote_other": "Anda sudah memiliki {{count}} top-up yang menunggu verifikasi. Periksa sebelum mentransfer lagi."
       }
     },
     "candidateEnrollment": {
