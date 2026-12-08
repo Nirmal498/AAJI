@@ -356,7 +356,9 @@
       "ON_HOLD": "Ditahan",
       "VERIFIED": "Terverifikasi",
       "ACTIVE": "Aktif",
-      "INACTIVE": "Tidak aktif"
+      "INACTIVE": "Tidak aktif",
+      "DRAFT": "Draf",
+      "ASSIGNED": "Ditetapkan"
     },
     "lookups": {
       "gender": {
@@ -1931,29 +1933,89 @@
     },
     "schemeAssignment": {
       "title": "Penetapan Skema & Formulir",
-      "description": "Kelola kode unik, pilih skema sertifikasi, tetapkan level kompetensi (JK3/JK4), dan konfigurasi formulir yang berlaku.",
+      "description": "Masukkan kode unik setiap agen yang disetujui, konfirmasi skema sertifikasi dan jalur formulir, serta lihat formulir BNSP yang berlaku.",
       "search": "Cari",
-      "searchPlaceholder": "Nama atau kode agen",
-      "noData": "Tidak ada penetapan ditemukan.",
-      "edit": "Ubah penetapan",
-      "view": "Lihat penetapan",
-      "viewDetails": "Lihat detail",
+      "searchPlaceholder": "Nama, kode agen, atau kode unik",
+      "noData": "Tidak ada agen yang disetujui sesuai filter.",
+      "selectPlaceholder": "Pilih",
+      "saved": "Penetapan untuk {{name}} disimpan.",
       "filters": {
+        "status": "Status",
         "scheme": "Skema",
-        "competencyLevel": "Level Kompetensi",
-        "status": "Status"
+        "formTrack": "Jalur formulir",
+        "classification": "Klasifikasi",
+        "adminApproval": "Status Admin AAJI"
       },
       "table": {
         "agentCode": "Kode Agen",
         "fullName": "Nama Agen",
-        "uniqueCode": "Kode Unik",
+        "classification": "Klasifikasi",
         "scheme": "Skema",
         "competencyLevel": "Level Kompetensi",
+        "formTrack": "Jalur Formulir",
+        "uniqueCode": "Kode Unik",
+        "forms": "Formulir",
         "status": "Status",
+        "adminApproval": "Admin AAJI",
         "actions": "Aksi"
       },
       "rowActions": {
-        "view": "Lihat {{name}}"
+        "view": "Lihat {{name}}",
+        "edit": "Ubah penetapan {{name}}",
+        "locked": "Terkunci: Admin AAJI sudah memutuskan"
+      },
+      "fields": {
+        "agentCode": "Kode agen",
+        "nik": "NIK",
+        "email": "Alamat email",
+        "phoneNumber": "Nomor telepon",
+        "classification": "Klasifikasi",
+        "classificationBasis": "Dasar klasifikasi",
+        "approvedAt": "Disetujui PIC pada",
+        "status": "Status penetapan",
+        "scheme": "Skema sertifikasi",
+        "competencyLevel": "Level kompetensi",
+        "formTrack": "Jalur formulir",
+        "uniqueCode": "Kode unik"
+      },
+      "hints": {
+        "competencyLevel": "Ditentukan oleh skema (data master Admin).",
+        "formTrack": "Diisi dari klasifikasi agen saat persetujuan. Anda dapat mengubahnya.",
+        "uniqueCode": "Huruf, angka, dan tanda hubung, 5 sampai 30 karakter. Setiap kode hanya dapat dipakai sekali."
+      },
+      "placeholders": {
+        "uniqueCode": "mis. UC-JK3-0001-138"
+      },
+      "validation": {
+        "required": "{{field}} wajib diisi.",
+        "uniqueCodeFormat": "Gunakan 5 sampai 30 huruf, angka, atau tanda hubung."
+      },
+      "detail": {
+        "back": "Kembali ke Penetapan Skema & Formulir",
+        "sections": {
+          "assignment": "Penetapan",
+          "forms": "Formulir yang berlaku",
+          "agent": "Agen"
+        },
+        "noteLocked": "Admin AAJI sudah memutuskan registrasi ini, sehingga penetapan tidak dapat diubah lagi."
+      },
+      "forms": {
+        "chooseScheme": "Pilih skema sertifikasi untuk melihat formulir yang berlaku.",
+        "code": "Formulir",
+        "name": "Judul",
+        "requirement": "Ketentuan",
+        "required": "Wajib",
+        "optional": "Opsional"
+      },
+      "errors": {
+        "loadList": "Daftar penetapan tidak dapat dimuat.",
+        "load": "Penetapan tidak dapat dimuat.",
+        "save": "Penetapan tidak dapat disimpan.",
+        "notFound": "Registrasi ini tidak tersedia untuk penetapan.",
+        "assignmentLocked": "Admin AAJI sudah memutuskan, sehingga penetapan ini terkunci.",
+        "schemeInvalid": "Skema sertifikasi ini tidak tersedia.",
+        "uniqueCodeInvalid": "Gunakan 5 sampai 30 huruf, angka, atau tanda hubung.",
+        "uniqueCodeTaken": "Kode unik ini sudah dipakai agen lain."
       }
     },
     "depositManagement": {

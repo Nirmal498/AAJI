@@ -356,7 +356,9 @@
       "ON_HOLD": "On hold",
       "VERIFIED": "Verified",
       "ACTIVE": "Active",
-      "INACTIVE": "Inactive"
+      "INACTIVE": "Inactive",
+      "DRAFT": "Draft",
+      "ASSIGNED": "Assigned"
     },
     "lookups": {
       "gender": {
@@ -1931,29 +1933,89 @@
     },
     "schemeAssignment": {
       "title": "Scheme & Form Assignment",
-      "description": "Manage unique codes, select certification schemes, assign competency levels (JK3/JK4), and configure applicable forms.",
+      "description": "Enter the unique code of each approved agent, confirm the certification scheme and form track, and see which BNSP forms apply.",
       "search": "Search",
-      "searchPlaceholder": "Name or agent code",
-      "noData": "No assignments found.",
-      "edit": "Edit assignment",
-      "view": "View assignment",
-      "viewDetails": "View details",
+      "searchPlaceholder": "Name, agent code or unique code",
+      "noData": "No approved agents match the current filters.",
+      "selectPlaceholder": "Select",
+      "saved": "Assignment for {{name}} saved.",
       "filters": {
+        "status": "Status",
         "scheme": "Scheme",
-        "competencyLevel": "Competency Level",
-        "status": "Status"
+        "formTrack": "Form track",
+        "classification": "Classification",
+        "adminApproval": "AAJI Admin Status"
       },
       "table": {
         "agentCode": "Agent Code",
         "fullName": "Agent Name",
-        "uniqueCode": "Unique Code",
+        "classification": "Classification",
         "scheme": "Scheme",
         "competencyLevel": "Competency Level",
+        "formTrack": "Form Track",
+        "uniqueCode": "Unique Code",
+        "forms": "Forms",
         "status": "Status",
+        "adminApproval": "AAJI Admin",
         "actions": "Actions"
       },
       "rowActions": {
-        "view": "View {{name}}"
+        "view": "View {{name}}",
+        "edit": "Edit assignment of {{name}}",
+        "locked": "Locked: the AAJI Admin has already decided"
+      },
+      "fields": {
+        "agentCode": "Agent code",
+        "nik": "National ID (NIK)",
+        "email": "Email address",
+        "phoneNumber": "Phone number",
+        "classification": "Classification",
+        "classificationBasis": "Classification basis",
+        "approvedAt": "Approved by PIC on",
+        "status": "Assignment status",
+        "scheme": "Certification scheme",
+        "competencyLevel": "Competency level",
+        "formTrack": "Form track",
+        "uniqueCode": "Unique code"
+      },
+      "hints": {
+        "competencyLevel": "Set by the scheme (Admin master data).",
+        "formTrack": "Filled from the agent classification on approval. You can change it.",
+        "uniqueCode": "Letters, digits and hyphens, 5 to 30 characters. Each code can be used once."
+      },
+      "placeholders": {
+        "uniqueCode": "e.g. UC-JK3-0001-138"
+      },
+      "validation": {
+        "required": "{{field}} is required.",
+        "uniqueCodeFormat": "Use 5 to 30 letters, digits or hyphens."
+      },
+      "detail": {
+        "back": "Back to Scheme & Form Assignment",
+        "sections": {
+          "assignment": "Assignment",
+          "forms": "Applicable forms",
+          "agent": "Agent"
+        },
+        "noteLocked": "The AAJI Admin has already decided on this registration, so the assignment can no longer be changed."
+      },
+      "forms": {
+        "chooseScheme": "Choose a certification scheme to see the applicable forms.",
+        "code": "Form",
+        "name": "Title",
+        "requirement": "Requirement",
+        "required": "Required",
+        "optional": "Optional"
+      },
+      "errors": {
+        "loadList": "The assignments could not be loaded.",
+        "load": "The assignment could not be loaded.",
+        "save": "The assignment could not be saved.",
+        "notFound": "This registration is not available for assignment.",
+        "assignmentLocked": "The AAJI Admin has already decided, so this assignment is locked.",
+        "schemeInvalid": "This certification scheme is not available.",
+        "uniqueCodeInvalid": "Use 5 to 30 letters, digits or hyphens.",
+        "uniqueCodeTaken": "This unique code is already used by another agent."
       }
     },
     "depositManagement": {

@@ -12,14 +12,20 @@ import {
   toPicDetail,
   toPicListItem,
 } from '@project/Mocks/CompanyPic/companyPicAgents'
+import {
+  getActiveSchemeCodes,
+  getApplicableForms,
+  getSchemeAssignmentItems,
+  toSchemeAssignmentDetail,
+} from '@project/Mocks/CompanyPic/companyPicSchemeAssignments'
 import { getCompanyPicDashboard } from '@project/Mocks/CompanyPic/dashboardDb'
 import { getDepositsDb } from '@project/Mocks/CompanyPic/depositsDb'
 import { getEnrollmentsDb } from '@project/Mocks/CompanyPic/enrollmentsDb'
-import { getSchemeAssignmentDb } from '@project/Mocks/CompanyPic/schemeAssignmentDb'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type { ListResponse } from '@project/Types/Features/admin'
 import type {
+  ApplicableForm,
   CompanyPicAgentApprovalDetail,
   CompanyPicAgentApprovalListItem,
   CompanyPicAgentApprovalsQueryArgs,
@@ -33,6 +39,7 @@ import type {
   EnrollmentListItem,
   EnrollmentQueryArgs,
   SchemeAssignmentDetail,
+  SchemeAssignmentFormsArgs,
   SchemeAssignmentItem,
   SchemeAssignmentQueryArgs,
   UpdateSchemeAssignmentArgs,
@@ -47,6 +54,9 @@ export type CompanyPicApiTagType =
   | 'CompanyPicSchemeAssignment'
   | 'CompanyPicDeposit'
   | 'CompanyPicEnrollment'
+
+/** Letters, digits and hyphens, 5 to 30 characters (Admin codes look like UC-JK3-0001-138). */
+const UNIQUE_CODE_PATTERN = /^[A-Z0-9][A-Z0-9-]{4,29}$/
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -199,7 +209,6 @@ const companyPicApi = createApi({
         const now = new Date().toISOString()
         if (decision === 'APPROVED' && scheme) {
           detail.scheme = scheme
-          detail.uniqueCode = `UC-${scheme}-${String(detail.sequenceNumber).padStart(4, '0')}-${String(100 + ((detail.sequenceNumber * 37) % 900))}`
           row.scheme = scheme
           if (formTrack) detail.formTrack = formTrack
         }
@@ -235,6 +244,7 @@ const companyPicApi = createApi({
     }),
 
     // ── Scheme & Form Assignment (Module 10) ───────────────────────────────
+    // A view over the shared agent registrations (see companyPicSchemeAssignments).
 
     getSchemeAssignments: builder.query<
       ListResponse<SchemeAssignmentItem>,
@@ -242,24 +252,29 @@ const companyPicApi = createApi({
     >({
       queryFn: async (args) => {
         await mockDelay()
-        const { list } = getSchemeAssignmentDb()
-
-        const data = runListQuery(list, args, {
-          searchFields: (row) => [row.agentCode, row.fullName],
+        const data = runListQuery(getSchemeAssignmentItems(), args, {
+          searchFields: (row) => [row.agentCode, row.fullName, row.uniqueCode],
           sorters: {
             agentCode: (row) => row.agentCode,
             fullName: (row) => row.fullName,
+            classification: (row) => row.classification,
             scheme: (row) => row.scheme ?? '',
             competencyLevel: (row) => row.competencyLevel ?? '',
-            formTrack: (row) => row.formTrack ?? '',
+            formTrack: (row) => row.formTrack,
+            uniqueCode: (row) => row.uniqueCode ?? '',
+            formCount: (row) => row.formCount,
             status: (row) => row.status,
-            assignedAt: (row) => row.assignedAt ?? '',
+            adminApproval: (row) => row.adminApproval.status,
+            approvedAt: (row) => row.approvedAt ?? '',
           },
           predicate: (row) =>
             (!args.scheme || row.scheme === args.scheme) &&
-            (!args.competencyLevel ||
-              row.competencyLevel === args.competencyLevel) &&
-            (!args.status || row.status === args.status),
+            (!args.formTrack || row.formTrack === args.formTrack) &&
+            (!args.status || row.status === args.status) &&
+            (!args.classification ||
+              row.classification === args.classification) &&
+            (!args.adminApproval ||
+              row.adminApproval.status === args.adminApproval),
         })
         return { data: structuredClone(data) }
       },
@@ -275,9 +290,9 @@ const companyPicApi = createApi({
     getSchemeAssignment: builder.query<SchemeAssignmentDetail, string>({
       queryFn: async (id) => {
         await mockDelay()
-        const detail = getSchemeAssignmentDb().details[id]
-        return detail
-          ? { data: structuredClone(detail) }
+        const own = findOwnAgent(id)
+        return own?.detail.picApproval.status === 'APPROVED'
+          ? { data: toSchemeAssignmentDetail(own.detail) }
           : mockError(404, 'notFound', 'Scheme assignment not found.')
       },
       providesTags: (_result, _error, id) => [
@@ -285,47 +300,72 @@ const companyPicApi = createApi({
       ],
     }),
 
+    /** Forms that apply to a scheme and form track, for the live preview. */
+    getSchemeAssignmentForms: builder.query<
+      ApplicableForm[],
+      SchemeAssignmentFormsArgs
+    >({
+      queryFn: async ({ scheme, formTrack }) => {
+        await mockDelay()
+        return { data: getApplicableForms(scheme, formTrack) }
+      },
+    }),
+
     updateSchemeAssignment: builder.mutation<
       SchemeAssignmentDetail,
       UpdateSchemeAssignmentArgs
     >({
-      queryFn: async ({
-        id,
-        scheme,
-        competencyLevel,
-        formTrack,
-        uniqueCodes,
-      }) => {
+      queryFn: async ({ id, scheme, formTrack, uniqueCode }) => {
         await mockDelay()
-        const db = getSchemeAssignmentDb()
-        const detail = db.details[id]
-        const row = db.list.find((item) => item.id === id)
-
-        if (!detail || !row) {
+        const own = findOwnAgent(id)
+        if (own?.detail.picApproval.status !== 'APPROVED') {
           return mockError(404, 'notFound', 'Scheme assignment not found.')
         }
-
-        const now = new Date().toISOString()
-
-        detail.newScheme = scheme
-        detail.newCompetencyLevel = competencyLevel
-        detail.newFormTrack = formTrack
-        detail.newUniqueCodes = uniqueCodes
-        detail.status = 'ASSIGNED'
-        detail.submittedAt = now
-
+        const { row, detail } = own
+        const current = toSchemeAssignmentDetail(detail)
+        if (!current.editable) {
+          return mockError(
+            409,
+            'assignmentLocked',
+            'The AAJI Admin has already decided on this registration.'
+          )
+        }
+        if (!getActiveSchemeCodes().includes(scheme)) {
+          return mockError(
+            400,
+            'schemeInvalid',
+            'This scheme is not available.'
+          )
+        }
+        const code = uniqueCode.trim().toUpperCase()
+        if (!UNIQUE_CODE_PATTERN.test(code)) {
+          return mockError(
+            400,
+            'uniqueCodeInvalid',
+            'The unique code is invalid.'
+          )
+        }
+        const taken = Object.values(getAgentApprovalsDb().details).some(
+          (other) => other.id !== id && other.uniqueCode === code
+        )
+        if (taken) {
+          return mockError(
+            409,
+            'uniqueCodeTaken',
+            'This unique code is already used.'
+          )
+        }
+        detail.scheme = scheme
         row.scheme = scheme
-        row.competencyLevel = competencyLevel
-        row.formTrack = formTrack
-        row.uniqueCode = uniqueCodes[0] ?? null
-        row.status = 'ASSIGNED'
-        row.assignedAt = now
-
-        return { data: structuredClone(detail) }
+        detail.formTrack = formTrack
+        detail.uniqueCode = code
+        return { data: toSchemeAssignmentDetail(detail) }
       },
       invalidatesTags: (_result, _error, { id }) => [
         { type: 'CompanyPicSchemeAssignment', id },
         { type: 'CompanyPicSchemeAssignment', id: 'LIST' },
+        { type: 'CompanyPicAgentApproval', id },
+        { type: 'CompanyPicAgentApproval', id: 'LIST' },
       ],
     }),
 
@@ -442,6 +482,7 @@ export const {
   useDecideCompanyPicAgentApprovalMutation,
   useGetSchemeAssignmentsQuery,
   useGetSchemeAssignmentQuery,
+  useGetSchemeAssignmentFormsQuery,
   useUpdateSchemeAssignmentMutation,
   useGetDepositsQuery,
   useGetDepositQuery,
