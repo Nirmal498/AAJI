@@ -168,9 +168,9 @@ const EmailTemplateFormPage = lazy(
 )
 
 // LSP Admin pages
-const LspDashboardPage = lazy(() => import('@project/Pages/LSP/Dashboard'))
+const LspDashboardPage = lazy(() => import('@project/Pages/Lsp/Dashboard'))
 const LspPlaceholderPage = lazy(
-  () => import('@project/Pages/LSP/LspPlaceholderPage')
+  () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
 
 // Company PIC pages
