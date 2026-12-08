@@ -1,10 +1,12 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
+import type { RootState } from '@project/Store/store'
 import type {
   AuthUser,
   LoginRequest,
   LoginResponse,
 } from '@project/Types/Features/auth'
+import type { AppRoleType } from '@project/Types/Features/auth'
 import { AppRole } from '@project/Types/Features/auth'
 import {
   removeSessionStorage,
@@ -30,6 +32,18 @@ const MOCK_USER: LoginResponse = {
   ).toISOString(),
   role: AppRole.LSP_ADMIN,
 }
+
+const ALL_ROLES = Object.values(AppRole) as AppRoleType[]
+
+/**
+ * Mock mode: the part of the email before "@" selects the role,
+ * e.g. "director@x.com", "admin@x.com", "agent@x.com", "company_pic@x.com",
+ * "finance@x.com", "lsp_admin@x.com", "assessor@x.com" (any password). Other usernames fall back to
+ * MOCK_USER's default role.
+ */
+const resolveMockRole = (username: string): AppRoleType =>
+  ALL_ROLES.find((r) => r === username.split('@')[0].trim().toLowerCase()) ??
+  MOCK_USER.role
 
 /** Simulates network latency for mock responses */
 const mockDelay = (ms = 600): Promise<void> =>
@@ -76,8 +90,9 @@ const authApi = createApi({
 
         const data: LoginResponse = {
           ...MOCK_USER,
-          username: request.username,
-          email: `${request.username}@example.com`,
+          username: request.username.split('@')[0],
+          email: request.username,
+          role: resolveMockRole(request.username),
         }
 
         setSessionStorage('authData', data)
@@ -112,8 +127,11 @@ const authApi = createApi({
     // ── getProfile ───────────────────────────────────────────────────────────
 
     getProfile: builder.query<AuthUser, undefined>({
-      queryFn: async () => {
+      queryFn: async (_, { getState }) => {
         await mockDelay(400)
+
+        // Keep the role chosen at login instead of resetting to MOCK_USER's
+        const current = (getState() as RootState).auth.userInfo
 
         const data: AuthUser = {
           id: MOCK_USER.id,
@@ -124,6 +142,7 @@ const authApi = createApi({
           gender: MOCK_USER.gender,
           image: MOCK_USER.image,
           role: MOCK_USER.role,
+          ...current,
         }
 
         return { data }
