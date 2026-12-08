@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": "cc-001",
+      "verificationType": "Identity",
+      "subject": "UC-ABC-0001",
+      "status": "VERIFIED",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "id": "cc-002",
+      "verificationType": "Education",
+      "subject": "UC-ABC-0002",
+      "status": "PENDING",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "cc-003",
+      "verificationType": "Employment",
+      "subject": "UC-ABC-0003",
+      "status": "VERIFIED",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "id": "cc-004",
+      "verificationType": "Identity",
+      "subject": "UC-ABC-0004",
+      "status": "PENDING",
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "id": "cc-005",
+      "verificationType": "Criminal Record",
+      "subject": "UC-ABC-0005",
+      "status": "REJECTED",
+      "checkedAt": "2026-11-26"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "data": [
+    {
+      "id": "ca-001",
+      "agentCode": "UC-ABC-0001",
+      "agentName": "Budi Santoso",
+      "scheme": "JK3",
+      "picApproval": "APPROVED",
+      "adminApproval": "APPROVED",
+      "submittedAt": "2026-11-25"
+    },
+    {
+      "id": "ca-002",
+      "agentCode": "UC-ABC-0002",
+      "agentName": "Siti Nurhaliza",
+      "scheme": "JK4",
+      "picApproval": "PENDING",
+      "adminApproval": null,
+      "submittedAt": "2026-11-24"
+    },
+    {
+      "id": "ca-003",
+      "agentCode": "UC-ABC-0003",
+      "agentName": "Andi Wijaya",
+      "scheme": "JK3",
+      "picApproval": "REJECTED",
+      "adminApproval": "REJECTED",
+      "submittedAt": "2026-11-20"
+    },
+    {
+      "id": "ca-004",
+      "agentCode": "UC-ABC-0004",
+      "agentName": "Ratna Dewi Lestari",
+      "scheme": "JK5",
+      "picApproval": "APPROVED",
+      "adminApproval": "PENDING",
+      "submittedAt": "2026-11-18"
+    },
+    {
+      "id": "ca-005",
+      "agentCode": "UC-ABC-0005",
+      "agentName": "Agus Setiawan",
+      "scheme": "JK4",
+      "picApproval": "PENDING",
+      "adminApproval": null,
+      "submittedAt": "2026-11-15"
+    }
+  ]
+}

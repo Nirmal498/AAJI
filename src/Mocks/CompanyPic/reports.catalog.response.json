@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": "rpt-agent-approvals-001",
+      "key": "agent-approvals"
+    },
+    {
+      "id": "rpt-candidate-enrollment-001",
+      "key": "candidate-enrollment"
+    },
+    {
+      "id": "rpt-deposit-management-001",
+      "key": "deposit-management"
+    },
+    {
+      "id": "rpt-assessment-progress-001",
+      "key": "assessment-progress"
+    },
+    {
+      "id": "rpt-clipboard-check-001",
+      "key": "clipboard-check"
+    }
+  ]
+}
