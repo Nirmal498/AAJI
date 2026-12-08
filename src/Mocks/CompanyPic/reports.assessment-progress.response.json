@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "id": "ap-001",
+      "agentCode": "UC-ABC-0001",
+      "agentName": "Budi Santoso",
+      "session": "JK3 Session 01/2026",
+      "progress": 75,
+      "assessor": "Assessor Alfa"
+    },
+    {
+      "id": "ap-002",
+      "agentCode": "UC-ABC-0002",
+      "agentName": "Siti Nurhaliza",
+      "session": "JK4 Session 02/2026",
+      "progress": 40,
+      "assessor": "Assessor Beta"
+    },
+    {
+      "id": "ap-003",
+      "agentCode": "UC-ABC-0003",
+      "agentName": "Andi Wijaya",
+      "session": "JK3 Session 03/2026",
+      "progress": 90,
+      "assessor": "Assessor Alfa"
+    },
+    {
+      "id": "ap-004",
+      "agentCode": "UC-ABC-0004",
+      "agentName": "Ratna Dewi Lestari",
+      "session": "JK5 Session 01/2026",
+      "progress": 25,
+      "assessor": "Assessor Gamma"
+    },
+    {
+      "id": "ap-005",
+      "agentCode": "UC-ABC-0005",
+      "agentName": "Agus Setiawan",
+      "session": "JK4 Session 02/2026",
+      "progress": 60,
+      "assessor": "Assessor Beta"
+    }
+  ]
+}

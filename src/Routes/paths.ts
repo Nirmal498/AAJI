@@ -97,6 +97,9 @@ export const AppPaths = {
     '/company-pic/candidate-enrollment/:id',
   COMPANY_PIC_CANDIDATE_ENROLLMENT_TRANSFER:
     '/company-pic/candidate-enrollment/:id/transfer',
+  COMPANY_PIC_NOTIFICATIONS: '/company-pic/notifications',
+  COMPANY_PIC_REPORTS: '/company-pic/reports',
+  COMPANY_PIC_REPORT_VIEW: '/company-pic/reports/:reportKey',
 
   // LSP Admin panel (Modules 7 to 17)
   LSP: '/lsp',
@@ -188,6 +191,13 @@ export const companyPicCandidateEnrollmentTransferPath = (id: string): string =>
   AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_TRANSFER.replace(
     ':id',
     encodeURIComponent(id)
+  )
+
+/** Builds the Company PIC report detail URL for a report key. */
+export const companyPicReportViewPath = (reportKey: string): string =>
+  AppPaths.COMPANY_PIC_REPORT_VIEW.replace(
+    ':reportKey',
+    encodeURIComponent(reportKey)
   )
 
 /** Builds the Eligibility detail URL for a case id. */

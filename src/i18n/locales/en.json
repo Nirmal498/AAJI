@@ -1801,7 +1801,99 @@
         "agentApproval": "Agent Approvals",
         "schemeAssignment": "Scheme & Form Assignment",
         "depositManagement": "Deposit Top-Up",
-        "candidateEnrollment": "Candidate Enrollment"
+        "candidateEnrollment": "Candidate Enrollment",
+        "notifications": "Notifications",
+        "reports": "Reports"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "System notifications for your company's registrations, deposits, and enrollments.",
+      "markAllRead": "Mark all as read",
+      "types": {
+        "info": "Info",
+        "success": "Success",
+        "warning": "Warning",
+        "danger": "Error"
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Operational reports for your company's assessments, enrollments, deposits, and approvals.",
+      "refresh": "Refresh",
+      "view": "View Report",
+      "items": {
+        "agent-approvals": "Agent Approvals",
+        "candidate-enrollment": "Candidate Enrollment",
+        "deposit-management": "Deposit Management",
+        "assessment-progress": "Assessment Progress",
+        "clipboard-check": "Clipboard Check"
+      },
+      "descriptions": {
+        "agent-approvals": "List of agent registration approvals by your company.",
+        "candidate-enrollment": "Candidates enrolled and their assessment schedules.",
+        "deposit-management": "Top-up deposits and their approval status.",
+        "assessment-progress": "Assessment results and competency progress.",
+        "clipboard-check": "Verification status overview."
+      },
+      "back": "Reports",
+      "search": "Search",
+      "searchPlaceholder": "Search this report",
+      "dateFrom": "From date",
+      "dateTo": "To date",
+      "exportPdf": "Export PDF",
+      "exportExcel": "Export Excel",
+      "exportUnavailable": {
+        "pdf": "PDF export is not available in the prototype.",
+        "excel": "Excel export is not available in the prototype."
+      },
+      "emptyMessage": "No records match the current filters.",
+      "notFound": {
+        "title": "Report not found"
+      },
+      "columns": {
+        "agentCode": "Agent Code",
+        "agentName": "Agent Name",
+        "scheme": "Scheme",
+        "picApproval": "PIC Approval",
+        "adminApproval": "Admin Approval",
+        "submittedAt": "Submitted At",
+        "session": "Session",
+        "enrollmentStatus": "Enrollment Status",
+        "enrolledAt": "Enrolled At",
+        "bankReference": "Bank Reference",
+        "amount": "Amount",
+        "status": "Status",
+        "progress": "Progress",
+        "assessor": "Assessor",
+        "verificationType": "Verification Type",
+        "subject": "Subject",
+        "checkedAt": "Checked At"
+      },
+      "values": {
+        "picApproval": {
+          "APPROVED": "Approved",
+          "PENDING": "Pending",
+          "REJECTED": "Rejected"
+        },
+        "adminApproval": {
+          "APPROVED": "Approved",
+          "PENDING": "Pending",
+          "REJECTED": "Rejected",
+          "null": "–"
+        },
+        "enrollmentStatus": {
+          "ENROLLED": "Enrolled",
+          "PENDING": "Pending",
+          "CANCELLED": "Cancelled"
+        },
+        "status": {
+          "PENDING": "Pending",
+          "APPROVED": "Approved",
+          "RETURNED": "Returned",
+          "REJECTED": "Rejected",
+          "VERIFIED": "Verified"
+        }
       }
     },
     "errors": {

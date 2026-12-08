@@ -1,5 +1,7 @@
 import {
   Banknote,
+  BarChart3,
+  Bell,
   Gauge,
   type LucideIcon,
   UserCheck,
@@ -59,6 +61,20 @@ export const companyPicNav: CompanyPicNavItem[] = [
     path: AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT,
     icon: Users,
     sowModule: 8,
+    implemented: true,
+  },
+  {
+    labelKey: 'companyPic.nav.items.notifications',
+    path: AppPaths.COMPANY_PIC_NOTIFICATIONS,
+    icon: Bell,
+    sowModule: 9,
+    implemented: true,
+  },
+  {
+    labelKey: 'companyPic.nav.items.reports',
+    path: AppPaths.COMPANY_PIC_REPORTS,
+    icon: BarChart3,
+    sowModule: 17,
     implemented: true,
   },
 ]

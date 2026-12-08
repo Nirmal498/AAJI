@@ -1801,7 +1801,99 @@
         "agentApproval": "Persetujuan Agen",
         "schemeAssignment": "Penetapan Skema & Formulir",
         "depositManagement": "Top-Up Deposit",
-        "candidateEnrollment": "Pendaftaran Kandidat"
+        "candidateEnrollment": "Pendaftaran Kandidat",
+        "notifications": "Notifikasi",
+        "reports": "Laporan"
+      }
+    },
+    "notifications": {
+      "title": "Notifikasi",
+      "description": "Notifikasi sistem untuk pendaftaran, deposit, dan pendaftaran kandidat perusahaan Anda.",
+      "markAllRead": "Tandai semua sebagai dibaca",
+      "types": {
+        "info": "Info",
+        "success": "Sukses",
+        "warning": "Peringatan",
+        "danger": "Error"
+      }
+    },
+    "reports": {
+      "title": "Laporan",
+      "description": "Laporan operasional untuk asesmen, pendaftaran, deposit, dan persetujuan perusahaan Anda.",
+      "refresh": "Muat ulang",
+      "view": "Lihat Laporan",
+      "items": {
+        "agent-approvals": "Persetujuan Agen",
+        "candidate-enrollment": "Pendaftaran Kandidat",
+        "deposit-management": "Manajemen Deposit",
+        "assessment-progress": "Progres Asesmen",
+        "clipboard-check": "Verifikasi Clipboard"
+      },
+      "descriptions": {
+        "agent-approvals": "Daftar persetujuan pendaftaran agen oleh perusahaan Anda.",
+        "candidate-enrollment": "Kandidat yang terdaftar dan jadwal asesmen mereka.",
+        "deposit-management": "Deposit top-up dan status persetujuannya.",
+        "assessment-progress": "Hasil asesmen dan progres kompetensi.",
+        "clipboard-check": "Ringkasan status verifikasi."
+      },
+      "back": "Laporan",
+      "search": "Cari",
+      "searchPlaceholder": "Cari laporan ini",
+      "dateFrom": "Dari tanggal",
+      "dateTo": "Sampai tanggal",
+      "exportPdf": "Ekspor PDF",
+      "exportExcel": "Ekspor Excel",
+      "exportUnavailable": {
+        "pdf": "Ekspor PDF tidak tersedia di prototype.",
+        "excel": "Ekspor Excel tidak tersedia di prototype."
+      },
+      "emptyMessage": "Tidak ada data yang cocok dengan filter saat ini.",
+      "notFound": {
+        "title": "Laporan tidak ditemukan"
+      },
+      "columns": {
+        "agentCode": "Kode Agen",
+        "agentName": "Nama Agen",
+        "scheme": "Skema",
+        "picApproval": "Persetujuan PIC",
+        "adminApproval": "Persetujuan Admin",
+        "submittedAt": "Diajukan Pada",
+        "session": "Sesi",
+        "enrollmentStatus": "Status Pendaftaran",
+        "enrolledAt": "Tanggal Daftar",
+        "bankReference": "Referensi Bank",
+        "amount": "Jumlah",
+        "status": "Status",
+        "progress": "Progres",
+        "assessor": "Asesor",
+        "verificationType": "Tipe Verifikasi",
+        "subject": "Subjek",
+        "checkedAt": "Pemeriksaan Pada"
+      },
+      "values": {
+        "picApproval": {
+          "APPROVED": "Disetujui",
+          "PENDING": "Menunggu",
+          "REJECTED": "Ditolak"
+        },
+        "adminApproval": {
+          "APPROVED": "Disetujui",
+          "PENDING": "Menunggu",
+          "REJECTED": "Ditolak",
+          "null": "–"
+        },
+        "enrollmentStatus": {
+          "ENROLLED": "Terdaftar",
+          "PENDING": "Menunggu",
+          "CANCELLED": "Dibatalkan"
+        },
+        "status": {
+          "PENDING": "Menunggu",
+          "APPROVED": "Disetujui",
+          "RETURNED": "Dikembalikan",
+          "REJECTED": "Ditolak",
+          "VERIFIED": "Terverifikasi"
+        }
       }
     },
     "errors": {

@@ -218,6 +218,16 @@ const CompanyPicDepositManagementPage = lazy(
 const CompanyPicCandidateEnrollmentPage = lazy(
   () => import('@project/Pages/CompanyPic/CandidateEnrollment')
 )
+const CompanyPicNotificationsPage = lazy(
+  () =>
+    import('@project/Pages/CompanyPic/Notifications/CompanyPicNotificationsPage')
+)
+const CompanyPicReportsPage = lazy(
+  () => import('@project/Pages/CompanyPic/Reports/CompanyPicReportsPage')
+)
+const CompanyPicReportViewPage = lazy(
+  () => import('@project/Pages/CompanyPic/Reports/CompanyPicReportViewPage')
+)
 
 const CompanyPicEnrolPage = lazy(() =>
   import('@project/Pages/CompanyPic/CandidateEnrollment').then((m) => ({
@@ -813,6 +823,30 @@ const companyPicRoutes: RouteConfig[] = [
     component: CompanyPicEnrollmentTransferPage,
     layout: 'companyPic',
     label: 'Transfer Enrollment',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_NOTIFICATIONS,
+    component: CompanyPicNotificationsPage,
+    layout: 'companyPic',
+    label: 'Notifications',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_REPORTS,
+    component: CompanyPicReportsPage,
+    layout: 'companyPic',
+    label: 'Reports',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
+    path: AppPaths.COMPANY_PIC_REPORT_VIEW,
+    component: CompanyPicReportViewPage,
+    layout: 'companyPic',
+    label: 'Report',
     showInNav: false,
     roles: COMPANY_PIC_ROLES,
   },

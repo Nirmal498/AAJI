@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": "dm-001",
+      "bankReference": "DP-2026-042",
+      "amount": 5000000,
+      "status": "PENDING",
+      "submittedAt": "2026-11-28"
+    },
+    {
+      "id": "dm-002",
+      "bankReference": "DP-2026-043",
+      "amount": 7500000,
+      "status": "APPROVED",
+      "submittedAt": "2026-11-27"
+    },
+    {
+      "id": "dm-003",
+      "bankReference": "DP-2026-044",
+      "amount": 3000000,
+      "status": "RETURNED",
+      "submittedAt": "2026-11-26"
+    },
+    {
+      "id": "dm-004",
+      "bankReference": "DP-2026-045",
+      "amount": 10000000,
+      "status": "APPROVED",
+      "submittedAt": "2026-11-25"
+    },
+    {
+      "id": "dm-005",
+      "bankReference": "DP-2026-046",
+      "amount": 4500000,
+      "status": "PENDING",
+      "submittedAt": "2026-11-24"
+    }
+  ]
+}
