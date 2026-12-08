@@ -77,3 +77,240 @@ export interface LspDashboardSummary {
   }
   candidateTracking: { phase: LspTrackingPhase; count: number }[]
 }
+
+// ─── Assessment Schedules (Module 7) ─────────────────────────────────────────
+
+/** Schedule statuses are a placeholder, the SOW does not name them. */
+export const LSP_SCHEDULE_STATUSES = [
+  'DRAFT',
+  'OPEN',
+  'CLOSED',
+  'IN_PROGRESS',
+  'COMPLETED',
+  'CANCELLED',
+] as const
+export type LspScheduleStatus = (typeof LSP_SCHEDULE_STATUSES)[number]
+
+/** Assessment types listed in SOW Module 14. */
+export const LSP_ASSESSMENT_TYPES = [
+  'INTERVIEW',
+  'PRACTICAL',
+  'OBSERVATION',
+  'ROLE_PLAY',
+  'PORTFOLIO',
+  'WRITTEN',
+] as const
+export type LspAssessmentType = (typeof LSP_ASSESSMENT_TYPES)[number]
+
+/** A schedule is HYBRID when its sessions mix online and offline. */
+export type LspScheduleMode = LspSessionMode | 'HYBRID'
+
+export interface LspScheduleSession {
+  id: string
+  name: string
+  /** ISO 8601 date */
+  date: string
+  /** HH:mm */
+  startTime: string
+  /** HH:mm */
+  endTime: string
+  mode: LspSessionMode
+  /** Assessment Center id, set for OFFLINE sessions */
+  centerId: string | null
+  /**
+   * Zoom meeting of an ONLINE session. Created by the platform through the
+   * Zoom API when the schedule is published, never entered by hand. Null for
+   * OFFLINE sessions and for online sessions of a draft.
+   */
+  meeting: LspOnlineMeeting | null
+  /** Maximum participants (SOW Module 7) */
+  capacity: number
+  /** Owned by Candidate Enrollment (Module 8), read-only here */
+  enrolledCount: number
+  /** Companies of the enrolled candidates, used for the conflict-of-interest check */
+  enrolledCompanyIds: string[]
+  assessorIds: string[]
+}
+
+/** Meeting details returned by the Zoom integration. Read-only in the UI. */
+export interface LspOnlineMeeting {
+  provider: 'ZOOM'
+  meetingId: string
+  joinUrl: string
+  passcode: string
+}
+
+export interface LspSchedule {
+  id: string
+  /** e.g. SCH-2027-0001 */
+  scheduleCode: string
+  name: string
+  schemeId: string
+  scheme: Scheme
+  formTrack: FormTrack
+  assessmentTypes: LspAssessmentType[]
+  /** HTML, sent to candidates in the invitation (SOW Module 9) */
+  instructions: string
+  status: LspScheduleStatus
+  sessions: LspScheduleSession[]
+  /** ISO 8601 date-time */
+  createdAt: string
+  updatedAt: string
+}
+
+/** One row of the schedule list. Derived from the schedule and its sessions. */
+export interface LspScheduleListItem {
+  id: string
+  scheduleCode: string
+  name: string
+  scheme: Scheme
+  formTrack: FormTrack
+  sessionCount: number
+  /** First session date */
+  startDate: string
+  /** Last session date */
+  endDate: string
+  mode: LspScheduleMode
+  /** Venue names, or "Online" when every session is online */
+  venueSummary: string
+  totalCapacity: number
+  enrolledCount: number
+  availableSeats: number
+  assessorCount: number
+  status: LspScheduleStatus
+}
+
+export interface LspSchedulesQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  status?: LspScheduleStatus
+  scheme?: Scheme
+  formTrack?: FormTrack
+  mode?: LspScheduleMode
+  centerId?: string
+  assessorId?: string
+  /** ISO date, inclusive. Matches schedules overlapping the range. */
+  dateFrom?: string
+  /** ISO date, inclusive */
+  dateTo?: string
+  hasAvailableSeats?: boolean
+}
+
+/** One session on the calendar. */
+export interface LspCalendarEvent {
+  sessionId: string
+  scheduleId: string
+  scheduleCode: string
+  scheduleName: string
+  sessionName: string
+  scheme: Scheme
+  scheduleStatus: LspScheduleStatus
+  date: string
+  startTime: string
+  endTime: string
+  mode: LspSessionMode
+  centerId: string | null
+  enrolledCount: number
+  capacity: number
+  assessorIds: string[]
+}
+
+export interface LspCalendarQueryArgs {
+  /** ISO date, inclusive */
+  dateFrom: string
+  /** ISO date, inclusive */
+  dateTo: string
+  scheme?: Scheme
+  mode?: LspSessionMode
+  centerId?: string
+  assessorId?: string
+}
+
+/** An assessor already committed to a session. Used for the double-booking check. */
+export interface LspAssessorBooking {
+  assessorId: string
+  scheduleId: string
+  scheduleCode: string
+  sessionId: string
+  date: string
+  startTime: string
+  endTime: string
+}
+
+export type LspScheduleHistoryAction =
+  | 'CREATED'
+  | 'UPDATED'
+  | 'PUBLISHED'
+  | 'ASSESSORS_CHANGED'
+  | 'RESCHEDULED'
+  | 'CANCELLED'
+  | 'CLOSED'
+  | 'REOPENED'
+
+export interface LspScheduleHistoryItem {
+  id: string
+  /** ISO 8601 date-time */
+  date: string
+  action: LspScheduleHistoryAction
+  performedBy: string
+  fromStatus: LspScheduleStatus | null
+  toStatus: LspScheduleStatus
+  comment: string | null
+}
+
+/** Session values the LSP Admin edits. `id` is absent on a new session. */
+export interface LspSessionValues {
+  id?: string
+  name: string
+  date: string
+  startTime: string
+  endTime: string
+  mode: LspSessionMode
+  centerId: string | null
+  capacity: number
+  assessorIds: string[]
+}
+
+export interface LspScheduleValues {
+  name: string
+  schemeId: string
+  formTrack: FormTrack
+  assessmentTypes: LspAssessmentType[]
+  instructions: string
+  sessions: LspSessionValues[]
+}
+
+export interface SaveLspScheduleArgs {
+  /** Absent when creating */
+  id?: string
+  values: LspScheduleValues
+  /** true = Publish (status OPEN), false = Save as Draft */
+  publish: boolean
+}
+
+export interface RescheduleLspSessionArgs {
+  scheduleId: string
+  sessionId: string
+  newDate: string
+  newStartTime: string
+  newEndTime: string
+  newMode: LspSessionMode
+  newCenterId: string | null
+  reason: string
+  /** Notify enrolled candidates and assessors. Nothing is sent in the prototype. */
+  notify: boolean
+}
+
+export interface CancelLspScheduleArgs {
+  id: string
+  reason: string
+  notify: boolean
+}
+
+export interface SetLspScheduleOpenStateArgs {
+  id: string
+  /** true = reopen, false = close */
+  open: boolean
+}

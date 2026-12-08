@@ -1,0 +1,260 @@
+{
+  "data": {
+    "sch-001": [
+      {
+        "id": "sch-001-h9",
+        "date": "2026-12-03T10:00:00+07:00",
+        "action": "RESCHEDULED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "OPEN",
+        "toStatus": "OPEN",
+        "comment": "Session 2 moved by one day at the venue's request."
+      },
+      {
+        "id": "sch-001-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-001-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-002": [
+      {
+        "id": "sch-002-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-002-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-003": [
+      {
+        "id": "sch-003-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-003-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-004": [
+      {
+        "id": "sch-004-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-004-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-005": [
+      {
+        "id": "sch-005-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-005-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-006": [
+      {
+        "id": "sch-006-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-007": [
+      {
+        "id": "sch-007-h3",
+        "date": "2026-12-05T16:00:00+07:00",
+        "action": "CLOSED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "OPEN",
+        "toStatus": "CLOSED",
+        "comment": null
+      },
+      {
+        "id": "sch-007-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-007-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-008": [
+      {
+        "id": "sch-008-h3",
+        "date": "2026-12-08T08:00:00+07:00",
+        "action": "UPDATED",
+        "performedBy": "System",
+        "fromStatus": "OPEN",
+        "toStatus": "IN_PROGRESS",
+        "comment": "Session started."
+      },
+      {
+        "id": "sch-008-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-008-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-009": [
+      {
+        "id": "sch-009-h3",
+        "date": "2026-11-25T09:00:00+07:00",
+        "action": "UPDATED",
+        "performedBy": "System",
+        "fromStatus": "OPEN",
+        "toStatus": "COMPLETED",
+        "comment": "All sessions finished."
+      },
+      {
+        "id": "sch-009-h2",
+        "date": "2026-10-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-009-h1",
+        "date": "2026-10-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-010": [
+      {
+        "id": "sch-010-h3",
+        "date": "2026-12-02T11:00:00+07:00",
+        "action": "CANCELLED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "OPEN",
+        "toStatus": "CANCELLED",
+        "comment": "Venue unavailable."
+      },
+      {
+        "id": "sch-010-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-010-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ],
+    "sch-011": [
+      {
+        "id": "sch-011-h2",
+        "date": "2026-11-20T11:00:00+07:00",
+        "action": "PUBLISHED",
+        "performedBy": "LSP Admin",
+        "fromStatus": "DRAFT",
+        "toStatus": "OPEN",
+        "comment": null
+      },
+      {
+        "id": "sch-011-h1",
+        "date": "2026-11-20T09:00:00+07:00",
+        "action": "CREATED",
+        "performedBy": "LSP Admin",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "comment": null
+      }
+    ]
+  }
+}

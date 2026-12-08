@@ -1,0 +1,410 @@
+{
+  "data": {
+    "sch-001": {
+      "id": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "name": "JK3 Computer-Based Assessment Batch 1",
+      "schemeId": "sch-jk3",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "OPEN",
+      "sessions": [
+        {
+          "id": "ses-001",
+          "name": "Session 1",
+          "date": "2026-12-15",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-001",
+          "meeting": null,
+          "capacity": 30,
+          "enrolledCount": 24,
+          "enrolledCompanyIds": ["cmp-001", "cmp-002", "cmp-003", "cmp-004"],
+          "assessorIds": ["asr-004", "asr-005", "asr-006"]
+        },
+        {
+          "id": "ses-006",
+          "name": "Session 2",
+          "date": "2026-12-16",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-001",
+          "meeting": null,
+          "capacity": 30,
+          "enrolledCount": 6,
+          "enrolledCompanyIds": ["cmp-002", "cmp-005"],
+          "assessorIds": ["asr-004", "asr-005"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    },
+    "sch-002": {
+      "id": "sch-002",
+      "scheduleCode": "SCH-2027-0002",
+      "name": "JK4 Portfolio Assessment Batch 1",
+      "schemeId": "sch-jk4",
+      "scheme": "JK4",
+      "formTrack": "PORTFOLIO",
+      "assessmentTypes": ["PORTFOLIO", "INTERVIEW"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "OPEN",
+      "sessions": [
+        {
+          "id": "ses-002",
+          "name": "Session 1",
+          "date": "2026-12-17",
+          "startTime": "13:00",
+          "endTime": "16:00",
+          "mode": "ONLINE",
+          "centerId": null,
+          "meeting": {
+            "provider": "ZOOM",
+            "meetingId": "84512015838",
+            "joinUrl": "https://zoom.us/j/84512015838?pwd=AAJI002demoPasscode",
+            "passcode": "AJ002x"
+          },
+          "capacity": 25,
+          "enrolledCount": 25,
+          "enrolledCompanyIds": ["cmp-001", "cmp-003", "cmp-005"],
+          "assessorIds": ["asr-002", "asr-007"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    },
+    "sch-003": {
+      "id": "sch-003",
+      "scheduleCode": "SCH-2027-0003",
+      "name": "JK3 Computer-Based Assessment Batch 2",
+      "schemeId": "sch-jk3",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "OPEN",
+      "sessions": [
+        {
+          "id": "ses-003",
+          "name": "Session 1",
+          "date": "2026-12-22",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-002",
+          "meeting": null,
+          "capacity": 40,
+          "enrolledCount": 18,
+          "enrolledCompanyIds": ["cmp-002", "cmp-004"],
+          "assessorIds": []
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    },
+    "sch-004": {
+      "id": "sch-004",
+      "scheduleCode": "SCH-2027-0004",
+      "name": "JK3 Portfolio Assessment Batch 1",
+      "schemeId": "sch-jk3",
+      "scheme": "JK3",
+      "formTrack": "PORTFOLIO",
+      "assessmentTypes": ["PORTFOLIO", "INTERVIEW"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "OPEN",
+      "sessions": [
+        {
+          "id": "ses-007",
+          "name": "Session 1",
+          "date": "2026-12-28",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "mode": "ONLINE",
+          "centerId": null,
+          "meeting": {
+            "provider": "ZOOM",
+            "meetingId": "84512055433",
+            "joinUrl": "https://zoom.us/j/84512055433?pwd=AAJI007demoPasscode",
+            "passcode": "AJ007x"
+          },
+          "capacity": 20,
+          "enrolledCount": 11,
+          "enrolledCompanyIds": ["cmp-001", "cmp-004"],
+          "assessorIds": ["asr-003", "asr-008"]
+        },
+        {
+          "id": "ses-004",
+          "name": "Session 2",
+          "date": "2026-12-29",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "mode": "ONLINE",
+          "centerId": null,
+          "meeting": {
+            "provider": "ZOOM",
+            "meetingId": "84512031676",
+            "joinUrl": "https://zoom.us/j/84512031676?pwd=AAJI004demoPasscode",
+            "passcode": "AJ004x"
+          },
+          "capacity": 20,
+          "enrolledCount": 9,
+          "enrolledCompanyIds": ["cmp-002", "cmp-005"],
+          "assessorIds": ["asr-003", "asr-008"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    },
+    "sch-005": {
+      "id": "sch-005",
+      "scheduleCode": "SCH-2027-0005",
+      "name": "JK4 Computer-Based Assessment Batch 1",
+      "schemeId": "sch-jk4",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "OPEN",
+      "sessions": [
+        {
+          "id": "ses-005",
+          "name": "Session 1",
+          "date": "2027-01-05",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-003",
+          "meeting": null,
+          "capacity": 30,
+          "enrolledCount": 12,
+          "enrolledCompanyIds": ["cmp-001", "cmp-003"],
+          "assessorIds": ["asr-009", "asr-010", "asr-011"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    },
+    "sch-006": {
+      "id": "sch-006",
+      "scheduleCode": "SCH-2027-0006",
+      "name": "JK3 Computer-Based Assessment Batch 3",
+      "schemeId": "sch-jk3",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "DRAFT",
+      "sessions": [
+        {
+          "id": "ses-008",
+          "name": "Session 1",
+          "date": "2027-01-12",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "ONLINE",
+          "centerId": null,
+          "meeting": null,
+          "capacity": 25,
+          "enrolledCount": 0,
+          "enrolledCompanyIds": [],
+          "assessorIds": ["asr-012"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-04T14:00:00+07:00"
+    },
+    "sch-007": {
+      "id": "sch-007",
+      "scheduleCode": "SCH-2027-0007",
+      "name": "JK4 Portfolio Assessment Batch 2",
+      "schemeId": "sch-jk4",
+      "scheme": "JK4",
+      "formTrack": "PORTFOLIO",
+      "assessmentTypes": ["PORTFOLIO", "INTERVIEW"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "CLOSED",
+      "sessions": [
+        {
+          "id": "ses-009",
+          "name": "Session 1",
+          "date": "2026-12-12",
+          "startTime": "09:00",
+          "endTime": "13:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-004",
+          "meeting": null,
+          "capacity": 20,
+          "enrolledCount": 20,
+          "enrolledCompanyIds": [
+            "cmp-001",
+            "cmp-002",
+            "cmp-003",
+            "cmp-004",
+            "cmp-005"
+          ],
+          "assessorIds": ["asr-013", "asr-014"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    },
+    "sch-008": {
+      "id": "sch-008",
+      "scheduleCode": "SCH-2027-0008",
+      "name": "JK3 Computer-Based Assessment Batch 0",
+      "schemeId": "sch-jk3",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "IN_PROGRESS",
+      "sessions": [
+        {
+          "id": "ses-010",
+          "name": "Session 1",
+          "date": "2026-12-08",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-005",
+          "meeting": null,
+          "capacity": 25,
+          "enrolledCount": 22,
+          "enrolledCompanyIds": ["cmp-001", "cmp-002", "cmp-003"],
+          "assessorIds": ["asr-015", "asr-016"]
+        },
+        {
+          "id": "ses-011",
+          "name": "Session 2",
+          "date": "2026-12-09",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-005",
+          "meeting": null,
+          "capacity": 25,
+          "enrolledCount": 20,
+          "enrolledCompanyIds": ["cmp-002", "cmp-004"],
+          "assessorIds": ["asr-015", "asr-016"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-08T08:00:00+07:00"
+    },
+    "sch-009": {
+      "id": "sch-009",
+      "scheduleCode": "SCH-2027-0009",
+      "name": "JK3 Portfolio Assessment Pilot",
+      "schemeId": "sch-jk3",
+      "scheme": "JK3",
+      "formTrack": "PORTFOLIO",
+      "assessmentTypes": ["PORTFOLIO", "INTERVIEW"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "COMPLETED",
+      "sessions": [
+        {
+          "id": "ses-012",
+          "name": "Session 1",
+          "date": "2026-11-24",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "mode": "ONLINE",
+          "centerId": null,
+          "meeting": {
+            "provider": "ZOOM",
+            "meetingId": "84512095028",
+            "joinUrl": "https://zoom.us/j/84512095028?pwd=AAJI012demoPasscode",
+            "passcode": "AJ012x"
+          },
+          "capacity": 20,
+          "enrolledCount": 18,
+          "enrolledCompanyIds": ["cmp-001", "cmp-003"],
+          "assessorIds": ["asr-001", "asr-006"]
+        }
+      ],
+      "createdAt": "2026-10-20T09:00:00+07:00",
+      "updatedAt": "2026-11-25T09:00:00+07:00"
+    },
+    "sch-010": {
+      "id": "sch-010",
+      "scheduleCode": "SCH-2027-0010",
+      "name": "JK4 Computer-Based Assessment Batch 2",
+      "schemeId": "sch-jk4",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "CANCELLED",
+      "sessions": [
+        {
+          "id": "ses-013",
+          "name": "Session 1",
+          "date": "2026-12-20",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-006",
+          "meeting": null,
+          "capacity": 30,
+          "enrolledCount": 0,
+          "enrolledCompanyIds": [],
+          "assessorIds": ["asr-002"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-02T11:00:00+07:00"
+    },
+    "sch-011": {
+      "id": "sch-011",
+      "scheduleCode": "SCH-2027-0011",
+      "name": "JK4 Computer-Based Assessment Hybrid Batch",
+      "schemeId": "sch-jk4",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "assessmentTypes": ["INTERVIEW", "PRACTICAL", "OBSERVATION"],
+      "instructions": "<p>Please arrive 30 minutes before the session starts and bring your national ID card.</p>",
+      "status": "OPEN",
+      "sessions": [
+        {
+          "id": "ses-014",
+          "name": "Session 1",
+          "date": "2027-01-19",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "ONLINE",
+          "centerId": null,
+          "meeting": {
+            "provider": "ZOOM",
+            "meetingId": "84512110866",
+            "joinUrl": "https://zoom.us/j/84512110866?pwd=AAJI014demoPasscode",
+            "passcode": "AJ014x"
+          },
+          "capacity": 30,
+          "enrolledCount": 3,
+          "enrolledCompanyIds": ["cmp-001", "cmp-002"],
+          "assessorIds": ["asr-001", "asr-003"]
+        },
+        {
+          "id": "ses-015",
+          "name": "Session 2",
+          "date": "2027-01-20",
+          "startTime": "09:00",
+          "endTime": "12:00",
+          "mode": "OFFLINE",
+          "centerId": "ctr-007",
+          "meeting": null,
+          "capacity": 30,
+          "enrolledCount": 0,
+          "enrolledCompanyIds": [],
+          "assessorIds": ["asr-003"]
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00+07:00",
+      "updatedAt": "2026-12-01T10:30:00+07:00"
+    }
+  }
+}

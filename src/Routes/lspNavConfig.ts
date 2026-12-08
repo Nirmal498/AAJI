@@ -41,7 +41,7 @@ export const lspNav: LspNavLeaf[] = [
     path: AppPaths.LSP_SCHEDULES,
     icon: CalendarDays,
     sowModule: 7,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'lsp.nav.items.enrollments',

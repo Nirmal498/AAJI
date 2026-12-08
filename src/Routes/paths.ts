@@ -97,6 +97,10 @@ export const AppPaths = {
   LSP: '/lsp',
   LSP_DASHBOARD: '/lsp/dashboard',
   LSP_SCHEDULES: '/lsp/schedules',
+  LSP_SCHEDULE_CALENDAR: '/lsp/schedules/calendar',
+  LSP_SCHEDULE_NEW: '/lsp/schedules/new',
+  LSP_SCHEDULE_DETAIL: '/lsp/schedules/:id',
+  LSP_SCHEDULE_EDIT: '/lsp/schedules/:id/edit',
   LSP_ENROLLMENTS: '/lsp/enrollments',
   LSP_APL_VERIFICATIONS: '/lsp/apl-verifications',
   LSP_CANDIDATES: '/lsp/candidates',
@@ -173,6 +177,14 @@ export const companyPicCandidateEnrollmentDetailPath = (id: string): string =>
 /** Builds the Eligibility detail URL for a case id. */
 export const eligibilityDetailPath = (id: string): string =>
   AppPaths.ADMIN_ELIGIBILITY_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the LSP Assessment Schedule detail URL for a schedule id. */
+export const lspScheduleDetailPath = (id: string): string =>
+  AppPaths.LSP_SCHEDULE_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the LSP Assessment Schedule edit URL for a schedule id. */
+export const lspScheduleEditPath = (id: string): string =>
+  AppPaths.LSP_SCHEDULE_EDIT.replace(':id', encodeURIComponent(id))
 
 /** Builds the URL of one report from its key. */
 export const reportPath = (reportKey: string): string =>

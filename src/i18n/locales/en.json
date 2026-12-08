@@ -358,7 +358,12 @@
       "ACTIVE": "Active",
       "INACTIVE": "Inactive",
       "DRAFT": "Draft",
-      "ASSIGNED": "Assigned"
+      "ASSIGNED": "Assigned",
+      "OPEN": "Open",
+      "CLOSED": "Closed",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
     },
     "lookups": {
       "gender": {
@@ -492,7 +497,17 @@
       "userNotFound": "User not found.",
       "configurationInvalid": "One or more settings are invalid.",
       "userRequiredMissing": "Required fields are missing.",
-      "userRoleChangeNotAllowed": "An assessor cannot be changed to another role, and another user cannot be changed to an assessor."
+      "userRoleChangeNotAllowed": "An assessor cannot be changed to another role, and another user cannot be changed to an assessor.",
+      "scheduleNotFound": "Schedule not found.",
+      "sessionNotFound": "Session not found.",
+      "scheduleFrozen": "A cancelled or completed schedule cannot be changed.",
+      "scheduleRequiredMissing": "Required fields are missing.",
+      "assessorDoubleBooked": "An assessor is already booked at that date and time.",
+      "capacityBelowEnrolled": "Capacity cannot be below the enrolled count.",
+      "rescheduleRequired": "Use Reschedule to change the date, time or venue of a session with enrolled candidates.",
+      "sessionHasEnrollments": "A session with enrolled candidates cannot be removed.",
+      "scheduleStateInvalid": "The schedule is not in a state that allows this action.",
+      "reasonRequired": "A reason is required."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -2164,6 +2179,274 @@
           "CERTIFICATION": "Certification"
         }
       }
+    },
+    "schedules": {
+      "title": "Assessment Schedules",
+      "description": "Create and manage assessment schedules, sessions, venues, assessors and seats.",
+      "new": "New schedule",
+      "back": "Assessment Schedules",
+      "viewSwitch": "Schedule view",
+      "views": {
+        "list": "List view",
+        "calendar": "Calendar view"
+      },
+      "search": "Search",
+      "searchPlaceholder": "Schedule code, name or venue",
+      "selectPlaceholder": "Select",
+      "yes": "Yes",
+      "no": "No",
+      "full": "Full",
+      "noAssessor": "None assigned",
+      "onlineOnly": "Online",
+      "emptyMessage": "No schedules match the current filters.",
+      "filters": {
+        "status": "Status",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "mode": "Mode",
+        "center": "Venue / Assessment Center",
+        "assessor": "Assessor",
+        "hasSeats": "Has available seats",
+        "dateFrom": "Date from",
+        "dateTo": "Date to"
+      },
+      "columns": {
+        "scheduleCode": "Schedule code",
+        "name": "Schedule name",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "sessions": "Sessions",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "mode": "Mode",
+        "venue": "Venue / Location",
+        "capacity": "Capacity",
+        "enrolled": "Enrolled",
+        "availableSeats": "Available seats",
+        "assessors": "Assessors",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "mode": {
+        "ONLINE": "Online",
+        "OFFLINE": "Offline",
+        "HYBRID": "Hybrid"
+      },
+      "assessmentType": {
+        "INTERVIEW": "Interview",
+        "PRACTICAL": "Practical",
+        "OBSERVATION": "Observation",
+        "ROLE_PLAY": "Role play",
+        "PORTFOLIO": "Portfolio",
+        "WRITTEN": "Written"
+      },
+      "historyAction": {
+        "CREATED": "Created",
+        "UPDATED": "Edited",
+        "PUBLISHED": "Published",
+        "ASSESSORS_CHANGED": "Assessors changed",
+        "RESCHEDULED": "Rescheduled",
+        "CANCELLED": "Cancelled",
+        "CLOSED": "Closed for enrollment",
+        "REOPENED": "Reopened for enrollment"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "edit": "Edit {{name}}",
+        "reschedule": "Reschedule {{name}}",
+        "rescheduleSession": "Reschedule {{name}}",
+        "cancel": "Cancel {{name}}",
+        "close": "Close {{name}} for enrollment",
+        "reopen": "Reopen {{name}} for enrollment"
+      },
+      "toast": {
+        "rescheduled": "The session was rescheduled.",
+        "cancelled": "Schedule {{code}} was cancelled.",
+        "closed": "Schedule {{code}} is closed for enrollment.",
+        "reopened": "Schedule {{code}} is open for enrollment.",
+        "saved": "Schedule {{code}} was saved as a draft.",
+        "published": "Schedule {{code}} was published."
+      },
+      "errors": {
+        "loadList": "The schedules could not be loaded.",
+        "loadDetail": "The schedule could not be loaded.",
+        "loadHistory": "The history could not be loaded.",
+        "reschedule": "The session could not be rescheduled.",
+        "cancel": "The schedule could not be cancelled.",
+        "openState": "The schedule status could not be changed.",
+        "save": "The schedule could not be saved."
+      },
+      "openStateDialog": {
+        "closeTitle": "Close schedule for enrollment",
+        "closeMessage": "Schedule {{code}} will stop accepting enrollments. You can reopen it later.",
+        "closeConfirm": "Close schedule",
+        "reopenTitle": "Reopen schedule for enrollment",
+        "reopenMessage": "Schedule {{code}} will accept enrollments again.",
+        "reopenConfirm": "Reopen schedule"
+      },
+      "cancelDialog": {
+        "title": "Cancel schedule",
+        "schedule": "{{code}} - {{name}}",
+        "enrolledWarning": "{{count}} enrolled candidates will be affected. Notifications will be sent if you leave the option below selected.",
+        "reason": "Reason",
+        "notify": "Notify candidates",
+        "keep": "Keep schedule",
+        "confirm": "Cancel schedule"
+      },
+      "rescheduleDialog": {
+        "title": "Reschedule session",
+        "session": "Session",
+        "newDate": "New date",
+        "newStartTime": "New start time",
+        "newEndTime": "New end time",
+        "newMode": "New mode",
+        "newCenter": "New venue / Assessment Center",
+        "doubleBooked": "Cannot save. Already booked at that time: {{names}}.",
+        "reason": "Reason",
+        "notify": "Notify enrolled candidates and assessors",
+        "notifyCount": "{{candidates}} enrolled candidates and {{assessors}} assessors will be notified.",
+        "confirm": "Reschedule"
+      },
+      "assessorPicker": {
+        "selected": "{{count}} selected",
+        "search": "Search assessors",
+        "empty": "No assessors found.",
+        "booked": "Booked",
+        "bookedAt": "Booked: {{code}}",
+        "available": "Available",
+        "conflict": "Conflict of interest: {{names}} work for the same company as an enrolled candidate. Review before publishing."
+      },
+      "history": {
+        "empty": "No history yet.",
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "fromStatus": "From",
+          "toStatus": "To",
+          "comment": "Comment"
+        }
+      },
+      "fields": {
+        "name": "Schedule name",
+        "scheme": "Certification scheme",
+        "formTrack": "Form track",
+        "assessmentTypes": "Assessment types",
+        "instructions": "Instructions for candidates",
+        "instructionsHelp": "Sent to candidates in the invitation.",
+        "sessionName": "Session name",
+        "date": "Date",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "mode": "Mode",
+        "center": "Assessment Center / Venue",
+        "capacity": "Maximum participants",
+        "assessors": "Assessors"
+      },
+      "form": {
+        "header": "Schedule details",
+        "sessions": "Sessions",
+        "sessionTitle": "Session {{number}}",
+        "enrolledNote": "{{count}} candidates enrolled. Use Reschedule to change date, time or venue.",
+        "removeSession": "Remove",
+        "removeLocked": "A session with enrolled candidates cannot be removed.",
+        "addSession": "Add session",
+        "saveDraft": "Save as draft",
+        "publish": "Publish",
+        "frozen": "A cancelled or completed schedule cannot be edited.",
+        "createTitle": "New assessment schedule",
+        "editTitle": "Edit schedule",
+        "createDescription": "Create a schedule with one or more sessions.",
+        "editDescription": "Edit the schedule and its sessions."
+      },
+      "detail": {
+        "seats": "{{enrolled}} enrolled of {{capacity}} seats, {{available}} available",
+        "seatGauge": "Seat usage",
+        "seatsTitle": "Seats",
+        "overview": "Schedule details",
+        "createdAt": "Created",
+        "updatedAt": "Last updated",
+        "sessions": "Sessions",
+        "sessionColumns": {
+          "session": "Session",
+          "date": "Date",
+          "time": "Time",
+          "mode": "Mode",
+          "venueOrLink": "Venue or link",
+          "capacity": "Capacity",
+          "enrolled": "Enrolled",
+          "available": "Available",
+          "assessors": "Assessors",
+          "actions": "Actions"
+        },
+        "noAssessors": "No assessor is assigned to this session.",
+        "conflictFlag": "Conflict of interest",
+        "history": "History",
+        "tabs": {
+          "label": "Schedule sections",
+          "overview": "Overview",
+          "sessions": "Sessions",
+          "assessors": "Assessors",
+          "history": "History"
+        }
+      },
+      "calendar": {
+        "description": "Sessions by date. Select a session to open its schedule.",
+        "previous": "Previous",
+        "next": "Next",
+        "today": "Today",
+        "viewLabel": "Calendar range",
+        "views": {
+          "month": "Month",
+          "week": "Week",
+          "day": "Day"
+        },
+        "more": "+{{count}} more",
+        "empty": "No sessions in this period.",
+        "legend": "Status:",
+        "noAssessor": "No assessor assigned",
+        "errors": {
+          "load": "The calendar could not be loaded."
+        }
+      },
+      "validation": {
+        "nameRequired": "Enter the schedule name.",
+        "nameMax": "The name can be at most {{max}} characters.",
+        "schemeRequired": "Select a certification scheme.",
+        "formTrackRequired": "Select a form track.",
+        "assessmentTypeRequired": "Select at least one assessment type.",
+        "sessionRequired": "Add at least one session.",
+        "sessionNameRequired": "Enter the session name.",
+        "dateRequired": "Select a date.",
+        "datePast": "The date cannot be in the past.",
+        "startTimeRequired": "Enter the start time.",
+        "endTimeRequired": "Enter the end time.",
+        "endBeforeStart": "The end time must be after the start time.",
+        "centerRequired": "Select an assessment center.",
+        "capacityRequired": "Enter the maximum participants.",
+        "capacityInteger": "Enter a whole number.",
+        "capacityMin": "Capacity must be at least 1.",
+        "capacityBelowEnrolled": "Capacity cannot be below the number of enrolled candidates.",
+        "assessorRequired": "Select at least one assessor.",
+        "assessorDoubleBooked": "An assessor is already booked at this date and time.",
+        "reasonRequired": "Enter a reason.",
+        "reasonMax": "The reason can be at most {{max}} characters.",
+        "sessionSelect": "Select a session."
+      },
+      "zoom": {
+        "title": "Zoom meeting",
+        "join": "Join Zoom meeting",
+        "joinUrl": "Join link",
+        "meetingId": "Meeting ID",
+        "passcode": "Passcode",
+        "autoNote": "Created by the platform through the Zoom integration. Changing the date or time updates this meeting.",
+        "pending": {
+          "onPublish": "A Zoom meeting is created automatically when the schedule is published.",
+          "onSave": "A Zoom meeting is created automatically when you save.",
+          "cancelled": "The Zoom meeting was removed when the schedule was cancelled."
+        }
+      },
+      "centerAddress": "Address"
     }
   }
 }

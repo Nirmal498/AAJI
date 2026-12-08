@@ -169,6 +169,18 @@ const EmailTemplateFormPage = lazy(
 
 // LSP Admin pages
 const LspDashboardPage = lazy(() => import('@project/Pages/Lsp/Dashboard'))
+const LspSchedulesListPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/SchedulesListPage')
+)
+const LspScheduleCalendarPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/ScheduleCalendarPage')
+)
+const LspScheduleFormPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/ScheduleFormPage')
+)
+const LspScheduleDetailPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/ScheduleDetailPage')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -751,6 +763,47 @@ const lspRoutes: RouteConfig[] = [
     component: LspDashboardPage,
     layout: 'lsp',
     label: 'Dashboard',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Assessment Schedules (Module 7)
+  {
+    path: AppPaths.LSP_SCHEDULES,
+    component: LspSchedulesListPage,
+    layout: 'lsp',
+    label: 'Assessment Schedules',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_CALENDAR,
+    component: LspScheduleCalendarPage,
+    layout: 'lsp',
+    label: 'Schedule Calendar',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_NEW,
+    component: LspScheduleFormPage,
+    layout: 'lsp',
+    label: 'New Schedule',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_DETAIL,
+    component: LspScheduleDetailPage,
+    layout: 'lsp',
+    label: 'Schedule Detail',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_EDIT,
+    component: LspScheduleFormPage,
+    layout: 'lsp',
+    label: 'Edit Schedule',
     showInNav: false,
     roles: LSP_ROLES,
   },
