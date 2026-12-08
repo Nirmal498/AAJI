@@ -20,7 +20,7 @@ export interface RouteConfig {
    */
   roles?: AppRoleType[]
   /** Layout wrapper to use for this route */
-  layout?: 'admin' | 'companyPic' | 'main' | 'none'
+  layout?: 'admin' | 'companyPic' | 'lsp' | 'main' | 'none'
   /** Human-readable label (used in nav menus, breadcrumbs) */
   label?: string
   /** Icon name or component key for sidebar/nav rendering */

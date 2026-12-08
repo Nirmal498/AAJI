@@ -71,6 +71,11 @@ const AppRoutes = (): React.ReactElement => {
             path={AppPaths.ADMIN}
             element={<Navigate to={AppPaths.ADMIN_DASHBOARD} replace />}
           />
+          {/* /lsp has no page of its own → send to the LSP dashboard */}
+          <Route
+            path={AppPaths.LSP}
+            element={<Navigate to={AppPaths.LSP_DASHBOARD} replace />}
+          />
           {protectedRoutes.map(renderRoute)}
         </Route>
 

@@ -358,7 +358,18 @@
       "ACTIVE": "Aktif",
       "INACTIVE": "Tidak aktif",
       "DRAFT": "Draf",
-      "ASSIGNED": "Ditetapkan"
+      "ASSIGNED": "Ditetapkan",
+      "OPEN": "Dibuka",
+      "CLOSED": "Ditutup",
+      "IN_PROGRESS": "Berlangsung",
+      "COMPLETED": "Selesai",
+      "CANCELLED": "Dibatalkan",
+      "PENDING_APPROVAL": "Menunggu persetujuan",
+      "ENROLLED": "Terdaftar",
+      "WAITLISTED": "Daftar tunggu",
+      "TRANSFERRED": "Dipindahkan",
+      "ATTENDED": "Hadir",
+      "NO_SHOW": "Tidak hadir"
     },
     "lookups": {
       "gender": {
@@ -492,7 +503,21 @@
       "userNotFound": "Pengguna tidak ditemukan.",
       "configurationInvalid": "Satu atau lebih pengaturan tidak valid.",
       "userRequiredMissing": "Kolom wajib belum lengkap.",
-      "userRoleChangeNotAllowed": "Asesor tidak dapat diubah ke peran lain, dan pengguna lain tidak dapat diubah menjadi asesor."
+      "userRoleChangeNotAllowed": "Asesor tidak dapat diubah ke peran lain, dan pengguna lain tidak dapat diubah menjadi asesor.",
+      "scheduleNotFound": "Jadwal tidak ditemukan.",
+      "sessionNotFound": "Sesi tidak ditemukan.",
+      "scheduleFrozen": "Jadwal yang dibatalkan atau selesai tidak dapat diubah.",
+      "scheduleRequiredMissing": "Ada kolom wajib yang belum diisi.",
+      "assessorDoubleBooked": "Seorang asesor sudah terjadwal pada tanggal dan jam tersebut.",
+      "capacityBelowEnrolled": "Kapasitas tidak boleh di bawah jumlah kandidat terdaftar.",
+      "rescheduleRequired": "Gunakan Jadwalkan Ulang untuk mengubah tanggal, jam, atau lokasi sesi yang memiliki kandidat terdaftar.",
+      "sessionHasEnrollments": "Sesi yang memiliki kandidat terdaftar tidak dapat dihapus.",
+      "scheduleStateInvalid": "Status jadwal tidak mengizinkan aksi ini.",
+      "reasonRequired": "Alasan wajib diisi.",
+      "enrollmentNotFound": "Pendaftaran tidak ditemukan.",
+      "enrollmentStateInvalid": "Status pendaftaran tidak memungkinkan tindakan ini.",
+      "scheduleNotOpen": "Jadwal tidak dibuka untuk pendaftaran.",
+      "sessionFull": "Sesi tidak memiliki kursi tersedia."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -2163,6 +2188,464 @@
       },
       "rowActions": {
         "view": "Lihat {{name}}"
+      }
+    }
+  },
+  "lsp": {
+    "common": {
+      "retry": "Coba lagi"
+    },
+    "nav": {
+      "title": "Admin LSP",
+      "ariaLabel": "Navigasi Admin LSP",
+      "expand": "Perluas sidebar",
+      "collapse": "Ciutkan sidebar",
+      "closeMenu": "Tutup navigasi",
+      "items": {
+        "dashboard": "Dasbor",
+        "schedules": "Jadwal Asesmen",
+        "enrollments": "Pendaftaran",
+        "aplVerifications": "Verifikasi APL",
+        "candidates": "Pelacakan Kandidat",
+        "assessments": "Progres Asesmen",
+        "certificates": "Sertifikat",
+        "notifications": "Notifikasi",
+        "reports": "Laporan"
+      }
+    },
+    "errors": {
+      "loadDashboard": "Dasbor tidak dapat dimuat."
+    },
+    "dashboard": {
+      "title": "Dasbor",
+      "description": "Verifikasi tertunda, sesi mendatang, progres pendaftaran dan sertifikasi.",
+      "refresh": "Muat ulang",
+      "asOf": "Per {{date}}",
+      "mode": {
+        "ONLINE": "Daring",
+        "OFFLINE": "Luring"
+      },
+      "stats": {
+        "pendingApl": "Verifikasi APL Tertunda",
+        "returnedApl": "Dikembalikan untuk Perbaikan",
+        "upcomingSessions": "Sesi Mendatang (30 hari ke depan)",
+        "seatsAvailable": "Kursi Tersedia (sesi terbuka)",
+        "unassignedSessions": "Sesi Tanpa Asesor",
+        "waitlist": "Kandidat Daftar Tunggu",
+        "inAssessment": "Kandidat dalam Asesmen",
+        "certificatesIssued": "Sertifikat Diterbitkan (bulan ini)",
+        "pendingEnrollment": "Permintaan Pendaftaran Menunggu"
+      },
+      "upcomingSessions": {
+        "title": "Sesi mendatang",
+        "schedule": "Jadwal",
+        "scheme": "Skema / Jalur",
+        "dateTime": "Tanggal dan waktu",
+        "mode": "Mode",
+        "venue": "Lokasi",
+        "enrolled": "Terdaftar",
+        "assessors": "Asesor",
+        "noAssessor": "Belum ditugaskan",
+        "empty": "Tidak ada sesi mendatang.",
+        "viewAll": "Lihat semua jadwal"
+      },
+      "verificationWorkload": {
+        "title": "Beban verifikasi",
+        "pending": "Verifikasi APL tertunda",
+        "byAge": "Tertunda menurut usia",
+        "buckets": {
+          "D0_2": "0 sampai 2 hari",
+          "D3_7": "3 sampai 7 hari",
+          "D8_14": "8 sampai 14 hari",
+          "D15_PLUS": "15 hari atau lebih"
+        }
+      },
+      "enrollmentCapacity": {
+        "title": "Pendaftaran vs kapasitas",
+        "full": "Penuh"
+      },
+      "assessmentStatistics": {
+        "title": "Statistik asesmen",
+        "scheduled": "Terjadwal",
+        "inProgress": "Sedang berjalan",
+        "completed": "Selesai"
+      },
+      "certificationProgress": {
+        "title": "Progres sertifikasi",
+        "assessed": "Telah diases",
+        "certificatesIssued": "Sertifikat diterbitkan (total)",
+        "awaitingCertificate": "Menunggu sertifikat",
+        "results": "Hasil",
+        "competent": "Kompeten",
+        "notYetCompetent": "Belum kompeten"
+      },
+      "candidateTracking": {
+        "title": "Pelacakan kandidat",
+        "ofTotal": "{{percent}}% dari kandidat",
+        "phases": {
+          "REGISTRATION_APPROVAL": "Registrasi dan persetujuan",
+          "SCHEDULING_ENROLLMENT": "Penjadwalan dan pendaftaran",
+          "APL_MAPA_FORMS": "APL, MAPA dan formulir",
+          "ASSESSMENT_EVALUATION": "Asesmen dan evaluasi",
+          "CERTIFICATION": "Sertifikasi"
+        }
+      }
+    },
+    "schedules": {
+      "title": "Jadwal Asesmen",
+      "description": "Buat dan kelola jadwal asesmen, sesi, lokasi, asesor, dan kursi.",
+      "new": "Jadwal baru",
+      "back": "Jadwal Asesmen",
+      "viewSwitch": "Tampilan jadwal",
+      "views": {
+        "list": "Tampilan daftar",
+        "calendar": "Tampilan kalender"
+      },
+      "search": "Cari",
+      "searchPlaceholder": "Kode jadwal, nama, atau lokasi",
+      "selectPlaceholder": "Pilih",
+      "yes": "Ya",
+      "no": "Tidak",
+      "full": "Penuh",
+      "noAssessor": "Belum ditugaskan",
+      "onlineOnly": "Daring",
+      "emptyMessage": "Tidak ada jadwal yang sesuai dengan filter saat ini.",
+      "filters": {
+        "status": "Status",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "mode": "Mode",
+        "center": "Lokasi / Pusat Asesmen",
+        "assessor": "Asesor",
+        "hasSeats": "Memiliki kursi tersedia",
+        "dateFrom": "Tanggal dari",
+        "dateTo": "Tanggal sampai"
+      },
+      "columns": {
+        "scheduleCode": "Kode jadwal",
+        "name": "Nama jadwal",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "sessions": "Sesi",
+        "startDate": "Tanggal mulai",
+        "endDate": "Tanggal selesai",
+        "mode": "Mode",
+        "venue": "Lokasi",
+        "capacity": "Kapasitas",
+        "enrolled": "Terdaftar",
+        "availableSeats": "Kursi tersedia",
+        "assessors": "Asesor",
+        "status": "Status",
+        "actions": "Aksi"
+      },
+      "mode": {
+        "ONLINE": "Daring",
+        "OFFLINE": "Luring",
+        "HYBRID": "Hibrida"
+      },
+      "assessmentType": {
+        "INTERVIEW": "Wawancara",
+        "PRACTICAL": "Praktik",
+        "OBSERVATION": "Observasi",
+        "ROLE_PLAY": "Bermain peran",
+        "PORTFOLIO": "Portofolio",
+        "WRITTEN": "Tertulis"
+      },
+      "historyAction": {
+        "CREATED": "Dibuat",
+        "UPDATED": "Diubah",
+        "PUBLISHED": "Dipublikasikan",
+        "ASSESSORS_CHANGED": "Asesor diubah",
+        "RESCHEDULED": "Dijadwalkan ulang",
+        "CANCELLED": "Dibatalkan",
+        "CLOSED": "Ditutup untuk pendaftaran",
+        "REOPENED": "Dibuka kembali untuk pendaftaran"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "edit": "Ubah {{name}}",
+        "reschedule": "Jadwalkan ulang {{name}}",
+        "rescheduleSession": "Jadwalkan ulang {{name}}",
+        "cancel": "Batalkan {{name}}",
+        "close": "Tutup {{name}} untuk pendaftaran",
+        "reopen": "Buka kembali {{name}} untuk pendaftaran"
+      },
+      "toast": {
+        "rescheduled": "Sesi berhasil dijadwalkan ulang.",
+        "cancelled": "Jadwal {{code}} dibatalkan.",
+        "closed": "Jadwal {{code}} ditutup untuk pendaftaran.",
+        "reopened": "Jadwal {{code}} dibuka untuk pendaftaran.",
+        "saved": "Jadwal {{code}} disimpan sebagai draf.",
+        "published": "Jadwal {{code}} dipublikasikan."
+      },
+      "errors": {
+        "loadList": "Daftar jadwal tidak dapat dimuat.",
+        "loadDetail": "Jadwal tidak dapat dimuat.",
+        "loadHistory": "Riwayat tidak dapat dimuat.",
+        "reschedule": "Sesi tidak dapat dijadwalkan ulang.",
+        "cancel": "Jadwal tidak dapat dibatalkan.",
+        "openState": "Status jadwal tidak dapat diubah.",
+        "save": "Jadwal tidak dapat disimpan."
+      },
+      "openStateDialog": {
+        "closeTitle": "Tutup jadwal untuk pendaftaran",
+        "closeMessage": "Jadwal {{code}} tidak akan menerima pendaftaran lagi. Anda dapat membukanya kembali nanti.",
+        "closeConfirm": "Tutup jadwal",
+        "reopenTitle": "Buka kembali jadwal untuk pendaftaran",
+        "reopenMessage": "Jadwal {{code}} akan kembali menerima pendaftaran.",
+        "reopenConfirm": "Buka kembali jadwal"
+      },
+      "cancelDialog": {
+        "title": "Batalkan jadwal",
+        "schedule": "{{code}} - {{name}}",
+        "enrolledWarning": "{{count}} kandidat terdaftar akan terdampak. Notifikasi akan dikirim jika opsi di bawah tetap dipilih.",
+        "reason": "Alasan",
+        "notify": "Beri tahu kandidat",
+        "keep": "Pertahankan jadwal",
+        "confirm": "Batalkan jadwal"
+      },
+      "rescheduleDialog": {
+        "title": "Jadwalkan ulang sesi",
+        "session": "Sesi",
+        "newDate": "Tanggal baru",
+        "newStartTime": "Jam mulai baru",
+        "newEndTime": "Jam selesai baru",
+        "newMode": "Mode baru",
+        "newCenter": "Lokasi / Pusat Asesmen baru",
+        "doubleBooked": "Tidak dapat disimpan. Sudah terjadwal pada waktu tersebut: {{names}}.",
+        "reason": "Alasan",
+        "notify": "Beri tahu kandidat terdaftar dan asesor",
+        "notifyCount": "{{candidates}} kandidat terdaftar dan {{assessors}} asesor akan diberi tahu.",
+        "confirm": "Jadwalkan ulang"
+      },
+      "assessorPicker": {
+        "selected": "{{count}} dipilih",
+        "search": "Cari asesor",
+        "empty": "Asesor tidak ditemukan.",
+        "booked": "Terjadwal",
+        "bookedAt": "Terjadwal: {{code}}",
+        "available": "Tersedia",
+        "conflict": "Benturan kepentingan: {{names}} bekerja di perusahaan yang sama dengan kandidat terdaftar. Periksa sebelum dipublikasikan."
+      },
+      "history": {
+        "empty": "Belum ada riwayat.",
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "fromStatus": "Dari",
+          "toStatus": "Ke",
+          "comment": "Komentar"
+        }
+      },
+      "fields": {
+        "name": "Nama jadwal",
+        "scheme": "Skema sertifikasi",
+        "formTrack": "Jalur formulir",
+        "assessmentTypes": "Jenis asesmen",
+        "instructions": "Instruksi untuk kandidat",
+        "instructionsHelp": "Dikirim kepada kandidat dalam undangan.",
+        "sessionName": "Nama sesi",
+        "date": "Tanggal",
+        "startTime": "Jam mulai",
+        "endTime": "Jam selesai",
+        "mode": "Mode",
+        "center": "Pusat Asesmen / Lokasi",
+        "capacity": "Jumlah peserta maksimum",
+        "assessors": "Asesor"
+      },
+      "form": {
+        "header": "Detail jadwal",
+        "sessions": "Sesi",
+        "sessionTitle": "Sesi {{number}}",
+        "enrolledNote": "{{count}} kandidat terdaftar. Gunakan Jadwalkan Ulang untuk mengubah tanggal, jam, atau lokasi.",
+        "removeSession": "Hapus",
+        "removeLocked": "Sesi yang memiliki kandidat terdaftar tidak dapat dihapus.",
+        "addSession": "Tambah sesi",
+        "saveDraft": "Simpan sebagai draf",
+        "publish": "Publikasikan",
+        "frozen": "Jadwal yang dibatalkan atau selesai tidak dapat diubah.",
+        "createTitle": "Jadwal asesmen baru",
+        "editTitle": "Ubah jadwal",
+        "createDescription": "Buat jadwal dengan satu atau lebih sesi.",
+        "editDescription": "Ubah jadwal dan sesinya."
+      },
+      "detail": {
+        "seats": "{{enrolled}} terdaftar dari {{capacity}} kursi, {{available}} tersedia",
+        "seatGauge": "Penggunaan kursi",
+        "seatsTitle": "Kursi",
+        "overview": "Detail jadwal",
+        "createdAt": "Dibuat",
+        "updatedAt": "Terakhir diperbarui",
+        "sessions": "Sesi",
+        "sessionColumns": {
+          "session": "Sesi",
+          "date": "Tanggal",
+          "time": "Waktu",
+          "mode": "Mode",
+          "venueOrLink": "Lokasi atau tautan",
+          "capacity": "Kapasitas",
+          "enrolled": "Terdaftar",
+          "available": "Tersedia",
+          "assessors": "Asesor",
+          "actions": "Aksi"
+        },
+        "noAssessors": "Belum ada asesor yang ditugaskan pada sesi ini.",
+        "conflictFlag": "Benturan kepentingan",
+        "history": "Riwayat",
+        "tabs": {
+          "label": "Bagian jadwal",
+          "overview": "Ringkasan",
+          "sessions": "Sesi",
+          "assessors": "Asesor",
+          "history": "Riwayat"
+        }
+      },
+      "calendar": {
+        "description": "Sesi berdasarkan tanggal. Pilih sesi untuk membuka jadwalnya.",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "today": "Hari ini",
+        "viewLabel": "Rentang kalender",
+        "views": {
+          "month": "Bulan",
+          "week": "Minggu",
+          "day": "Hari"
+        },
+        "more": "+{{count}} lagi",
+        "empty": "Tidak ada sesi pada periode ini.",
+        "legend": "Status:",
+        "noAssessor": "Belum ada asesor",
+        "errors": {
+          "load": "Kalender tidak dapat dimuat."
+        }
+      },
+      "validation": {
+        "nameRequired": "Masukkan nama jadwal.",
+        "nameMax": "Nama maksimal {{max}} karakter.",
+        "schemeRequired": "Pilih skema sertifikasi.",
+        "formTrackRequired": "Pilih jalur formulir.",
+        "assessmentTypeRequired": "Pilih setidaknya satu jenis asesmen.",
+        "sessionRequired": "Tambahkan setidaknya satu sesi.",
+        "sessionNameRequired": "Masukkan nama sesi.",
+        "dateRequired": "Pilih tanggal.",
+        "datePast": "Tanggal tidak boleh di masa lalu.",
+        "startTimeRequired": "Masukkan jam mulai.",
+        "endTimeRequired": "Masukkan jam selesai.",
+        "endBeforeStart": "Jam selesai harus setelah jam mulai.",
+        "centerRequired": "Pilih pusat asesmen.",
+        "capacityRequired": "Masukkan jumlah peserta maksimum.",
+        "capacityInteger": "Masukkan bilangan bulat.",
+        "capacityMin": "Kapasitas minimal 1.",
+        "capacityBelowEnrolled": "Kapasitas tidak boleh di bawah jumlah kandidat terdaftar.",
+        "assessorRequired": "Pilih setidaknya satu asesor.",
+        "assessorDoubleBooked": "Seorang asesor sudah terjadwal pada tanggal dan jam ini.",
+        "reasonRequired": "Masukkan alasan.",
+        "reasonMax": "Alasan maksimal {{max}} karakter.",
+        "sessionSelect": "Pilih sesi."
+      },
+      "zoom": {
+        "title": "Rapat Zoom",
+        "join": "Gabung rapat Zoom",
+        "joinUrl": "Tautan gabung",
+        "meetingId": "ID rapat",
+        "passcode": "Kode sandi",
+        "autoNote": "Dibuat oleh platform melalui integrasi Zoom. Perubahan tanggal atau jam akan memperbarui rapat ini.",
+        "pending": {
+          "onPublish": "Rapat Zoom dibuat otomatis saat jadwal dipublikasikan.",
+          "onSave": "Rapat Zoom dibuat otomatis saat Anda menyimpan.",
+          "cancelled": "Rapat Zoom dihapus saat jadwal dibatalkan."
+        }
+      },
+      "centerAddress": "Alamat"
+    },
+    "enrollments": {
+      "title": "Pendaftaran",
+      "description": "Pantau dan putuskan permintaan pendaftaran kandidat yang diajukan PIC Perusahaan.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode agen, NIK, perusahaan, no. pendaftaran",
+      "emptyMessage": "Tidak ada pendaftaran yang sesuai dengan filter.",
+      "filters": {
+        "schedule": "Jadwal",
+        "enrollmentStatus": "Status pendaftaran",
+        "company": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "dateFrom": "Tanggal sesi dari",
+        "dateTo": "Tanggal sesi sampai"
+      },
+      "columns": {
+        "enrollmentNo": "No. pendaftaran",
+        "fullName": "Nama agen",
+        "agentCode": "Kode agen",
+        "nik": "NIK",
+        "companyName": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "scheduleCode": "Jadwal",
+        "sessionName": "Sesi",
+        "sessionDate": "Tanggal sesi",
+        "enrolledBy": "Didaftarkan oleh",
+        "enrollmentStatus": "Status pendaftaran",
+        "actions": "Aksi"
+      },
+      "enrolledByRole": {
+        "COMPANY_PIC": "PIC Perusahaan",
+        "LSP_ADMIN": "Admin LSP",
+        "AAJI_ADMIN": "Admin AAJI"
+      },
+      "historyAction": {
+        "CREATED": "Dibuat",
+        "ENROLLED": "Didaftarkan",
+        "REJECTED": "Ditolak",
+        "CANCELLED": "Dibatalkan",
+        "APPROVED": "Disetujui"
+      },
+      "rowActions": {
+        "view": "Lihat pendaftaran {{name}}",
+        "approve": "Setujui pendaftaran {{name}}",
+        "reject": "Tolak pendaftaran {{name}}"
+      },
+      "viewDialog": {
+        "title": "Detail pendaftaran",
+        "enrolledAt": "Waktu pendaftaran"
+      },
+      "history": {
+        "title": "Riwayat",
+        "empty": "Belum ada riwayat.",
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "fromStatus": "Dari",
+          "toStatus": "Ke",
+          "comment": "Komentar"
+        }
+      },
+      "validation": {
+        "reasonRequired": "Masukkan alasan.",
+        "reasonMax": "Alasan maksimal {{max}} karakter."
+      },
+      "toast": {
+        "approved": "Pendaftaran {{no}} disetujui.",
+        "rejected": "Pendaftaran {{no}} ditolak."
+      },
+      "errors": {
+        "loadList": "Pendaftaran tidak dapat dimuat.",
+        "loadHistory": "Riwayat tidak dapat dimuat.",
+        "approve": "Pendaftaran tidak dapat disetujui.",
+        "reject": "Pendaftaran tidak dapat ditolak."
+      },
+      "approveDialog": {
+        "title": "Setujui pendaftaran",
+        "message": "Setujui {{no}} untuk {{name}}? Kandidat mendapat kursi di {{session}}.",
+        "confirm": "Setujui"
+      },
+      "rejectDialog": {
+        "title": "Tolak pendaftaran",
+        "enrollment": "{{no}} - {{name}} ({{schedule}}, {{session}})",
+        "reason": "Alasan",
+        "confirm": "Tolak pendaftaran"
       }
     }
   }

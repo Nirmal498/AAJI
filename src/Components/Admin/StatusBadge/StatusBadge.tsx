@@ -17,6 +17,17 @@ const STATUS_STYLES: Record<string, string> = {
   ON_HOLD: 'bg-secondary-100 text-secondary-800',
   ACTIVE: 'bg-success-100 text-success-800',
   INACTIVE: 'bg-gray-100 text-gray-700',
+  OPEN: 'bg-success-100 text-success-800',
+  CLOSED: 'bg-secondary-100 text-secondary-800',
+  IN_PROGRESS: 'bg-primary-100 text-primary-800',
+  COMPLETED: 'bg-primary-100 text-primary-800',
+  CANCELLED: 'bg-danger-100 text-danger-800',
+  PENDING_APPROVAL: 'bg-warning-100 text-warning-800',
+  ENROLLED: 'bg-success-100 text-success-800',
+  WAITLISTED: 'bg-secondary-100 text-secondary-800',
+  TRANSFERRED: 'bg-primary-100 text-primary-800',
+  ATTENDED: 'bg-primary-100 text-primary-800',
+  NO_SHOW: 'bg-danger-100 text-danger-800',
 }
 
 interface StatusBadgeProps {

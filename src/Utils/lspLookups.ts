@@ -1,0 +1,105 @@
+/**
+ * Code-to-label maps for the LSP Admin panel.
+ * Values are i18n keys under `lsp.*`. Translate with `lspOptions` / `lspLabel`.
+ */
+import type {
+  LspAssessmentType,
+  LspEnrolledByRole,
+  LspEnrollmentHistoryAction,
+  LspEnrollmentStatus,
+  LspScheduleHistoryAction,
+  LspScheduleMode,
+  LspScheduleStatus,
+  LspSessionMode,
+} from '@project/Types/Features/lsp'
+import type { SelectOption, Translate } from '@project/Utils/adminLookups'
+
+export const LSP_SCHEDULE_STATUS_LABELS: Record<LspScheduleStatus, string> = {
+  DRAFT: 'admin.status.DRAFT',
+  OPEN: 'admin.status.OPEN',
+  CLOSED: 'admin.status.CLOSED',
+  IN_PROGRESS: 'admin.status.IN_PROGRESS',
+  COMPLETED: 'admin.status.COMPLETED',
+  CANCELLED: 'admin.status.CANCELLED',
+}
+
+export const LSP_SESSION_MODE_LABELS: Record<LspSessionMode, string> = {
+  ONLINE: 'lsp.schedules.mode.ONLINE',
+  OFFLINE: 'lsp.schedules.mode.OFFLINE',
+}
+
+export const LSP_SCHEDULE_MODE_LABELS: Record<LspScheduleMode, string> = {
+  ...LSP_SESSION_MODE_LABELS,
+  HYBRID: 'lsp.schedules.mode.HYBRID',
+}
+
+export const LSP_ASSESSMENT_TYPE_LABELS: Record<LspAssessmentType, string> = {
+  INTERVIEW: 'lsp.schedules.assessmentType.INTERVIEW',
+  PRACTICAL: 'lsp.schedules.assessmentType.PRACTICAL',
+  OBSERVATION: 'lsp.schedules.assessmentType.OBSERVATION',
+  ROLE_PLAY: 'lsp.schedules.assessmentType.ROLE_PLAY',
+  PORTFOLIO: 'lsp.schedules.assessmentType.PORTFOLIO',
+  WRITTEN: 'lsp.schedules.assessmentType.WRITTEN',
+}
+
+export const LSP_SCHEDULE_HISTORY_ACTION_LABELS: Record<
+  LspScheduleHistoryAction,
+  string
+> = {
+  CREATED: 'lsp.schedules.historyAction.CREATED',
+  UPDATED: 'lsp.schedules.historyAction.UPDATED',
+  PUBLISHED: 'lsp.schedules.historyAction.PUBLISHED',
+  ASSESSORS_CHANGED: 'lsp.schedules.historyAction.ASSESSORS_CHANGED',
+  RESCHEDULED: 'lsp.schedules.historyAction.RESCHEDULED',
+  CANCELLED: 'lsp.schedules.historyAction.CANCELLED',
+  CLOSED: 'lsp.schedules.historyAction.CLOSED',
+  REOPENED: 'lsp.schedules.historyAction.REOPENED',
+}
+
+/** Converts a label-key map into translated select options. */
+export const lspOptions = (
+  t: Translate,
+  labels: Record<string, string>
+): SelectOption[] =>
+  Object.entries(labels).map(([value, key]) => ({ value, label: t(key) }))
+
+/** Translates a code through its label-key map, falling back to the raw code. */
+export const lspLabel = (
+  t: Translate,
+  labels: Record<string, string>,
+  code: string
+): string => {
+  const key = labels[code]
+  return key ? t(key) : code
+}
+
+// ─── Enrollments ─────────────────────────────────────────────────────────────
+
+export const LSP_ENROLLMENT_STATUS_LABELS: Record<LspEnrollmentStatus, string> =
+  {
+    PENDING_APPROVAL: 'admin.status.PENDING_APPROVAL',
+    ENROLLED: 'admin.status.ENROLLED',
+    WAITLISTED: 'admin.status.WAITLISTED',
+    TRANSFERRED: 'admin.status.TRANSFERRED',
+    CANCELLED: 'admin.status.CANCELLED',
+    REJECTED: 'admin.status.REJECTED',
+    ATTENDED: 'admin.status.ATTENDED',
+    NO_SHOW: 'admin.status.NO_SHOW',
+  }
+
+export const LSP_ENROLLED_BY_ROLE_LABELS: Record<LspEnrolledByRole, string> = {
+  COMPANY_PIC: 'lsp.enrollments.enrolledByRole.COMPANY_PIC',
+  LSP_ADMIN: 'lsp.enrollments.enrolledByRole.LSP_ADMIN',
+  AAJI_ADMIN: 'lsp.enrollments.enrolledByRole.AAJI_ADMIN',
+}
+
+export const LSP_ENROLLMENT_HISTORY_ACTION_LABELS: Record<
+  LspEnrollmentHistoryAction,
+  string
+> = {
+  CREATED: 'lsp.enrollments.historyAction.CREATED',
+  ENROLLED: 'lsp.enrollments.historyAction.ENROLLED',
+  APPROVED: 'lsp.enrollments.historyAction.APPROVED',
+  REJECTED: 'lsp.enrollments.historyAction.REJECTED',
+  CANCELLED: 'lsp.enrollments.historyAction.CANCELLED',
+}

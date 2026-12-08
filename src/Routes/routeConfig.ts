@@ -2,6 +2,7 @@ import { lazy } from 'react'
 
 import { adminNavLeaves } from '@project/Routes/adminNavConfig'
 import { companyPicNavLeaves } from '@project/Routes/companyPicNavConfig'
+import { lspNavLeaves } from '@project/Routes/lspNavConfig'
 import { AppRole } from '@project/Types/Features/auth'
 import type { RouteConfig } from '@project/Types/Features/routes'
 
@@ -164,6 +165,27 @@ const EmailTemplateDetailPage = lazy(
 const EmailTemplateFormPage = lazy(
   () =>
     import('@project/Pages/Admin/MasterData/EmailTemplates/EmailTemplateFormPage')
+)
+
+// LSP Admin pages
+const LspDashboardPage = lazy(() => import('@project/Pages/Lsp/Dashboard'))
+const LspSchedulesListPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/SchedulesListPage')
+)
+const LspScheduleCalendarPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/ScheduleCalendarPage')
+)
+const LspScheduleFormPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/ScheduleFormPage')
+)
+const LspScheduleDetailPage = lazy(
+  () => import('@project/Pages/Lsp/Schedules/ScheduleDetailPage')
+)
+const LspEnrollmentsListPage = lazy(
+  () => import('@project/Pages/Lsp/Enrollments')
+)
+const LspPlaceholderPage = lazy(
+  () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
 
 // Company PIC pages
@@ -724,6 +746,82 @@ const companyPicRoutes: RouteConfig[] = [
   ...companyPicPlaceholderRoutes,
 ]
 
+// ─── LSP Admin routes ───────────────────────────────────────────────────────
+
+const LSP_ROLES = [AppRole.LSP_ADMIN]
+
+const lspPlaceholderRoutes: RouteConfig[] = lspNavLeaves
+  .filter((leaf) => !leaf.implemented)
+  .map((leaf) => ({
+    path: leaf.path,
+    component: LspPlaceholderPage,
+    layout: 'lsp',
+    showInNav: false,
+    roles: LSP_ROLES,
+  }))
+
+const lspRoutes: RouteConfig[] = [
+  {
+    path: AppPaths.LSP_DASHBOARD,
+    component: LspDashboardPage,
+    layout: 'lsp',
+    label: 'Dashboard',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Assessment Schedules (Module 7)
+  {
+    path: AppPaths.LSP_SCHEDULES,
+    component: LspSchedulesListPage,
+    layout: 'lsp',
+    label: 'Assessment Schedules',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_CALENDAR,
+    component: LspScheduleCalendarPage,
+    layout: 'lsp',
+    label: 'Schedule Calendar',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_NEW,
+    component: LspScheduleFormPage,
+    layout: 'lsp',
+    label: 'New Schedule',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_DETAIL,
+    component: LspScheduleDetailPage,
+    layout: 'lsp',
+    label: 'Schedule Detail',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_SCHEDULE_EDIT,
+    component: LspScheduleFormPage,
+    layout: 'lsp',
+    label: 'Edit Schedule',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Enrollments (Modules 8 and 9)
+  {
+    path: AppPaths.LSP_ENROLLMENTS,
+    component: LspEnrollmentsListPage,
+    layout: 'lsp',
+    label: 'Enrollments',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  ...lspPlaceholderRoutes,
+]
+
 // ─── Protected Routes — require authentication ────────────────────────────────
 
 export const protectedRoutes: RouteConfig[] = [
@@ -743,6 +841,9 @@ export const protectedRoutes: RouteConfig[] = [
 
   // ── Company PIC only ────────────────────────────────────────────────────────
   ...companyPicRoutes,
+
+  // ── LSP Admin only ──────────────────────────────────────────────────────────
+  ...lspRoutes,
 ]
 
 // ─── Public Routes — no authentication required ─────────────────────────────

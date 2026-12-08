@@ -93,6 +93,22 @@ export const AppPaths = {
   COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL:
     '/company-pic/candidate-enrollment/:id',
 
+  // LSP Admin panel (Modules 7 to 17)
+  LSP: '/lsp',
+  LSP_DASHBOARD: '/lsp/dashboard',
+  LSP_SCHEDULES: '/lsp/schedules',
+  LSP_SCHEDULE_CALENDAR: '/lsp/schedules/calendar',
+  LSP_SCHEDULE_NEW: '/lsp/schedules/new',
+  LSP_SCHEDULE_DETAIL: '/lsp/schedules/:id',
+  LSP_SCHEDULE_EDIT: '/lsp/schedules/:id/edit',
+  LSP_ENROLLMENTS: '/lsp/enrollments',
+  LSP_APL_VERIFICATIONS: '/lsp/apl-verifications',
+  LSP_CANDIDATES: '/lsp/candidates',
+  LSP_ASSESSMENTS: '/lsp/assessments',
+  LSP_CERTIFICATES: '/lsp/certificates',
+  LSP_NOTIFICATIONS: '/lsp/notifications',
+  LSP_REPORTS: '/lsp/reports',
+
   // Errors
   UNAUTHORIZED: '/unauthorized',
   NOT_FOUND: '*',
@@ -124,7 +140,7 @@ export const ROLE_DEFAULT_PATHS: Record<AppRoleType, string> = {
   [AppRole.COMPANY_PIC]: AppPaths.COMPANY_PIC_DASHBOARD, // Company PIC dashboard
   [AppRole.ADMIN]: AppPaths.ADMIN_DASHBOARD, // AAJI Admin dashboard
   [AppRole.FINANCE]: AppPaths.DASHBOARD, // Finance dashboard (future)
-  [AppRole.LSP_ADMIN]: AppPaths.DASHBOARD, // LSP admin dashboard (future)
+  [AppRole.LSP_ADMIN]: AppPaths.LSP_DASHBOARD, // LSP Admin dashboard
   [AppRole.ASSESSOR]: AppPaths.DASHBOARD, // Assessor dashboard (future)
   [AppRole.DIRECTOR]: AppPaths.ADMIN_DASHBOARD, // AAJI Director dashboard
 }
@@ -161,6 +177,14 @@ export const companyPicCandidateEnrollmentDetailPath = (id: string): string =>
 /** Builds the Eligibility detail URL for a case id. */
 export const eligibilityDetailPath = (id: string): string =>
   AppPaths.ADMIN_ELIGIBILITY_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the LSP Assessment Schedule detail URL for a schedule id. */
+export const lspScheduleDetailPath = (id: string): string =>
+  AppPaths.LSP_SCHEDULE_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the LSP Assessment Schedule edit URL for a schedule id. */
+export const lspScheduleEditPath = (id: string): string =>
+  AppPaths.LSP_SCHEDULE_EDIT.replace(':id', encodeURIComponent(id))
 
 /** Builds the URL of one report from its key. */
 export const reportPath = (reportKey: string): string =>
