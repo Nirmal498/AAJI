@@ -1,0 +1,116 @@
+{
+  "data": {
+    "agr-0025": [
+      {
+        "id": "agr-0025-e1",
+        "date": "2026-12-01T02:10:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0034": [
+      {
+        "id": "agr-0034-e1",
+        "date": "2026-12-02T03:13:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0039": [
+      {
+        "id": "agr-0039-e1",
+        "date": "2026-12-03T04:16:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0040": [
+      {
+        "id": "agr-0040-e1",
+        "date": "2026-12-04T05:19:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0045": [
+      {
+        "id": "agr-0045-e1",
+        "date": "2026-12-05T06:22:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0049": [
+      {
+        "id": "agr-0049-e1",
+        "date": "2026-12-06T07:25:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0054": [
+      {
+        "id": "agr-0054-e1",
+        "date": "2026-12-01T02:28:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0055": [
+      {
+        "id": "agr-0055-e1",
+        "date": "2026-12-02T03:31:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0060": [
+      {
+        "id": "agr-0060-e1",
+        "date": "2026-12-03T04:34:00.000Z",
+        "action": "ELIGIBILITY_CONFIRMED",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ELIGIBLE",
+        "comment": "Financial verification complete."
+      }
+    ],
+    "agr-0061": [
+      {
+        "id": "agr-0061-e1",
+        "date": "2026-12-04T05:37:00.000Z",
+        "action": "ELIGIBILITY_HELD",
+        "performedBy": "Anita Pramesti",
+        "fromStatus": "PENDING",
+        "toStatus": "ON_HOLD",
+        "comment": "Deposit deduction failed; waiting for a top-up."
+      }
+    ],
+    "agr-0064": [],
+    "agr-0066": []
+  }
+}

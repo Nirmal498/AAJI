@@ -1,0 +1,128 @@
+{
+  "data": [
+    {
+      "id": "cp-en-001",
+      "agentId": "agr-0001",
+      "scheduleId": "sch-001",
+      "sessionId": "ses-001a",
+      "assessorId": "asr-002",
+      "status": "CONFIRMED",
+      "enrolledAt": "2026-12-02T03:00:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": null,
+      "history": [
+        {
+          "id": "cp-en-001-h2",
+          "date": "2026-12-03T04:00:00.000Z",
+          "action": "APPROVED",
+          "performedBy": "LSP Admin",
+          "comment": null
+        },
+        {
+          "id": "cp-en-001-h1",
+          "date": "2026-12-02T03:00:00.000Z",
+          "action": "ENROLLED",
+          "performedBy": "Rina Wulandari",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "cp-en-002",
+      "agentId": "agr-0025",
+      "scheduleId": "sch-001",
+      "sessionId": "ses-001b",
+      "assessorId": "asr-003",
+      "status": "PENDING_APPROVAL",
+      "enrolledAt": "2026-12-06T02:30:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": null,
+      "history": [
+        {
+          "id": "cp-en-002-h1",
+          "date": "2026-12-06T02:30:00.000Z",
+          "action": "ENROLLED",
+          "performedBy": "Rina Wulandari",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "cp-en-003",
+      "agentId": "agr-0034",
+      "scheduleId": "sch-003",
+      "sessionId": "ses-003a",
+      "assessorId": "asr-005",
+      "status": "CONFIRMED",
+      "enrolledAt": "2026-12-04T05:00:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": null,
+      "history": [
+        {
+          "id": "cp-en-003-h2",
+          "date": "2026-12-05T03:00:00.000Z",
+          "action": "APPROVED",
+          "performedBy": "LSP Admin",
+          "comment": null
+        },
+        {
+          "id": "cp-en-003-h1",
+          "date": "2026-12-04T05:00:00.000Z",
+          "action": "ENROLLED",
+          "performedBy": "Rina Wulandari",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "cp-en-004",
+      "agentId": "agr-0040",
+      "scheduleId": "sch-004",
+      "sessionId": null,
+      "assessorId": null,
+      "status": "WAITLISTED",
+      "enrolledAt": "2026-12-07T06:00:00.000Z",
+      "waitlistPosition": 1,
+      "cancellationReason": null,
+      "history": [
+        {
+          "id": "cp-en-004-h1",
+          "date": "2026-12-07T06:00:00.000Z",
+          "action": "WAITLISTED",
+          "performedBy": "Rina Wulandari",
+          "comment": "The schedule was full."
+        }
+      ]
+    },
+    {
+      "id": "cp-en-005",
+      "agentId": "agr-0039",
+      "scheduleId": "sch-001",
+      "sessionId": "ses-001a",
+      "assessorId": "asr-002",
+      "status": "CANCELLED",
+      "enrolledAt": "2026-12-01T03:00:00.000Z",
+      "waitlistPosition": null,
+      "cancellationReason": "Agent is on leave on the assessment date.",
+      "history": [
+        {
+          "id": "cp-en-005-h2",
+          "date": "2026-12-04T02:00:00.000Z",
+          "action": "CANCELLED",
+          "performedBy": "Rina Wulandari",
+          "comment": "Agent is on leave on the assessment date."
+        },
+        {
+          "id": "cp-en-005-h1",
+          "date": "2026-12-01T03:00:00.000Z",
+          "action": "ENROLLED",
+          "performedBy": "Rina Wulandari",
+          "comment": null
+        }
+      ]
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 5
+}

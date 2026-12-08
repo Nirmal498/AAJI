@@ -1,0 +1,412 @@
+{
+  "data": {
+    "agr-0025": {
+      "id": "agr-0025",
+      "sequenceNumber": 25,
+      "fullName": "Dewi Lestari",
+      "agentCode": "AGT-10025",
+      "nik": "3171010100197975",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-11-26T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-27T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-01T02:10:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0034": {
+      "id": "agr-0034",
+      "sequenceNumber": 34,
+      "fullName": "Maya Anggraini",
+      "agentCode": "AGT-10034",
+      "nik": "3171010100269246",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-11-08T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-11-09T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Bandung",
+      "position": "M2",
+      "productType": "B",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-02T03:13:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0039": {
+      "id": "agr-0039",
+      "sequenceNumber": 39,
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-10039",
+      "nik": "3171010100308841",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-10-29T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-10-30T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Denpasar",
+      "position": "T1",
+      "productType": "T",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-03T04:16:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0040": {
+      "id": "agr-0040",
+      "sequenceNumber": 40,
+      "fullName": "Sinta Dewi",
+      "agentCode": "AGT-10040",
+      "nik": "3171010100316760",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-10-27T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-10-28T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Yogyakarta",
+      "position": "T2",
+      "productType": "U",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-04T05:19:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0045": {
+      "id": "agr-0045",
+      "sequenceNumber": 45,
+      "fullName": "Xavier Halim",
+      "agentCode": "AGT-10045",
+      "nik": "3171010100356355",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-10-17T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-10-18T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Surabaya",
+      "position": "M1",
+      "productType": "L",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-05T06:22:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0049": {
+      "id": "agr-0049",
+      "sequenceNumber": 49,
+      "fullName": "Bambang Irawan",
+      "agentCode": "AGT-10049",
+      "nik": "3171010100388031",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-10-09T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-10-10T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Denpasar",
+      "position": "M1",
+      "productType": "L",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-06T07:25:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0054": {
+      "id": "agr-0054",
+      "sequenceNumber": 54,
+      "fullName": "Galuh Ayu",
+      "agentCode": "AGT-10054",
+      "nik": "3171010100427626",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-29T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-09-30T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Bandung",
+      "position": "M2",
+      "productType": "B",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-01T02:28:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0055": {
+      "id": "agr-0055",
+      "sequenceNumber": 55,
+      "fullName": "Hendra Wijaya",
+      "agentCode": "AGT-10055",
+      "nik": "3171010100435545",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-27T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-09-28T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Surabaya",
+      "position": "T1",
+      "productType": "T",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-02T03:31:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0060": {
+      "id": "agr-0060",
+      "sequenceNumber": 60,
+      "fullName": "Michael Chandra",
+      "agentCode": "AGT-10060",
+      "nik": "3171010100475140",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-17T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-09-18T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "VERIFIED",
+      "eligibilityStatus": "ELIGIBLE",
+      "formTrack": "CL",
+      "officeCity": "Yogyakarta",
+      "position": "T2",
+      "productType": "U",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-03T04:34:00.000Z",
+        "comment": "Financial verification complete."
+      }
+    },
+    "agr-0061": {
+      "id": "agr-0061",
+      "sequenceNumber": 61,
+      "fullName": "Novi Rahayu",
+      "agentCode": "AGT-10061",
+      "nik": "3171010100483059",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-15T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-09-16T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "REJECTED",
+      "eligibilityStatus": "ON_HOLD",
+      "formTrack": "CL",
+      "officeCity": "Palembang",
+      "position": "M1",
+      "productType": "L",
+      "eligibilityDecision": {
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-04T05:37:00.000Z",
+        "comment": "Deposit deduction failed; waiting for a top-up."
+      }
+    },
+    "agr-0064": {
+      "id": "agr-0064",
+      "sequenceNumber": 64,
+      "fullName": "Rangga Saputra",
+      "agentCode": "AGT-10064",
+      "nik": "3171010100506816",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-09T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-09-10T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "formTrack": "CL",
+      "officeCity": "Bandung",
+      "position": "T2",
+      "productType": "U",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    },
+    "agr-0066": {
+      "id": "agr-0066",
+      "sequenceNumber": 66,
+      "fullName": "Tono Wibowo",
+      "agentCode": "AGT-10066",
+      "nik": "3171010100522654",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "classification": "NEW_AGENT",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-09-05T16:59:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-09-06T16:59:00.000Z",
+        "comment": "Approved for the payment stage."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "formTrack": "CL",
+      "officeCity": "Medan",
+      "position": "M2",
+      "productType": "B",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
+    }
+  }
+}

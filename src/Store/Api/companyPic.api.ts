@@ -17,6 +17,20 @@ import {
   validateTopUp,
 } from '@project/Mocks/CompanyPic/companyPicDeposits'
 import {
+  type EnrollmentError,
+  getEligibleCandidates,
+  getEnrollmentSummary,
+  getOwnEnrollments,
+  isOpenForEnrollment,
+  planPlacements,
+  promoteWaitlist,
+  toEnrollmentDetail,
+  toEnrollmentListItem,
+  toPublicPlacement,
+  toSchedule,
+  validateEnrollment,
+} from '@project/Mocks/CompanyPic/companyPicEnrollments'
+import {
   getActiveSchemeCodes,
   getApplicableForms,
   getSchemeAssignmentItems,
@@ -30,6 +44,8 @@ import type { RootState } from '@project/Store/store'
 import type { ListResponse } from '@project/Types/Features/admin'
 import type {
   ApplicableForm,
+  AssessmentSchedule,
+  CancelEnrollmentArgs,
   CompanyPicAgentApprovalDetail,
   CompanyPicAgentApprovalListItem,
   CompanyPicAgentApprovalsQueryArgs,
@@ -40,15 +56,21 @@ import type {
   DepositListItem,
   DepositQueryArgs,
   DepositSummary,
+  EligibleCandidate,
+  EnrollCandidatesArgs,
+  EnrollCandidatesResult,
   EnrollmentDetail,
   EnrollmentListItem,
   EnrollmentQueryArgs,
+  EnrollmentSummary,
   ResubmitDepositArgs,
+  ScheduleQueryArgs,
   SchemeAssignmentDetail,
   SchemeAssignmentFormsArgs,
   SchemeAssignmentItem,
   SchemeAssignmentQueryArgs,
   SubmitDepositArgs,
+  TransferEnrollmentArgs,
   UpdateSchemeAssignmentArgs,
 } from '@project/Types/Features/companyPic'
 
@@ -64,6 +86,34 @@ export type CompanyPicApiTagType =
 
 /** Letters, digits and hyphens, 5 to 30 characters (Admin codes look like UC-JK3-0001-138). */
 const UNIQUE_CODE_PATTERN = /^[A-Z0-9][A-Z0-9-]{4,29}$/
+
+/** Every view that shows seats, waitlists or eligible agents. */
+const ENROLLMENT_CHANGED = [
+  { type: 'CompanyPicEnrollment' as const, id: 'LIST' },
+  { type: 'CompanyPicEnrollment' as const, id: 'SUMMARY' },
+  { type: 'CompanyPicEnrollment' as const, id: 'ELIGIBLE' },
+  { type: 'CompanyPicEnrollment' as const, id: 'SCHEDULES' },
+  { type: 'CompanyPicEnrollment' as const, id: 'PREVIEW' },
+  { type: 'CompanyPicDashboard' as const, id: 'SUMMARY' },
+]
+
+const summarise = (
+  placements: EnrollCandidatesResult['placements']
+): EnrollCandidatesResult => ({
+  placements,
+  enrolled: placements.filter((item) => item.sessionId !== null).length,
+  waitlisted: placements.filter((item) => item.sessionId === null).length,
+})
+
+/** Enrollment errors carry the agent names the client shows in the message. */
+const enrollmentError = ({
+  status,
+  code,
+  message,
+  names,
+}: EnrollmentError) => ({
+  error: { status, data: { code, message, names: names ?? [] } },
+})
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -537,6 +587,50 @@ const companyPicApi = createApi({
     }),
 
     // ── Candidate Enrollment (Module 8) ─────────────────────────────────────
+    // Rules live in companyPicEnrollments; schedules belong to the LSP Admin.
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    getEnrollmentSummary: builder.query<EnrollmentSummary, void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: getEnrollmentSummary() }
+      },
+      providesTags: [{ type: 'CompanyPicEnrollment', id: 'SUMMARY' }],
+    }),
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    getEligibleCandidates: builder.query<EligibleCandidate[], void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: getEligibleCandidates() }
+      },
+      providesTags: [{ type: 'CompanyPicEnrollment', id: 'ELIGIBLE' }],
+    }),
+
+    getAssessmentSchedules: builder.query<
+      AssessmentSchedule[],
+      ScheduleQueryArgs
+    >({
+      queryFn: async ({ scheme, mode }) => {
+        await mockDelay()
+        const data = getEnrollmentsDb()
+          .schedules.filter(
+            (item) =>
+              (!scheme || item.scheme === scheme) &&
+              (!mode || item.mode === mode)
+          )
+          .map((item) => ({
+            ...toSchedule(item),
+            // Past the registration deadline counts as closed for enrollment
+            status: isOpenForEnrollment(item)
+              ? item.status
+              : ('CLOSED' as const),
+          }))
+          .sort((x, y) => x.startDate.localeCompare(y.startDate))
+        return { data }
+      },
+      providesTags: [{ type: 'CompanyPicEnrollment', id: 'SCHEDULES' }],
+    }),
 
     getEnrollments: builder.query<
       ListResponse<EnrollmentListItem>,
@@ -544,28 +638,28 @@ const companyPicApi = createApi({
     >({
       queryFn: async (args) => {
         await mockDelay()
-        const { list } = getEnrollmentsDb()
-
-        const data = runListQuery(list, args, {
-          searchFields: (row) => [row.candidateName, row.agentCode],
+        const rows = getOwnEnrollments().flatMap((record) => {
+          const item = toEnrollmentListItem(record)
+          return item ? [item] : []
+        })
+        const data = runListQuery(rows, args, {
+          searchFields: (row) => [
+            row.fullName,
+            row.agentCode,
+            row.scheduleCode,
+          ],
           sorters: {
-            candidateName: (row) => row.candidateName,
-            agentCode: (row) => row.agentCode,
+            fullName: (row) => row.fullName,
             scheme: (row) => row.scheme,
-            competencyLevel: (row) => row.competencyLevel,
-            formTrack: (row) => row.formTrack,
-            enrollmentDate: (row) => row.enrollmentDate,
+            scheduleCode: (row) => row.scheduleCode,
+            sessionDate: (row) => row.sessionDate ?? '9999',
+            assessorName: (row) => row.assessorName ?? '',
             status: (row) => row.status,
+            enrolledAt: (row) => row.enrolledAt,
           },
           predicate: (row) =>
-            (!args.scheme || row.scheme === args.scheme) &&
-            (!args.competencyLevel ||
-              row.competencyLevel === args.competencyLevel) &&
             (!args.status || row.status === args.status) &&
-            (!args.enrollmentFrom ||
-              row.enrollmentDate.slice(0, 10) >= args.enrollmentFrom) &&
-            (!args.enrollmentTo ||
-              row.enrollmentDate.slice(0, 10) <= args.enrollmentTo),
+            (!args.scheme || row.scheme === args.scheme),
         })
         return { data: structuredClone(data) }
       },
@@ -581,12 +675,194 @@ const companyPicApi = createApi({
     getEnrollment: builder.query<EnrollmentDetail, string>({
       queryFn: async (id) => {
         await mockDelay()
-        const detail = getEnrollmentsDb().details[id]
+        const record = getOwnEnrollments().find((item) => item.id === id)
+        const detail = record ? toEnrollmentDetail(record) : null
         return detail
-          ? { data: structuredClone(detail) }
-          : mockError(404, 'notFound', 'Enrollment not found.')
+          ? { data: detail }
+          : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
       },
       providesTags: (_result, _error, id) => [
+        { type: 'CompanyPicEnrollment', id },
+      ],
+    }),
+
+    /** Where the selected agents would go, without saving. */
+    previewEnrollment: builder.query<
+      EnrollCandidatesResult,
+      EnrollCandidatesArgs
+    >({
+      queryFn: async ({ scheduleId, agentIds }) => {
+        await mockDelay()
+        const checked = validateEnrollment(scheduleId, agentIds)
+        if ('error' in checked) return enrollmentError(checked.error)
+        const placements = planPlacements(checked.record, checked.agents).map(
+          toPublicPlacement
+        )
+        return { data: summarise(placements) }
+      },
+      providesTags: [{ type: 'CompanyPicEnrollment', id: 'PREVIEW' }],
+    }),
+
+    enrollCandidates: builder.mutation<
+      EnrollCandidatesResult,
+      EnrollCandidatesArgs
+    >({
+      queryFn: async ({ scheduleId, agentIds }, api) => {
+        await mockDelay()
+        const checked = validateEnrollment(scheduleId, agentIds)
+        if ('error' in checked) return enrollmentError(checked.error)
+        const by = performerName(api.getState())
+        const now = new Date().toISOString()
+        const planned = planPlacements(checked.record, checked.agents)
+        const db = getEnrollmentsDb()
+        planned.forEach((placement, index) => {
+          const id = `cp-en-${String(Date.now())}-${String(index)}`
+          const waitlisted = placement.sessionId === null
+          db.enrollments.push({
+            id,
+            agentId: placement.agentId,
+            scheduleId,
+            sessionId: placement.sessionId,
+            assessorId: placement.assessorId,
+            status: waitlisted ? 'WAITLISTED' : 'PENDING_APPROVAL',
+            enrolledAt: now,
+            waitlistPosition: placement.waitlistPosition,
+            cancellationReason: null,
+            history: [
+              {
+                id: `${id}-h1`,
+                date: now,
+                action: waitlisted ? 'WAITLISTED' : 'ENROLLED',
+                performedBy: by,
+                comment: null,
+              },
+            ],
+          })
+        })
+        return { data: summarise(planned.map(toPublicPlacement)) }
+      },
+      invalidatesTags: ENROLLMENT_CHANGED,
+    }),
+
+    /** SOW Module 8: move an enrollment to another schedule of the same scheme. */
+    transferEnrollment: builder.mutation<
+      EnrollmentDetail,
+      TransferEnrollmentArgs
+    >({
+      queryFn: async ({ id, scheduleId }, api) => {
+        await mockDelay()
+        const record = getOwnEnrollments().find((item) => item.id === id)
+        const current = record ? toEnrollmentListItem(record) : null
+        if (!record || !current) {
+          return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+        }
+        if (!current.changeable) {
+          return mockError(
+            409,
+            'enrollmentLocked',
+            'This enrollment can no longer be changed.'
+          )
+        }
+        if (scheduleId === record.scheduleId) {
+          return mockError(400, 'sameSchedule', 'Choose another schedule.')
+        }
+        const target = getEnrollmentsDb().schedules.find(
+          (item) => item.id === scheduleId
+        )
+        if (!target) {
+          return mockError(404, 'scheduleNotFound', 'Schedule not found.')
+        }
+        if (!isOpenForEnrollment(target)) {
+          return mockError(409, 'scheduleClosed', 'This schedule is closed.')
+        }
+        if (target.scheme !== current.scheme) {
+          return mockError(
+            400,
+            'schemeMismatch',
+            'The agent scheme does not match the schedule.'
+          )
+        }
+        const [placement] = planPlacements(target, [
+          {
+            id: record.agentId,
+            fullName: current.fullName,
+            agentCode: current.agentCode,
+          },
+        ])
+        if (!placement?.sessionId) {
+          return mockError(409, 'noSeats', 'No seat is free in this schedule.')
+        }
+        const by = performerName(api.getState())
+        const now = new Date().toISOString()
+        const from = current.scheduleCode
+        const releasedFrom = record.scheduleId
+        record.scheduleId = target.id
+        record.sessionId = placement.sessionId
+        record.assessorId = placement.assessorId
+        record.status = 'PENDING_APPROVAL'
+        record.waitlistPosition = null
+        record.history.unshift({
+          id: `${id}-h${String(Date.now())}`,
+          date: now,
+          action: 'TRANSFERRED',
+          performedBy: by,
+          comment: `${from} → ${target.code}`,
+        })
+        // The old schedule may now have a free seat for its waitlist
+        promoteWaitlist(releasedFrom, by, now)
+        const detail = toEnrollmentDetail(record)
+        return detail
+          ? { data: detail }
+          : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+      },
+      invalidatesTags: (_result, _error, { id }) => [
+        ...ENROLLMENT_CHANGED,
+        { type: 'CompanyPicEnrollment', id },
+      ],
+    }),
+
+    cancelEnrollment: builder.mutation<EnrollmentDetail, CancelEnrollmentArgs>({
+      queryFn: async ({ id, reason }, api) => {
+        await mockDelay()
+        const record = getOwnEnrollments().find((item) => item.id === id)
+        const current = record ? toEnrollmentListItem(record) : null
+        if (!record || !current) {
+          return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+        }
+        if (!current.changeable) {
+          return mockError(
+            409,
+            'enrollmentLocked',
+            'This enrollment can no longer be changed.'
+          )
+        }
+        const trimmed = reason.trim()
+        if (trimmed === '') {
+          return mockError(400, 'reasonRequired', 'A reason is required.')
+        }
+        const by = performerName(api.getState())
+        const now = new Date().toISOString()
+        const wasSeated = record.sessionId !== null
+        record.status = 'CANCELLED'
+        record.cancellationReason = trimmed
+        record.waitlistPosition = null
+        record.history.unshift({
+          id: `${id}-h${String(Date.now())}`,
+          date: now,
+          action: 'CANCELLED',
+          performedBy: by,
+          comment: trimmed,
+        })
+        // A released seat goes to the first agent on the waitlist
+        if (wasSeated) promoteWaitlist(record.scheduleId, by, now)
+        else promoteWaitlist(record.scheduleId, by, now)
+        const detail = toEnrollmentDetail(record)
+        return detail
+          ? { data: detail }
+          : mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+      },
+      invalidatesTags: (_result, _error, { id }) => [
+        ...ENROLLMENT_CHANGED,
         { type: 'CompanyPicEnrollment', id },
       ],
     }),
@@ -608,8 +884,15 @@ export const {
   useGetDepositQuery,
   useSubmitDepositMutation,
   useResubmitDepositMutation,
+  useGetEnrollmentSummaryQuery,
+  useGetEligibleCandidatesQuery,
+  useGetAssessmentSchedulesQuery,
   useGetEnrollmentsQuery,
   useGetEnrollmentQuery,
+  usePreviewEnrollmentQuery,
+  useEnrollCandidatesMutation,
+  useTransferEnrollmentMutation,
+  useCancelEnrollmentMutation,
 } = companyPicApi
 
 export default companyPicApi

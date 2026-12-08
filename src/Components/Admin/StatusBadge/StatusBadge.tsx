@@ -28,6 +28,7 @@ const STATUS_STYLES: Record<string, string> = {
   TRANSFERRED: 'bg-primary-100 text-primary-800',
   ATTENDED: 'bg-primary-100 text-primary-800',
   NO_SHOW: 'bg-danger-100 text-danger-800',
+  CONFIRMED: 'bg-success-100 text-success-800',
 }
 
 interface StatusBadgeProps {

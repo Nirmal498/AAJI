@@ -369,7 +369,8 @@
       "WAITLISTED": "Daftar tunggu",
       "TRANSFERRED": "Dipindahkan",
       "ATTENDED": "Hadir",
-      "NO_SHOW": "Tidak hadir"
+      "NO_SHOW": "Tidak hadir",
+      "CONFIRMED": "Dikonfirmasi"
     },
     "lookups": {
       "gender": {
@@ -2167,27 +2168,162 @@
     },
     "candidateEnrollment": {
       "title": "Pendaftaran Kandidat",
-      "description": "Daftarkan kandidat yang disetujui dalam aktivitas sertifikasi, lacak status pendaftaran, dan kelola penjadwalan.",
+      "description": "Daftarkan agen yang memenuhi syarat penjadwalan ke asesmen, dan pantau setiap pendaftaran sampai LSP mengonfirmasi kursinya.",
+      "enrol": "Daftarkan kandidat",
+      "noneReady": "Tidak ada agen memenuhi syarat yang menunggu didaftarkan.",
       "search": "Cari",
-      "searchPlaceholder": "Nama kandidat atau kode agen",
-      "noData": "Tidak ada pendaftaran ditemukan.",
-      "viewDetails": "Lihat detail",
+      "searchPlaceholder": "Nama agen, kode, atau jadwal",
+      "noData": "Belum ada pendaftaran.",
+      "noMatches": "Tidak ada pendaftaran yang sesuai filter.",
+      "waitlistPosition": "Daftar tunggu #{{position}}",
+      "mode": {
+        "ONLINE": "Daring",
+        "OFFLINE": "Luring"
+      },
+      "readyBanner": {
+        "title_other": "{{count}} agen memenuhi syarat siap didaftarkan",
+        "text": "Admin AAJI telah mengonfirmasi kelayakan mereka. Daftarkan ke jadwal asesmen.",
+        "action": "Daftarkan {{scheme}} ({{count}})"
+      },
+      "summary": {
+        "ready": "Siap didaftarkan",
+        "readyHint": "JK3: {{jk3}} · JK4: {{jk4}}",
+        "awaiting": "Menunggu persetujuan LSP",
+        "awaitingHint": "Admin LSP mengonfirmasi kursi.",
+        "confirmed": "Dikonfirmasi",
+        "confirmedHint": "Kursi dikonfirmasi, undangan dikirim.",
+        "waitlisted": "Daftar tunggu",
+        "waitlistedHint": "Naik otomatis saat ada kursi yang dilepas."
+      },
       "filters": {
-        "scheme": "Skema",
-        "competencyLevel": "Level Kompetensi",
-        "status": "Status"
+        "status": "Status",
+        "scheme": "Skema"
       },
       "table": {
-        "candidateName": "Nama Kandidat",
-        "agentCode": "Kode Agen",
-        "scheme": "Skema",
-        "competencyLevel": "Level Kompetensi",
-        "enrollmentDate": "Tanggal Pendaftaran",
+        "agent": "Agen",
+        "formTrack": "Skema · jalur formulir",
+        "schedule": "Jadwal",
+        "session": "Sesi",
+        "assessor": "Asesor",
         "status": "Status",
-        "actions": "Aksi"
+        "enrolledAt": "Didaftarkan",
+        "actions": "Aksi",
+        "officeCity": "Kota kantor",
+        "eligibleSince": "Memenuhi syarat sejak"
       },
       "rowActions": {
-        "view": "Lihat {{name}}"
+        "view": "Lihat pendaftaran {{name}}",
+        "transfer": "Pindahkan {{name}}",
+        "cancel": "Batalkan pendaftaran {{name}}",
+        "locked": "Tidak tersedia: pendaftaran sudah selesai atau sesi sudah dimulai"
+      },
+      "actions": {
+        "transfer": "Pindahkan",
+        "cancel": "Batalkan pendaftaran"
+      },
+      "schedule": {
+        "sessions_other": "{{count}} sesi",
+        "closes": "pendaftaran ditutup {{date}}",
+        "seatsLeft_other": "{{count}} kursi tersisa untuk agen Anda",
+        "waitlistOnly": "Penuh: agen baru masuk daftar tunggu",
+        "waitlist_other": "{{count}} agen di daftar tunggu",
+        "conflictSeats_other": "{{count}} kursi hanya untuk asesor dari perusahaan Anda dan tidak dapat dipakai",
+        "closed": "Ditutup: pendaftaran telah berakhir",
+        "noSeatsForTransfer": "Tidak ada kursi kosong untuk pemindahan"
+      },
+      "wizard": {
+        "title": "Daftarkan kandidat",
+        "steps": {
+          "schedule": "Pilih jadwal",
+          "agents": "Pilih agen",
+          "review": "Tinjau penempatan"
+        },
+        "scheme": "Skema",
+        "mode": "Mode",
+        "waiting": "{{count}} menunggu",
+        "noSchedules": "Belum ada jadwal {{scheme}} untuk mode ini.",
+        "searchAgents": "Nama atau kode agen",
+        "selectedOfSeats": "{{selected}} dipilih · {{seats}} kursi tersedia",
+        "overflow_other": "{{count}} agen akan masuk daftar tunggu karena kursi jadwal tidak cukup.",
+        "noAgents": "Tidak ada agen {{scheme}} memenuhi syarat yang menunggu didaftarkan.",
+        "selectAll": "Pilih semua",
+        "selectAgent": "Pilih {{name}}",
+        "reviewIntro_other": "{{count}} agen akan didaftarkan di {{code}}.",
+        "assignmentRule": "Sistem menempatkan setiap agen ke sesi dan asesor. Asesor dari perusahaan Anda sendiri tidak pernah ditugaskan.",
+        "reviewTotals": "{{enrolled}} mendapat kursi · {{waitlisted}} masuk daftar tunggu",
+        "nextStep": "Admin LSP kemudian menyetujui setiap pendaftaran, dan agen menerima undangan.",
+        "back": "Kembali",
+        "next": "Lanjut",
+        "confirm_other": "Daftarkan {{count}} agen"
+      },
+      "transfer": {
+        "title": "Pindahkan {{name}}",
+        "intro": "Saat ini di {{code}}. Pilih jadwal {{scheme}} lain yang masih dibuka.",
+        "none": "Tidak ada jadwal lain yang dibuka untuk skema ini.",
+        "note": "Setelah dipindahkan, Admin LSP menyetujui kursi baru lagi. Kursi lama diberikan ke agen berikutnya di daftar tunggu.",
+        "confirm": "Pindahkan"
+      },
+      "cancel": {
+        "title": "Batalkan pendaftaran",
+        "intro": "Batalkan pendaftaran {{name}} di {{code}} pada {{date}}?",
+        "introWaitlist": "Hapus {{name}} dari daftar tunggu {{code}}?",
+        "note": "Kursi diberikan ke agen berikutnya di daftar tunggu. Agen dapat didaftarkan lagi nanti.",
+        "reason": "Alasan",
+        "reasonPlaceholder": "Mengapa pendaftaran dibatalkan?",
+        "keep": "Tetap daftarkan",
+        "confirm": "Batalkan pendaftaran"
+      },
+      "detail": {
+        "title": "Detail pendaftaran",
+        "nik": "NIK",
+        "classification": "Klasifikasi",
+        "venue": "Tempat",
+        "email": "Email",
+        "phone": "Telepon",
+        "cancellationReason": "Alasan pembatalan",
+        "history": "Riwayat"
+      },
+      "statusHelp": {
+        "PENDING_APPROVAL": "Menunggu Admin LSP menyetujui pendaftaran dan mengonfirmasi kursi.",
+        "CONFIRMED": "Kursi dikonfirmasi. Agen menerima undangan dan detail tempat.",
+        "WAITLISTED": "Tidak ada kursi kosong. Agen masuk ke kursi pertama yang dilepas.",
+        "REJECTED": "Admin LSP menolak pendaftaran.",
+        "CANCELLED": "Pendaftaran dibatalkan dan kursi dilepas."
+      },
+      "historyAction": {
+        "ENROLLED": "Didaftarkan",
+        "WAITLISTED": "Masuk daftar tunggu",
+        "PROMOTED": "Naik dari daftar tunggu ke kursi",
+        "APPROVED": "Disetujui Admin LSP",
+        "REJECTED": "Ditolak Admin LSP",
+        "TRANSFERRED": "Dipindahkan",
+        "CANCELLED": "Dibatalkan"
+      },
+      "toast": {
+        "enrolled_other": "{{count}} agen didaftarkan. Admin LSP akan mengonfirmasi kursinya.",
+        "enrolledWithWaitlist": "{{enrolled}} didaftarkan dan {{waitlisted}} masuk daftar tunggu.",
+        "transferred": "{{name}} dipindahkan.",
+        "cancelled": "Pendaftaran {{name}} dibatalkan."
+      },
+      "errors": {
+        "loadSummary": "Ringkasan pendaftaran tidak dapat dimuat.",
+        "loadList": "Daftar pendaftaran tidak dapat dimuat.",
+        "load": "Pendaftaran tidak dapat dimuat.",
+        "enrol": "Agen tidak dapat didaftarkan.",
+        "preview": "Penempatan tidak dapat disiapkan.",
+        "transfer": "Pendaftaran tidak dapat dipindahkan.",
+        "cancel": "Pendaftaran tidak dapat dibatalkan.",
+        "scheduleNotFound": "Jadwal ini sudah tidak ada.",
+        "scheduleClosed": "Pendaftaran untuk jadwal ini sudah ditutup.",
+        "noAgents": "Pilih minimal satu agen.",
+        "alreadyEnrolled": "Sudah terdaftar: {{names}}.",
+        "notEligible": "Tidak memenuhi syarat penjadwalan: {{names}}.",
+        "schemeMismatch": "Skema tidak sesuai jadwal: {{names}}.",
+        "enrollmentNotFound": "Pendaftaran ini tidak ditemukan.",
+        "enrollmentLocked": "Pendaftaran ini tidak dapat diubah lagi.",
+        "sameSchedule": "Pilih jadwal yang berbeda.",
+        "noSeats": "Tidak ada kursi kosong di jadwal ini.",
+        "reasonRequired": "Masukkan alasan."
       }
     }
   },

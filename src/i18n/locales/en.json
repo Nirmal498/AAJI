@@ -369,7 +369,8 @@
       "WAITLISTED": "Waitlisted",
       "TRANSFERRED": "Transferred",
       "ATTENDED": "Attended",
-      "NO_SHOW": "No show"
+      "NO_SHOW": "No show",
+      "CONFIRMED": "Confirmed"
     },
     "lookups": {
       "gender": {
@@ -2170,27 +2171,171 @@
     },
     "candidateEnrollment": {
       "title": "Candidate Enrollment",
-      "description": "Enroll approved candidates in certification activities, track enrollment status, and manage scheduling.",
+      "description": "Enrol agents who are eligible for scheduling into an assessment, and follow each enrollment until the LSP confirms the seat.",
+      "enrol": "Enrol candidates",
+      "noneReady": "No eligible agents are waiting to be enrolled.",
       "search": "Search",
-      "searchPlaceholder": "Candidate name or agent code",
-      "noData": "No enrollments found.",
-      "viewDetails": "View details",
+      "searchPlaceholder": "Agent name, code or schedule",
+      "noData": "No enrollments yet.",
+      "noMatches": "No enrollments match the current filters.",
+      "waitlistPosition": "Waitlist #{{position}}",
+      "mode": {
+        "ONLINE": "Online",
+        "OFFLINE": "Offline"
+      },
+      "readyBanner": {
+        "title_one": "{{count}} eligible agent is ready to enrol",
+        "title_other": "{{count}} eligible agents are ready to enrol",
+        "text": "AAJI Admin has confirmed their eligibility. Enrol them into an assessment schedule.",
+        "action": "Enrol {{scheme}} ({{count}})"
+      },
+      "summary": {
+        "ready": "Ready to enrol",
+        "readyHint": "JK3: {{jk3}} · JK4: {{jk4}}",
+        "awaiting": "Awaiting LSP approval",
+        "awaitingHint": "The LSP Admin confirms the seat.",
+        "confirmed": "Confirmed",
+        "confirmedHint": "Seat confirmed, invitation sent.",
+        "waitlisted": "Waitlisted",
+        "waitlistedHint": "Moved up automatically when a seat is released."
+      },
       "filters": {
-        "scheme": "Scheme",
-        "competencyLevel": "Competency Level",
-        "status": "Status"
+        "status": "Status",
+        "scheme": "Scheme"
       },
       "table": {
-        "candidateName": "Candidate Name",
-        "agentCode": "Agent Code",
-        "scheme": "Scheme",
-        "competencyLevel": "Competency Level",
-        "enrollmentDate": "Enrollment Date",
+        "agent": "Agent",
+        "formTrack": "Scheme · form track",
+        "schedule": "Schedule",
+        "session": "Session",
+        "assessor": "Assessor",
         "status": "Status",
-        "actions": "Actions"
+        "enrolledAt": "Enrolled",
+        "actions": "Actions",
+        "officeCity": "Office city",
+        "eligibleSince": "Eligible since"
       },
       "rowActions": {
-        "view": "View {{name}}"
+        "view": "View enrollment of {{name}}",
+        "transfer": "Transfer {{name}}",
+        "cancel": "Cancel enrollment of {{name}}",
+        "locked": "Not available: the enrollment is closed or the session has started"
+      },
+      "actions": {
+        "transfer": "Transfer",
+        "cancel": "Cancel enrollment"
+      },
+      "schedule": {
+        "sessions_one": "{{count}} session",
+        "sessions_other": "{{count}} sessions",
+        "closes": "registration closes {{date}}",
+        "seatsLeft_one": "{{count}} seat left for your agents",
+        "seatsLeft_other": "{{count}} seats left for your agents",
+        "waitlistOnly": "Full: new agents join the waitlist",
+        "waitlist_one": "{{count}} agent on the waitlist",
+        "waitlist_other": "{{count}} agents on the waitlist",
+        "conflictSeats_one": "{{count}} seat is held for assessors from your company and cannot be used",
+        "conflictSeats_other": "{{count}} seats are held for assessors from your company and cannot be used",
+        "closed": "Closed: registration has ended",
+        "noSeatsForTransfer": "No seat free for a transfer"
+      },
+      "wizard": {
+        "title": "Enrol candidates",
+        "steps": {
+          "schedule": "Choose schedule",
+          "agents": "Choose agents",
+          "review": "Review assignment"
+        },
+        "scheme": "Scheme",
+        "mode": "Mode",
+        "waiting": "{{count}} waiting",
+        "noSchedules": "There is no {{scheme}} schedule for this mode yet.",
+        "searchAgents": "Name or agent code",
+        "selectedOfSeats": "{{selected}} selected · {{seats}} seats available",
+        "overflow_one": "{{count}} agent will join the waitlist because the schedule does not have enough seats.",
+        "overflow_other": "{{count}} agents will join the waitlist because the schedule does not have enough seats.",
+        "noAgents": "No eligible {{scheme}} agents are waiting to be enrolled.",
+        "selectAll": "Select all",
+        "selectAgent": "Select {{name}}",
+        "reviewIntro_one": "{{count}} agent will be enrolled in {{code}}.",
+        "reviewIntro_other": "{{count}} agents will be enrolled in {{code}}.",
+        "assignmentRule": "The system assigns each agent to a session and an assessor. An assessor from your own company is never assigned.",
+        "reviewTotals": "{{enrolled}} get a seat · {{waitlisted}} join the waitlist",
+        "nextStep": "The LSP Admin then approves each enrollment, and the agent receives the invitation.",
+        "back": "Back",
+        "next": "Next",
+        "confirm_one": "Enrol {{count}} agent",
+        "confirm_other": "Enrol {{count}} agents"
+      },
+      "transfer": {
+        "title": "Transfer {{name}}",
+        "intro": "Currently in {{code}}. Choose another open {{scheme}} schedule.",
+        "none": "There is no other open schedule for this scheme.",
+        "note": "After a transfer the LSP Admin approves the new seat again. The old seat goes to the next agent on the waitlist.",
+        "confirm": "Transfer"
+      },
+      "cancel": {
+        "title": "Cancel enrollment",
+        "intro": "Cancel the enrollment of {{name}} in {{code}} on {{date}}?",
+        "introWaitlist": "Remove {{name}} from the waitlist of {{code}}?",
+        "note": "The seat goes to the next agent on the waitlist. The agent can be enrolled again later.",
+        "reason": "Reason",
+        "reasonPlaceholder": "Why is the enrollment cancelled?",
+        "keep": "Keep enrollment",
+        "confirm": "Cancel enrollment"
+      },
+      "detail": {
+        "title": "Enrollment details",
+        "nik": "National ID (NIK)",
+        "classification": "Classification",
+        "venue": "Venue",
+        "email": "Email",
+        "phone": "Phone",
+        "cancellationReason": "Cancellation reason",
+        "history": "History"
+      },
+      "statusHelp": {
+        "PENDING_APPROVAL": "Waiting for the LSP Admin to approve the enrollment and confirm the seat.",
+        "CONFIRMED": "The seat is confirmed. The agent receives the invitation and venue details.",
+        "WAITLISTED": "No seat was free. The agent moves into the first seat that is released.",
+        "REJECTED": "The LSP Admin rejected the enrollment.",
+        "CANCELLED": "The enrollment was cancelled and the seat released."
+      },
+      "historyAction": {
+        "ENROLLED": "Enrolled",
+        "WAITLISTED": "Added to the waitlist",
+        "PROMOTED": "Moved from the waitlist to a seat",
+        "APPROVED": "Approved by the LSP Admin",
+        "REJECTED": "Rejected by the LSP Admin",
+        "TRANSFERRED": "Transferred",
+        "CANCELLED": "Cancelled"
+      },
+      "toast": {
+        "enrolled_one": "{{count}} agent enrolled. The LSP Admin will confirm the seat.",
+        "enrolled_other": "{{count}} agents enrolled. The LSP Admin will confirm the seats.",
+        "enrolledWithWaitlist": "{{enrolled}} enrolled and {{waitlisted}} added to the waitlist.",
+        "transferred": "{{name}} transferred.",
+        "cancelled": "Enrollment of {{name}} cancelled."
+      },
+      "errors": {
+        "loadSummary": "The enrollment summary could not be loaded.",
+        "loadList": "The enrollments could not be loaded.",
+        "load": "The enrollment could not be loaded.",
+        "enrol": "The agents could not be enrolled.",
+        "preview": "The assignment could not be prepared.",
+        "transfer": "The enrollment could not be transferred.",
+        "cancel": "The enrollment could not be cancelled.",
+        "scheduleNotFound": "This schedule no longer exists.",
+        "scheduleClosed": "Registration for this schedule has closed.",
+        "noAgents": "Select at least one agent.",
+        "alreadyEnrolled": "Already enrolled: {{names}}.",
+        "notEligible": "Not eligible for scheduling: {{names}}.",
+        "schemeMismatch": "The scheme does not match the schedule: {{names}}.",
+        "enrollmentNotFound": "This enrollment was not found.",
+        "enrollmentLocked": "This enrollment can no longer be changed.",
+        "sameSchedule": "Choose a different schedule.",
+        "noSeats": "No seat is free in this schedule.",
+        "reasonRequired": "Enter a reason."
       }
     }
   },

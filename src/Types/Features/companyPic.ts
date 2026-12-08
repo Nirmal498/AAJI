@@ -22,8 +22,6 @@ import type {
 
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
-export type EnrollmentStatus = 'DRAFT' | 'PENDING' | 'ENROLLED' | 'REJECTED'
-
 // ─── Dashboard (Module 2) ──────────────────────────────────────────────────────
 
 export interface DashboardMetrics {
@@ -290,50 +288,187 @@ export interface DepositQueryArgs extends ListQueryArgs {
 
 // ─── Candidate Enrollment (Module 8) ──────────────────────────────────────────
 
-export interface EnrollmentListItem {
-  id: string
-  candidateName: string
-  agentCode: string
-  scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
-  formTrack: FormTrack
-  enrollmentDate: string
-  status: EnrollmentStatus
-  assessmentScheduledDate: string | null
+/**
+ * PENDING_APPROVAL: enrolled by the PIC, waiting for the LSP Admin (step 9).
+ * CONFIRMED: the LSP Admin approved, the seat is confirmed.
+ * WAITLISTED: no seat was free; promoted when a seat is released.
+ * REJECTED: the LSP Admin rejected the enrollment.
+ * CANCELLED: cancelled by the PIC, the seat is released.
+ */
+export type EnrollmentStatus =
+  'PENDING_APPROVAL' | 'CONFIRMED' | 'WAITLISTED' | 'REJECTED' | 'CANCELLED'
+
+/** Statuses that hold a place (a seat or a waitlist position). */
+export const ACTIVE_ENROLLMENT_STATUSES: EnrollmentStatus[] = [
+  'PENDING_APPROVAL',
+  'CONFIRMED',
+  'WAITLISTED',
+]
+
+export type AssessmentMode = 'ONLINE' | 'OFFLINE'
+export type ScheduleStatus = 'OPEN' | 'CLOSED'
+
+export interface ScheduleVenue {
+  centerId: string
+  name: string
+  city: string
+  address: string
 }
 
-export interface EnrollmentDetail {
+export interface AssessmentSession {
   id: string
-  candidateName: string
+  /** ISO date (yyyy-mm-dd) */
+  date: string
+  /** HH:mm, local time */
+  startTime: string
+  endTime: string
+  capacity: number
+  seatsTaken: number
+  seatsLeft: number
+  assessors: { id: string; name: string }[]
+  /**
+   * Seats this company's agents can use: free seats in a session that has at
+   * least one assessor from another company (SOW Module 7 conflict rule).
+   */
+  usableSeats: number
+}
+
+/** Assessment schedule created by the LSP Admin (SOW Module 7). */
+export interface AssessmentSchedule {
+  id: string
+  code: string
+  scheme: Scheme
+  mode: AssessmentMode
+  /** `null` for online schedules */
+  venue: ScheduleVenue | null
+  status: ScheduleStatus
+  /** ISO 8601 */
+  registrationClosesAt: string
+  /** ISO date of the first and last session */
+  startDate: string
+  endDate: string
+  sessions: AssessmentSession[]
+  capacity: number
+  seatsLeft: number
+  /** Seats this company's agents can take, see `AssessmentSession.usableSeats` */
+  usableSeats: number
+  waitlistCount: number
+}
+
+export interface ScheduleQueryArgs {
+  scheme?: Scheme
+  mode?: AssessmentMode
+}
+
+/** An agent marked "Eligible for Scheduling" with no active enrollment. */
+export interface EligibleCandidate {
+  id: string
   agentCode: string
+  fullName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  classification: Classification
+  officeCity: string
+  /** ISO 8601, when the AAJI Admin confirmed eligibility */
+  eligibleSince: string | null
+}
+
+export interface EnrollmentListItem {
+  id: string
+  agentId: string
+  agentCode: string
+  fullName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  scheduleId: string
+  scheduleCode: string
+  mode: AssessmentMode
+  sessionId: string | null
+  /** ISO date (yyyy-mm-dd), `null` while waitlisted */
+  sessionDate: string | null
+  startTime: string | null
+  endTime: string | null
+  venueName: string | null
+  assessorName: string | null
+  status: EnrollmentStatus
+  /** ISO 8601 */
+  enrolledAt: string
+  waitlistPosition: number | null
+  /** Transfer and cancel are possible (active, session not started) */
+  changeable: boolean
+}
+
+export type EnrollmentHistoryAction =
+  | 'ENROLLED'
+  | 'WAITLISTED'
+  | 'PROMOTED'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'TRANSFERRED'
+  | 'CANCELLED'
+
+export interface EnrollmentHistoryItem {
+  id: string
+  /** ISO 8601 */
+  date: string
+  action: EnrollmentHistoryAction
+  performedBy: string
+  comment: string | null
+}
+
+export interface EnrollmentDetail extends EnrollmentListItem {
   nik: string
   email: string
   phoneNumber: string
-  scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
-  formTrack: FormTrack
-  uniqueCode: string
-  enrollmentDate: string
-  enrollmentCreatedBy: string
-  status: EnrollmentStatus
-  rejectionReason: string | null
-  assessmentScheduledDate: string | null
-  assessmentCenter: string | null
-  assessmentAddress: string | null
+  classification: Classification
+  venueAddress: string | null
+  cancellationReason: string | null
+  /** Newest first */
+  history: EnrollmentHistoryItem[]
 }
 
-export interface CreateEnrollmentArgs {
-  candidateId: string
-  scheme: Scheme
-  competencyLevel: 'JK3' | 'JK4'
-  formTrack: FormTrack
-  uniqueCodes: string[]
+export interface EnrollmentSummary {
+  readyToEnrol: number
+  readyByScheme: Record<Scheme, number>
+  statusCounts: Record<EnrollmentStatus, number>
 }
 
 export interface EnrollmentQueryArgs extends ListQueryArgs {
-  scheme?: Scheme
-  competencyLevel?: 'JK3' | 'JK4'
   status?: EnrollmentStatus
-  enrollmentFrom?: string
-  enrollmentTo?: string
+  scheme?: Scheme
+}
+
+export interface EnrollCandidatesArgs {
+  scheduleId: string
+  agentIds: string[]
+}
+
+/** Where an agent would go (preview) or went (result). */
+export interface EnrollmentPlacement {
+  agentId: string
+  fullName: string
+  agentCode: string
+  /** `null` when waitlisted */
+  sessionId: string | null
+  sessionDate: string | null
+  startTime: string | null
+  endTime: string | null
+  assessorName: string | null
+  waitlistPosition: number | null
+}
+
+export interface EnrollCandidatesResult {
+  placements: EnrollmentPlacement[]
+  enrolled: number
+  waitlisted: number
+}
+
+export interface TransferEnrollmentArgs {
+  id: string
+  scheduleId: string
+}
+
+export interface CancelEnrollmentArgs {
+  id: string
+  reason: string
 }
