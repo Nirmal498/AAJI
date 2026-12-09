@@ -265,9 +265,28 @@
       },
       "financialVerificationStatus": "PENDING",
       "eligibilityStatus": "PENDING"
+    },
+    {
+      "id": "agr-0023",
+      "sequenceNumber": 23,
+      "fullName": "Fajar Nugroho",
+      "agentCode": "AGT-10023",
+      "nik": "3171021003901234",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "picApproval": {
+        "status": "APPROVED"
+      },
+      "adminApproval": {
+        "status": "APPROVED"
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING"
     }
   ],
   "page": 1,
   "pageSize": 10,
-  "total": 14
+  "total": 15
 }

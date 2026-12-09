@@ -128,6 +128,40 @@
           "comment": null
         }
       ]
+    },
+    "cp-dp-000": {
+      "id": "cp-dp-000",
+      "submittedAt": "2026-09-20T02:30:00.000Z",
+      "transferDate": "2026-09-19",
+      "amount": 25000000,
+      "currency": "IDR",
+      "bankReference": "TRF-20260919-0102",
+      "status": "APPROVED",
+      "remark": null,
+      "submittedBy": "Rina Wulandari",
+      "proof": {
+        "fileName": "transfer_20260919.pdf",
+        "sizeBytes": 176128,
+        "mimeType": "application/pdf"
+      },
+      "verifiedBy": "Hendra Kusuma",
+      "verifiedAt": "2026-09-22T03:00:00.000Z",
+      "history": [
+        {
+          "id": "cp-dp-000-h2",
+          "date": "2026-09-22T03:00:00.000Z",
+          "action": "APPROVED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "cp-dp-000-h1",
+          "date": "2026-09-20T02:30:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Rina Wulandari",
+          "comment": null
+        }
+      ]
     }
   }
 }

@@ -327,13 +327,6 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
     },
   ]
 
-  const total = summary
-    ? ENROLLMENT_STATUSES.reduce(
-        (sum, value) => sum + summary.statusCounts[value],
-        0
-      )
-    : undefined
-
   const resetButton = (
     <Button variant="ghost" size="sm" onClick={handleReset}>
       <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -434,47 +427,6 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
 
       {/* Filters */}
       <div className="mb-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-        <div
-          className="mb-3 flex flex-wrap gap-1 rounded-lg bg-gray-100 p-1"
-          role="group"
-          aria-label={t(`${KEY}.filters.status`)}
-        >
-          {([''] as (EnrollmentStatus | '')[])
-            .concat(
-              ENROLLMENT_STATUSES.filter(
-                (value) =>
-                  !['TRANSFERRED', 'ATTENDED', 'NO_SHOW'].includes(value) ||
-                  (summary?.statusCounts[value] ?? 0) > 0 ||
-                  filters.status === value
-              )
-            )
-            .map((value) => {
-              const active = filters.status === value
-              const count = value ? summary?.statusCounts[value] : total
-              return (
-                <button
-                  key={value || 'ALL'}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    filters.setStatus(value)
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:ring-2 focus:ring-primary-300 focus:outline-none ${
-                    active
-                      ? 'bg-white text-gray-900 shadow-sm'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                >
-                  {value ? t(`admin.status.${value}`) : t('admin.common.all')}
-                  {count !== undefined && (
-                    <span className="rounded-full bg-gray-200 px-1.5 text-xs text-gray-700">
-                      {count}
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-        </div>
         <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2 xl:grid-cols-4">
           <div className="relative">
             <Input
@@ -493,6 +445,21 @@ const CompanyPicCandidateEnrollmentPage: React.FC = () => {
               aria-hidden="true"
             />
           </div>
+          <Select
+            label={t(`${KEY}.filters.status`)}
+            fullWidth
+            options={[
+              { value: '', label: t('admin.common.all') },
+              ...ENROLLMENT_STATUSES.map((value) => ({
+                value,
+                label: t(`admin.status.${value}`),
+              })),
+            ]}
+            value={filters.status}
+            onChange={(event) => {
+              filters.setStatus(event.target.value as EnrollmentStatus | '')
+            }}
+          />
           <Select
             label={t(`${KEY}.filters.scheme`)}
             fullWidth

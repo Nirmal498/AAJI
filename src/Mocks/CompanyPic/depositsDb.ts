@@ -12,7 +12,7 @@ import type {
 } from '@project/Types/Features/companyPic'
 
 /**
- * In-memory copy of the Company PIC Deposit Top-Up mock data.
+ * In-memory copy of the Company PIC Deposit mock data.
  * Mutations update this copy so the UI reflects changes until a page reload.
  * Nothing is persisted.
  */
@@ -22,13 +22,11 @@ interface DepositsDb {
 }
 
 /**
- * Finance data (SOW Module 5) that has no source yet: the fee charged per
- * candidate and how many candidates' fees Finance has already deducted.
+ * Top-up instructions. The fee per candidate and the deductions belong to AAJI
+ * Finance (see `Mocks/Finance`).
  */
 export interface DepositConfig {
   currency: 'IDR'
-  feePerCandidate: number
-  settledCandidates: number
   /** Placeholder until AAJI Finance confirms the receiving account */
   transferAccount: TransferAccount
 }

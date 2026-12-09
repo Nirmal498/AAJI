@@ -17,6 +17,7 @@ import PageHeader from '@project/Components/Admin/PageHeader'
 import StatusBadge from '@project/Components/Admin/StatusBadge'
 import { Button } from '@project/Components/Common/Button'
 import { Input } from '@project/Components/Common/Input'
+import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
 import { getErrorMessage } from '@project/Mocks/AajiAdmin/mockEngine'
 import {
@@ -174,7 +175,7 @@ const SummarySkeleton: React.FC = () => (
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 /**
- * Deposit Top-Up (SOW Module 4). The page is built around the PIC's questions:
+ * Deposit (SOW Module 4). The page is built around the PIC's questions:
  * is anything waiting for me (returned top-ups), do I need to pay (shortfall,
  * including what is already pending), and what happened to my transfers
  * (history). Submitting is an occasional action, so it opens in a dialog.
@@ -316,22 +317,6 @@ const CompanyPicDepositManagementPage: React.FC = () => {
     },
   ]
 
-  const tabs: { value: DepositStatus | ''; count: number | undefined }[] = [
-    {
-      value: '',
-      count: summary
-        ? DEPOSIT_STATUSES.reduce(
-            (sum, value) => sum + summary.statusCounts[value],
-            0
-          )
-        : undefined,
-    },
-    ...DEPOSIT_STATUSES.map((value) => ({
-      value,
-      count: summary?.statusCounts[value],
-    })),
-  ]
-
   const resetButton = (
     <Button variant="ghost" size="sm" onClick={handleReset}>
       <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -422,47 +407,8 @@ const CompanyPicDepositManagementPage: React.FC = () => {
 
       {/* History */}
       <div className="mb-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div
-            className="flex flex-wrap gap-1 rounded-lg bg-gray-100 p-1"
-            role="group"
-            aria-label={t(`${KEY}.filters.status`)}
-          >
-            {tabs.map((tab) => {
-              const active = filters.status === tab.value
-              return (
-                <button
-                  key={tab.value || 'ALL'}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    filters.setStatus(tab.value)
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:ring-2 focus:ring-primary-300 focus:outline-none ${
-                    active
-                      ? 'bg-white text-gray-900 shadow-sm'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                >
-                  {tab.value
-                    ? t(`admin.status.${tab.value}`)
-                    : t('admin.common.all')}
-                  {tab.count !== undefined && (
-                    <span
-                      className={`rounded-full px-1.5 text-xs ${
-                        tab.value === 'RETURNED' && tab.count > 0
-                          ? 'bg-warning-100 text-warning-800'
-                          : 'bg-gray-200 text-gray-700'
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-          <div className="relative w-full sm:w-72">
+        <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <div className="relative">
             <Input
               label={t(`${KEY}.search`)}
               type="search"
@@ -479,6 +425,21 @@ const CompanyPicDepositManagementPage: React.FC = () => {
               aria-hidden="true"
             />
           </div>
+          <Select
+            label={t(`${KEY}.filters.status`)}
+            fullWidth
+            options={[
+              { value: '', label: t('admin.common.all') },
+              ...DEPOSIT_STATUSES.map((value) => ({
+                value,
+                label: t(`admin.status.${value}`),
+              })),
+            ]}
+            value={filters.status}
+            onChange={(event) => {
+              filters.setStatus(event.target.value as DepositStatus | '')
+            }}
+          />
         </div>
         {!filters.isDefaultView && <div className="mt-3">{resetButton}</div>}
       </div>

@@ -1,8 +1,9 @@
-import { getOwnAgentRows } from '@project/Mocks/CompanyPic/companyPicAgents'
+import { PIC_COMPANY_ID } from '@project/Mocks/CompanyPic/constants'
 import {
   getDepositConfig,
   getDepositsDb,
 } from '@project/Mocks/CompanyPic/depositsDb'
+import { getCompanyAccount } from '@project/Mocks/Finance/financeLedger'
 import type {
   DepositStatus,
   DepositSummary,
@@ -36,38 +37,24 @@ export const todayIso = (): string => {
 }
 
 /**
- * Cards above the form. Candidates due come from the live agent registrations
- * (approved by both the PIC and the AAJI Admin), so approving an agent raises
- * the fees due.
+ * Cards above the form. The balance, fee and candidates due come from the AAJI
+ * Finance ledger, so a Finance approval or fee deduction shows here at once.
  */
 export const getDepositSummary = (): DepositSummary => {
-  const { feePerCandidate, settledCandidates, currency, transferAccount } =
-    getDepositConfig()
+  const { transferAccount } = getDepositConfig()
   const { list } = getDepositsDb()
-  const total = (status: DepositStatus) =>
-    list
-      .filter((item) => item.status === status)
-      .reduce((sum, item) => sum + item.amount, 0)
   const count = (status: DepositStatus) =>
     list.filter((item) => item.status === status).length
-  const approvedTopUps = total('APPROVED')
-  const approvedCandidates = getOwnAgentRows().filter(
-    (row) =>
-      row.picApproval.status === 'APPROVED' &&
-      row.adminApproval.status === 'APPROVED'
-  ).length
-  const candidatesDue = Math.max(approvedCandidates - settledCandidates, 0)
-  const feesDue = candidatesDue * feePerCandidate
-  const balance = approvedTopUps - settledCandidates * feePerCandidate
+  const account = getCompanyAccount(PIC_COMPANY_ID)
   return {
-    currency,
-    balance,
-    feePerCandidate,
-    candidatesDue,
-    feesDue,
-    shortfall: Math.max(feesDue - balance, 0),
-    pendingCount: count('PENDING'),
-    pendingAmount: total('PENDING'),
+    currency: account.currency,
+    balance: account.balance,
+    feePerCandidate: account.feePerCandidate,
+    candidatesDue: account.candidatesDue,
+    feesDue: account.feesDue,
+    shortfall: account.shortfall,
+    pendingCount: account.pendingCount,
+    pendingAmount: account.pendingTopUps,
     returnedCount: count('RETURNED'),
     statusCounts: {
       PENDING: count('PENDING'),

@@ -91,6 +91,7 @@ export const AppPaths = {
   COMPANY_PIC_DEPOSIT_NEW: '/company-pic/deposit-management/new',
   COMPANY_PIC_DEPOSIT_DETAIL: '/company-pic/deposit-management/:id',
   COMPANY_PIC_DEPOSIT_RESUBMIT: '/company-pic/deposit-management/:id/resubmit',
+  COMPANY_PIC_INVOICE_DETAIL: '/company-pic/deposit-management/invoices/:id',
   COMPANY_PIC_CANDIDATE_ENROLLMENT: '/company-pic/candidate-enrollment',
   COMPANY_PIC_CANDIDATE_ENROLLMENT_NEW: '/company-pic/candidate-enrollment/new',
   COMPANY_PIC_CANDIDATE_ENROLLMENT_DETAIL:
@@ -100,6 +101,19 @@ export const AppPaths = {
   COMPANY_PIC_NOTIFICATIONS: '/company-pic/notifications',
   COMPANY_PIC_REPORTS: '/company-pic/reports',
   COMPANY_PIC_REPORT_VIEW: '/company-pic/reports/:reportKey',
+
+  // AAJI Finance panel (Module 5)
+  FINANCE: '/finance',
+  FINANCE_DASHBOARD: '/finance/dashboard',
+  FINANCE_DEPOSIT_VERIFICATION: '/finance/deposit-verification',
+  FINANCE_DEPOSIT_DETAIL: '/finance/deposit-verification/:id',
+  FINANCE_DEDUCTIONS: '/finance/fee-deductions',
+  FINANCE_DEDUCTION_NEW: '/finance/fee-deductions/new',
+  FINANCE_DEDUCTION_DETAIL: '/finance/fee-deductions/:id',
+  FINANCE_INVOICES: '/finance/invoices',
+  FINANCE_INVOICE_DETAIL: '/finance/invoices/:id',
+  FINANCE_INVOICE_EDIT: '/finance/invoices/:id/edit',
+  FINANCE_REPORTS: '/finance/reports',
 
   // LSP Admin panel (Modules 7 to 17)
   LSP: '/lsp',
@@ -149,7 +163,7 @@ export const ROLE_DEFAULT_PATHS: Record<AppRoleType, string> = {
   [AppRole.AGENT]: AppPaths.DASHBOARD, // Agent portal
   [AppRole.COMPANY_PIC]: AppPaths.COMPANY_PIC_DASHBOARD, // Company PIC dashboard
   [AppRole.ADMIN]: AppPaths.ADMIN_DASHBOARD, // AAJI Admin dashboard
-  [AppRole.FINANCE]: AppPaths.DASHBOARD, // Finance dashboard (future)
+  [AppRole.FINANCE]: AppPaths.FINANCE_DASHBOARD, // Finance dashboard (payment processing)
   [AppRole.LSP_ADMIN]: AppPaths.LSP_DASHBOARD, // LSP Admin dashboard
   [AppRole.ASSESSOR]: AppPaths.DASHBOARD, // Assessor dashboard (future)
   [AppRole.DIRECTOR]: AppPaths.ADMIN_DASHBOARD, // AAJI Director dashboard
@@ -232,6 +246,32 @@ export const reportPath = (reportKey: string): string =>
     ':reportKey',
     encodeURIComponent(reportKey)
   )
+
+/** Builds the Finance deposit detail URL for a deposit id. */
+export const financeDepositDetailPath = (id: string): string =>
+  AppPaths.FINANCE_DEPOSIT_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the Finance invoice detail URL for an invoice id. */
+export const financeInvoiceDetailPath = (id: string): string =>
+  AppPaths.FINANCE_INVOICE_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the Finance invoice edit URL for a draft invoice. */
+export const financeInvoiceEditPath = (id: string): string =>
+  AppPaths.FINANCE_INVOICE_EDIT.replace(':id', encodeURIComponent(id))
+
+/** Builds the Finance fee deduction detail URL. */
+export const financeDeductionDetailPath = (id: string): string =>
+  AppPaths.FINANCE_DEDUCTION_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** New fee deduction, optionally for one company. */
+export const financeNewDeductionPath = (companyId?: string): string =>
+  companyId
+    ? `${AppPaths.FINANCE_DEDUCTION_NEW}?companyId=${encodeURIComponent(companyId)}`
+    : AppPaths.FINANCE_DEDUCTION_NEW
+
+/** Builds the Company PIC view of an invoice sent by AAJI Finance. */
+export const companyPicInvoiceDetailPath = (id: string): string =>
+  AppPaths.COMPANY_PIC_INVOICE_DETAIL.replace(':id', encodeURIComponent(id))
 
 export const companyDetailPath = (id: string): string =>
   AppPaths.ADMIN_MASTER_COMPANY_DETAIL.replace(':id', encodeURIComponent(id))

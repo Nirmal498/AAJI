@@ -39,9 +39,19 @@
       "bankReference": "BNI-7712004",
       "status": "PENDING",
       "remark": null
+    },
+    {
+      "id": "cp-dp-000",
+      "submittedAt": "2026-09-20T02:30:00.000Z",
+      "transferDate": "2026-09-19",
+      "amount": 25000000,
+      "currency": "IDR",
+      "bankReference": "TRF-20260919-0102",
+      "status": "APPROVED",
+      "remark": null
     }
   ],
   "page": 1,
   "pageSize": 10,
-  "total": 4
+  "total": 5
 }

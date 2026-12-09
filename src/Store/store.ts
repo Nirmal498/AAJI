@@ -20,6 +20,7 @@ import agentApi from './Api/agent.api'
 import authApi from './Api/auth.api'
 import { setStoreRef } from './Api/baseQuery'
 import companyPicApi from './Api/companyPic.api'
+import financeApi from './Api/finance.api'
 import lspApi from './Api/lsp.api'
 import masterDataApi from './Api/masterData.api'
 import rbacApi from './Api/rbac.api'
@@ -69,6 +70,7 @@ const rootReducer = combineReducers({
   [masterDataApi.reducerPath]: masterDataApi.reducer,
   [systemAdminApi.reducerPath]: systemAdminApi.reducer,
   [companyPicApi.reducerPath]: companyPicApi.reducer,
+  [financeApi.reducerPath]: financeApi.reducer,
   [lspApi.reducerPath]: lspApi.reducer,
 })
 
@@ -107,6 +109,7 @@ const store = configureStore({
       masterDataApi.middleware,
       systemAdminApi.middleware,
       companyPicApi.middleware,
+      financeApi.middleware,
       lspApi.middleware
     ),
 })

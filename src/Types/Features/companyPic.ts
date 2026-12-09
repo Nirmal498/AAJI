@@ -195,7 +195,7 @@ export interface SchemeAssignmentQueryArgs extends ListQueryArgs {
   adminApproval?: AdminApprovalStatus
 }
 
-// ─── Deposit Top-Up (Module 4) ───────────────────────────────────────────────
+// ─── Deposit (Module 4) ───────────────────────────────────────────────
 
 /**
  * PENDING: waiting for AAJI Finance. APPROVED: counted in the balance.

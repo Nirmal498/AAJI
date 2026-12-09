@@ -1,0 +1,491 @@
+{
+  "data": [
+    {
+      "id": "inv-001",
+      "invoiceNumber": "INV-2026-001",
+      "deductionId": "ded-001",
+      "deductionNumber": "DED-2026-001",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "candidateCount": 3,
+      "subtotal": 6756756,
+      "taxAmount": 743244,
+      "totalAmount": 7500000,
+      "currency": "IDR",
+      "status": "SENT",
+      "cortaxStatus": "CONFIRMED",
+      "taxInvoiceNumber": "04002600000000101",
+      "createdAt": "2026-10-02T03:00:00.000Z",
+      "issuedAt": "2026-10-02T04:00:00.000Z",
+      "sentAt": "2026-10-03T06:00:00.000Z",
+      "billTo": {
+        "name": "PT Asuransi Nusantara Sejahtera",
+        "npwp": "0013456789012000",
+        "address": "Jl. Contoh Raya No. 7, Jakarta Selatan"
+      },
+      "taxRatePercent": 11,
+      "lineItems": [
+        {
+          "fullName": "Michael Chandra",
+          "agentCode": "AGT-10060",
+          "scheme": "JK4",
+          "candidateId": "agr-0060",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Hendra Wijaya",
+          "agentCode": "AGT-10055",
+          "scheme": "JK3",
+          "candidateId": "agr-0055",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Galuh Ayu",
+          "agentCode": "AGT-10054",
+          "scheme": "JK4",
+          "candidateId": "agr-0054",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        }
+      ],
+      "notes": null,
+      "taxInvoiceDate": "2026-10-03",
+      "cortaxReference": "CTX-2026-000101",
+      "cortaxSubmittedAt": "2026-10-03T02:10:00.000Z",
+      "cortaxConfirmedAt": "2026-10-03T05:00:00.000Z",
+      "history": [
+        {
+          "id": "inv-001-h6",
+          "date": "2026-10-03T06:00:00.000Z",
+          "action": "SENT_TO_PIC",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-001-h5",
+          "date": "2026-10-03T05:00:00.000Z",
+          "action": "CORTAX_CONFIRMED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-001-h4",
+          "date": "2026-10-03T02:10:00.000Z",
+          "action": "CORTAX_SUBMITTED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "CTX-2026-000101"
+        },
+        {
+          "id": "inv-001-h3",
+          "date": "2026-10-03T02:00:00.000Z",
+          "action": "TAX_INVOICE_CAPTURED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "04002600000000101"
+        },
+        {
+          "id": "inv-001-h2",
+          "date": "2026-10-02T04:00:00.000Z",
+          "action": "ISSUED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-001-h1",
+          "date": "2026-10-02T03:00:00.000Z",
+          "action": "GENERATED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "inv-002",
+      "invoiceNumber": "INV-2026-002",
+      "deductionId": "ded-002",
+      "deductionNumber": "DED-2026-002",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "candidateCount": 4,
+      "subtotal": 9009008,
+      "taxAmount": 990992,
+      "totalAmount": 10000000,
+      "currency": "IDR",
+      "status": "SENT",
+      "cortaxStatus": "CONFIRMED",
+      "taxInvoiceNumber": "04002600000000214",
+      "createdAt": "2026-11-03T03:00:00.000Z",
+      "issuedAt": "2026-11-03T04:00:00.000Z",
+      "sentAt": "2026-11-04T07:00:00.000Z",
+      "billTo": {
+        "name": "PT Asuransi Nusantara Sejahtera",
+        "npwp": "0013456789012000",
+        "address": "Jl. Contoh Raya No. 7, Jakarta Selatan"
+      },
+      "taxRatePercent": 11,
+      "lineItems": [
+        {
+          "fullName": "Bambang Irawan",
+          "agentCode": "AGT-10049",
+          "scheme": "JK3",
+          "candidateId": "agr-0049",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Xavier Halim",
+          "agentCode": "AGT-10045",
+          "scheme": "JK3",
+          "candidateId": "agr-0045",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Sinta Dewi",
+          "agentCode": "AGT-10040",
+          "scheme": "JK4",
+          "candidateId": "agr-0040",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Rudi Hartono",
+          "agentCode": "AGT-10039",
+          "scheme": "JK3",
+          "candidateId": "agr-0039",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        }
+      ],
+      "notes": null,
+      "taxInvoiceDate": "2026-11-04",
+      "cortaxReference": "CTX-2026-000214",
+      "cortaxSubmittedAt": "2026-11-04T02:15:00.000Z",
+      "cortaxConfirmedAt": "2026-11-04T06:30:00.000Z",
+      "history": [
+        {
+          "id": "inv-002-h6",
+          "date": "2026-11-04T07:00:00.000Z",
+          "action": "SENT_TO_PIC",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-002-h5",
+          "date": "2026-11-04T06:30:00.000Z",
+          "action": "CORTAX_CONFIRMED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-002-h4",
+          "date": "2026-11-04T02:15:00.000Z",
+          "action": "CORTAX_SUBMITTED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "CTX-2026-000214"
+        },
+        {
+          "id": "inv-002-h3",
+          "date": "2026-11-04T02:00:00.000Z",
+          "action": "TAX_INVOICE_CAPTURED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "04002600000000214"
+        },
+        {
+          "id": "inv-002-h2",
+          "date": "2026-11-03T04:00:00.000Z",
+          "action": "ISSUED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-002-h1",
+          "date": "2026-11-03T03:00:00.000Z",
+          "action": "GENERATED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "inv-003",
+      "invoiceNumber": "INV-2026-003",
+      "deductionId": "ded-003",
+      "deductionNumber": "DED-2026-003",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "candidateCount": 4,
+      "subtotal": 9009008,
+      "taxAmount": 990992,
+      "totalAmount": 10000000,
+      "currency": "IDR",
+      "status": "ISSUED",
+      "cortaxStatus": "SUBMITTED",
+      "taxInvoiceNumber": "04002600000000377",
+      "createdAt": "2026-11-29T03:00:00.000Z",
+      "issuedAt": "2026-11-29T04:00:00.000Z",
+      "sentAt": null,
+      "billTo": {
+        "name": "PT Asuransi Nusantara Sejahtera",
+        "npwp": "0013456789012000",
+        "address": "Jl. Contoh Raya No. 7, Jakarta Selatan"
+      },
+      "taxRatePercent": 11,
+      "lineItems": [
+        {
+          "fullName": "Maya Anggraini",
+          "agentCode": "AGT-10034",
+          "scheme": "JK4",
+          "candidateId": "agr-0034",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Dewi Lestari",
+          "agentCode": "AGT-10025",
+          "scheme": "JK3",
+          "candidateId": "agr-0025",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Budi Santoso",
+          "agentCode": "AGT-10001",
+          "scheme": "JK3",
+          "candidateId": "agr-0001",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        },
+        {
+          "fullName": "Dedi Kurniawan",
+          "agentCode": "AGT-10011",
+          "scheme": "JK3",
+          "candidateId": "agr-0011",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        }
+      ],
+      "notes": null,
+      "taxInvoiceDate": "2026-11-30",
+      "cortaxReference": "CTX-2026-000377",
+      "cortaxSubmittedAt": "2026-11-30T02:20:00.000Z",
+      "cortaxConfirmedAt": null,
+      "history": [
+        {
+          "id": "inv-003-h4",
+          "date": "2026-11-30T02:20:00.000Z",
+          "action": "CORTAX_SUBMITTED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "CTX-2026-000377"
+        },
+        {
+          "id": "inv-003-h3",
+          "date": "2026-11-30T02:00:00.000Z",
+          "action": "TAX_INVOICE_CAPTURED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "04002600000000377"
+        },
+        {
+          "id": "inv-003-h2",
+          "date": "2026-11-29T04:00:00.000Z",
+          "action": "ISSUED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-003-h1",
+          "date": "2026-11-29T03:00:00.000Z",
+          "action": "GENERATED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "inv-004",
+      "invoiceNumber": "INV-2026-004",
+      "deductionId": "ded-004",
+      "deductionNumber": "DED-2026-004",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "candidateCount": 1,
+      "subtotal": 2252252,
+      "taxAmount": 247748,
+      "totalAmount": 2500000,
+      "currency": "IDR",
+      "status": "ISSUED",
+      "cortaxStatus": "NOT_SUBMITTED",
+      "taxInvoiceNumber": null,
+      "createdAt": "2026-11-30T03:30:00.000Z",
+      "issuedAt": "2026-11-30T04:00:00.000Z",
+      "sentAt": null,
+      "billTo": {
+        "name": "PT Mitra Jiwa Utama",
+        "npwp": "0024567890123000",
+        "address": "Jl. Contoh Raya No. 14, Bandung"
+      },
+      "taxRatePercent": 11,
+      "lineItems": [
+        {
+          "fullName": "Siti Nurhaliza Putri",
+          "agentCode": "AGT-20002",
+          "scheme": "JK4",
+          "candidateId": "agr-0002",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        }
+      ],
+      "notes": null,
+      "taxInvoiceDate": null,
+      "cortaxReference": null,
+      "cortaxSubmittedAt": null,
+      "cortaxConfirmedAt": null,
+      "history": [
+        {
+          "id": "inv-004-h2",
+          "date": "2026-11-30T04:00:00.000Z",
+          "action": "ISSUED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-004-h1",
+          "date": "2026-11-30T03:30:00.000Z",
+          "action": "GENERATED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "inv-005",
+      "invoiceNumber": "INV-2026-005",
+      "deductionId": "ded-005",
+      "deductionNumber": "DED-2026-005",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "candidateCount": 1,
+      "subtotal": 2252252,
+      "taxAmount": 247748,
+      "totalAmount": 2500000,
+      "currency": "IDR",
+      "status": "DRAFT",
+      "cortaxStatus": "NOT_SUBMITTED",
+      "taxInvoiceNumber": null,
+      "createdAt": "2026-11-30T04:30:00.000Z",
+      "issuedAt": null,
+      "sentAt": null,
+      "billTo": {
+        "name": "PT Garuda Lestari Life",
+        "npwp": "0035678901234000",
+        "address": "Jl. Contoh Raya No. 21, Surabaya"
+      },
+      "taxRatePercent": 11,
+      "lineItems": [
+        {
+          "fullName": "Andi Wijaya",
+          "agentCode": "AGT-30003",
+          "scheme": "JK3",
+          "candidateId": "agr-0003",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        }
+      ],
+      "notes": null,
+      "taxInvoiceDate": null,
+      "cortaxReference": null,
+      "cortaxSubmittedAt": null,
+      "cortaxConfirmedAt": null,
+      "history": [
+        {
+          "id": "inv-005-h1",
+          "date": "2026-11-30T04:30:00.000Z",
+          "action": "GENERATED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "inv-006",
+      "invoiceNumber": "INV-2026-006",
+      "deductionId": "ded-006",
+      "deductionNumber": "DED-2026-006",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "candidateCount": 1,
+      "subtotal": 2252252,
+      "taxAmount": 247748,
+      "totalAmount": 2500000,
+      "currency": "IDR",
+      "status": "ISSUED",
+      "cortaxStatus": "CONFIRMED",
+      "taxInvoiceNumber": "04002600000000412",
+      "createdAt": "2026-11-30T05:30:00.000Z",
+      "issuedAt": "2026-11-30T06:00:00.000Z",
+      "sentAt": null,
+      "billTo": {
+        "name": "PT Bumi Cendana Jiwa",
+        "npwp": "0046789012345000",
+        "address": "Jl. Contoh Raya No. 28, Medan"
+      },
+      "taxRatePercent": 11,
+      "lineItems": [
+        {
+          "fullName": "Fajar Nugroho",
+          "agentCode": "AGT-40019",
+          "scheme": "JK3",
+          "candidateId": "agr-0019",
+          "unitAmount": 2252252,
+          "amount": 2252252
+        }
+      ],
+      "notes": null,
+      "taxInvoiceDate": "2026-12-01",
+      "cortaxReference": "CTX-2026-000412",
+      "cortaxSubmittedAt": "2026-12-01T02:05:00.000Z",
+      "cortaxConfirmedAt": "2026-12-01T04:00:00.000Z",
+      "history": [
+        {
+          "id": "inv-006-h5",
+          "date": "2026-12-01T04:00:00.000Z",
+          "action": "CORTAX_CONFIRMED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-006-h4",
+          "date": "2026-12-01T02:05:00.000Z",
+          "action": "CORTAX_SUBMITTED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "CTX-2026-000412"
+        },
+        {
+          "id": "inv-006-h3",
+          "date": "2026-12-01T02:00:00.000Z",
+          "action": "TAX_INVOICE_CAPTURED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "04002600000000412"
+        },
+        {
+          "id": "inv-006-h2",
+          "date": "2026-11-30T06:00:00.000Z",
+          "action": "ISSUED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "inv-006-h1",
+          "date": "2026-11-30T05:30:00.000Z",
+          "action": "GENERATED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        }
+      ]
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 6
+}

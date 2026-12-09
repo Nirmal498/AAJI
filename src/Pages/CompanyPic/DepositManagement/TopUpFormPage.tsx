@@ -100,7 +100,7 @@ const Instructions: React.FC<{ summary: DepositSummary | undefined }> = ({
 }
 
 /**
- * New top-up (`/new`) and the correction of a returned top-up
+ * Top-up deposit (`/new`) and the correction of a returned top-up
  * (`/:id/resubmit`) share this page. The Finance remark is shown while
  * correcting, so the PIC knows what to fix.
  */

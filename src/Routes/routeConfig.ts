@@ -2,6 +2,7 @@ import { lazy } from 'react'
 
 import { adminNavLeaves } from '@project/Routes/adminNavConfig'
 import { companyPicNavLeaves } from '@project/Routes/companyPicNavConfig'
+import { financeNavLeaves } from '@project/Routes/financeNavConfig'
 import { lspNavLeaves } from '@project/Routes/lspNavConfig'
 import { AppRole } from '@project/Types/Features/auth'
 import type { RouteConfig } from '@project/Types/Features/routes'
@@ -253,6 +254,38 @@ const CompanyPicReportViewPage = lazy(
   () => import('@project/Pages/CompanyPic/Reports/CompanyPicReportViewPage')
 )
 
+// Finance pages (Module 5)
+const FinanceDashboardPage = lazy(
+  () => import('@project/Pages/Finance/Dashboard/FinanceDashboardPage')
+)
+const FinanceDepositVerificationPage = lazy(
+  () =>
+    import('@project/Pages/Finance/DepositVerification/FinanceDepositVerificationPage')
+)
+const FinanceDepositDetailPage = lazy(
+  () =>
+    import('@project/Pages/Finance/DepositVerification/FinanceDepositDetailPage')
+)
+const FinanceFeeDeductionsPage = lazy(
+  () => import('@project/Pages/Finance/FeeDeductions/FinanceFeeDeductionsPage')
+)
+const FinanceNewDeductionPage = lazy(
+  () => import('@project/Pages/Finance/FeeDeductions/FinanceNewDeductionPage')
+)
+const FinanceDeductionDetailPage = lazy(
+  () =>
+    import('@project/Pages/Finance/FeeDeductions/FinanceDeductionDetailPage')
+)
+const FinanceInvoicesPage = lazy(
+  () => import('@project/Pages/Finance/Invoices/FinanceInvoicesPage')
+)
+const FinanceInvoiceDetailPage = lazy(
+  () => import('@project/Pages/Finance/Invoices/FinanceInvoiceDetailPage')
+)
+const FinanceInvoiceEditPage = lazy(
+  () => import('@project/Pages/Finance/Invoices/FinanceInvoiceEditPage')
+)
+
 const CompanyPicEnrolPage = lazy(() =>
   import('@project/Pages/CompanyPic/CandidateEnrollment').then((m) => ({
     default: m.CompanyPicEnrolPage,
@@ -266,6 +299,11 @@ const CompanyPicEnrollmentDetailPage = lazy(() =>
 const CompanyPicEnrollmentTransferPage = lazy(() =>
   import('@project/Pages/CompanyPic/CandidateEnrollment').then((m) => ({
     default: m.CompanyPicEnrollmentTransferPage,
+  }))
+)
+const CompanyPicInvoiceDetailPage = lazy(() =>
+  import('@project/Pages/CompanyPic/DepositManagement').then((m) => ({
+    default: m.CompanyPicInvoiceDetailPage,
   }))
 )
 const CompanyPicTopUpDetailPage = lazy(() =>
@@ -827,10 +865,18 @@ const companyPicRoutes: RouteConfig[] = [
     roles: COMPANY_PIC_ROLES,
   },
   {
+    path: AppPaths.COMPANY_PIC_INVOICE_DETAIL,
+    component: CompanyPicInvoiceDetailPage,
+    layout: 'companyPic',
+    label: 'Invoice',
+    showInNav: false,
+    roles: COMPANY_PIC_ROLES,
+  },
+  {
     path: AppPaths.COMPANY_PIC_CANDIDATE_ENROLLMENT_NEW,
     component: CompanyPicEnrolPage,
     layout: 'companyPic',
-    label: 'Enrol Candidates',
+    label: 'Enroll Candidates',
     showInNav: false,
     roles: COMPANY_PIC_ROLES,
   },
@@ -875,6 +921,96 @@ const companyPicRoutes: RouteConfig[] = [
     roles: COMPANY_PIC_ROLES,
   },
   ...companyPicPlaceholderRoutes,
+]
+
+// ─── Finance routes (Module 5) ───────────────────────────────────────────────
+
+const FINANCE_ROLES = [AppRole.FINANCE]
+
+const financePlaceholderRoutes: RouteConfig[] = financeNavLeaves
+  .filter((leaf) => !leaf.implemented)
+  .map((leaf) => ({
+    path: leaf.path,
+    component: AdminPlaceholderPage,
+    layout: 'finance',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  }))
+
+const financeRoutes: RouteConfig[] = [
+  {
+    path: AppPaths.FINANCE_DASHBOARD,
+    component: FinanceDashboardPage,
+    layout: 'finance',
+    label: 'Dashboard',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_DEPOSIT_VERIFICATION,
+    component: FinanceDepositVerificationPage,
+    layout: 'finance',
+    label: 'Deposit Verification',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_DEPOSIT_DETAIL,
+    component: FinanceDepositDetailPage,
+    layout: 'finance',
+    label: 'Deposit Detail',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_DEDUCTIONS,
+    component: FinanceFeeDeductionsPage,
+    layout: 'finance',
+    label: 'Fee Deductions',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_DEDUCTION_NEW,
+    component: FinanceNewDeductionPage,
+    layout: 'finance',
+    label: 'New Fee Deduction',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_DEDUCTION_DETAIL,
+    component: FinanceDeductionDetailPage,
+    layout: 'finance',
+    label: 'Fee Deduction Detail',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_INVOICES,
+    component: FinanceInvoicesPage,
+    layout: 'finance',
+    label: 'Invoices',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_INVOICE_DETAIL,
+    component: FinanceInvoiceDetailPage,
+    layout: 'finance',
+    label: 'Invoice Detail',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  {
+    path: AppPaths.FINANCE_INVOICE_EDIT,
+    component: FinanceInvoiceEditPage,
+    layout: 'finance',
+    label: 'Edit Invoice',
+    showInNav: false,
+    roles: FINANCE_ROLES,
+  },
+  ...financePlaceholderRoutes,
 ]
 
 // ─── LSP Admin routes ───────────────────────────────────────────────────────
@@ -1041,6 +1177,9 @@ export const protectedRoutes: RouteConfig[] = [
 
   // ── Company PIC only ────────────────────────────────────────────────────────
   ...companyPicRoutes,
+
+  // ── AAJI Finance only ──────────────────────────────────────────────────────
+  ...financeRoutes,
 
   // ── LSP Admin only ──────────────────────────────────────────────────────────
   ...lspRoutes,

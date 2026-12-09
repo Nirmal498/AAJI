@@ -5,6 +5,7 @@ import picDetailJson from '@project/Mocks/CompanyPic/eligibility.pic-company.det
 import picHistoryJson from '@project/Mocks/CompanyPic/eligibility.pic-company.history.response.json'
 import picListJson from '@project/Mocks/CompanyPic/eligibility.pic-company.list.response.json'
 import type {
+  AgentApprovalDetail,
   DetailResponse,
   EligibilityDetail,
   EligibilityHistoryItem,
@@ -75,4 +76,42 @@ export const getEligibilityDb = (): EligibilityDb => {
     )
   }
   return db
+}
+
+/**
+ * Opens the eligibility case of an agent the AAJI Admin just approved
+ * (SOW Module 3 → 5 → 6). The case waits for the AAJI Finance fee deduction
+ * (financial verification PENDING) before eligibility can be confirmed.
+ * Does nothing when the agent already has a case.
+ */
+export const openEligibilityCase = (agent: AgentApprovalDetail): void => {
+  const db = getEligibilityDb()
+  if (db.details[agent.id]) return
+  const row: EligibilityListItem = {
+    id: agent.id,
+    sequenceNumber: agent.sequenceNumber,
+    fullName: agent.fullName,
+    agentCode: agent.agentCode,
+    nik: agent.nik,
+    companyId: agent.companyId,
+    companyName: agent.companyName,
+    scheme: agent.scheme,
+    classification: agent.classification,
+    picApproval: { status: agent.picApproval.status },
+    adminApproval: { status: agent.adminApproval.status },
+    financialVerificationStatus: 'PENDING',
+    eligibilityStatus: 'PENDING',
+  }
+  db.list.push(row)
+  db.details[agent.id] = {
+    ...structuredClone(row),
+    formTrack: agent.formTrack,
+    officeCity: agent.officeCity,
+    position: agent.position,
+    productType: agent.productType,
+    picApproval: structuredClone(agent.picApproval),
+    adminApproval: structuredClone(agent.adminApproval),
+    eligibilityDecision: { decidedBy: null, decidedAt: null, comment: null },
+  }
+  db.history[agent.id] ??= []
 }

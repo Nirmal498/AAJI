@@ -67,7 +67,7 @@ interface TopUpFormProps {
 }
 
 /**
- * New top-up / resubmission form (SOW Module 4): amount, transfer date, bank
+ * Top-up deposit / resubmission form (SOW Module 4): amount, transfer date, bank
  * reference and transfer proof. Rules match the API, so most mistakes are
  * caught before sending.
  */

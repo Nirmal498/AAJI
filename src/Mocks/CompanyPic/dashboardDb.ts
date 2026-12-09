@@ -58,7 +58,7 @@ export const getCompanyPicDashboard = (): CompanyPicDashboardSummary => {
       candidatesEnrolled:
         enrolment.statusCounts.PENDING_APPROVAL +
         enrolment.statusCounts.ENROLLED,
-      // Live from the Deposit Top-Up records
+      // Live from the Deposit records
       pendingDepositApprovals: deposits.filter(
         (item) => item.status === 'PENDING'
       ).length,
