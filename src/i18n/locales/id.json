@@ -400,7 +400,9 @@
       "TRANSFERRED": "Dipindahkan",
       "ATTENDED": "Hadir",
       "NO_SHOW": "Tidak hadir",
-      "CONFIRMED": "Dikonfirmasi"
+      "CONFIRMED": "Dikonfirmasi",
+      "IN_REVIEW": "Sedang ditinjau",
+      "CLARIFICATION_REQUESTED": "Klarifikasi diminta"
     },
     "lookups": {
       "gender": {
@@ -548,7 +550,11 @@
       "enrollmentNotFound": "Pendaftaran tidak ditemukan.",
       "enrollmentStateInvalid": "Status pendaftaran tidak memungkinkan tindakan ini.",
       "scheduleNotOpen": "Jadwal tidak dibuka untuk pendaftaran.",
-      "sessionFull": "Sesi tidak memiliki kursi tersedia."
+      "sessionFull": "Sesi tidak memiliki kursi tersedia.",
+      "aplNotFound": "Pengajuan tidak ditemukan.",
+      "aplStateInvalid": "Pengajuan tidak berada pada status yang memungkinkan aksi ini.",
+      "aplChecklistIncomplete": "Semua butir daftar periksa harus Ya, atau T/A dengan alasan.",
+      "aplDecisionIncomplete": "Kolom wajib belum diisi."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -2984,6 +2990,188 @@
         },
         "waitlistPosition": "Posisi daftar tunggu",
         "cancellationReason": "Alasan pembatalan"
+      }
+    },
+    "aplVerifications": {
+      "title": "Verifikasi APL",
+      "description": "Tinjau formulir APL-01 dan APL-02 yang diajukan, periksa dokumen, dan putuskan setiap pengajuan.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode agen, no. pengajuan, perusahaan",
+      "emptyMessage": "Tidak ada pengajuan yang sesuai dengan filter.",
+      "filters": {
+        "verificationStatus": "Status verifikasi",
+        "schedule": "Jadwal",
+        "company": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "dateFrom": "Diajukan dari",
+        "dateTo": "Diajukan sampai",
+        "waitingMoreThanDays": "Menunggu lebih dari (hari)"
+      },
+      "columns": {
+        "submissionNo": "No. pengajuan",
+        "fullName": "Nama agen",
+        "agentCode": "Kode agen",
+        "companyName": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "forms": "Formulir diajukan",
+        "schedule": "Jadwal / sesi",
+        "submittedAt": "Diajukan pada",
+        "waitingDays": "Menunggu (hari)",
+        "documents": "Dokumen",
+        "verificationStatus": "Status verifikasi",
+        "verifiedBy": "Diverifikasi oleh",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "review": "Tinjau pengajuan {{name}}",
+        "history": "Lihat riwayat {{name}}"
+      },
+      "errors": {
+        "loadList": "Pengajuan tidak dapat dimuat.",
+        "loadDetail": "Pengajuan tidak dapat dimuat.",
+        "decide": "Keputusan tidak dapat disimpan."
+      },
+      "toast": {
+        "APPROVE": "Pengajuan {{no}} terverifikasi dan diteruskan ke asesor.",
+        "RETURN": "Pengajuan {{no}} dikembalikan untuk diperbaiki.",
+        "REJECT": "Pengajuan {{no}} ditolak.",
+        "CLARIFY": "Klarifikasi diminta untuk pengajuan {{no}}."
+      },
+      "classification": {
+        "NEW_AGENT": "Agen baru",
+        "EXISTING_AGENT": "Agen existing"
+      },
+      "detail": {
+        "back": "Kembali ke Verifikasi APL",
+        "description": "{{scheme}} · {{track}}",
+        "tabs": {
+          "label": "Bagian pengajuan",
+          "review": "Tinjauan",
+          "history": "Riwayat"
+        },
+        "agentSummary": "Ringkasan agen",
+        "nik": "NIK",
+        "classification": "Klasifikasi",
+        "session": "Sesi",
+        "forms": "Formulir yang diajukan"
+      },
+      "forms": {
+        "tabsLabel": "Formulir APL",
+        "version": "Versi",
+        "versionOption": "Versi {{version}}, diajukan {{date}}",
+        "readOnly": "Hanya baca. Agen tidak dapat mengubah formulir yang sudah diajukan.",
+        "addComment": "Tambah komentar",
+        "commentLabel": "Komentar verifikasi",
+        "saveComment": "Simpan komentar",
+        "removeComment": "Hapus komentar"
+      },
+      "documents": {
+        "title": "Dokumen pendukung",
+        "mandatory": "Wajib",
+        "notUploaded": "Belum diunggah",
+        "preview": "Pratinjau {{type}}",
+        "download": "Unduh {{type}}",
+        "downloadUnavailable": "Berkas tidak tersedia pada prototipe.",
+        "state": "Verifikasi",
+        "comment": "Komentar",
+        "previewTitle": "Pratinjau dokumen",
+        "previewUnavailable": "Pratinjau tidak tersedia pada prototipe.",
+        "types": {
+          "ID_CARD": "KTP",
+          "SELFIE": "Swafoto",
+          "SIGNATURE": "Tanda tangan elektronik",
+          "SUPPORTING_EVIDENCE": "Bukti pendukung"
+        },
+        "states": {
+          "OK": "Sesuai",
+          "NOT_OK": "Tidak sesuai",
+          "NOT_CHECKED": "Belum diperiksa"
+        }
+      },
+      "checklist": {
+        "title": "Daftar periksa verifikasi",
+        "progress": "{{done}} dari {{total}} butir terpenuhi",
+        "reason": "Alasan",
+        "comment": "Komentar",
+        "reasonRequired": "Isi alasan untuk T/A.",
+        "items": {
+          "aplOneComplete": "APL-01 terisi lengkap dan ditandatangani",
+          "aplTwoComplete": "Asesmen mandiri APL-02 terisi lengkap dan ditandatangani",
+          "idValid": "KTP valid dan sesuai dengan data pendaftaran",
+          "photoValid": "Swafoto / pas foto dapat diterima",
+          "evidenceAttached": "Bukti pendukung yang dibutuhkan skema terlampir",
+          "evidenceRelevant": "Bukti relevan dengan unit kompetensi yang diajukan",
+          "trackMatches": "Skema dan jalur formulir sesuai dengan klasifikasi",
+          "signaturePresent": "Tanda tangan elektronik ada"
+        },
+        "results": {
+          "YES": "Ya",
+          "NO": "Tidak",
+          "NA": "T/A"
+        }
+      },
+      "decision": {
+        "title": "Keputusan",
+        "locked": "Pengajuan ini menunggu agen. Belum ada keputusan yang dapat diambil.",
+        "comment": "Komentar",
+        "optional": "opsional",
+        "checklistIncomplete": "Persetujuan membutuhkan semua butir daftar periksa dijawab Ya, atau T/A dengan alasan.",
+        "returnReasons": "Alasan pengembalian",
+        "noFailedItems": "Tandai minimal satu butir daftar periksa sebagai Tidak untuk memilihnya sebagai alasan.",
+        "returnReasonsRequired": "Pilih minimal satu alasan.",
+        "sectionsToCorrect": "Bagian yang perlu diperbaiki",
+        "sectionsRequired": "Pilih minimal satu bagian.",
+        "clarificationText": "Pertanyaan klarifikasi",
+        "clarificationRequired": "Isi pertanyaan untuk agen.",
+        "clarificationDueDate": "Batas waktu jawaban",
+        "commentRequired": "Isi komentar.",
+        "submit": "Kirim keputusan",
+        "confirmTitle": "Konfirmasi keputusan",
+        "confirm": "Konfirmasi",
+        "confirmMessage": {
+          "APPROVE": "Verifikasi pengajuan ini? Pengajuan diteruskan ke asesor.",
+          "RETURN": "Kembalikan pengajuan ini ke agen untuk diperbaiki?",
+          "REJECT": "Tolak pengajuan ini?",
+          "CLARIFY": "Kirim pertanyaan klarifikasi ke agen?"
+        },
+        "decidedBy": "Diputuskan oleh",
+        "options": {
+          "APPROVE": "Setujui (Terverifikasi)",
+          "RETURN": "Kembalikan untuk diperbaiki",
+          "REJECT": "Tolak",
+          "CLARIFY": "Minta klarifikasi"
+        }
+      },
+      "history": {
+        "title": "Riwayat verifikasi",
+        "empty": "Belum ada riwayat.",
+        "errors": {
+          "load": "Riwayat tidak dapat dimuat."
+        },
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "role": "Peran",
+          "fromStatus": "Dari",
+          "toStatus": "Ke",
+          "formVersion": "Versi formulir",
+          "comment": "Komentar"
+        }
+      },
+      "historyAction": {
+        "SUBMITTED": "Diajukan",
+        "RESUBMITTED": "Diajukan ulang",
+        "VERIFIED": "Terverifikasi",
+        "RETURNED": "Dikembalikan untuk diperbaiki",
+        "REJECTED": "Ditolak",
+        "CLARIFICATION_REQUESTED": "Klarifikasi diminta"
+      },
+      "historyRole": {
+        "AGENT": "Agen",
+        "LSP_ADMIN": "Admin LSP"
       }
     }
   }

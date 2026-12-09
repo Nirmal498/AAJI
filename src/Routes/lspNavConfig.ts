@@ -55,7 +55,7 @@ export const lspNav: LspNavLeaf[] = [
     path: AppPaths.LSP_APL_VERIFICATIONS,
     icon: ClipboardCheck,
     sowModule: 11,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'lsp.nav.items.candidates',

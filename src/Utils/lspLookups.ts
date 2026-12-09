@@ -3,6 +3,14 @@
  * Values are i18n keys under `lsp.*`. Translate with `lspOptions` / `lspLabel`.
  */
 import type {
+  LspAplChecklistKey,
+  LspAplChecklistResultValue,
+  LspAplDecision,
+  LspAplDocumentState,
+  LspAplDocumentType,
+  LspAplHistoryAction,
+  LspAplHistoryRole,
+  LspAplVerificationStatus,
   LspAssessmentType,
   LspEnrolledByRole,
   LspEnrollmentHistoryAction,
@@ -105,4 +113,78 @@ export const LSP_ENROLLMENT_HISTORY_ACTION_LABELS: Record<
   WAITLISTED: 'lsp.enrollments.historyAction.WAITLISTED',
   PROMOTED: 'lsp.enrollments.historyAction.PROMOTED',
   TRANSFERRED: 'lsp.enrollments.historyAction.TRANSFERRED',
+}
+
+// ─── APL Verification ────────────────────────────────────────────────────────
+
+export const LSP_APL_STATUS_LABELS: Record<LspAplVerificationStatus, string> = {
+  PENDING: 'admin.status.PENDING',
+  IN_REVIEW: 'admin.status.IN_REVIEW',
+  CLARIFICATION_REQUESTED: 'admin.status.CLARIFICATION_REQUESTED',
+  RETURNED: 'admin.status.RETURNED',
+  VERIFIED: 'admin.status.VERIFIED',
+  REJECTED: 'admin.status.REJECTED',
+}
+
+export const LSP_APL_DECISION_LABELS: Record<LspAplDecision, string> = {
+  APPROVE: 'lsp.aplVerifications.decision.options.APPROVE',
+  RETURN: 'lsp.aplVerifications.decision.options.RETURN',
+  REJECT: 'lsp.aplVerifications.decision.options.REJECT',
+  CLARIFY: 'lsp.aplVerifications.decision.options.CLARIFY',
+}
+
+export const LSP_APL_CHECKLIST_LABELS: Record<LspAplChecklistKey, string> = {
+  aplOneComplete: 'lsp.aplVerifications.checklist.items.aplOneComplete',
+  aplTwoComplete: 'lsp.aplVerifications.checklist.items.aplTwoComplete',
+  idValid: 'lsp.aplVerifications.checklist.items.idValid',
+  photoValid: 'lsp.aplVerifications.checklist.items.photoValid',
+  evidenceAttached: 'lsp.aplVerifications.checklist.items.evidenceAttached',
+  evidenceRelevant: 'lsp.aplVerifications.checklist.items.evidenceRelevant',
+  trackMatches: 'lsp.aplVerifications.checklist.items.trackMatches',
+  signaturePresent: 'lsp.aplVerifications.checklist.items.signaturePresent',
+}
+
+export const LSP_APL_CHECKLIST_RESULT_LABELS: Record<
+  LspAplChecklistResultValue,
+  string
+> = {
+  YES: 'lsp.aplVerifications.checklist.results.YES',
+  NO: 'lsp.aplVerifications.checklist.results.NO',
+  NA: 'lsp.aplVerifications.checklist.results.NA',
+}
+
+export const LSP_APL_DOCUMENT_TYPE_LABELS: Record<LspAplDocumentType, string> =
+  {
+    ID_CARD: 'lsp.aplVerifications.documents.types.ID_CARD',
+    SELFIE: 'lsp.aplVerifications.documents.types.SELFIE',
+    SIGNATURE: 'lsp.aplVerifications.documents.types.SIGNATURE',
+    SUPPORTING_EVIDENCE:
+      'lsp.aplVerifications.documents.types.SUPPORTING_EVIDENCE',
+  }
+
+export const LSP_APL_DOCUMENT_STATE_LABELS: Record<
+  LspAplDocumentState,
+  string
+> = {
+  OK: 'lsp.aplVerifications.documents.states.OK',
+  NOT_OK: 'lsp.aplVerifications.documents.states.NOT_OK',
+  NOT_CHECKED: 'lsp.aplVerifications.documents.states.NOT_CHECKED',
+}
+
+export const LSP_APL_HISTORY_ACTION_LABELS: Record<
+  LspAplHistoryAction,
+  string
+> = {
+  SUBMITTED: 'lsp.aplVerifications.historyAction.SUBMITTED',
+  RESUBMITTED: 'lsp.aplVerifications.historyAction.RESUBMITTED',
+  VERIFIED: 'lsp.aplVerifications.historyAction.VERIFIED',
+  RETURNED: 'lsp.aplVerifications.historyAction.RETURNED',
+  REJECTED: 'lsp.aplVerifications.historyAction.REJECTED',
+  CLARIFICATION_REQUESTED:
+    'lsp.aplVerifications.historyAction.CLARIFICATION_REQUESTED',
+}
+
+export const LSP_APL_HISTORY_ROLE_LABELS: Record<LspAplHistoryRole, string> = {
+  AGENT: 'lsp.aplVerifications.historyRole.AGENT',
+  LSP_ADMIN: 'lsp.aplVerifications.historyRole.LSP_ADMIN',
 }

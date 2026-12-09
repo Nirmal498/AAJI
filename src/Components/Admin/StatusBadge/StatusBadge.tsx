@@ -29,6 +29,8 @@ const STATUS_STYLES: Record<string, string> = {
   ATTENDED: 'bg-primary-100 text-primary-800',
   NO_SHOW: 'bg-danger-100 text-danger-800',
   CONFIRMED: 'bg-success-100 text-success-800',
+  IN_REVIEW: 'bg-primary-100 text-primary-800',
+  CLARIFICATION_REQUESTED: 'bg-warning-100 text-warning-800',
 }
 
 interface StatusBadgeProps {

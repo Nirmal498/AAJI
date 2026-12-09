@@ -1,0 +1,301 @@
+{
+  "data": [
+    {
+      "id": "apl-0001",
+      "submissionNo": "APL-2027-0001",
+      "fullName": "Prasetya Adi",
+      "agentCode": "AGT-17100",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-24T03:10:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "PENDING",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0002",
+      "submissionNo": "APL-2027-0002",
+      "fullName": "Laras Widyastuti",
+      "agentCode": "AGT-37119",
+      "companyId": "cmp-003",
+      "companyName": "PT Garuda Lestari Life",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-27T04:20:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "PENDING",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0003",
+      "submissionNo": "APL-2027-0003",
+      "fullName": "Zainal Abidin",
+      "agentCode": "AGT-27138",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-12-02T07:45:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "PENDING",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0004",
+      "submissionNo": "APL-2027-0004",
+      "fullName": "Dewi Susanti",
+      "agentCode": "AGT-53051",
+      "companyId": "cmp-005",
+      "companyName": "PT Samudra Prima Life",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-16",
+      "submittedAt": "2026-12-05T02:15:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "PENDING",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0005",
+      "submissionNo": "APL-2027-0005",
+      "fullName": "Ferry Setiadi",
+      "agentCode": "AGT-17176",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "PORTFOLIO",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-004",
+      "scheduleCode": "SCH-2027-0004",
+      "sessionDate": "2026-12-28",
+      "submittedAt": "2026-12-07T09:30:00.000Z",
+      "documentsStatus": {
+        "completed": 5,
+        "total": 5
+      },
+      "verificationStatus": "PENDING",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0006",
+      "submissionNo": "APL-2027-0006",
+      "fullName": "Ayu Lestari Putri",
+      "agentCode": "AGT-43221",
+      "companyId": "cmp-004",
+      "companyName": "PT Bumi Cendana Jiwa",
+      "scheme": "JK3",
+      "formTrack": "PORTFOLIO",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-004",
+      "scheduleCode": "SCH-2027-0004",
+      "sessionDate": "2026-12-28",
+      "submittedAt": "2026-11-21T06:00:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 5
+      },
+      "verificationStatus": "PENDING",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0007",
+      "submissionNo": "APL-2027-0007",
+      "fullName": "Aldi Firmansyah",
+      "agentCode": "AGT-17214",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-005",
+      "scheduleCode": "SCH-2027-0005",
+      "sessionDate": "2027-01-05",
+      "submittedAt": "2026-11-30T05:05:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "IN_REVIEW",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0008",
+      "submissionNo": "APL-2027-0008",
+      "fullName": "Mutiara Sari",
+      "agentCode": "AGT-27233",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-011",
+      "scheduleCode": "SCH-2027-0011",
+      "sessionDate": "2027-01-19",
+      "submittedAt": "2026-12-04T08:40:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "IN_REVIEW",
+      "verifiedBy": null
+    },
+    {
+      "id": "apl-0009",
+      "submissionNo": "APL-2027-0009",
+      "fullName": "Budi Santoso",
+      "agentCode": "AGT-10001",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-26T03:30:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "CLARIFICATION_REQUESTED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "apl-0010",
+      "submissionNo": "APL-2027-0010",
+      "fullName": "Bambang Irawan",
+      "agentCode": "AGT-23068",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-16",
+      "submittedAt": "2026-11-25T04:00:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "RETURNED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "apl-0011",
+      "submissionNo": "APL-2027-0011",
+      "fullName": "Teguh Santosa",
+      "agentCode": "AGT-23136",
+      "companyId": "cmp-002",
+      "companyName": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-003",
+      "scheduleCode": "SCH-2027-0003",
+      "sessionDate": "2026-12-22",
+      "submittedAt": "2026-11-29T10:10:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "RETURNED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "apl-0012",
+      "submissionNo": "APL-2027-0012",
+      "fullName": "Maya Anggraini",
+      "agentCode": "AGT-10034",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-005",
+      "scheduleCode": "SCH-2027-0005",
+      "sessionDate": "2027-01-05",
+      "submittedAt": "2026-11-22T02:50:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "VERIFIED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "apl-0013",
+      "submissionNo": "APL-2027-0013",
+      "fullName": "Dewi Lestari",
+      "agentCode": "AGT-10025",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-16",
+      "submittedAt": "2026-11-23T06:25:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "VERIFIED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "apl-0014",
+      "submissionNo": "APL-2027-0014",
+      "fullName": "Rudi Hartono",
+      "agentCode": "AGT-10039",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "forms": ["APL-01", "APL-02"],
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-20T05:00:00.000Z",
+      "documentsStatus": {
+        "completed": 4,
+        "total": 4
+      },
+      "verificationStatus": "REJECTED",
+      "verifiedBy": "Rina Kartika"
+    }
+  ],
+  "page": 1,
+  "pageSize": 14,
+  "total": 14
+}

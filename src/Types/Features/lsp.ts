@@ -425,3 +425,239 @@ export interface RejectLspEnrollmentArgs {
   /** Mandatory */
   reason: string
 }
+
+// ─── APL Verification (Module 11) ────────────────────────────────────────────
+
+/**
+ * Verification statuses are a placeholder, the SOW does not name them.
+ * SOW Module 11 lists approve, reject and return for correction.
+ * CLARIFICATION_REQUESTED comes from flow step 11 "Request clarification (if any)".
+ */
+export const LSP_APL_VERIFICATION_STATUSES = [
+  'PENDING',
+  'IN_REVIEW',
+  'CLARIFICATION_REQUESTED',
+  'RETURNED',
+  'VERIFIED',
+  'REJECTED',
+] as const
+export type LspAplVerificationStatus =
+  (typeof LSP_APL_VERIFICATION_STATUSES)[number]
+
+/** The two APL forms checked by the LSP Admin (SOW Appendix B). */
+export type LspAplFormCode = 'APL-01' | 'APL-02'
+
+/** The decisions of the LSP Admin. APPROVE sets the status to VERIFIED. */
+export const LSP_APL_DECISIONS = [
+  'APPROVE',
+  'RETURN',
+  'REJECT',
+  'CLARIFY',
+] as const
+export type LspAplDecision = (typeof LSP_APL_DECISIONS)[number]
+
+/** Checklist items are a placeholder, to be confirmed with the LSP. */
+export const LSP_APL_CHECKLIST_KEYS = [
+  'aplOneComplete',
+  'aplTwoComplete',
+  'idValid',
+  'photoValid',
+  'evidenceAttached',
+  'evidenceRelevant',
+  'trackMatches',
+  'signaturePresent',
+] as const
+export type LspAplChecklistKey = (typeof LSP_APL_CHECKLIST_KEYS)[number]
+
+export type LspAplChecklistResultValue = 'YES' | 'NO' | 'NA'
+
+export interface LspAplChecklistResult {
+  key: LspAplChecklistKey
+  /** `null` = not answered yet */
+  result: LspAplChecklistResultValue | null
+  comment: string
+}
+
+/** Document types are a placeholder, the mandatory list per scheme is open (doc 8, item 5). */
+export type LspAplDocumentType =
+  'ID_CARD' | 'SELFIE' | 'SIGNATURE' | 'SUPPORTING_EVIDENCE'
+
+export type LspAplDocumentState = 'OK' | 'NOT_OK' | 'NOT_CHECKED'
+
+export interface LspAplDocument {
+  id: string
+  type: LspAplDocumentType
+  mandatory: boolean
+  /** `null` when the agent did not upload the document */
+  fileName: string | null
+  /** ISO 8601 date-time */
+  uploadedAt: string | null
+  state: LspAplDocumentState
+  comment: string
+}
+
+export interface LspAplFormField {
+  /** Wording of the official BNSP form, shown as it is */
+  label: string
+  value: string
+}
+
+export interface LspAplFormSection {
+  id: string
+  /** Official BNSP section title */
+  title: string
+  fields: LspAplFormField[]
+}
+
+export interface LspAplFormVersion {
+  version: number
+  /** ISO 8601 date-time */
+  submittedAt: string
+  sections: LspAplFormSection[]
+}
+
+export interface LspAplForm {
+  code: LspAplFormCode
+  /** Official BNSP form title */
+  name: string
+  /** Oldest first. The last one is the version under review. */
+  versions: LspAplFormVersion[]
+}
+
+/** Comment of the LSP Admin on one form section. Visible to the agent on return. */
+export interface LspAplVerificationNote {
+  id: string
+  formCode: LspAplFormCode
+  sectionId: string
+  text: string
+}
+
+export interface LspAplVerificationAgent {
+  fullName: string
+  agentCode: string
+  /** Full national ID. Shown in full only in this detail view. */
+  nik: string
+  companyId: string
+  companyName: string
+  classification: 'NEW_AGENT' | 'EXISTING_AGENT'
+}
+
+/** The decision as stored once the LSP Admin has decided. */
+export interface LspAplVerificationOutcome {
+  decision: LspAplDecision
+  comment: string
+  returnReasons: LspAplChecklistKey[]
+  sectionsToCorrect: string[]
+  clarificationText: string
+  /** ISO 8601 date */
+  clarificationDueDate: string | null
+  decidedBy: string
+  /** ISO 8601 date-time */
+  decidedAt: string
+}
+
+export interface LspAplVerificationDetail {
+  id: string
+  /** e.g. APL-2027-0001 */
+  submissionNo: string
+  agent: LspAplVerificationAgent
+  scheme: Scheme
+  formTrack: FormTrack
+  scheduleId: string
+  scheduleCode: string
+  sessionId: string
+  sessionName: string
+  /** ISO 8601 date */
+  sessionDate: string
+  /** ISO 8601 date-time */
+  submittedAt: string
+  verificationStatus: LspAplVerificationStatus
+  forms: LspAplForm[]
+  documents: LspAplDocument[]
+  checklist: LspAplChecklistResult[]
+  notes: LspAplVerificationNote[]
+  /** `null` until a decision is made */
+  outcome: LspAplVerificationOutcome | null
+}
+
+/** One row of the verification queue. */
+export interface LspAplVerificationListItem {
+  id: string
+  submissionNo: string
+  fullName: string
+  agentCode: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  forms: LspAplFormCode[]
+  scheduleId: string
+  scheduleCode: string
+  sessionDate: string
+  submittedAt: string
+  /** Days since submission while the case is open, `null` once it is decided */
+  waitingDays: number | null
+  /** Mandatory documents uploaded, out of all mandatory documents */
+  documentsStatus: { completed: number; total: number }
+  verificationStatus: LspAplVerificationStatus
+  /** Name of the LSP Admin who decided, `null` while open */
+  verifiedBy: string | null
+}
+
+export interface LspAplVerificationsQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  verificationStatus?: LspAplVerificationStatus
+  scheme?: Scheme
+  formTrack?: FormTrack
+  companyId?: string
+  scheduleId?: string
+  /** ISO date, inclusive. Applies to the submission date. */
+  dateFrom?: string
+  dateTo?: string
+  /** Only cases that have waited more than this many days */
+  waitingMoreThanDays?: number
+}
+
+export type LspAplHistoryAction =
+  | 'SUBMITTED'
+  | 'RESUBMITTED'
+  | 'VERIFIED'
+  | 'RETURNED'
+  | 'REJECTED'
+  | 'CLARIFICATION_REQUESTED'
+
+export type LspAplHistoryRole = 'AGENT' | 'LSP_ADMIN'
+
+export interface LspAplHistoryItem {
+  id: string
+  /** ISO 8601 date-time */
+  date: string
+  action: LspAplHistoryAction
+  performedBy: string
+  role: LspAplHistoryRole
+  fromStatus: LspAplVerificationStatus | null
+  toStatus: LspAplVerificationStatus
+  formVersion: number
+  comment: string | null
+}
+
+export interface DecideLspAplVerificationArgs {
+  id: string
+  decision: LspAplDecision
+  /** Mandatory for RETURN and REJECT */
+  comment: string
+  /** Mandatory for RETURN */
+  returnReasons: LspAplChecklistKey[]
+  /** Mandatory for RETURN */
+  sectionsToCorrect: string[]
+  /** Mandatory for CLARIFY */
+  clarificationText: string
+  /** ISO date, optional */
+  clarificationDueDate: string | null
+  checklist: LspAplChecklistResult[]
+  documents: Pick<LspAplDocument, 'id' | 'state' | 'comment'>[]
+  notes: LspAplVerificationNote[]
+}

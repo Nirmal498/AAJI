@@ -400,7 +400,9 @@
       "TRANSFERRED": "Transferred",
       "ATTENDED": "Attended",
       "NO_SHOW": "No show",
-      "CONFIRMED": "Confirmed"
+      "CONFIRMED": "Confirmed",
+      "IN_REVIEW": "In review",
+      "CLARIFICATION_REQUESTED": "Clarification requested"
     },
     "lookups": {
       "gender": {
@@ -548,7 +550,11 @@
       "enrollmentNotFound": "Enrollment not found.",
       "enrollmentStateInvalid": "The enrollment is not in a state that allows this action.",
       "scheduleNotOpen": "The schedule is not open for enrollment.",
-      "sessionFull": "The session has no available seats."
+      "sessionFull": "The session has no available seats.",
+      "aplNotFound": "The submission was not found.",
+      "aplStateInvalid": "The submission is not in a state that allows this action.",
+      "aplChecklistIncomplete": "Every checklist item must be Yes, or N/A with a reason.",
+      "aplDecisionIncomplete": "Required fields are missing."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -2998,6 +3004,188 @@
         },
         "waitlistPosition": "Waitlist position",
         "cancellationReason": "Cancellation reason"
+      }
+    },
+    "aplVerifications": {
+      "title": "APL Verification",
+      "description": "Review submitted APL-01 and APL-02 forms, check the documents and decide on each submission.",
+      "search": "Search",
+      "searchPlaceholder": "Name, agent code, submission no., company",
+      "emptyMessage": "No submissions match the current filters.",
+      "filters": {
+        "verificationStatus": "Verification status",
+        "schedule": "Schedule",
+        "company": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "dateFrom": "Submitted from",
+        "dateTo": "Submitted to",
+        "waitingMoreThanDays": "Waiting more than (days)"
+      },
+      "columns": {
+        "submissionNo": "Submission no.",
+        "fullName": "Agent name",
+        "agentCode": "Agent code",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "forms": "Forms submitted",
+        "schedule": "Schedule / session",
+        "submittedAt": "Submitted at",
+        "waitingDays": "Waiting (days)",
+        "documents": "Documents",
+        "verificationStatus": "Verification status",
+        "verifiedBy": "Verified by",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "review": "Review submission of {{name}}",
+        "history": "View history of {{name}}"
+      },
+      "errors": {
+        "loadList": "The submissions could not be loaded.",
+        "loadDetail": "The submission could not be loaded.",
+        "decide": "The decision could not be saved."
+      },
+      "toast": {
+        "APPROVE": "Submission {{no}} was verified and goes to assessor review.",
+        "RETURN": "Submission {{no}} was returned for correction.",
+        "REJECT": "Submission {{no}} was rejected.",
+        "CLARIFY": "A clarification was requested for submission {{no}}."
+      },
+      "classification": {
+        "NEW_AGENT": "New agent",
+        "EXISTING_AGENT": "Existing agent"
+      },
+      "detail": {
+        "back": "Back to APL Verification",
+        "description": "{{scheme}} · {{track}}",
+        "tabs": {
+          "label": "Submission sections",
+          "review": "Review",
+          "history": "History"
+        },
+        "agentSummary": "Agent summary",
+        "nik": "National ID (NIK)",
+        "classification": "Classification",
+        "session": "Session",
+        "forms": "Submitted forms"
+      },
+      "forms": {
+        "tabsLabel": "APL forms",
+        "version": "Version",
+        "versionOption": "Version {{version}}, submitted {{date}}",
+        "readOnly": "Read-only. The agent cannot change a submitted form.",
+        "addComment": "Add comment",
+        "commentLabel": "Verification comment",
+        "saveComment": "Save comment",
+        "removeComment": "Remove comment"
+      },
+      "documents": {
+        "title": "Supporting documents",
+        "mandatory": "Mandatory",
+        "notUploaded": "Not uploaded",
+        "preview": "Preview {{type}}",
+        "download": "Download {{type}}",
+        "downloadUnavailable": "Files are not available in the prototype.",
+        "state": "Verification",
+        "comment": "Comment",
+        "previewTitle": "Document preview",
+        "previewUnavailable": "Preview is not available in the prototype.",
+        "types": {
+          "ID_CARD": "National ID (KTP)",
+          "SELFIE": "Selfie",
+          "SIGNATURE": "Electronic signature",
+          "SUPPORTING_EVIDENCE": "Supporting evidence"
+        },
+        "states": {
+          "OK": "OK",
+          "NOT_OK": "Not OK",
+          "NOT_CHECKED": "Not checked"
+        }
+      },
+      "checklist": {
+        "title": "Verification checklist",
+        "progress": "{{done}} of {{total}} items met",
+        "reason": "Reason",
+        "comment": "Comment",
+        "reasonRequired": "Enter a reason for N/A.",
+        "items": {
+          "aplOneComplete": "APL-01 fully completed and signed",
+          "aplTwoComplete": "APL-02 self-assessment completed and signed",
+          "idValid": "National ID (KTP) valid and matches registration",
+          "photoValid": "Selfie / photo acceptable",
+          "evidenceAttached": "Required supporting evidence for the scheme attached",
+          "evidenceRelevant": "Evidence relevant to the claimed units of competency",
+          "trackMatches": "Scheme and form track match classification",
+          "signaturePresent": "Electronic signature present"
+        },
+        "results": {
+          "YES": "Yes",
+          "NO": "No",
+          "NA": "N/A"
+        }
+      },
+      "decision": {
+        "title": "Decision",
+        "locked": "This submission is waiting for the agent. No decision is possible now.",
+        "comment": "Comment",
+        "optional": "optional",
+        "checklistIncomplete": "Approve needs every checklist item answered Yes, or N/A with a reason.",
+        "returnReasons": "Return reasons",
+        "noFailedItems": "Mark at least one checklist item as No to choose it as a reason.",
+        "returnReasonsRequired": "Select at least one reason.",
+        "sectionsToCorrect": "Sections to correct",
+        "sectionsRequired": "Select at least one section.",
+        "clarificationText": "Clarification question",
+        "clarificationRequired": "Enter the question for the agent.",
+        "clarificationDueDate": "Response due date",
+        "commentRequired": "Enter a comment.",
+        "submit": "Submit decision",
+        "confirmTitle": "Confirm decision",
+        "confirm": "Confirm",
+        "confirmMessage": {
+          "APPROVE": "Verify this submission? It goes to assessor review.",
+          "RETURN": "Return this submission to the agent for correction?",
+          "REJECT": "Reject this submission?",
+          "CLARIFY": "Send the clarification question to the agent?"
+        },
+        "decidedBy": "Decided by",
+        "options": {
+          "APPROVE": "Approve (Verified)",
+          "RETURN": "Return for correction",
+          "REJECT": "Reject",
+          "CLARIFY": "Request clarification"
+        }
+      },
+      "history": {
+        "title": "Verification history",
+        "empty": "No history yet.",
+        "errors": {
+          "load": "The history could not be loaded."
+        },
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "role": "Role",
+          "fromStatus": "From",
+          "toStatus": "To",
+          "formVersion": "Form version",
+          "comment": "Comment"
+        }
+      },
+      "historyAction": {
+        "SUBMITTED": "Submitted",
+        "RESUBMITTED": "Resubmitted",
+        "VERIFIED": "Verified",
+        "RETURNED": "Returned for correction",
+        "REJECTED": "Rejected",
+        "CLARIFICATION_REQUESTED": "Clarification requested"
+      },
+      "historyRole": {
+        "AGENT": "Agent",
+        "LSP_ADMIN": "LSP Admin"
       }
     }
   }

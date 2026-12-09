@@ -184,6 +184,12 @@ const LspScheduleDetailPage = lazy(
 const LspEnrollmentsListPage = lazy(
   () => import('@project/Pages/Lsp/Enrollments')
 )
+const LspAplVerificationsListPage = lazy(
+  () => import('@project/Pages/Lsp/AplVerifications/AplVerificationsListPage')
+)
+const LspAplVerificationDetailPage = lazy(
+  () => import('@project/Pages/Lsp/AplVerifications/AplVerificationDetailPage')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -923,6 +929,23 @@ const lspRoutes: RouteConfig[] = [
     component: LspEnrollmentsListPage,
     layout: 'lsp',
     label: 'Enrollments',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // APL Verification (Module 11)
+  {
+    path: AppPaths.LSP_APL_VERIFICATIONS,
+    component: LspAplVerificationsListPage,
+    layout: 'lsp',
+    label: 'APL Verification',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_APL_VERIFICATION_DETAIL,
+    component: LspAplVerificationDetailPage,
+    layout: 'lsp',
+    label: 'APL Verification Detail',
     showInNav: false,
     roles: LSP_ROLES,
   },

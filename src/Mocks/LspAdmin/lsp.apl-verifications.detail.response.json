@@ -1,0 +1,3576 @@
+{
+  "data": {
+    "apl-0001": {
+      "id": "apl-0001",
+      "submissionNo": "APL-2027-0001",
+      "agent": {
+        "fullName": "Prasetya Adi",
+        "agentCode": "AGT-17100",
+        "nik": "3170010185012100",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-001",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-24T03:10:00.000Z",
+      "verificationStatus": "PENDING",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-24T03:10:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Prasetya Adi"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3170010185012100"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7100 / prasetya_adi@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-24T03:10:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0001-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "prasetya_adi_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0001-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "prasetya_adi_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0001-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "prasetya_adi_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0001-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "prasetya_adi_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0001-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "prasetya_adi_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0002": {
+      "id": "apl-0002",
+      "submissionNo": "APL-2027-0002",
+      "agent": {
+        "fullName": "Laras Widyastuti",
+        "agentCode": "AGT-37119",
+        "nik": "3171020486022141",
+        "companyId": "cmp-003",
+        "companyName": "PT Garuda Lestari Life",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-001",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-27T04:20:00.000Z",
+      "verificationStatus": "PENDING",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-27T04:20:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Laras Widyastuti"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171020486022141"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7119 / laras_widyastuti@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-27T04:20:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0002-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "laras_widyastuti_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0002-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "laras_widyastuti_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0002-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "laras_widyastuti_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0002-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "laras_widyastuti_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0002-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "laras_widyastuti_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0003": {
+      "id": "apl-0003",
+      "submissionNo": "APL-2027-0003",
+      "agent": {
+        "fullName": "Zainal Abidin",
+        "agentCode": "AGT-27138",
+        "nik": "3172030787032182",
+        "companyId": "cmp-002",
+        "companyName": "PT Mitra Jiwa Utama",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-001",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-12-02T07:45:00.000Z",
+      "verificationStatus": "PENDING",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-12-02T07:45:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Zainal Abidin"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3172030787032182"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7138 / zainal_abidin@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-12-02T07:45:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0003-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "zainal_abidin_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0003-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "zainal_abidin_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0003-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "zainal_abidin_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0003-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "zainal_abidin_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0003-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "zainal_abidin_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0004": {
+      "id": "apl-0004",
+      "submissionNo": "APL-2027-0004",
+      "agent": {
+        "fullName": "Dewi Susanti",
+        "agentCode": "AGT-53051",
+        "nik": "3174310604831659",
+        "companyId": "cmp-005",
+        "companyName": "PT Samudra Prima Life",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-006",
+      "sessionName": "Session 2",
+      "sessionDate": "2026-12-16",
+      "submittedAt": "2026-12-05T02:15:00.000Z",
+      "verificationStatus": "PENDING",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-12-05T02:15:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Dewi Susanti"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3174310604831659"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Perempuan"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx3051 / dewi_susanti@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-12-05T02:15:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0004-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "dewi_susanti_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0004-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "dewi_susanti_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0004-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "dewi_susanti_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0004-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "dewi_susanti_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0004-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "dewi_susanti_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0005": {
+      "id": "apl-0005",
+      "submissionNo": "APL-2027-0005",
+      "agent": {
+        "fullName": "Ferry Setiadi",
+        "agentCode": "AGT-17176",
+        "nik": "3174051389052264",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "EXISTING_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "PORTFOLIO",
+      "scheduleId": "sch-004",
+      "scheduleCode": "SCH-2027-0004",
+      "sessionId": "ses-007",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-28",
+      "submittedAt": "2026-12-07T09:30:00.000Z",
+      "verificationStatus": "PENDING",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-28T03:00:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Ferry Setiadi"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3174051389052264"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7176 / ferry_setiadi@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Portofolio"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "version": 2,
+              "submittedAt": "2026-12-07T09:30:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Ferry Setiadi"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3174051389052264"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7176 / ferry_setiadi@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "D3"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Portofolio"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-28T03:00:00.000Z"
+            },
+            {
+              "version": 2,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-12-07T09:30:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0005-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "ferry_setiadi_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0005-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "ferry_setiadi_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0005-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "ferry_setiadi_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0005-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "ferry_setiadi_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0005-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "ferry_setiadi_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0006": {
+      "id": "apl-0006",
+      "submissionNo": "APL-2027-0006",
+      "agent": {
+        "fullName": "Ayu Lestari Putri",
+        "agentCode": "AGT-43221",
+        "nik": "3172410402932189",
+        "companyId": "cmp-004",
+        "companyName": "PT Bumi Cendana Jiwa",
+        "classification": "EXISTING_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "PORTFOLIO",
+      "scheduleId": "sch-004",
+      "scheduleCode": "SCH-2027-0004",
+      "sessionId": "ses-007",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-28",
+      "submittedAt": "2026-11-21T06:00:00.000Z",
+      "verificationStatus": "PENDING",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-21T06:00:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Ayu Lestari Putri"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3172410402932189"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx3221 / ayu_lestari_putri@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Portofolio"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-21T06:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0006-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "ayu_lestari_putri_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0006-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "ayu_lestari_putri_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0006-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "ayu_lestari_putri_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0006-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": null,
+          "uploadedAt": null,
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0006-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "ayu_lestari_putri_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0007": {
+      "id": "apl-0007",
+      "submissionNo": "APL-2027-0007",
+      "agent": {
+        "fullName": "Aldi Firmansyah",
+        "agentCode": "AGT-17214",
+        "nik": "3176071991072346",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "scheduleId": "sch-005",
+      "scheduleCode": "SCH-2027-0005",
+      "sessionId": "ses-005",
+      "sessionName": "Session 1",
+      "sessionDate": "2027-01-05",
+      "submittedAt": "2026-11-30T05:05:00.000Z",
+      "verificationStatus": "IN_REVIEW",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-30T05:05:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Aldi Firmansyah"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3176071991072346"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Perempuan"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7214 / aldi_firmansyah@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK4 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-30T05:05:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0007-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "aldi_firmansyah_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0007-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "aldi_firmansyah_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0007-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "aldi_firmansyah_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0007-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "aldi_firmansyah_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0007-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "aldi_firmansyah_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0008": {
+      "id": "apl-0008",
+      "submissionNo": "APL-2027-0008",
+      "agent": {
+        "fullName": "Mutiara Sari",
+        "agentCode": "AGT-27233",
+        "nik": "3177082292082387",
+        "companyId": "cmp-002",
+        "companyName": "PT Mitra Jiwa Utama",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "scheduleId": "sch-011",
+      "scheduleCode": "SCH-2027-0011",
+      "sessionId": "ses-014",
+      "sessionName": "Session 1",
+      "sessionDate": "2027-01-19",
+      "submittedAt": "2026-12-04T08:40:00.000Z",
+      "verificationStatus": "IN_REVIEW",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-12-04T08:40:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Mutiara Sari"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3177082292082387"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx7233 / mutiara_sari@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK4 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-12-04T08:40:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0008-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "mutiara_sari_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0008-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "mutiara_sari_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0008-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "mutiara_sari_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0008-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "mutiara_sari_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0008-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "mutiara_sari_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": null
+    },
+    "apl-0009": {
+      "id": "apl-0009",
+      "submissionNo": "APL-2027-0009",
+      "agent": {
+        "fullName": "Budi Santoso",
+        "agentCode": "AGT-10001",
+        "nik": "3171010101761000",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-001",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-26T03:30:00.000Z",
+      "verificationStatus": "CLARIFICATION_REQUESTED",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-26T03:30:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Budi Santoso"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171010101761000"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx0001 / budi_santoso@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-26T03:30:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0009-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "budi_santoso_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0009-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "budi_santoso_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0009-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "budi_santoso_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0009-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "budi_santoso_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        },
+        {
+          "id": "apl-0009-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "budi_santoso_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "NOT_CHECKED",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": null,
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": null,
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": {
+        "decision": "CLARIFY",
+        "comment": "",
+        "returnReasons": [],
+        "sectionsToCorrect": [],
+        "clarificationText": "Please explain the gap between your industry entry date and your first training certificate.",
+        "clarificationDueDate": "2026-12-12",
+        "decidedBy": "Rina Kartika",
+        "decidedAt": "2026-12-03T03:00:00.000Z"
+      }
+    },
+    "apl-0010": {
+      "id": "apl-0010",
+      "submissionNo": "APL-2027-0010",
+      "agent": {
+        "fullName": "Bambang Irawan",
+        "agentCode": "AGT-23068",
+        "nik": "3171681705841712",
+        "companyId": "cmp-002",
+        "companyName": "PT Mitra Jiwa Utama",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-006",
+      "sessionName": "Session 2",
+      "sessionDate": "2026-12-16",
+      "submittedAt": "2026-11-25T04:00:00.000Z",
+      "verificationStatus": "RETURNED",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-25T04:00:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Bambang Irawan"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171681705841712"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Perempuan"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx3068 / bambang_irawan@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-25T04:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0010-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "bambang_irawan_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0010-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "bambang_irawan_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0010-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "bambang_irawan_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0010-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "bambang_irawan_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0010-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "bambang_irawan_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": "NO",
+          "comment": "Self-assessment of Unit 3 is not signed."
+        },
+        {
+          "key": "idValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": "NO",
+          "comment": "Signature is missing on APL-02."
+        }
+      ],
+      "notes": [
+        {
+          "id": "apl-0010-n1",
+          "formCode": "APL-02",
+          "sectionId": "sec-unit-3",
+          "text": "Self-assessment of this unit is not signed. Please sign and resubmit."
+        }
+      ],
+      "outcome": {
+        "decision": "RETURN",
+        "comment": "APL-02 must be completed and signed before assessment.",
+        "returnReasons": ["aplTwoComplete", "signaturePresent"],
+        "sectionsToCorrect": ["sec-unit-3"],
+        "clarificationText": "",
+        "clarificationDueDate": null,
+        "decidedBy": "Rina Kartika",
+        "decidedAt": "2026-12-01T04:30:00.000Z"
+      }
+    },
+    "apl-0011": {
+      "id": "apl-0011",
+      "submissionNo": "APL-2027-0011",
+      "agent": {
+        "fullName": "Teguh Santosa",
+        "agentCode": "AGT-23136",
+        "nik": "3171360509881924",
+        "companyId": "cmp-002",
+        "companyName": "PT Mitra Jiwa Utama",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-003",
+      "scheduleCode": "SCH-2027-0003",
+      "sessionId": "ses-003",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-22",
+      "submittedAt": "2026-11-29T10:10:00.000Z",
+      "verificationStatus": "RETURNED",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-29T10:10:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Teguh Santosa"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171360509881924"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Perempuan"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx3136 / teguh_santosa@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-29T10:10:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0011-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "teguh_santosa_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0011-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "teguh_santosa_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0011-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "teguh_santosa_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0011-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "teguh_santosa_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0011-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "teguh_santosa_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": "NO",
+          "comment": "Evidence does not match the claimed units."
+        },
+        {
+          "key": "trackMatches",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": "YES",
+          "comment": ""
+        }
+      ],
+      "notes": [
+        {
+          "id": "apl-0011-n1",
+          "formCode": "APL-01",
+          "sectionId": "sec-bukti",
+          "text": "Attach evidence that matches Units 1 to 3."
+        }
+      ],
+      "outcome": {
+        "decision": "RETURN",
+        "comment": "Evidence does not support the claimed units.",
+        "returnReasons": ["evidenceRelevant"],
+        "sectionsToCorrect": ["sec-bukti"],
+        "clarificationText": "",
+        "clarificationDueDate": null,
+        "decidedBy": "Rina Kartika",
+        "decidedAt": "2026-12-04T02:20:00.000Z"
+      }
+    },
+    "apl-0012": {
+      "id": "apl-0012",
+      "submissionNo": "APL-2027-0012",
+      "agent": {
+        "fullName": "Maya Anggraini",
+        "agentCode": "AGT-10034",
+        "nik": "3171010100269246",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK4",
+      "formTrack": "CL",
+      "scheduleId": "sch-005",
+      "scheduleCode": "SCH-2027-0005",
+      "sessionId": "ses-005",
+      "sessionName": "Session 1",
+      "sessionDate": "2027-01-05",
+      "submittedAt": "2026-11-22T02:50:00.000Z",
+      "verificationStatus": "VERIFIED",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-22T02:50:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Maya Anggraini"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171010100269246"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Laki-laki"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx0034 / maya_anggraini@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK4 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-22T02:50:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0012-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "maya_anggraini_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0012-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "maya_anggraini_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0012-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "maya_anggraini_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0012-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "maya_anggraini_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0012-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "maya_anggraini_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": "YES",
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": {
+        "decision": "APPROVE",
+        "comment": "All checklist items met.",
+        "returnReasons": [],
+        "sectionsToCorrect": [],
+        "clarificationText": "",
+        "clarificationDueDate": null,
+        "decidedBy": "Rina Kartika",
+        "decidedAt": "2026-11-25T07:00:00.000Z"
+      }
+    },
+    "apl-0013": {
+      "id": "apl-0013",
+      "submissionNo": "APL-2027-0013",
+      "agent": {
+        "fullName": "Dewi Lestari",
+        "agentCode": "AGT-10025",
+        "nik": "3171010100197975",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-006",
+      "sessionName": "Session 2",
+      "sessionDate": "2026-12-16",
+      "submittedAt": "2026-11-23T06:25:00.000Z",
+      "verificationStatus": "VERIFIED",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-23T06:25:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Dewi Lestari"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171010100197975"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Perempuan"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx0025 / dewi_lestari@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-23T06:25:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0013-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "dewi_lestari_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0013-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "dewi_lestari_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0013-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "dewi_lestari_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0013-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "dewi_lestari_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0013-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "dewi_lestari_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "photoValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "signaturePresent",
+          "result": "YES",
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": {
+        "decision": "APPROVE",
+        "comment": "",
+        "returnReasons": [],
+        "sectionsToCorrect": [],
+        "clarificationText": "",
+        "clarificationDueDate": null,
+        "decidedBy": "Rina Kartika",
+        "decidedAt": "2026-11-26T08:10:00.000Z"
+      }
+    },
+    "apl-0014": {
+      "id": "apl-0014",
+      "submissionNo": "APL-2027-0014",
+      "agent": {
+        "fullName": "Rudi Hartono",
+        "agentCode": "AGT-10039",
+        "nik": "3171010100308841",
+        "companyId": "cmp-001",
+        "companyName": "PT Asuransi Nusantara Sejahtera",
+        "classification": "NEW_AGENT"
+      },
+      "scheme": "JK3",
+      "formTrack": "CL",
+      "scheduleId": "sch-001",
+      "scheduleCode": "SCH-2027-0001",
+      "sessionId": "ses-001",
+      "sessionName": "Session 1",
+      "sessionDate": "2026-12-15",
+      "submittedAt": "2026-11-20T05:00:00.000Z",
+      "verificationStatus": "REJECTED",
+      "forms": [
+        {
+          "code": "APL-01",
+          "name": "Permohonan Sertifikasi Kompetensi",
+          "versions": [
+            {
+              "version": 1,
+              "submittedAt": "2026-11-20T05:00:00.000Z",
+              "sections": [
+                {
+                  "id": "sec-data-pemohon",
+                  "title": "Bagian 1: Rincian Data Pemohon Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Nama lengkap",
+                      "value": "Rudi Hartono"
+                    },
+                    {
+                      "label": "No. KTP/NIK/Paspor",
+                      "value": "3171010100308841"
+                    },
+                    {
+                      "label": "Jenis kelamin",
+                      "value": "Perempuan"
+                    },
+                    {
+                      "label": "Kebangsaan",
+                      "value": "Indonesia"
+                    },
+                    {
+                      "label": "Alamat rumah",
+                      "value": "Jl. Contoh No. 10, Jakarta"
+                    },
+                    {
+                      "label": "No. Telepon/E-mail",
+                      "value": "0812xxxx0039 / rudi_hartono@example.test"
+                    },
+                    {
+                      "label": "Kualifikasi pendidikan",
+                      "value": "S1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-data-sertifikasi",
+                  "title": "Bagian 2: Data Sertifikasi",
+                  "fields": [
+                    {
+                      "label": "Skema sertifikasi",
+                      "value": "Agen Asuransi JK3 - Klaster (CL)"
+                    },
+                    {
+                      "label": "Tujuan asesmen",
+                      "value": "Sertifikasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-bukti",
+                  "title": "Bagian 3: Bukti Kelengkapan Pemohon",
+                  "fields": [
+                    {
+                      "label": "Bukti persyaratan dasar pemohon",
+                      "value": "Ijazah, KTP, pas foto"
+                    },
+                    {
+                      "label": "Bukti administratif",
+                      "value": "Surat keterangan kerja"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APL-02",
+          "name": "Asesmen Mandiri",
+          "versions": [
+            {
+              "version": 1,
+              "sections": [
+                {
+                  "id": "sec-unit-1",
+                  "title": "Unit 1: Menerapkan prinsip dasar asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 1, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-2",
+                  "title": "Unit 2: Melakukan pendekatan kepada calon nasabah",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Kompeten (K)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 2, catatan kerja"
+                    }
+                  ]
+                },
+                {
+                  "id": "sec-unit-3",
+                  "title": "Unit 3: Menjelaskan produk asuransi",
+                  "fields": [
+                    {
+                      "label": "Penilaian diri",
+                      "value": "Belum Kompeten (BK)"
+                    },
+                    {
+                      "label": "Bukti yang relevan",
+                      "value": "Sertifikat pelatihan 3, catatan kerja"
+                    }
+                  ]
+                }
+              ],
+              "submittedAt": "2026-11-20T05:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "id": "apl-0014-doc-1",
+          "type": "ID_CARD",
+          "mandatory": true,
+          "fileName": "rudi_hartono_ktp.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0014-doc-2",
+          "type": "SELFIE",
+          "mandatory": true,
+          "fileName": "rudi_hartono_selfie.jpg",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0014-doc-3",
+          "type": "SIGNATURE",
+          "mandatory": true,
+          "fileName": "rudi_hartono_signature.png",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0014-doc-4",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": true,
+          "fileName": "rudi_hartono_evidence_1.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        },
+        {
+          "id": "apl-0014-doc-5",
+          "type": "SUPPORTING_EVIDENCE",
+          "mandatory": false,
+          "fileName": "rudi_hartono_evidence_2.pdf",
+          "uploadedAt": "2026-11-20T00:00:00.000Z",
+          "state": "OK",
+          "comment": ""
+        }
+      ],
+      "checklist": [
+        {
+          "key": "aplOneComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "aplTwoComplete",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "idValid",
+          "result": "NO",
+          "comment": "National ID does not match the registration."
+        },
+        {
+          "key": "photoValid",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceAttached",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "evidenceRelevant",
+          "result": "YES",
+          "comment": ""
+        },
+        {
+          "key": "trackMatches",
+          "result": "NO",
+          "comment": "Scheme does not match the classification."
+        },
+        {
+          "key": "signaturePresent",
+          "result": "YES",
+          "comment": ""
+        }
+      ],
+      "notes": [],
+      "outcome": {
+        "decision": "REJECT",
+        "comment": "The national ID does not match the registration data.",
+        "returnReasons": [],
+        "sectionsToCorrect": [],
+        "clarificationText": "",
+        "clarificationDueDate": null,
+        "decidedBy": "Rina Kartika",
+        "decidedAt": "2026-11-24T03:40:00.000Z"
+      }
+    }
+  }
+}

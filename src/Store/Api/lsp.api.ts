@@ -8,6 +8,7 @@ import {
   mockError,
   runListQuery,
 } from '@project/Mocks/AajiAdmin/mockEngine'
+import { getAplVerificationsDb } from '@project/Mocks/LspAdmin/aplVerificationsDb'
 import { getLspDashboard } from '@project/Mocks/LspAdmin/dashboardDb'
 import { getEnrollmentsDb } from '@project/Mocks/LspAdmin/enrollmentsDb'
 import {
@@ -15,6 +16,13 @@ import {
   nextScheduleCode,
 } from '@project/Mocks/LspAdmin/schedulesDb'
 import { syncZoomMeeting } from '@project/Mocks/LspAdmin/zoomMeetings'
+import {
+  canDecideApl,
+  isChecklistComplete,
+  missingDecisionFields,
+  STATUS_AFTER_DECISION,
+  waitingDaysSince,
+} from '@project/Pages/Lsp/AplVerifications/aplRules'
 import { canDecideEnrollment } from '@project/Pages/Lsp/Enrollments/enrollmentRules'
 import {
   buildBookings,
@@ -34,6 +42,13 @@ import type { ListResponse, Scheme } from '@project/Types/Features/admin'
 import type {
   ApproveLspEnrollmentArgs,
   CancelLspScheduleArgs,
+  DecideLspAplVerificationArgs,
+  LspAplDecision,
+  LspAplHistoryAction,
+  LspAplHistoryItem,
+  LspAplVerificationDetail,
+  LspAplVerificationListItem,
+  LspAplVerificationsQueryArgs,
   LspAssessorBooking,
   LspCalendarEvent,
   LspCalendarQueryArgs,
@@ -67,6 +82,8 @@ export type LspApiTagType =
   | 'LspAssessorBookings'
   | 'LspEnrollment'
   | 'LspEnrollmentHistory'
+  | 'LspAplVerification'
+  | 'LspAplVerificationHistory'
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -282,6 +299,25 @@ const enrollmentInvalidations = (
   { type: 'LspDashboard', id: 'SUMMARY' },
 ]
 
+// ─── APL Verification helpers ─────────────────────────────────────────────────
+
+const APL_HISTORY_ACTION: Record<LspAplDecision, LspAplHistoryAction> = {
+  APPROVE: 'VERIFIED',
+  RETURN: 'RETURNED',
+  REJECT: 'REJECTED',
+  CLARIFY: 'CLARIFICATION_REQUESTED',
+}
+
+/** Adds the waiting time, which depends on today's date. */
+const toAplListItem = (
+  row: ReturnType<typeof getAplVerificationsDb>['list'][number]
+): LspAplVerificationListItem => ({
+  ...row,
+  waitingDays: canDecideApl(row.verificationStatus)
+    ? waitingDaysSince(row.submittedAt, Date.now())
+    : null,
+})
+
 const lspApi = createApi({
   reducerPath: 'lspApi',
   baseQuery,
@@ -293,6 +329,8 @@ const lspApi = createApi({
     'LspAssessorBookings',
     'LspEnrollment',
     'LspEnrollmentHistory',
+    'LspAplVerification',
+    'LspAplVerificationHistory',
   ] satisfies LspApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -740,6 +778,187 @@ const lspApi = createApi({
       ],
     }),
 
+    // ── APL Verification (Module 11) ────────────────────────────────────────
+
+    getAplVerifications: builder.query<
+      ListResponse<LspAplVerificationListItem>,
+      LspAplVerificationsQueryArgs
+    >({
+      queryFn: async (args) => {
+        await mockDelay()
+        const rows = getAplVerificationsDb().list.map(toAplListItem)
+        const result = runListQuery(rows, args, {
+          searchFields: (row) => [
+            row.fullName,
+            row.agentCode,
+            row.submissionNo,
+            row.companyName,
+          ],
+          sorters: {
+            submissionNo: (row) => row.submissionNo,
+            fullName: (row) => row.fullName,
+            agentCode: (row) => row.agentCode,
+            companyName: (row) => row.companyName,
+            scheme: (row) => row.scheme,
+            formTrack: (row) => row.formTrack,
+            scheduleCode: (row) => row.scheduleCode,
+            submittedAt: (row) => row.submittedAt,
+            waitingDays: (row) => row.waitingDays,
+            documentsStatus: (row) =>
+              row.documentsStatus.total === 0
+                ? 1
+                : row.documentsStatus.completed / row.documentsStatus.total,
+            verificationStatus: (row) => row.verificationStatus,
+            verifiedBy: (row) => row.verifiedBy,
+          },
+          predicate: (row) =>
+            (!args.verificationStatus ||
+              row.verificationStatus === args.verificationStatus) &&
+            (!args.scheme || row.scheme === args.scheme) &&
+            (!args.formTrack || row.formTrack === args.formTrack) &&
+            (!args.companyId || row.companyId === args.companyId) &&
+            (!args.scheduleId || row.scheduleId === args.scheduleId) &&
+            (!args.dateFrom || row.submittedAt.slice(0, 10) >= args.dateFrom) &&
+            (!args.dateTo || row.submittedAt.slice(0, 10) <= args.dateTo) &&
+            (args.waitingMoreThanDays === undefined ||
+              (row.waitingDays ?? 0) > args.waitingMoreThanDays),
+        })
+        return { data: structuredClone(result) }
+      },
+      providesTags: (result) => [
+        { type: 'LspAplVerification', id: 'LIST' },
+        ...(result?.data ?? []).map(({ id }) => ({
+          type: 'LspAplVerification' as const,
+          id,
+        })),
+      ],
+    }),
+
+    getAplVerification: builder.query<LspAplVerificationDetail, string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const detail = getAplVerificationsDb().details[id]
+        return detail
+          ? { data: structuredClone(detail) }
+          : mockError(404, 'aplNotFound', 'Submission not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'LspAplVerification', id },
+      ],
+    }),
+
+    getAplVerificationHistory: builder.query<LspAplHistoryItem[], string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const { details, history } = getAplVerificationsDb()
+        return details[id]
+          ? { data: structuredClone(history[id] ?? []) }
+          : mockError(404, 'aplNotFound', 'Submission not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'LspAplVerificationHistory', id },
+      ],
+    }),
+
+    decideAplVerification: builder.mutation<
+      LspAplVerificationDetail,
+      DecideLspAplVerificationArgs
+    >({
+      queryFn: async (args, api) => {
+        await mockDelay()
+        const db = getAplVerificationsDb()
+        const detail = db.details[args.id]
+        const row = db.list.find((item) => item.id === args.id)
+        if (!detail || !row) {
+          return mockError(404, 'aplNotFound', 'Submission not found.')
+        }
+        if (!canDecideApl(detail.verificationStatus)) {
+          return mockError(
+            409,
+            'aplStateInvalid',
+            'The submission is not in a state that allows this action.'
+          )
+        }
+        // Approve needs every checklist item met (SOW: checklist validation)
+        if (
+          args.decision === 'APPROVE' &&
+          !isChecklistComplete(args.checklist)
+        ) {
+          return mockError(
+            409,
+            'aplChecklistIncomplete',
+            'Every checklist item must be Yes, or N/A with a reason.'
+          )
+        }
+        if (missingDecisionFields(args, args.checklist).length > 0) {
+          return mockError(
+            400,
+            'aplDecisionIncomplete',
+            'Required fields are missing.'
+          )
+        }
+
+        const by = performerName(api.getState())
+        const now = new Date().toISOString()
+        const from = detail.verificationStatus
+        const to = STATUS_AFTER_DECISION[args.decision]
+        const comment = args.comment.trim()
+        const question = args.clarificationText.trim()
+
+        detail.verificationStatus = to
+        detail.checklist = structuredClone(args.checklist)
+        detail.notes = structuredClone(args.notes)
+        for (const stored of detail.documents) {
+          const update = args.documents.find((item) => item.id === stored.id)
+          if (update) {
+            stored.state = update.state
+            stored.comment = update.comment
+          }
+        }
+        detail.outcome = {
+          decision: args.decision,
+          comment,
+          returnReasons: args.decision === 'RETURN' ? args.returnReasons : [],
+          sectionsToCorrect:
+            args.decision === 'RETURN' ? args.sectionsToCorrect : [],
+          clarificationText: args.decision === 'CLARIFY' ? question : '',
+          clarificationDueDate:
+            args.decision === 'CLARIFY' ? args.clarificationDueDate : null,
+          decidedBy: by,
+          decidedAt: now,
+        }
+        row.verificationStatus = to
+        row.verifiedBy = by
+
+        const version = Math.max(
+          1,
+          ...detail.forms.flatMap((form) =>
+            form.versions.map((item) => item.version)
+          )
+        )
+        db.history[args.id] = [
+          {
+            id: `${args.id}-h${String(Date.now())}-${args.decision}`,
+            date: now,
+            action: APL_HISTORY_ACTION[args.decision],
+            performedBy: by,
+            role: 'LSP_ADMIN',
+            fromStatus: from,
+            toStatus: to,
+            formVersion: version,
+            comment: (args.decision === 'CLARIFY' ? question : comment) || null,
+          },
+          ...(db.history[args.id] ?? []),
+        ]
+        return { data: structuredClone(detail) }
+      },
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: 'LspAplVerification', id },
+        { type: 'LspAplVerification', id: 'LIST' },
+        { type: 'LspAplVerificationHistory', id },
+      ],
+    }),
+
     // ── Enrollments (Modules 8 and 9) ───────────────────────────────────────
 
     getLspEnrollments: builder.query<
@@ -906,6 +1125,10 @@ const lspApi = createApi({
 
 export const {
   useApproveEnrollmentMutation,
+  useDecideAplVerificationMutation,
+  useGetAplVerificationHistoryQuery,
+  useGetAplVerificationQuery,
+  useGetAplVerificationsQuery,
   useCancelScheduleMutation,
   useGetAssessorBookingsQuery,
   useGetLspEnrollmentHistoryQuery,
