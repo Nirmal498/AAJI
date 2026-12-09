@@ -4,6 +4,7 @@ import {
   Check,
   ChevronDown,
   Eye,
+  Mail,
   RotateCcw,
   Search,
   XCircle,
@@ -25,6 +26,7 @@ import {
   useGetLspEnrollmentsQuery,
   useGetSchedulesQuery,
   useRejectEnrollmentMutation,
+  useResendEnrollmentInvitationMutation,
 } from '@project/Store/Api/lsp.api'
 import { useGetCompaniesQuery } from '@project/Store/Api/masterData.api'
 import type { LspEnrollmentListItem } from '@project/Types/Features/lsp'
@@ -35,10 +37,14 @@ import {
   type SelectOption,
   toOptions,
 } from '@project/Utils/adminLookups'
-import { formatDisplayDate } from '@project/Utils/dateUtils'
+import {
+  formatDisplayDate,
+  formatDisplayDateTime,
+} from '@project/Utils/dateUtils'
 import {
   LSP_ENROLLED_BY_ROLE_LABELS,
   LSP_ENROLLMENT_STATUS_LABELS,
+  LSP_INVITATION_STATUS_LABELS,
   lspLabel,
   lspOptions,
 } from '@project/Utils/lspLookups'
@@ -47,7 +53,11 @@ import {
   showSuccessToast,
 } from '@project/Utils/notificationPopup'
 
-import { canDecideEnrollment, maskNik } from './enrollmentRules'
+import {
+  canDecideEnrollment,
+  canResendInvitation,
+  maskNik,
+} from './enrollmentRules'
 import EnrollmentViewDialog from './EnrollmentViewDialog'
 import RejectEnrollmentDialog from './RejectEnrollmentDialog'
 import { type FilterKey, useEnrollmentFilters } from './useEnrollmentFilters'
@@ -86,6 +96,7 @@ const EnrollmentsListPage: React.FC = () => {
     useGetLspEnrollmentsQuery(args)
   const [approve, { isLoading: isApproving }] = useApproveEnrollmentMutation()
   const [reject, { isLoading: isRejecting }] = useRejectEnrollmentMutation()
+  const [resendInvitation] = useResendEnrollmentInvitationMutation()
 
   // Filter lookups: read-only reference data
   const { data: schedules } = useGetSchedulesQuery({
@@ -113,6 +124,11 @@ const EnrollmentsListPage: React.FC = () => {
       key: 'enrollmentStatus',
       label: t(`${KEY}.filters.enrollmentStatus`),
       options: lspOptions(t, LSP_ENROLLMENT_STATUS_LABELS),
+    },
+    {
+      key: 'invitationStatus',
+      label: t(`${KEY}.filters.invitationStatus`),
+      options: lspOptions(t, LSP_INVITATION_STATUS_LABELS),
     },
   ]
 
@@ -176,6 +192,21 @@ const EnrollmentsListPage: React.FC = () => {
     } catch (err) {
       showErrorToast(getErrorMessage(t, err, `${KEY}.errors.reject`))
     }
+  }
+
+  const handleResendInvitation = (row: LspEnrollmentListItem) => {
+    resendInvitation(row.id)
+      .unwrap()
+      .then(() => {
+        showSuccessToast(
+          t(`${KEY}.toast.invitationResent`, { no: row.enrollmentNo })
+        )
+      })
+      .catch((err: unknown) => {
+        showErrorToast(
+          getErrorMessage(t, err, `${KEY}.errors.resendInvitation`)
+        )
+      })
   }
 
   const columns: Column<LspEnrollmentListItem>[] = [
@@ -264,6 +295,25 @@ const EnrollmentsListPage: React.FC = () => {
       cell: (row) => <StatusBadge status={row.enrollmentStatus} />,
     },
     {
+      key: 'invitationStatus',
+      header: t(`${KEY}.columns.invitationStatus`),
+      sortable: true,
+      cell: (row) => (
+        <div>
+          {row.invitationStatus ? (
+            <StatusBadge status={row.invitationStatus} />
+          ) : (
+            '–'
+          )}
+          {row.invitationSentAt && (
+            <div className="mt-0.5 text-xs whitespace-nowrap text-gray-500">
+              {formatDisplayDateTime(row.invitationSentAt)}
+            </div>
+          )}
+        </div>
+      ),
+    },
+    {
       key: 'actions',
       header: t(`${KEY}.columns.actions`),
       stickyRight: true,
@@ -288,6 +338,16 @@ const EnrollmentsListPage: React.FC = () => {
             disabled={!canDecideEnrollment(row.enrollmentStatus)}
             onClick={() => {
               setApproveTarget(row)
+            }}
+          />
+          <IconButton
+            label={t(`${KEY}.rowActions.resendInvitation`, {
+              name: row.fullName,
+            })}
+            icon={Mail}
+            disabled={!canResendInvitation(row.enrollmentStatus)}
+            onClick={() => {
+              handleResendInvitation(row)
             }}
           />
           <IconButton
@@ -446,7 +506,7 @@ const EnrollmentsListPage: React.FC = () => {
           onRowClick={setViewTarget}
           emptyMessage={t(`${KEY}.emptyMessage`)}
           emptyAction={!filters.isDefaultView ? resetButton : undefined}
-          minWidth={1600}
+          minWidth={1800}
           page={data?.page ?? filters.page}
           pageSize={data?.pageSize ?? filters.pageSize}
           total={data?.total ?? 0}

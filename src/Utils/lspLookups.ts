@@ -20,6 +20,7 @@ import type {
   LspEnrolledByRole,
   LspEnrollmentHistoryAction,
   LspEnrollmentStatus,
+  LspInvitationStatus,
   LspScheduleHistoryAction,
   LspScheduleMode,
   LspScheduleStatus,
@@ -120,7 +121,16 @@ export const LSP_ENROLLMENT_HISTORY_ACTION_LABELS: Record<
   WAITLISTED: 'lsp.enrollments.historyAction.WAITLISTED',
   PROMOTED: 'lsp.enrollments.historyAction.PROMOTED',
   TRANSFERRED: 'lsp.enrollments.historyAction.TRANSFERRED',
+  INVITATION_QUEUED: 'lsp.enrollments.historyAction.INVITATION_QUEUED',
+  INVITATION_RESENT: 'lsp.enrollments.historyAction.INVITATION_RESENT',
 }
+
+export const LSP_INVITATION_STATUS_LABELS: Record<LspInvitationStatus, string> =
+  {
+    QUEUED: 'admin.status.QUEUED',
+    SENT: 'admin.status.SENT',
+    FAILED: 'admin.status.FAILED',
+  }
 
 // ─── APL Verification ────────────────────────────────────────────────────────
 

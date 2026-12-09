@@ -332,13 +332,11 @@ export const LSP_ENROLLMENT_STATUSES = [
 ] as const
 export type LspEnrollmentStatus = (typeof LSP_ENROLLMENT_STATUSES)[number]
 
-/** Invitation statuses are a placeholder (SOW Module 9 only says "delivery status"). */
-export const LSP_INVITATION_STATUSES = [
-  'NOT_SENT',
-  'SENT',
-  'DELIVERED',
-  'FAILED',
-] as const
+/**
+ * Invitation delivery statuses are a placeholder (SOW Module 9 only says
+ * "delivery status"). QUEUED: waiting to go out. SENT: handed to the provider.
+ */
+export const LSP_INVITATION_STATUSES = ['QUEUED', 'SENT', 'FAILED'] as const
 export type LspInvitationStatus = (typeof LSP_INVITATION_STATUSES)[number]
 
 export type LspEnrolledByRole = 'COMPANY_PIC' | 'LSP_ADMIN' | 'AAJI_ADMIN'
@@ -361,6 +359,13 @@ export interface LspEnrollmentRecord {
   sessionId: string | null
   enrolledBy: { name: string; role: LspEnrolledByRole }
   enrollmentStatus: LspEnrollmentStatus
+  /**
+   * Invitation to the agent. Queued automatically when the LSP Admin approves
+   * the enrollment, and can be sent again. Null until then.
+   */
+  invitationStatus: LspInvitationStatus | null
+  /** ISO 8601 date-time of the last send request. Null while there is none. */
+  invitationSentAt: string | null
   /** ISO 8601 date-time */
   enrolledAt: string
   /** Position on the schedule's waitlist, set while WAITLISTED */
@@ -385,6 +390,7 @@ export interface LspEnrollmentsQueryArgs {
   sort?: string
   scheduleId?: string
   enrollmentStatus?: LspEnrollmentStatus
+  invitationStatus?: LspInvitationStatus
   companyId?: string
   scheme?: Scheme
   formTrack?: FormTrack
@@ -402,6 +408,8 @@ export type LspEnrollmentHistoryAction =
   | 'WAITLISTED'
   | 'PROMOTED'
   | 'TRANSFERRED'
+  | 'INVITATION_QUEUED'
+  | 'INVITATION_RESENT'
 
 export interface LspEnrollmentHistoryItem {
   id: string

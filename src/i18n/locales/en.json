@@ -410,7 +410,10 @@
       "PENDING_SIGN_OFF": "Pending sign-off",
       "ISSUED": "Issued",
       "EMAILED": "Emailed",
-      "REVOKED": "Revoked"
+      "REVOKED": "Revoked",
+      "SENT": "Sent",
+      "FAILED": "Failed",
+      "QUEUED": "Queued"
     },
     "lookups": {
       "gender": {
@@ -565,7 +568,8 @@
       "aplDecisionIncomplete": "Required fields are missing.",
       "candidateNotFound": "Candidate not found.",
       "certificateNotFound": "Certificate not found.",
-      "certificateNotDeliverable": "Only an issued certificate can be downloaded or emailed."
+      "certificateNotDeliverable": "Only an issued certificate can be downloaded or emailed.",
+      "invitationNotResendable": "An invitation can only be sent again for an enrolled candidate."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -2926,7 +2930,8 @@
         "scheme": "Scheme",
         "formTrack": "Form track",
         "dateFrom": "Session date from",
-        "dateTo": "Session date to"
+        "dateTo": "Session date to",
+        "invitationStatus": "Invitation status"
       },
       "columns": {
         "enrollmentNo": "Enrollment no.",
@@ -2941,7 +2946,8 @@
         "sessionDate": "Session date",
         "enrolledBy": "Enrolled by",
         "enrollmentStatus": "Enrollment status",
-        "actions": "Actions"
+        "actions": "Actions",
+        "invitationStatus": "Invitation"
       },
       "enrolledByRole": {
         "COMPANY_PIC": "Company PIC",
@@ -2956,16 +2962,20 @@
         "APPROVED": "Approved",
         "WAITLISTED": "Added to the waitlist",
         "PROMOTED": "Moved from the waitlist to a seat",
-        "TRANSFERRED": "Transferred"
+        "TRANSFERRED": "Transferred",
+        "INVITATION_RESENT": "Invitation queued again",
+        "INVITATION_QUEUED": "Invitation queued"
       },
       "rowActions": {
         "view": "View enrollment of {{name}}",
         "approve": "Approve enrollment of {{name}}",
-        "reject": "Reject enrollment of {{name}}"
+        "reject": "Reject enrollment of {{name}}",
+        "resendInvitation": "Send invitation to {{name}} again"
       },
       "viewDialog": {
         "title": "Enrollment details",
-        "enrolledAt": "Enrolled at"
+        "enrolledAt": "Enrolled at",
+        "invitationSentAt": "Invitation last sent"
       },
       "history": {
         "title": "History",
@@ -2985,18 +2995,20 @@
       },
       "toast": {
         "approved": "Enrollment {{no}} was approved.",
-        "rejected": "Enrollment {{no}} was rejected."
+        "rejected": "Enrollment {{no}} was rejected.",
+        "invitationResent": "The invitation for enrollment {{no}} was sent again."
       },
       "errors": {
         "loadList": "The enrollments could not be loaded.",
         "loadHistory": "The history could not be loaded.",
         "approve": "The enrollment could not be approved.",
         "reject": "The enrollment could not be rejected.",
-        "loadDetail": "The enrollment could not be loaded."
+        "loadDetail": "The enrollment could not be loaded.",
+        "resendInvitation": "The invitation could not be sent again."
       },
       "approveDialog": {
         "title": "Approve enrollment",
-        "message": "Approve {{no}} for {{name}}? The candidate takes a seat in {{session}}.",
+        "message": "Approve {{no}} for {{name}}? The candidate takes a seat in {{session}}, and the invitation is sent to the agent.",
         "confirm": "Approve"
       },
       "rejectDialog": {

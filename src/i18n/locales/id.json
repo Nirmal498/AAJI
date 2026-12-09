@@ -410,7 +410,10 @@
       "PENDING_SIGN_OFF": "Menunggu tanda tangan",
       "ISSUED": "Diterbitkan",
       "EMAILED": "Sudah diemail",
-      "REVOKED": "Dicabut"
+      "REVOKED": "Dicabut",
+      "SENT": "Terkirim",
+      "FAILED": "Gagal",
+      "QUEUED": "Dalam antrean"
     },
     "lookups": {
       "gender": {
@@ -565,7 +568,8 @@
       "aplDecisionIncomplete": "Kolom wajib belum diisi.",
       "candidateNotFound": "Kandidat tidak ditemukan.",
       "certificateNotFound": "Sertifikat tidak ditemukan.",
-      "certificateNotDeliverable": "Hanya sertifikat yang sudah diterbitkan yang dapat diunduh atau diemail."
+      "certificateNotDeliverable": "Hanya sertifikat yang sudah diterbitkan yang dapat diunduh atau diemail.",
+      "invitationNotResendable": "Undangan hanya dapat dikirim ulang untuk kandidat yang sudah terdaftar."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -2912,7 +2916,8 @@
         "scheme": "Skema",
         "formTrack": "Jalur formulir",
         "dateFrom": "Tanggal sesi dari",
-        "dateTo": "Tanggal sesi sampai"
+        "dateTo": "Tanggal sesi sampai",
+        "invitationStatus": "Status undangan"
       },
       "columns": {
         "enrollmentNo": "No. pendaftaran",
@@ -2927,7 +2932,8 @@
         "sessionDate": "Tanggal sesi",
         "enrolledBy": "Didaftarkan oleh",
         "enrollmentStatus": "Status pendaftaran",
-        "actions": "Aksi"
+        "actions": "Aksi",
+        "invitationStatus": "Undangan"
       },
       "enrolledByRole": {
         "COMPANY_PIC": "PIC Perusahaan",
@@ -2942,16 +2948,20 @@
         "APPROVED": "Disetujui",
         "WAITLISTED": "Masuk daftar tunggu",
         "PROMOTED": "Naik dari daftar tunggu ke kursi",
-        "TRANSFERRED": "Dipindahkan"
+        "TRANSFERRED": "Dipindahkan",
+        "INVITATION_RESENT": "Undangan masuk antrean lagi",
+        "INVITATION_QUEUED": "Undangan masuk antrean"
       },
       "rowActions": {
         "view": "Lihat pendaftaran {{name}}",
         "approve": "Setujui pendaftaran {{name}}",
-        "reject": "Tolak pendaftaran {{name}}"
+        "reject": "Tolak pendaftaran {{name}}",
+        "resendInvitation": "Kirim ulang undangan ke {{name}}"
       },
       "viewDialog": {
         "title": "Detail pendaftaran",
-        "enrolledAt": "Waktu pendaftaran"
+        "enrolledAt": "Waktu pendaftaran",
+        "invitationSentAt": "Undangan terakhir dikirim"
       },
       "history": {
         "title": "Riwayat",
@@ -2971,18 +2981,20 @@
       },
       "toast": {
         "approved": "Pendaftaran {{no}} disetujui.",
-        "rejected": "Pendaftaran {{no}} ditolak."
+        "rejected": "Pendaftaran {{no}} ditolak.",
+        "invitationResent": "Undangan untuk pendaftaran {{no}} telah dikirim ulang."
       },
       "errors": {
         "loadList": "Pendaftaran tidak dapat dimuat.",
         "loadHistory": "Riwayat tidak dapat dimuat.",
         "approve": "Pendaftaran tidak dapat disetujui.",
         "reject": "Pendaftaran tidak dapat ditolak.",
-        "loadDetail": "Pendaftaran tidak dapat dimuat."
+        "loadDetail": "Pendaftaran tidak dapat dimuat.",
+        "resendInvitation": "Undangan tidak dapat dikirim ulang."
       },
       "approveDialog": {
         "title": "Setujui pendaftaran",
-        "message": "Setujui {{no}} untuk {{name}}? Kandidat mendapat kursi di {{session}}.",
+        "message": "Setujui {{no}} untuk {{name}}? Kandidat mendapat kursi di {{session}}, dan undangan dikirim ke agen.",
         "confirm": "Setujui"
       },
       "rejectDialog": {

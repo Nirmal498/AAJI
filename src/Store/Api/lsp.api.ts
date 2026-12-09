@@ -31,7 +31,10 @@ import {
   waitingDaysSince,
 } from '@project/Pages/Lsp/AplVerifications/aplRules'
 import { canDeliverCertificate } from '@project/Pages/Lsp/Certificates/certificateRules'
-import { canDecideEnrollment } from '@project/Pages/Lsp/Enrollments/enrollmentRules'
+import {
+  canDecideEnrollment,
+  canResendInvitation,
+} from '@project/Pages/Lsp/Enrollments/enrollmentRules'
 import { getLspReportDefinition } from '@project/Pages/Lsp/Reports/reportConfig'
 import {
   buildBookings,
@@ -1276,11 +1279,14 @@ const lspApi = createApi({
             sessionDate: (row) => row.sessionDate,
             enrolledBy: (row) => row.enrolledBy.name,
             enrollmentStatus: (row) => row.enrollmentStatus,
+            invitationStatus: (row) => row.invitationStatus,
           },
           predicate: (row) =>
             (!args.scheduleId || row.scheduleId === args.scheduleId) &&
             (!args.enrollmentStatus ||
               row.enrollmentStatus === args.enrollmentStatus) &&
+            (!args.invitationStatus ||
+              row.invitationStatus === args.invitationStatus) &&
             (!args.companyId || row.companyId === args.companyId) &&
             (!args.scheme || row.scheme === args.scheme) &&
             (!args.formTrack || row.formTrack === args.formTrack) &&
@@ -1365,11 +1371,55 @@ const lspApi = createApi({
           'ENROLLED',
           args.comment?.trim() ?? null
         )
+        // Approval queues the invitation to the agent by default
+        target.invitationStatus = 'QUEUED'
+        target.invitationSentAt = new Date().toISOString()
+        addEnrollmentHistory(
+          target.id,
+          'INVITATION_QUEUED',
+          'System',
+          'ENROLLED',
+          'ENROLLED',
+          null
+        )
         return { data: structuredClone(toEnrollmentListItem(target)) }
       },
       invalidatesTags: (_result, _error, { id }) =>
         enrollmentInvalidations([id]),
     }),
+
+    resendEnrollmentInvitation: builder.mutation<LspEnrollmentListItem, string>(
+      {
+        queryFn: async (id, api) => {
+          await mockDelay()
+          const target = getEnrollmentsDb().enrollments.find(
+            (item) => item.id === id
+          )
+          if (!target) {
+            return mockError(404, 'enrollmentNotFound', 'Enrollment not found.')
+          }
+          if (!canResendInvitation(target.enrollmentStatus)) {
+            return mockError(
+              409,
+              'invitationNotResendable',
+              'An invitation can only be sent again for an enrolled candidate.'
+            )
+          }
+          target.invitationStatus = 'QUEUED'
+          target.invitationSentAt = new Date().toISOString()
+          addEnrollmentHistory(
+            target.id,
+            'INVITATION_RESENT',
+            performerName(api.getState()),
+            target.enrollmentStatus,
+            target.enrollmentStatus,
+            null
+          )
+          return { data: structuredClone(toEnrollmentListItem(target)) }
+        },
+        invalidatesTags: (_result, _error, id) => enrollmentInvalidations([id]),
+      }
+    ),
 
     rejectEnrollment: builder.mutation<
       LspEnrollmentListItem,
@@ -1437,6 +1487,7 @@ export const {
   useGetScheduleQuery,
   useGetSchedulesQuery,
   useRejectEnrollmentMutation,
+  useResendEnrollmentInvitationMutation,
   useRescheduleSessionMutation,
   useSaveScheduleMutation,
   useSetScheduleOpenStateMutation,
