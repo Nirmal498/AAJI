@@ -29,6 +29,18 @@ const STATUS_STYLES: Record<string, string> = {
   ATTENDED: 'bg-primary-100 text-primary-800',
   NO_SHOW: 'bg-danger-100 text-danger-800',
   CONFIRMED: 'bg-success-100 text-success-800',
+  IN_REVIEW: 'bg-primary-100 text-primary-800',
+  CLARIFICATION_REQUESTED: 'bg-warning-100 text-warning-800',
+  COMPETENT: 'bg-success-100 text-success-800',
+  NOT_YET_COMPETENT: 'bg-warning-100 text-warning-800',
+  CERTIFIED: 'bg-success-100 text-success-800',
+  NOT_APPLICABLE: 'bg-gray-100 text-gray-500',
+  QUEUED: 'bg-warning-100 text-warning-800',
+  SENT: 'bg-success-100 text-success-800',
+  FAILED: 'bg-danger-100 text-danger-800',
+  PENDING_SIGN_OFF: 'bg-warning-100 text-warning-800',
+  ISSUED: 'bg-primary-100 text-primary-800',
+  EMAILED: 'bg-success-100 text-success-800',
 }
 
 interface StatusBadgeProps {

@@ -184,6 +184,30 @@ const LspScheduleDetailPage = lazy(
 const LspEnrollmentsListPage = lazy(
   () => import('@project/Pages/Lsp/Enrollments')
 )
+const LspAplVerificationsListPage = lazy(
+  () => import('@project/Pages/Lsp/AplVerifications/AplVerificationsListPage')
+)
+const LspAplVerificationDetailPage = lazy(
+  () => import('@project/Pages/Lsp/AplVerifications/AplVerificationDetailPage')
+)
+const LspCandidatesListPage = lazy(
+  () => import('@project/Pages/Lsp/Candidates/CandidatesListPage')
+)
+const LspCandidateDetailPage = lazy(
+  () => import('@project/Pages/Lsp/Candidates/CandidateDetailPage')
+)
+const LspReportsCatalogPage = lazy(
+  () => import('@project/Pages/Lsp/Reports/LspReportsCatalogPage')
+)
+const LspReportViewPage = lazy(
+  () => import('@project/Pages/Lsp/Reports/LspReportViewPage')
+)
+const LspNotificationsPage = lazy(
+  () => import('@project/Pages/Lsp/Notifications/LspNotificationsPage')
+)
+const LspCertificatesListPage = lazy(
+  () => import('@project/Pages/Lsp/Certificates/CertificatesListPage')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -923,6 +947,75 @@ const lspRoutes: RouteConfig[] = [
     component: LspEnrollmentsListPage,
     layout: 'lsp',
     label: 'Enrollments',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // APL Verification (Module 11)
+  {
+    path: AppPaths.LSP_APL_VERIFICATIONS,
+    component: LspAplVerificationsListPage,
+    layout: 'lsp',
+    label: 'APL Verification',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_APL_VERIFICATION_DETAIL,
+    component: LspAplVerificationDetailPage,
+    layout: 'lsp',
+    label: 'APL Verification Detail',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Candidate Tracking (Module 17)
+  {
+    path: AppPaths.LSP_CANDIDATES,
+    component: LspCandidatesListPage,
+    layout: 'lsp',
+    label: 'Candidate Tracking',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_CANDIDATE_DETAIL,
+    component: LspCandidateDetailPage,
+    layout: 'lsp',
+    label: 'Candidate Timeline',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Reports (Module 17)
+  {
+    path: AppPaths.LSP_REPORTS,
+    component: LspReportsCatalogPage,
+    layout: 'lsp',
+    label: 'Reports',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_REPORT_VIEW,
+    component: LspReportViewPage,
+    layout: 'lsp',
+    label: 'Report',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Certificates (Module 16)
+  {
+    path: AppPaths.LSP_CERTIFICATES,
+    component: LspCertificatesListPage,
+    layout: 'lsp',
+    label: 'Certificates',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Notifications (Module 9)
+  {
+    path: AppPaths.LSP_NOTIFICATIONS,
+    component: LspNotificationsPage,
+    layout: 'lsp',
+    label: 'Notifications',
     showInNav: false,
     roles: LSP_ROLES,
   },

@@ -182,6 +182,16 @@ const EnrollmentViewDialog: React.FC<EnrollmentViewDialogProps> = ({
             <Field label={t(`${KEY}.columns.enrollmentStatus`)}>
               <StatusBadge status={enrollment.enrollmentStatus} />
             </Field>
+            <Field label={t(`${KEY}.columns.invitationStatus`)}>
+              {enrollment.invitationStatus ? (
+                <StatusBadge status={enrollment.invitationStatus} />
+              ) : (
+                '–'
+              )}
+            </Field>
+            <Field label={t(`${KEY}.viewDialog.invitationSentAt`)}>
+              {formatDisplayDateTime(enrollment.invitationSentAt)}
+            </Field>
           </dl>
           <h3 className="mt-6 mb-2 text-sm font-semibold text-gray-900">
             {t(`${KEY}.history.title`)}

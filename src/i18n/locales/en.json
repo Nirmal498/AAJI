@@ -400,7 +400,20 @@
       "TRANSFERRED": "Transferred",
       "ATTENDED": "Attended",
       "NO_SHOW": "No show",
-      "CONFIRMED": "Confirmed"
+      "CONFIRMED": "Confirmed",
+      "IN_REVIEW": "In review",
+      "CLARIFICATION_REQUESTED": "Clarification requested",
+      "COMPETENT": "Competent",
+      "NOT_YET_COMPETENT": "Not yet competent",
+      "CERTIFIED": "Certified",
+      "NOT_APPLICABLE": "Not applicable",
+      "PENDING_SIGN_OFF": "Pending sign-off",
+      "ISSUED": "Issued",
+      "EMAILED": "Emailed",
+      "REVOKED": "Revoked",
+      "SENT": "Sent",
+      "FAILED": "Failed",
+      "QUEUED": "Queued"
     },
     "lookups": {
       "gender": {
@@ -548,7 +561,15 @@
       "enrollmentNotFound": "Enrollment not found.",
       "enrollmentStateInvalid": "The enrollment is not in a state that allows this action.",
       "scheduleNotOpen": "The schedule is not open for enrollment.",
-      "sessionFull": "The session has no available seats."
+      "sessionFull": "The session has no available seats.",
+      "aplNotFound": "The submission was not found.",
+      "aplStateInvalid": "The submission is not in a state that allows this action.",
+      "aplChecklistIncomplete": "Every checklist item must be Yes, or N/A with a reason.",
+      "aplDecisionIncomplete": "Required fields are missing.",
+      "candidateNotFound": "Candidate not found.",
+      "certificateNotFound": "Certificate not found.",
+      "certificateNotDeliverable": "Only an issued certificate can be downloaded or emailed.",
+      "invitationNotResendable": "An invitation can only be sent again for an enrolled candidate."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -2543,7 +2564,6 @@
         "enrollments": "Enrollments",
         "aplVerifications": "APL Verification",
         "candidates": "Candidate Tracking",
-        "assessments": "Assessment Progress",
         "certificates": "Certificates",
         "notifications": "Notifications",
         "reports": "Reports"
@@ -2910,7 +2930,8 @@
         "scheme": "Scheme",
         "formTrack": "Form track",
         "dateFrom": "Session date from",
-        "dateTo": "Session date to"
+        "dateTo": "Session date to",
+        "invitationStatus": "Invitation status"
       },
       "columns": {
         "enrollmentNo": "Enrollment no.",
@@ -2925,7 +2946,8 @@
         "sessionDate": "Session date",
         "enrolledBy": "Enrolled by",
         "enrollmentStatus": "Enrollment status",
-        "actions": "Actions"
+        "actions": "Actions",
+        "invitationStatus": "Invitation"
       },
       "enrolledByRole": {
         "COMPANY_PIC": "Company PIC",
@@ -2940,16 +2962,20 @@
         "APPROVED": "Approved",
         "WAITLISTED": "Added to the waitlist",
         "PROMOTED": "Moved from the waitlist to a seat",
-        "TRANSFERRED": "Transferred"
+        "TRANSFERRED": "Transferred",
+        "INVITATION_RESENT": "Invitation queued again",
+        "INVITATION_QUEUED": "Invitation queued"
       },
       "rowActions": {
         "view": "View enrollment of {{name}}",
         "approve": "Approve enrollment of {{name}}",
-        "reject": "Reject enrollment of {{name}}"
+        "reject": "Reject enrollment of {{name}}",
+        "resendInvitation": "Send invitation to {{name}} again"
       },
       "viewDialog": {
         "title": "Enrollment details",
-        "enrolledAt": "Enrolled at"
+        "enrolledAt": "Enrolled at",
+        "invitationSentAt": "Invitation last sent"
       },
       "history": {
         "title": "History",
@@ -2969,18 +2995,20 @@
       },
       "toast": {
         "approved": "Enrollment {{no}} was approved.",
-        "rejected": "Enrollment {{no}} was rejected."
+        "rejected": "Enrollment {{no}} was rejected.",
+        "invitationResent": "The invitation for enrollment {{no}} was sent again."
       },
       "errors": {
         "loadList": "The enrollments could not be loaded.",
         "loadHistory": "The history could not be loaded.",
         "approve": "The enrollment could not be approved.",
         "reject": "The enrollment could not be rejected.",
-        "loadDetail": "The enrollment could not be loaded."
+        "loadDetail": "The enrollment could not be loaded.",
+        "resendInvitation": "The invitation could not be sent again."
       },
       "approveDialog": {
         "title": "Approve enrollment",
-        "message": "Approve {{no}} for {{name}}? The candidate takes a seat in {{session}}.",
+        "message": "Approve {{no}} for {{name}}? The candidate takes a seat in {{session}}, and the invitation is sent to the agent.",
         "confirm": "Approve"
       },
       "rejectDialog": {
@@ -2998,6 +3026,530 @@
         },
         "waitlistPosition": "Waitlist position",
         "cancellationReason": "Cancellation reason"
+      }
+    },
+    "aplVerifications": {
+      "title": "APL Verification",
+      "description": "Review submitted APL-01 and APL-02 forms, check the documents and decide on each submission.",
+      "search": "Search",
+      "searchPlaceholder": "Name, agent code, submission no., company",
+      "emptyMessage": "No submissions match the current filters.",
+      "filters": {
+        "verificationStatus": "Verification status",
+        "schedule": "Schedule",
+        "company": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "dateFrom": "Submitted from",
+        "dateTo": "Submitted to",
+        "waitingMoreThanDays": "Waiting more than (days)"
+      },
+      "columns": {
+        "submissionNo": "Submission no.",
+        "fullName": "Agent name",
+        "agentCode": "Agent code",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "forms": "Forms submitted",
+        "schedule": "Schedule / session",
+        "submittedAt": "Submitted at",
+        "waitingDays": "Waiting (days)",
+        "documents": "Documents",
+        "verificationStatus": "Verification status",
+        "verifiedBy": "Verified by",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "review": "Review submission of {{name}}",
+        "history": "View history of {{name}}"
+      },
+      "errors": {
+        "loadList": "The submissions could not be loaded.",
+        "loadDetail": "The submission could not be loaded.",
+        "decide": "The decision could not be saved."
+      },
+      "toast": {
+        "APPROVE": "Submission {{no}} was verified and goes to assessor review.",
+        "RETURN": "Submission {{no}} was returned for correction.",
+        "REJECT": "Submission {{no}} was rejected.",
+        "CLARIFY": "A clarification was requested for submission {{no}}."
+      },
+      "classification": {
+        "NEW_AGENT": "New agent",
+        "EXISTING_AGENT": "Existing agent"
+      },
+      "detail": {
+        "back": "Back to APL Verification",
+        "description": "{{scheme}} · {{track}}",
+        "tabs": {
+          "label": "Submission sections",
+          "review": "Review",
+          "history": "History"
+        },
+        "agentSummary": "Agent summary",
+        "nik": "National ID (NIK)",
+        "classification": "Classification",
+        "session": "Session",
+        "forms": "Submitted forms"
+      },
+      "forms": {
+        "tabsLabel": "APL forms",
+        "version": "Version",
+        "versionOption": "Version {{version}}, submitted {{date}}",
+        "readOnly": "Read-only. The agent cannot change a submitted form.",
+        "addComment": "Add comment",
+        "commentLabel": "Verification comment",
+        "saveComment": "Save comment",
+        "removeComment": "Remove comment"
+      },
+      "documents": {
+        "title": "Supporting documents",
+        "mandatory": "Mandatory",
+        "notUploaded": "Not uploaded",
+        "preview": "Preview {{type}}",
+        "download": "Download {{type}}",
+        "downloadUnavailable": "Files are not available in the prototype.",
+        "state": "Verification",
+        "comment": "Comment",
+        "previewTitle": "Document preview",
+        "previewUnavailable": "Preview is not available in the prototype.",
+        "types": {
+          "ID_CARD": "National ID (KTP)",
+          "SELFIE": "Selfie",
+          "SIGNATURE": "Electronic signature",
+          "SUPPORTING_EVIDENCE": "Supporting evidence"
+        },
+        "states": {
+          "OK": "OK",
+          "NOT_OK": "Not OK",
+          "NOT_CHECKED": "Not checked"
+        }
+      },
+      "checklist": {
+        "title": "Verification checklist",
+        "progress": "{{done}} of {{total}} items met",
+        "reason": "Reason",
+        "comment": "Comment",
+        "reasonRequired": "Enter a reason for N/A.",
+        "items": {
+          "aplOneComplete": "APL-01 fully completed and signed",
+          "aplTwoComplete": "APL-02 self-assessment completed and signed",
+          "idValid": "National ID (KTP) valid and matches registration",
+          "photoValid": "Selfie / photo acceptable",
+          "evidenceAttached": "Required supporting evidence for the scheme attached",
+          "evidenceRelevant": "Evidence relevant to the claimed units of competency",
+          "trackMatches": "Scheme and form track match classification",
+          "signaturePresent": "Electronic signature present"
+        },
+        "results": {
+          "YES": "Yes",
+          "NO": "No",
+          "NA": "N/A"
+        }
+      },
+      "decision": {
+        "title": "Decision",
+        "locked": "This submission is waiting for the agent. No decision is possible now.",
+        "comment": "Comment",
+        "optional": "optional",
+        "checklistIncomplete": "Approve needs every checklist item answered Yes, or N/A with a reason.",
+        "returnReasons": "Return reasons",
+        "noFailedItems": "Mark at least one checklist item as No to choose it as a reason.",
+        "returnReasonsRequired": "Select at least one reason.",
+        "sectionsToCorrect": "Sections to correct",
+        "sectionsRequired": "Select at least one section.",
+        "clarificationText": "Clarification question",
+        "clarificationRequired": "Enter the question for the agent.",
+        "clarificationDueDate": "Response due date",
+        "commentRequired": "Enter a comment.",
+        "submit": "Submit decision",
+        "confirmTitle": "Confirm decision",
+        "confirm": "Confirm",
+        "confirmMessage": {
+          "APPROVE": "Verify this submission? It goes to assessor review.",
+          "RETURN": "Return this submission to the agent for correction?",
+          "REJECT": "Reject this submission?",
+          "CLARIFY": "Send the clarification question to the agent?"
+        },
+        "decidedBy": "Decided by",
+        "options": {
+          "APPROVE": "Approve (Verified)",
+          "RETURN": "Return for correction",
+          "REJECT": "Reject",
+          "CLARIFY": "Request clarification"
+        }
+      },
+      "history": {
+        "title": "Verification history",
+        "empty": "No history yet.",
+        "errors": {
+          "load": "The history could not be loaded."
+        },
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "role": "Role",
+          "fromStatus": "From",
+          "toStatus": "To",
+          "formVersion": "Form version",
+          "comment": "Comment"
+        }
+      },
+      "historyAction": {
+        "SUBMITTED": "Submitted",
+        "RESUBMITTED": "Resubmitted",
+        "VERIFIED": "Verified",
+        "RETURNED": "Returned for correction",
+        "REJECTED": "Rejected",
+        "CLARIFICATION_REQUESTED": "Clarification requested"
+      },
+      "historyRole": {
+        "AGENT": "Agent",
+        "LSP_ADMIN": "LSP Admin"
+      }
+    },
+    "candidates": {
+      "title": "Candidate Tracking",
+      "description": "Follow each candidate through the 18 steps of the certification flow. This screen is read-only.",
+      "search": "Search",
+      "searchPlaceholder": "Name, agent code, company",
+      "emptyMessage": "No candidates match the current filters.",
+      "stageWithNumber": "{{step}}. {{name}}",
+      "errors": {
+        "loadList": "The candidates could not be loaded.",
+        "loadDetail": "The candidate could not be loaded."
+      },
+      "filters": {
+        "stage": "Stage",
+        "overallStatus": "Overall status",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "company": "Company",
+        "schedule": "Schedule",
+        "assessor": "Assessor"
+      },
+      "columns": {
+        "fullName": "Agent name",
+        "agentCode": "Agent code",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "currentStage": "Current stage",
+        "schedule": "Schedule / session",
+        "assessor": "Assessor",
+        "overallStatus": "Overall status",
+        "updatedAt": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "viewTimeline": "View timeline of {{name}}"
+      },
+      "detail": {
+        "back": "Back to Candidate Tracking",
+        "description": "{{scheme}} · {{track}}",
+        "summary": "Candidate summary"
+      },
+      "timeline": {
+        "title": "Certification flow",
+        "stepTitle": "{{step}}. {{name}}",
+        "performedBy": "Performed by",
+        "date": "Date",
+        "related": {
+          "SCHEDULE": "View schedule",
+          "ENROLLMENT": "View enrollment",
+          "APL_VERIFICATION": "View APL verification"
+        }
+      },
+      "actorRole": {
+        "AGENT": "Agent",
+        "COMPANY_PIC": "Company PIC",
+        "AAJI_ADMIN": "AAJI Admin",
+        "AAJI_FINANCE": "AAJI Finance",
+        "LSP_ADMIN": "LSP Admin",
+        "ASSESSOR": "Assessor",
+        "SYSTEM": "System"
+      },
+      "steps": {
+        "1": "Agent Registration",
+        "2": "Company PIC Approval",
+        "3": "AAJI Admin Approval",
+        "4": "Company PIC Deposit / Top-Up",
+        "5": "AAJI Finance Verification and Invoice Processing",
+        "6": "AAJI Admin Eligibility Approval",
+        "7": "Assessment Scheduling",
+        "8": "Candidate Enrollment",
+        "9": "Enrollment Approval",
+        "10": "APL Forms",
+        "11": "LSP APL Verification",
+        "12": "Assessor APL Verification and MAPA Assignment",
+        "13": "AK Form Confirmation",
+        "14": "CL Assessment",
+        "15": "CL Evaluation",
+        "16": "PORTO Assessment",
+        "17": "PORTO Evaluation",
+        "18": "Score Processing and Certification"
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Operational reports for your LSP's assessments, enrollments, verifications and certification. Export is not connected in the prototype.",
+      "back": "Reports",
+      "search": "Search",
+      "searchPlaceholder": "Search this report",
+      "dateFrom": "From date",
+      "dateTo": "To date",
+      "exportPdf": "Export PDF",
+      "exportExcel": "Export Excel",
+      "exportUnavailable": {
+        "pdf": "PDF export is not available in the prototype.",
+        "excel": "Excel export is not available in the prototype."
+      },
+      "emptyMessage": "No records match the current filters.",
+      "notFound": {
+        "title": "Report not found"
+      },
+      "errors": {
+        "loadCatalog": "The report list could not be loaded.",
+        "loadReport": "The report could not be loaded."
+      },
+      "items": {
+        "assessment-schedule": "Assessment Schedule Report",
+        "enrollment": "Enrollment Report",
+        "candidate-status": "Candidate Status Report",
+        "assessment-result-summary": "Assessment Result Summary",
+        "certification": "Certification Report",
+        "assessor-performance": "Assessor Performance",
+        "pending-activities": "Pending Activities",
+        "rejected-candidates": "Rejected Candidates",
+        "apl-verification-turnaround": "APL Verification Turnaround",
+        "seat-utilisation": "Seat Utilisation"
+      },
+      "descriptions": {
+        "assessment-schedule": "Sessions with date, venue, capacity, seats and assessors.",
+        "enrollment": "Enrolled candidates by schedule and session.",
+        "candidate-status": "Current stage and status of each candidate.",
+        "assessment-result-summary": "Competent and Not Yet Competent results with scores.",
+        "certification": "Certificates issued to your candidates.",
+        "assessor-performance": "Sessions and decisions per assessor.",
+        "pending-activities": "Items waiting for action and who holds them.",
+        "rejected-candidates": "Candidates rejected, by whom and why.",
+        "apl-verification-turnaround": "Days from APL submission to decision.",
+        "seat-utilisation": "Enrolled seats against capacity for each schedule."
+      },
+      "columns": {
+        "schedule": "Schedule",
+        "session": "Session",
+        "date": "Date",
+        "time": "Time",
+        "mode": "Mode",
+        "venue": "Venue",
+        "capacity": "Capacity",
+        "enrolled": "Enrolled",
+        "available": "Available",
+        "assessor": "Assessor",
+        "agent": "Agent",
+        "company": "Company",
+        "enrollmentStatus": "Enrollment Status",
+        "enrolledDate": "Enrolled Date",
+        "enrolledBy": "Enrolled By",
+        "scheme": "Scheme",
+        "currentStage": "Current Stage",
+        "status": "Status",
+        "result": "Result",
+        "score": "Score",
+        "certificateNumber": "Certificate Number",
+        "issueDate": "Issue Date",
+        "sessions": "Sessions",
+        "candidatesAssessed": "Candidates Assessed",
+        "competent": "Competent",
+        "nyc": "NYC",
+        "item": "Item",
+        "party": "Agent or Company",
+        "pendingWith": "Pending With",
+        "since": "Since",
+        "rejectedBy": "Rejected By",
+        "rejectedDate": "Rejected Date",
+        "reason": "Reason",
+        "submissionNo": "Submission No.",
+        "submittedDate": "Submitted",
+        "decidedDate": "Decided",
+        "days": "Days",
+        "outcome": "Outcome",
+        "verifiedBy": "Verified By",
+        "scheduleName": "Schedule Name",
+        "startDate": "Start Date",
+        "utilisation": "Utilisation"
+      },
+      "values": {
+        "mode": {
+          "ONLINE": "Online",
+          "OFFLINE": "Offline"
+        },
+        "item": {
+          "APL_VERIFICATION": "APL verification",
+          "CLARIFICATION_RESPONSE": "Clarification response",
+          "MAPA_ASSIGNMENT": "MAPA assignment",
+          "ASSESSMENT_EVALUATION": "Assessment evaluation",
+          "CERTIFICATE_SIGN_OFF": "Certificate sign-off"
+        },
+        "pendingWith": {
+          "LSP_ADMIN": "LSP Admin",
+          "ASSESSOR": "Assessor",
+          "AGENT": "Agent",
+          "DIRECTOR": "AAJI Director"
+        },
+        "rejectedBy": {
+          "COMPANY_PIC": "Company PIC",
+          "ADMIN": "AAJI Admin",
+          "LSP_ADMIN": "LSP Admin"
+        }
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Alerts about verifications, enrollments, schedules and certification for your LSP.",
+      "markAllRead": "Mark all as read",
+      "unread": "New",
+      "empty": "You have no notifications.",
+      "errors": {
+        "load": "The notifications could not be loaded."
+      },
+      "types": {
+        "info": "Info",
+        "success": "Success",
+        "warning": "Warning",
+        "danger": "Error"
+      },
+      "events": {
+        "APL_SUBMITTED": {
+          "title": "APL submitted for verification",
+          "body": "{{name}} submitted {{submissionNo}}. It is waiting for your review."
+        },
+        "APL_RESUBMITTED": {
+          "title": "APL resubmitted after correction",
+          "body": "{{name}} corrected and resubmitted {{submissionNo}}."
+        },
+        "ENROLLMENT_REQUESTED": {
+          "title": "Enrollment request received",
+          "body": "{{name}} was enrolled in schedule {{schedule}} and is waiting for approval."
+        },
+        "SESSION_FULL": {
+          "title": "Session is full",
+          "body": "{{schedule}}, {{session}} has reached its maximum number of participants."
+        },
+        "SESSION_NO_ASSESSOR": {
+          "title": "Session has no assessor",
+          "body": "{{schedule}}, {{session}} has no assessor allocated yet."
+        },
+        "SESSION_REMINDER": {
+          "title": "Session starts soon",
+          "body": "{{schedule}}, {{session}} starts on {{date}}."
+        },
+        "SESSION_CANCELLED": {
+          "title": "Schedule cancelled",
+          "body": "{{schedule}}, {{session}} was cancelled. Enrolled candidates were notified."
+        },
+        "INVITATION_FAILED": {
+          "title": "Invitation email not delivered",
+          "body": "The invitation to {{name}} for {{schedule}} could not be delivered."
+        },
+        "EVALUATION_SUBMITTED": {
+          "title": "Evaluation submitted",
+          "body": "Assessor {{assessor}} submitted the evaluation of {{name}}."
+        },
+        "CERTIFICATE_ISSUED": {
+          "title": "Certificate issued",
+          "body": "Certificate {{certificateNumber}} was issued to {{name}}."
+        }
+      }
+    },
+    "certificates": {
+      "title": "Certificates",
+      "description": "Monitor e-certificates issued after a successful assessment, with their history and email log.",
+      "search": "Search",
+      "searchPlaceholder": "Certificate no., agent name, agent code or company",
+      "emptyMessage": "No certificates match your filters.",
+      "validUntilTbc": "To be confirmed",
+      "notIssued": "Not issued yet",
+      "errors": {
+        "loadList": "The certificates could not be loaded.",
+        "resend": "The certificate could not be emailed."
+      },
+      "filters": {
+        "scheme": "Scheme",
+        "status": "Status",
+        "dateFrom": "Issued from",
+        "dateTo": "Issued to"
+      },
+      "columns": {
+        "certificateNo": "Certificate no.",
+        "fullName": "Agent name",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "result": "Result",
+        "issuedAt": "Issue date",
+        "validUntil": "Valid until",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View certificate {{no}}",
+        "downloadPdf": "Download PDF of {{no}}",
+        "history": "View history of {{no}}",
+        "resend": "Email {{no}} to the holder again"
+      },
+      "toast": {
+        "downloaded": "The PDF of certificate {{no}} was downloaded.",
+        "resent": "Certificate {{no}} was emailed again."
+      },
+      "detail": {
+        "title": "Certificate details",
+        "summary": "Certificate",
+        "agentCode": "Agent code",
+        "verification": "Verification",
+        "verificationHint": "Anyone can check this certificate with its number on the public verification link. A QR code for this link is optional in the SOW.",
+        "verificationUrl": "Verification link",
+        "verificationUnavailable": "Available once the certificate is issued.",
+        "history": "Certificate history",
+        "emailLog": "Email log",
+        "emailEmpty": "No email has been sent for this certificate yet.",
+        "errors": {
+          "load": "This section could not be loaded."
+        }
+      },
+      "history": {
+        "title": "Certificate history",
+        "empty": "No history yet.",
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "comment": "Comment"
+        }
+      },
+      "emailLogColumns": {
+        "sentAt": "Sent at",
+        "recipient": "Recipient",
+        "trigger": "Trigger",
+        "deliveryStatus": "Delivery status"
+      },
+      "emailTrigger": {
+        "INITIAL": "First send",
+        "RESEND": "Resent by LSP Admin"
+      },
+      "emailStatus": {
+        "SENT": "Sent",
+        "DELIVERED": "Delivered",
+        "FAILED": "Failed"
+      },
+      "historyAction": {
+        "GENERATED": "Generated",
+        "ISSUED": "Issued",
+        "EMAILED": "Emailed",
+        "RESENT": "Emailed again",
+        "REVOKED": "Revoked"
       }
     }
   }

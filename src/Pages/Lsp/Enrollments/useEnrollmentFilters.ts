@@ -4,7 +4,10 @@ import { useSearchParams } from 'react-router-dom'
 
 import type { LspEnrollmentsQueryArgs } from '@project/Types/Features/lsp'
 import { FORM_TRACK_LABELS, SCHEME_LABELS } from '@project/Utils/adminLookups'
-import { LSP_ENROLLMENT_STATUS_LABELS } from '@project/Utils/lspLookups'
+import {
+  LSP_ENROLLMENT_STATUS_LABELS,
+  LSP_INVITATION_STATUS_LABELS,
+} from '@project/Utils/lspLookups'
 
 const DEFAULT_PAGE_SIZE = 10
 export const DEFAULT_SORT = 'sessionDate:asc'
@@ -12,6 +15,7 @@ export const DEFAULT_SORT = 'sessionDate:asc'
 export type FilterKey =
   | 'scheduleId'
   | 'enrollmentStatus'
+  | 'invitationStatus'
   | 'companyId'
   | 'scheme'
   | 'formTrack'
@@ -89,6 +93,10 @@ export const useEnrollmentFilters = (): EnrollmentFilters => {
       LSP_ENROLLMENT_STATUS_LABELS,
       params.get('enrollmentStatus')
     )
+    const invitationStatus = pick(
+      LSP_INVITATION_STATUS_LABELS,
+      params.get('invitationStatus')
+    )
     const companyId = params.get('companyId')
     const scheme = pick(SCHEME_LABELS, params.get('scheme'))
     const formTrack = pick(FORM_TRACK_LABELS, params.get('formTrack'))
@@ -100,6 +108,7 @@ export const useEnrollmentFilters = (): EnrollmentFilters => {
     if (q) result.q = q
     if (scheduleId) result.scheduleId = scheduleId
     if (enrollmentStatus) result.enrollmentStatus = enrollmentStatus
+    if (invitationStatus) result.invitationStatus = invitationStatus
     if (companyId) result.companyId = companyId
     if (scheme) result.scheme = scheme
     if (formTrack) result.formTrack = formTrack
@@ -111,6 +120,7 @@ export const useEnrollmentFilters = (): EnrollmentFilters => {
   const values: Record<FilterKey, string> = {
     scheduleId: args.scheduleId ?? '',
     enrollmentStatus: args.enrollmentStatus ?? '',
+    invitationStatus: args.invitationStatus ?? '',
     companyId: args.companyId ?? '',
     scheme: args.scheme ?? '',
     formTrack: args.formTrack ?? '',

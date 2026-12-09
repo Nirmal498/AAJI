@@ -1,0 +1,125 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-seat-utilisation-001",
+      "schedule": "SCH-2027-0001",
+      "scheduleName": "JK3 Computer-Based Assessment Batch 1",
+      "startDate": "2026-12-15",
+      "capacity": 60,
+      "enrolled": 31,
+      "available": 29,
+      "utilisation": 52,
+      "status": "OPEN"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-002",
+      "schedule": "SCH-2027-0002",
+      "scheduleName": "JK4 Portfolio Assessment Batch 1",
+      "startDate": "2026-12-17",
+      "capacity": 25,
+      "enrolled": 25,
+      "available": 0,
+      "utilisation": 100,
+      "status": "OPEN"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-003",
+      "schedule": "SCH-2027-0003",
+      "scheduleName": "JK3 Computer-Based Assessment Batch 2",
+      "startDate": "2026-12-22",
+      "capacity": 40,
+      "enrolled": 18,
+      "available": 22,
+      "utilisation": 45,
+      "status": "OPEN"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-004",
+      "schedule": "SCH-2027-0004",
+      "scheduleName": "JK3 Portfolio Assessment Batch 1",
+      "startDate": "2026-12-28",
+      "capacity": 40,
+      "enrolled": 20,
+      "available": 20,
+      "utilisation": 50,
+      "status": "OPEN"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-005",
+      "schedule": "SCH-2027-0005",
+      "scheduleName": "JK4 Computer-Based Assessment Batch 1",
+      "startDate": "2027-01-05",
+      "capacity": 30,
+      "enrolled": 13,
+      "available": 17,
+      "utilisation": 43,
+      "status": "OPEN"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-006",
+      "schedule": "SCH-2027-0006",
+      "scheduleName": "JK3 Computer-Based Assessment Batch 3",
+      "startDate": "2027-01-12",
+      "capacity": 25,
+      "enrolled": 0,
+      "available": 25,
+      "utilisation": 0,
+      "status": "DRAFT"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-007",
+      "schedule": "SCH-2027-0007",
+      "scheduleName": "JK4 Portfolio Assessment Batch 2",
+      "startDate": "2026-12-12",
+      "capacity": 20,
+      "enrolled": 20,
+      "available": 0,
+      "utilisation": 100,
+      "status": "CLOSED"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-008",
+      "schedule": "SCH-2027-0008",
+      "scheduleName": "JK3 Computer-Based Assessment Batch 0",
+      "startDate": "2026-12-08",
+      "capacity": 50,
+      "enrolled": 42,
+      "available": 8,
+      "utilisation": 84,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-009",
+      "schedule": "SCH-2027-0009",
+      "scheduleName": "JK3 Portfolio Assessment Pilot",
+      "startDate": "2026-11-24",
+      "capacity": 20,
+      "enrolled": 18,
+      "available": 2,
+      "utilisation": 90,
+      "status": "COMPLETED"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-010",
+      "schedule": "SCH-2027-0010",
+      "scheduleName": "JK4 Computer-Based Assessment Batch 2",
+      "startDate": "2026-12-20",
+      "capacity": 30,
+      "enrolled": 0,
+      "available": 30,
+      "utilisation": 0,
+      "status": "CANCELLED"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation-011",
+      "schedule": "SCH-2027-0011",
+      "scheduleName": "JK4 Computer-Based Assessment Hybrid Batch",
+      "startDate": "2027-01-19",
+      "capacity": 60,
+      "enrolled": 3,
+      "available": 57,
+      "utilisation": 5,
+      "status": "OPEN"
+    }
+  ]
+}

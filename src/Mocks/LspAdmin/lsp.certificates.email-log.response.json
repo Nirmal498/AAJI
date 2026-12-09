@@ -1,0 +1,67 @@
+{
+  "cert-0027": [
+    {
+      "id": "cert-0027-m1",
+      "sentAt": "2026-11-12T09:00:00Z",
+      "recipientEmail": "maya.kusumawardani@example.com",
+      "trigger": "INITIAL",
+      "deliveryStatus": "DELIVERED"
+    }
+  ],
+  "cert-0028": [
+    {
+      "id": "cert-0028-m1",
+      "sentAt": "2026-11-12T09:00:00Z",
+      "recipientEmail": "dimas.anggara@example.com",
+      "trigger": "INITIAL",
+      "deliveryStatus": "DELIVERED"
+    }
+  ],
+  "cert-0029": [
+    {
+      "id": "cert-0029-m1",
+      "sentAt": "2026-11-19T09:00:00Z",
+      "recipientEmail": "fitri.handayani@example.com",
+      "trigger": "INITIAL",
+      "deliveryStatus": "DELIVERED"
+    }
+  ],
+  "cert-0030": [
+    {
+      "id": "cert-0030-m1",
+      "sentAt": "2026-11-19T09:00:00Z",
+      "recipientEmail": "rudi.hartono@example.com",
+      "trigger": "INITIAL",
+      "deliveryStatus": "DELIVERED"
+    }
+  ],
+  "cert-0031": [
+    {
+      "id": "cert-0031-m2",
+      "sentAt": "2026-12-03T10:20:00Z",
+      "recipientEmail": "hasan.basri@example.com",
+      "trigger": "RESEND",
+      "deliveryStatus": "SENT"
+    },
+    {
+      "id": "cert-0031-m1",
+      "sentAt": "2026-12-01T09:00:00Z",
+      "recipientEmail": "hasan.basri@example.com",
+      "trigger": "INITIAL",
+      "deliveryStatus": "DELIVERED"
+    }
+  ],
+  "cert-0032": [
+    {
+      "id": "cert-0032-m1",
+      "sentAt": "2026-12-01T09:00:00Z",
+      "recipientEmail": "kartika.sari@example.com",
+      "trigger": "INITIAL",
+      "deliveryStatus": "DELIVERED"
+    }
+  ],
+  "cert-0033": [],
+  "cert-0034": [],
+  "cert-0035": [],
+  "cert-0036": []
+}

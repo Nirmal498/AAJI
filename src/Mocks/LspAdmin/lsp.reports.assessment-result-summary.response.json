@@ -1,0 +1,68 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-assessment-result-summary-001",
+      "agent": "Hasan Basri",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 86,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-002",
+      "agent": "Kartika Sari",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 91,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-003",
+      "agent": "Intan Permata",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 78,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-004",
+      "agent": "Joko Susilo",
+      "scheme": "JK3",
+      "result": "NOT_YET_COMPETENT",
+      "score": 54,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-005",
+      "agent": "Eko Prasetyo",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 82,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-006",
+      "agent": "Wulan Sari",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 74,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-007",
+      "agent": "Anton Wijaya",
+      "scheme": "JK3",
+      "result": "NOT_YET_COMPETENT",
+      "score": 59,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary-008",
+      "agent": "Rini Astuti",
+      "scheme": "JK3",
+      "result": "COMPETENT",
+      "score": 90,
+      "date": "2026-11-24"
+    }
+  ]
+}

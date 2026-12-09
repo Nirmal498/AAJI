@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-assessment-schedule",
+      "key": "assessment-schedule"
+    },
+    {
+      "id": "lsp-rpt-enrollment",
+      "key": "enrollment"
+    },
+    {
+      "id": "lsp-rpt-candidate-status",
+      "key": "candidate-status"
+    },
+    {
+      "id": "lsp-rpt-assessment-result-summary",
+      "key": "assessment-result-summary"
+    },
+    {
+      "id": "lsp-rpt-certification",
+      "key": "certification"
+    },
+    {
+      "id": "lsp-rpt-assessor-performance",
+      "key": "assessor-performance"
+    },
+    {
+      "id": "lsp-rpt-pending-activities",
+      "key": "pending-activities"
+    },
+    {
+      "id": "lsp-rpt-rejected-candidates",
+      "key": "rejected-candidates"
+    },
+    {
+      "id": "lsp-rpt-apl-verification-turnaround",
+      "key": "apl-verification-turnaround"
+    },
+    {
+      "id": "lsp-rpt-seat-utilisation",
+      "key": "seat-utilisation"
+    }
+  ]
+}

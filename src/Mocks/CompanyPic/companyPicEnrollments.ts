@@ -329,6 +329,8 @@ export const createEnrollments = (
       sessionId: session?.id ?? null,
       enrolledBy: { name: performedBy, role: 'COMPANY_PIC' },
       enrollmentStatus: waitlisted ? 'WAITLISTED' : 'PENDING_APPROVAL',
+      invitationStatus: null,
+      invitationSentAt: null,
       enrolledAt: now,
       waitlistPosition: placement.waitlistPosition,
       cancellationReason: null,

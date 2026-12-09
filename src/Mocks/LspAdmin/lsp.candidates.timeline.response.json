@@ -1,0 +1,4329 @@
+{
+  "data": {
+    "cand-0001": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Prasetya Adi",
+        "date": "2026-11-10T15:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-12T03:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-13T15:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-15T03:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-16T15:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-18T03:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-19T15:10:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-21T03:10:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0001"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-22T15:10:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0001"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Prasetya Adi",
+        "date": "2026-11-24T03:10:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0001"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0001"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0002": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Laras Widyastuti",
+        "date": "2026-11-13T16:20:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-15T04:20:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-16T16:20:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-18T04:20:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-19T16:20:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-21T04:20:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-22T16:20:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-24T04:20:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0002"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-25T16:20:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0002"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Laras Widyastuti",
+        "date": "2026-11-27T04:20:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0002"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0002"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0003": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Zainal Abidin",
+        "date": "2026-11-18T19:45:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-20T07:45:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-21T19:45:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-23T07:45:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-24T19:45:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-26T07:45:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-27T19:45:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-29T07:45:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0003"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-30T19:45:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0003"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Zainal Abidin",
+        "date": "2026-12-02T07:45:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0003"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0003"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0004": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Dewi Susanti",
+        "date": "2026-11-21T14:15:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-23T02:15:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-24T14:15:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-26T02:15:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-27T14:15:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-29T02:15:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-30T14:15:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-02T02:15:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0009"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-03T14:15:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0009"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Dewi Susanti",
+        "date": "2026-12-05T02:15:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0004"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0004"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0005": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Bambang Irawan",
+        "date": "2026-11-14T16:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-16T04:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-17T16:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-19T04:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-20T16:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-22T04:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-23T16:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-25T04:00:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0010"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-26T16:00:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0010"
+        }
+      },
+      {
+        "step": 10,
+        "status": "IN_PROGRESS",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0010"
+        }
+      },
+      {
+        "step": 11,
+        "status": "RETURNED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-26T16:00:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0010"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0006": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Teguh Santosa",
+        "date": "2026-11-18T22:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-20T10:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-21T22:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-23T10:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-24T22:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-26T10:10:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-27T22:10:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-003"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-29T10:10:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0014"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-30T22:10:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0014"
+        }
+      },
+      {
+        "step": 10,
+        "status": "IN_PROGRESS",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0011"
+        }
+      },
+      {
+        "step": 11,
+        "status": "RETURNED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-30T22:10:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0011"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0007": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Ferry Setiadi",
+        "date": "2026-11-23T21:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-25T09:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-26T21:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-28T09:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-29T21:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-12-01T09:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-02T21:30:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-004"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-04T09:30:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0019"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-05T21:30:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0019"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Ferry Setiadi",
+        "date": "2026-12-07T09:30:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0005"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0005"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0008": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Ayu Lestari Putri",
+        "date": "2026-11-07T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-09T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-10T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-12T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-13T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-15T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-16T18:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-004"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-18T06:00:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0020"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-19T18:00:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0020"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Ayu Lestari Putri",
+        "date": "2026-11-21T06:00:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0006"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0006"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0009": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Aldi Firmansyah",
+        "date": "2026-11-16T17:05:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-18T05:05:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-19T17:05:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-21T05:05:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-22T17:05:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-24T05:05:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-25T17:05:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-005"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-27T05:05:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0027"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-28T17:05:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0027"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Aldi Firmansyah",
+        "date": "2026-11-30T05:05:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0007"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0007"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0010": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Mutiara Sari",
+        "date": "2026-11-20T20:40:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-22T08:40:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-23T20:40:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-25T08:40:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-26T20:40:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-28T08:40:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-29T20:40:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-011"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-01T08:40:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0032"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-02T20:40:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0032"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Mutiara Sari",
+        "date": "2026-12-04T08:40:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0008"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0008"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0011": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Budi Santoso",
+        "date": "2026-11-12T15:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-14T03:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-15T15:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-17T03:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-18T15:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-20T03:30:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-21T15:30:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-23T03:30:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0033"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-24T15:30:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0033"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Budi Santoso",
+        "date": "2026-11-26T03:30:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0009"
+        }
+      },
+      {
+        "step": 11,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0009"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0012": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Dewi Lestari",
+        "date": "2026-11-09T18:25:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-11T06:25:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-12T18:25:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-14T06:25:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-15T18:25:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-17T06:25:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-18T18:25:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-20T06:25:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0034"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-21T18:25:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0034"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Dewi Lestari",
+        "date": "2026-11-23T06:25:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0013"
+        }
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-24T18:25:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0013"
+        }
+      },
+      {
+        "step": 12,
+        "status": "IN_PROGRESS",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0013": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Maya Anggraini",
+        "date": "2026-11-08T14:50:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-10T02:50:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-11T14:50:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-13T02:50:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-14T14:50:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-16T02:50:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-17T14:50:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-005"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-19T02:50:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0035"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-20T14:50:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0035"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Maya Anggraini",
+        "date": "2026-11-22T02:50:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0012"
+        }
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-23T14:50:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0012"
+        }
+      },
+      {
+        "step": 12,
+        "status": "IN_PROGRESS",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0014": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Rudi Hartono",
+        "date": "2026-11-06T17:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-08T05:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-09T17:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-11T05:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-12T17:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-14T05:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-15T17:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-001"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-17T05:00:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0036"
+        }
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-18T17:00:00.000Z",
+        "related": {
+          "type": "ENROLLMENT",
+          "ref": "ENR-2027-0036"
+        }
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Rudi Hartono",
+        "date": "2026-11-20T05:00:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0014"
+        }
+      },
+      {
+        "step": 11,
+        "status": "REJECTED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-21T17:00:00.000Z",
+        "related": {
+          "type": "APL_VERIFICATION",
+          "ref": "apl-0014"
+        }
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0015": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Hendra Wijaya",
+        "date": "2026-12-08T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "IN_PROGRESS",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "PENDING",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "PENDING",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "PENDING",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 8,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0016": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Rina Marlina",
+        "date": "2026-11-29T11:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-30T23:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "REJECTED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-12-02T11:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "PENDING",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "PENDING",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 8,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0017": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Siti Rahma",
+        "date": "2026-12-04T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-06T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-12-07T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "IN_PROGRESS",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "PENDING",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "PENDING",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 8,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0018": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Yoga Pratama",
+        "date": "2026-11-28T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-30T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-12-01T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-03T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-12-04T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "IN_PROGRESS",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 8,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0019": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Agus Salim",
+        "date": "2026-12-01T00:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-02T12:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-12-04T00:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-05T12:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-12-07T00:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-12-08T12:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "IN_PROGRESS",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 8,
+        "status": "PENDING",
+        "actorRole": "COMPANY_PIC",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "PENDING",
+        "actorRole": "LSP_ADMIN",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "PENDING",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0020": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Wahyu Hidayat",
+        "date": "2026-11-20T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-22T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-23T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-25T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-26T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-28T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-29T18:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-007"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-01T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-02T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Wahyu Hidayat",
+        "date": "2026-12-04T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-05T18:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Maman Sulaeman",
+        "date": "2026-12-07T06:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "IN_PROGRESS",
+        "actorRole": "AGENT",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0021": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Nadia Putri",
+        "date": "2026-11-20T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-22T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-23T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-25T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-26T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-28T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-29T21:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-008"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-01T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-02T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Nadia Putri",
+        "date": "2026-12-04T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-05T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Oscar Pratama",
+        "date": "2026-12-07T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Nadia Putri",
+        "date": "2026-12-08T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "IN_PROGRESS",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0022": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Fajar Nugroho",
+        "date": "2026-11-20T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-22T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-23T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-25T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-26T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-28T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-29T19:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-008"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-12-01T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-02T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Fajar Nugroho",
+        "date": "2026-12-04T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-05T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Putri Maharani",
+        "date": "2026-12-07T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Fajar Nugroho",
+        "date": "2026-12-08T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "IN_PROGRESS",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0023": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Lina Marlina",
+        "date": "2026-11-19T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-21T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-22T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-24T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-25T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-27T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-28T13:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-008"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-30T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-01T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Lina Marlina",
+        "date": "2026-12-03T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-04T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Oscar Pratama",
+        "date": "2026-12-06T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Lina Marlina",
+        "date": "2026-12-07T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Oscar Pratama",
+        "date": "2026-12-09T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "IN_PROGRESS",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0024": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Citra Dewi",
+        "date": "2026-11-19T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-20T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-22T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-23T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-25T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-26T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-28T03:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-007"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-29T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-01T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Citra Dewi",
+        "date": "2026-12-02T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-12-04T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Novita Sari",
+        "date": "2026-12-05T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Citra Dewi",
+        "date": "2026-12-07T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "IN_PROGRESS",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "PENDING",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0025": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Hasan Basri",
+        "date": "2026-11-04T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-05T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-07T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-08T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-10T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-11T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-13T03:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-009"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-14T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-16T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Hasan Basri",
+        "date": "2026-11-17T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-19T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Andi Prasetyo",
+        "date": "2026-11-20T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Hasan Basri",
+        "date": "2026-11-22T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Andi Prasetyo",
+        "date": "2026-11-23T15:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Andi Prasetyo",
+        "date": "2026-11-25T03:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "COMPLETED",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": "2026-11-26T15:00:00.000Z",
+        "related": null
+      }
+    ],
+    "cand-0026": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Kartika Sari",
+        "date": "2026-11-04T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-06T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-07T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-09T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-10T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-12T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-13T13:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-009"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-15T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-16T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Kartika Sari",
+        "date": "2026-11-18T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-19T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Fitri Handayani",
+        "date": "2026-11-21T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Kartika Sari",
+        "date": "2026-11-22T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Fitri Handayani",
+        "date": "2026-11-24T01:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Fitri Handayani",
+        "date": "2026-11-25T13:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "COMPLETED",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": "2026-11-27T01:00:00.000Z",
+        "related": null
+      }
+    ],
+    "cand-0027": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Intan Permata",
+        "date": "2026-11-04T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-05T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-07T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-08T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-10T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-11T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-13T09:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-009"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-14T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-16T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Intan Permata",
+        "date": "2026-11-17T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-19T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Andi Prasetyo",
+        "date": "2026-11-20T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Intan Permata",
+        "date": "2026-11-22T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Andi Prasetyo",
+        "date": "2026-11-23T21:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Andi Prasetyo",
+        "date": "2026-11-25T09:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "IN_PROGRESS",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ],
+    "cand-0028": [
+      {
+        "step": 1,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Joko Susilo",
+        "date": "2026-11-04T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 2,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-06T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 3,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-07T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 4,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-09T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 5,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_FINANCE",
+        "actorName": "Hendro Gunawan",
+        "date": "2026-11-10T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 6,
+        "status": "COMPLETED",
+        "actorRole": "AAJI_ADMIN",
+        "actorName": "Rina Kartika",
+        "date": "2026-11-12T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 7,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-13T19:00:00.000Z",
+        "related": {
+          "type": "SCHEDULE",
+          "ref": "sch-009"
+        }
+      },
+      {
+        "step": 8,
+        "status": "COMPLETED",
+        "actorRole": "COMPANY_PIC",
+        "actorName": "Budi Hartanto",
+        "date": "2026-11-15T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 9,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-16T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 10,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Joko Susilo",
+        "date": "2026-11-18T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 11,
+        "status": "COMPLETED",
+        "actorRole": "LSP_ADMIN",
+        "actorName": "Sinta Maharani",
+        "date": "2026-11-19T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 12,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Fitri Handayani",
+        "date": "2026-11-21T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 13,
+        "status": "COMPLETED",
+        "actorRole": "AGENT",
+        "actorName": "Joko Susilo",
+        "date": "2026-11-22T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 14,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 15,
+        "status": "NOT_APPLICABLE",
+        "actorRole": "ASSESSOR",
+        "actorName": null,
+        "date": null,
+        "related": null
+      },
+      {
+        "step": 16,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Fitri Handayani",
+        "date": "2026-11-24T07:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 17,
+        "status": "COMPLETED",
+        "actorRole": "ASSESSOR",
+        "actorName": "Fitri Handayani",
+        "date": "2026-11-25T19:00:00.000Z",
+        "related": null
+      },
+      {
+        "step": 18,
+        "status": "PENDING",
+        "actorRole": "SYSTEM",
+        "actorName": null,
+        "date": null,
+        "related": null
+      }
+    ]
+  }
+}

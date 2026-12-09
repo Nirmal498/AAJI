@@ -112,6 +112,15 @@
     ],
     "enr-0033": [
       {
+        "id": "enr-0033-hinv",
+        "date": "2026-12-02T13:00:30.000Z",
+        "action": "INVITATION_QUEUED",
+        "performedBy": "System",
+        "fromStatus": "ENROLLED",
+        "toStatus": "ENROLLED",
+        "comment": null
+      },
+      {
         "id": "enr-0033-h2",
         "date": "2026-12-02T13:00:00.000Z",
         "action": "APPROVED",
@@ -142,6 +151,15 @@
       }
     ],
     "enr-0035": [
+      {
+        "id": "enr-0035-hinv",
+        "date": "2026-12-04T15:00:30.000Z",
+        "action": "INVITATION_QUEUED",
+        "performedBy": "System",
+        "fromStatus": "ENROLLED",
+        "toStatus": "ENROLLED",
+        "comment": null
+      },
       {
         "id": "enr-0035-h2",
         "date": "2026-12-04T15:00:00.000Z",

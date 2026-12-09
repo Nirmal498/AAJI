@@ -1,0 +1,115 @@
+{
+  "data": [
+    {
+      "id": "n-001",
+      "type": "warning",
+      "event": "INVITATION_FAILED",
+      "params": {
+        "name": "Zainal Abidin",
+        "schedule": "SCH-2027-0001"
+      },
+      "read": false,
+      "createdAt": "2026-12-09T08:40:00Z"
+    },
+    {
+      "id": "n-004",
+      "type": "info",
+      "event": "SESSION_REMINDER",
+      "params": {
+        "schedule": "SCH-2027-0007",
+        "session": "Session 1",
+        "date": "2026-12-12"
+      },
+      "read": false,
+      "createdAt": "2026-12-09T01:00:00Z"
+    },
+    {
+      "id": "n-002",
+      "type": "info",
+      "event": "APL_RESUBMITTED",
+      "params": {
+        "name": "Ferry Setiadi",
+        "submissionNo": "APL-2027-0005"
+      },
+      "read": false,
+      "createdAt": "2026-12-07T10:15:00Z"
+    },
+    {
+      "id": "n-003",
+      "type": "warning",
+      "event": "SESSION_FULL",
+      "params": {
+        "schedule": "SCH-2027-0002",
+        "session": "Session 1"
+      },
+      "read": false,
+      "createdAt": "2026-12-07T06:20:00Z"
+    },
+    {
+      "id": "n-005",
+      "type": "warning",
+      "event": "SESSION_NO_ASSESSOR",
+      "params": {
+        "schedule": "SCH-2027-0003",
+        "session": "Session 1"
+      },
+      "read": false,
+      "createdAt": "2026-12-06T09:00:00Z"
+    },
+    {
+      "id": "n-006",
+      "type": "info",
+      "event": "APL_SUBMITTED",
+      "params": {
+        "name": "Dewi Susanti",
+        "submissionNo": "APL-2027-0004"
+      },
+      "read": true,
+      "createdAt": "2026-12-05T04:30:00Z"
+    },
+    {
+      "id": "n-007",
+      "type": "info",
+      "event": "ENROLLMENT_REQUESTED",
+      "params": {
+        "name": "Prasetya Adi",
+        "schedule": "SCH-2027-0001"
+      },
+      "read": true,
+      "createdAt": "2026-12-02T03:30:00Z"
+    },
+    {
+      "id": "n-009",
+      "type": "success",
+      "event": "CERTIFICATE_ISSUED",
+      "params": {
+        "name": "Hasan Basri",
+        "certificateNumber": "AAJI-CERT-2026-00031"
+      },
+      "read": true,
+      "createdAt": "2026-12-01T07:45:00Z"
+    },
+    {
+      "id": "n-008",
+      "type": "success",
+      "event": "EVALUATION_SUBMITTED",
+      "params": {
+        "assessor": "Andi Prasetyo",
+        "name": "Intan Permata"
+      },
+      "read": true,
+      "createdAt": "2026-11-30T08:10:00Z"
+    },
+    {
+      "id": "n-010",
+      "type": "danger",
+      "event": "SESSION_CANCELLED",
+      "params": {
+        "schedule": "SCH-2027-0010",
+        "session": "Session 1"
+      },
+      "read": true,
+      "createdAt": "2026-11-28T05:00:00Z"
+    }
+  ]
+}

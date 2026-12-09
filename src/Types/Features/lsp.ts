@@ -332,13 +332,11 @@ export const LSP_ENROLLMENT_STATUSES = [
 ] as const
 export type LspEnrollmentStatus = (typeof LSP_ENROLLMENT_STATUSES)[number]
 
-/** Invitation statuses are a placeholder (SOW Module 9 only says "delivery status"). */
-export const LSP_INVITATION_STATUSES = [
-  'NOT_SENT',
-  'SENT',
-  'DELIVERED',
-  'FAILED',
-] as const
+/**
+ * Invitation delivery statuses are a placeholder (SOW Module 9 only says
+ * "delivery status"). QUEUED: waiting to go out. SENT: handed to the provider.
+ */
+export const LSP_INVITATION_STATUSES = ['QUEUED', 'SENT', 'FAILED'] as const
 export type LspInvitationStatus = (typeof LSP_INVITATION_STATUSES)[number]
 
 export type LspEnrolledByRole = 'COMPANY_PIC' | 'LSP_ADMIN' | 'AAJI_ADMIN'
@@ -361,6 +359,13 @@ export interface LspEnrollmentRecord {
   sessionId: string | null
   enrolledBy: { name: string; role: LspEnrolledByRole }
   enrollmentStatus: LspEnrollmentStatus
+  /**
+   * Invitation to the agent. Queued automatically when the LSP Admin approves
+   * the enrollment, and can be sent again. Null until then.
+   */
+  invitationStatus: LspInvitationStatus | null
+  /** ISO 8601 date-time of the last send request. Null while there is none. */
+  invitationSentAt: string | null
   /** ISO 8601 date-time */
   enrolledAt: string
   /** Position on the schedule's waitlist, set while WAITLISTED */
@@ -385,6 +390,7 @@ export interface LspEnrollmentsQueryArgs {
   sort?: string
   scheduleId?: string
   enrollmentStatus?: LspEnrollmentStatus
+  invitationStatus?: LspInvitationStatus
   companyId?: string
   scheme?: Scheme
   formTrack?: FormTrack
@@ -402,6 +408,8 @@ export type LspEnrollmentHistoryAction =
   | 'WAITLISTED'
   | 'PROMOTED'
   | 'TRANSFERRED'
+  | 'INVITATION_QUEUED'
+  | 'INVITATION_RESENT'
 
 export interface LspEnrollmentHistoryItem {
   id: string
@@ -424,4 +432,461 @@ export interface RejectLspEnrollmentArgs {
   id: string
   /** Mandatory */
   reason: string
+}
+
+// ─── APL Verification (Module 11) ────────────────────────────────────────────
+
+/**
+ * Verification statuses are a placeholder, the SOW does not name them.
+ * SOW Module 11 lists approve, reject and return for correction.
+ * CLARIFICATION_REQUESTED comes from flow step 11 "Request clarification (if any)".
+ */
+export const LSP_APL_VERIFICATION_STATUSES = [
+  'PENDING',
+  'IN_REVIEW',
+  'CLARIFICATION_REQUESTED',
+  'RETURNED',
+  'VERIFIED',
+  'REJECTED',
+] as const
+export type LspAplVerificationStatus =
+  (typeof LSP_APL_VERIFICATION_STATUSES)[number]
+
+/** The two APL forms checked by the LSP Admin (SOW Appendix B). */
+export type LspAplFormCode = 'APL-01' | 'APL-02'
+
+/** The decisions of the LSP Admin. APPROVE sets the status to VERIFIED. */
+export const LSP_APL_DECISIONS = [
+  'APPROVE',
+  'RETURN',
+  'REJECT',
+  'CLARIFY',
+] as const
+export type LspAplDecision = (typeof LSP_APL_DECISIONS)[number]
+
+/** Checklist items are a placeholder, to be confirmed with the LSP. */
+export const LSP_APL_CHECKLIST_KEYS = [
+  'aplOneComplete',
+  'aplTwoComplete',
+  'idValid',
+  'photoValid',
+  'evidenceAttached',
+  'evidenceRelevant',
+  'trackMatches',
+  'signaturePresent',
+] as const
+export type LspAplChecklistKey = (typeof LSP_APL_CHECKLIST_KEYS)[number]
+
+export type LspAplChecklistResultValue = 'YES' | 'NO' | 'NA'
+
+export interface LspAplChecklistResult {
+  key: LspAplChecklistKey
+  /** `null` = not answered yet */
+  result: LspAplChecklistResultValue | null
+  comment: string
+}
+
+/** Document types are a placeholder, the mandatory list per scheme is open (doc 8, item 5). */
+export type LspAplDocumentType =
+  'ID_CARD' | 'SELFIE' | 'SIGNATURE' | 'SUPPORTING_EVIDENCE'
+
+export type LspAplDocumentState = 'OK' | 'NOT_OK' | 'NOT_CHECKED'
+
+export interface LspAplDocument {
+  id: string
+  type: LspAplDocumentType
+  mandatory: boolean
+  /** `null` when the agent did not upload the document */
+  fileName: string | null
+  /** ISO 8601 date-time */
+  uploadedAt: string | null
+  state: LspAplDocumentState
+  comment: string
+}
+
+export interface LspAplFormField {
+  /** Wording of the official BNSP form, shown as it is */
+  label: string
+  value: string
+}
+
+export interface LspAplFormSection {
+  id: string
+  /** Official BNSP section title */
+  title: string
+  fields: LspAplFormField[]
+}
+
+export interface LspAplFormVersion {
+  version: number
+  /** ISO 8601 date-time */
+  submittedAt: string
+  sections: LspAplFormSection[]
+}
+
+export interface LspAplForm {
+  code: LspAplFormCode
+  /** Official BNSP form title */
+  name: string
+  /** Oldest first. The last one is the version under review. */
+  versions: LspAplFormVersion[]
+}
+
+/** Comment of the LSP Admin on one form section. Visible to the agent on return. */
+export interface LspAplVerificationNote {
+  id: string
+  formCode: LspAplFormCode
+  sectionId: string
+  text: string
+}
+
+export interface LspAplVerificationAgent {
+  fullName: string
+  agentCode: string
+  /** Full national ID. Shown in full only in this detail view. */
+  nik: string
+  companyId: string
+  companyName: string
+  classification: 'NEW_AGENT' | 'EXISTING_AGENT'
+}
+
+/** The decision as stored once the LSP Admin has decided. */
+export interface LspAplVerificationOutcome {
+  decision: LspAplDecision
+  comment: string
+  returnReasons: LspAplChecklistKey[]
+  sectionsToCorrect: string[]
+  clarificationText: string
+  /** ISO 8601 date */
+  clarificationDueDate: string | null
+  decidedBy: string
+  /** ISO 8601 date-time */
+  decidedAt: string
+}
+
+export interface LspAplVerificationDetail {
+  id: string
+  /** e.g. APL-2027-0001 */
+  submissionNo: string
+  agent: LspAplVerificationAgent
+  scheme: Scheme
+  formTrack: FormTrack
+  scheduleId: string
+  scheduleCode: string
+  sessionId: string
+  sessionName: string
+  /** ISO 8601 date */
+  sessionDate: string
+  /** ISO 8601 date-time */
+  submittedAt: string
+  verificationStatus: LspAplVerificationStatus
+  forms: LspAplForm[]
+  documents: LspAplDocument[]
+  checklist: LspAplChecklistResult[]
+  notes: LspAplVerificationNote[]
+  /** `null` until a decision is made */
+  outcome: LspAplVerificationOutcome | null
+}
+
+/** One row of the verification queue. */
+export interface LspAplVerificationListItem {
+  id: string
+  submissionNo: string
+  fullName: string
+  agentCode: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  forms: LspAplFormCode[]
+  scheduleId: string
+  scheduleCode: string
+  sessionDate: string
+  submittedAt: string
+  /** Days since submission while the case is open, `null` once it is decided */
+  waitingDays: number | null
+  /** Mandatory documents uploaded, out of all mandatory documents */
+  documentsStatus: { completed: number; total: number }
+  verificationStatus: LspAplVerificationStatus
+  /** Name of the LSP Admin who decided, `null` while open */
+  verifiedBy: string | null
+}
+
+export interface LspAplVerificationsQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  verificationStatus?: LspAplVerificationStatus
+  scheme?: Scheme
+  formTrack?: FormTrack
+  companyId?: string
+  scheduleId?: string
+  /** ISO date, inclusive. Applies to the submission date. */
+  dateFrom?: string
+  dateTo?: string
+  /** Only cases that have waited more than this many days */
+  waitingMoreThanDays?: number
+}
+
+export type LspAplHistoryAction =
+  | 'SUBMITTED'
+  | 'RESUBMITTED'
+  | 'VERIFIED'
+  | 'RETURNED'
+  | 'REJECTED'
+  | 'CLARIFICATION_REQUESTED'
+
+export type LspAplHistoryRole = 'AGENT' | 'LSP_ADMIN'
+
+export interface LspAplHistoryItem {
+  id: string
+  /** ISO 8601 date-time */
+  date: string
+  action: LspAplHistoryAction
+  performedBy: string
+  role: LspAplHistoryRole
+  fromStatus: LspAplVerificationStatus | null
+  toStatus: LspAplVerificationStatus
+  formVersion: number
+  comment: string | null
+}
+
+export interface DecideLspAplVerificationArgs {
+  id: string
+  decision: LspAplDecision
+  /** Mandatory for RETURN and REJECT */
+  comment: string
+  /** Mandatory for RETURN */
+  returnReasons: LspAplChecklistKey[]
+  /** Mandatory for RETURN */
+  sectionsToCorrect: string[]
+  /** Mandatory for CLARIFY */
+  clarificationText: string
+  /** ISO date, optional */
+  clarificationDueDate: string | null
+  checklist: LspAplChecklistResult[]
+  documents: Pick<LspAplDocument, 'id' | 'state' | 'comment'>[]
+  notes: LspAplVerificationNote[]
+}
+
+// ─── Candidate Tracking (Module 17) ──────────────────────────────────────────
+
+/** Step number in the 18-step AAJI logical process flow. */
+export type LspCandidateStepNo =
+  1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18
+
+/** Placeholder names, not defined in the SOW (doc section 4.5.1). */
+export type LspCandidateOverallStatus =
+  | 'IN_PROGRESS'
+  | 'ON_HOLD'
+  | 'REJECTED'
+  | 'COMPETENT'
+  | 'NOT_YET_COMPETENT'
+  | 'CERTIFIED'
+
+/** Placeholder names. NOT_APPLICABLE marks the CL or PORTO steps the track skips. */
+export type LspTimelineStepStatus =
+  | 'COMPLETED'
+  | 'IN_PROGRESS'
+  | 'PENDING'
+  | 'RETURNED'
+  | 'REJECTED'
+  | 'NOT_APPLICABLE'
+
+export type LspTimelineActorRole =
+  | 'AGENT'
+  | 'COMPANY_PIC'
+  | 'AAJI_ADMIN'
+  | 'AAJI_FINANCE'
+  | 'LSP_ADMIN'
+  | 'ASSESSOR'
+  | 'SYSTEM'
+
+/** Record a timeline step links to. Only records that have a screen are linked. */
+export type LspTimelineRelatedType =
+  'SCHEDULE' | 'ENROLLMENT' | 'APL_VERIFICATION'
+
+export interface LspCandidateListItem {
+  id: string
+  fullName: string
+  agentCode: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  /** The stage name is looked up from this number (translated on the client) */
+  currentStep: LspCandidateStepNo
+  scheduleId: string | null
+  scheduleCode: string | null
+  /** ISO date of the session, null until the candidate is enrolled */
+  sessionDate: string | null
+  assessorId: string | null
+  assessorName: string | null
+  overallStatus: LspCandidateOverallStatus
+  /** ISO 8601 date-time */
+  updatedAt: string
+}
+
+export interface LspTimelineStep {
+  step: LspCandidateStepNo
+  status: LspTimelineStepStatus
+  actorRole: LspTimelineActorRole
+  /** Who acted. Null until the step is done, and for system steps. */
+  actorName: string | null
+  /** ISO 8601 date-time the step was done. Null until then. */
+  date: string | null
+  related: { type: LspTimelineRelatedType; ref: string } | null
+}
+
+export interface LspCandidateTimeline {
+  candidate: LspCandidateListItem
+  steps: LspTimelineStep[]
+}
+
+export interface LspCandidatesQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  /** Current step number */
+  stage?: LspCandidateStepNo
+  scheme?: Scheme
+  formTrack?: FormTrack
+  companyId?: string
+  scheduleId?: string
+  assessorId?: string
+  overallStatus?: LspCandidateOverallStatus
+}
+
+// ─── Reports (Module 17) ─────────────────────────────────────────────────────
+
+/**
+ * SOW Module 17 reports for the LSP Admin, without Assessment Progress, plus
+ * two LSP-specific reports from doc section 4.7 (priority P3, placeholders).
+ * Values double as the URL segment.
+ */
+export type LspReportKey =
+  | 'assessment-schedule'
+  | 'enrollment'
+  | 'candidate-status'
+  | 'assessment-result-summary'
+  | 'certification'
+  | 'assessor-performance'
+  | 'pending-activities'
+  | 'rejected-candidates'
+  | 'apl-verification-turnaround'
+  | 'seat-utilisation'
+
+export interface LspReportCatalogItem {
+  id: string
+  key: LspReportKey
+}
+
+export interface LspReportQueryArgs {
+  report: LspReportKey
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  dateFrom?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  dateTo?: string
+}
+
+// ─── Notifications (Module 9) ────────────────────────────────────────────────
+
+export type LspNotificationType = 'info' | 'success' | 'warning' | 'danger'
+
+/** Dummy events. The text of each one is translated under `lsp.notifications.events`. */
+export type LspNotificationEvent =
+  | 'APL_SUBMITTED'
+  | 'APL_RESUBMITTED'
+  | 'ENROLLMENT_REQUESTED'
+  | 'SESSION_FULL'
+  | 'SESSION_NO_ASSESSOR'
+  | 'SESSION_REMINDER'
+  | 'SESSION_CANCELLED'
+  | 'INVITATION_FAILED'
+  | 'EVALUATION_SUBMITTED'
+  | 'CERTIFICATE_ISSUED'
+
+export interface LspNotification {
+  id: string
+  type: LspNotificationType
+  event: LspNotificationEvent
+  /** Values for the placeholders in the translated text. `date` is an ISO date. */
+  params: Record<string, string>
+  read: boolean
+  /** ISO 8601 date-time */
+  createdAt: string
+}
+
+// ─── Certificates (Module 16) ────────────────────────────────────────────────
+
+/**
+ * Placeholder names (doc section 4.5.3). The SOW lists generation, numbering,
+ * digital certificate, PDF download, history, verification and email, but no
+ * statuses. REVOKED depends on the open question about who may revoke.
+ */
+export type LspCertificateStatus =
+  'PENDING_SIGN_OFF' | 'ISSUED' | 'EMAILED' | 'REVOKED'
+
+/** Certificates exist only after a successful assessment (SOW business rule). */
+export type LspCertificateResult = 'COMPETENT'
+
+export interface LspCertificateListItem {
+  id: string
+  /** Null until the certificate is numbered (pending sign-off) */
+  certificateNo: string | null
+  fullName: string
+  agentCode: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  result: LspCertificateResult
+  /** ISO 8601 date. Null until issued. */
+  issuedAt: string | null
+  /** ISO 8601 date. Null because the SOW gives no validity period. */
+  validUntil: string | null
+  status: LspCertificateStatus
+  /** Public verification link. Null until the certificate is issued. */
+  verificationUrl: string | null
+}
+
+export type LspCertificateHistoryAction =
+  'GENERATED' | 'ISSUED' | 'EMAILED' | 'RESENT' | 'REVOKED'
+
+export interface LspCertificateHistoryItem {
+  id: string
+  /** ISO 8601 date-time */
+  date: string
+  action: LspCertificateHistoryAction
+  performedBy: string
+  comment: string | null
+}
+
+export type LspCertificateEmailStatus = 'SENT' | 'DELIVERED' | 'FAILED'
+
+export interface LspCertificateEmailLogItem {
+  id: string
+  /** ISO 8601 date-time */
+  sentAt: string
+  recipientEmail: string
+  /** First send, or a resend by the LSP Admin */
+  trigger: 'INITIAL' | 'RESEND'
+  deliveryStatus: LspCertificateEmailStatus
+}
+
+export interface LspCertificatesQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  scheme?: Scheme
+  status?: LspCertificateStatus
+  /** Issue date range, ISO 8601 dates */
+  dateFrom?: string
+  dateTo?: string
 }

@@ -237,7 +237,6 @@ const DashboardPage: React.FC = () => {
       <SectionCard title={t(`${KEY}.candidateTracking.title`)} className="mt-4">
         <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
           {candidateTracking.map(({ stage, count }, index) => {
-            const first = candidateTracking[0]?.count ?? 1
             return (
               <li
                 key={stage}
@@ -249,11 +248,6 @@ const DashboardPage: React.FC = () => {
                 </p>
                 <p className="mt-2 text-2xl font-semibold text-gray-900">
                   {count.toLocaleString()}
-                </p>
-                <p className="text-xs text-gray-500">
-                  {t(`${KEY}.candidateTracking.ofSubmitted`, {
-                    percent: Math.round((count / first) * 100),
-                  })}
                 </p>
               </li>
             )

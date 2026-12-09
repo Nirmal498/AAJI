@@ -14,3 +14,10 @@ export const maskNik = (nik: string): string =>
   nik.length <= 8
     ? nik
     : `${nik.slice(0, 4)}${'*'.repeat(nik.length - 8)}${nik.slice(-4)}`
+
+/**
+ * The invitation goes out automatically on approval. The LSP Admin can send it
+ * again while the candidate holds a seat (for example after a failed delivery).
+ */
+export const canResendInvitation = (status: LspEnrollmentStatus): boolean =>
+  status === 'ENROLLED'

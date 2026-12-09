@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-apl-verification-turnaround-001",
+      "submissionNo": "APL-2027-0010",
+      "agent": "Bambang Irawan",
+      "submittedDate": "2026-11-25",
+      "decidedDate": "2026-12-01",
+      "days": 6,
+      "outcome": "RETURNED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "lsp-rpt-apl-verification-turnaround-002",
+      "submissionNo": "APL-2027-0011",
+      "agent": "Teguh Santosa",
+      "submittedDate": "2026-11-29",
+      "decidedDate": "2026-12-04",
+      "days": 5,
+      "outcome": "RETURNED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "lsp-rpt-apl-verification-turnaround-003",
+      "submissionNo": "APL-2027-0012",
+      "agent": "Maya Anggraini",
+      "submittedDate": "2026-11-22",
+      "decidedDate": "2026-11-25",
+      "days": 3,
+      "outcome": "VERIFIED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "lsp-rpt-apl-verification-turnaround-004",
+      "submissionNo": "APL-2027-0013",
+      "agent": "Dewi Lestari",
+      "submittedDate": "2026-11-23",
+      "decidedDate": "2026-11-26",
+      "days": 3,
+      "outcome": "VERIFIED",
+      "verifiedBy": "Rina Kartika"
+    },
+    {
+      "id": "lsp-rpt-apl-verification-turnaround-005",
+      "submissionNo": "APL-2027-0014",
+      "agent": "Rudi Hartono",
+      "submittedDate": "2026-11-20",
+      "decidedDate": "2026-11-24",
+      "days": 4,
+      "outcome": "REJECTED",
+      "verifiedBy": "Rina Kartika"
+    }
+  ]
+}
