@@ -406,7 +406,11 @@
       "COMPETENT": "Kompeten",
       "NOT_YET_COMPETENT": "Belum kompeten",
       "CERTIFIED": "Tersertifikasi",
-      "NOT_APPLICABLE": "Tidak berlaku"
+      "NOT_APPLICABLE": "Tidak berlaku",
+      "PENDING_SIGN_OFF": "Menunggu tanda tangan",
+      "ISSUED": "Diterbitkan",
+      "EMAILED": "Sudah diemail",
+      "REVOKED": "Dicabut"
     },
     "lookups": {
       "gender": {
@@ -559,7 +563,9 @@
       "aplStateInvalid": "Pengajuan tidak berada pada status yang memungkinkan aksi ini.",
       "aplChecklistIncomplete": "Semua butir daftar periksa harus Ya, atau T/A dengan alasan.",
       "aplDecisionIncomplete": "Kolom wajib belum diisi.",
-      "candidateNotFound": "Kandidat tidak ditemukan."
+      "candidateNotFound": "Kandidat tidak ditemukan.",
+      "certificateNotFound": "Sertifikat tidak ditemukan.",
+      "certificateNotDeliverable": "Hanya sertifikat yang sudah diterbitkan yang dapat diunduh atau diemail."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -3431,6 +3437,93 @@
           "title": "Sertifikat diterbitkan",
           "body": "Sertifikat {{certificateNumber}} diterbitkan untuk {{name}}."
         }
+      }
+    },
+    "certificates": {
+      "title": "Sertifikat",
+      "description": "Pantau e-sertifikat yang diterbitkan setelah asesmen berhasil, beserta riwayat dan log emailnya.",
+      "search": "Cari",
+      "searchPlaceholder": "No. sertifikat, nama agen, kode agen, atau perusahaan",
+      "emptyMessage": "Tidak ada sertifikat yang sesuai dengan filter.",
+      "validUntilTbc": "Akan dikonfirmasi",
+      "notIssued": "Belum diterbitkan",
+      "errors": {
+        "loadList": "Sertifikat tidak dapat dimuat.",
+        "resend": "Sertifikat tidak dapat diemail."
+      },
+      "filters": {
+        "scheme": "Skema",
+        "status": "Status",
+        "dateFrom": "Terbit dari",
+        "dateTo": "Terbit sampai"
+      },
+      "columns": {
+        "certificateNo": "No. sertifikat",
+        "fullName": "Nama agen",
+        "companyName": "Perusahaan",
+        "scheme": "Skema",
+        "result": "Hasil",
+        "issuedAt": "Tanggal terbit",
+        "validUntil": "Berlaku sampai",
+        "status": "Status",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "view": "Lihat sertifikat {{no}}",
+        "downloadPdf": "Unduh PDF {{no}}",
+        "history": "Lihat riwayat {{no}}",
+        "resend": "Email ulang {{no}} ke pemegang"
+      },
+      "toast": {
+        "downloaded": "PDF sertifikat {{no}} telah diunduh.",
+        "resent": "Sertifikat {{no}} telah diemail ulang."
+      },
+      "detail": {
+        "title": "Detail sertifikat",
+        "summary": "Sertifikat",
+        "agentCode": "Kode agen",
+        "verification": "Verifikasi",
+        "verificationHint": "Siapa pun dapat memeriksa sertifikat ini dengan nomornya melalui tautan verifikasi publik. Kode QR untuk tautan ini bersifat opsional dalam SOW.",
+        "verificationUrl": "Tautan verifikasi",
+        "verificationUnavailable": "Tersedia setelah sertifikat diterbitkan.",
+        "history": "Riwayat sertifikat",
+        "emailLog": "Log email",
+        "emailEmpty": "Belum ada email yang dikirim untuk sertifikat ini.",
+        "errors": {
+          "load": "Bagian ini tidak dapat dimuat."
+        }
+      },
+      "history": {
+        "title": "Riwayat sertifikat",
+        "empty": "Belum ada riwayat.",
+        "columns": {
+          "date": "Tanggal",
+          "action": "Aksi",
+          "performedBy": "Dilakukan oleh",
+          "comment": "Komentar"
+        }
+      },
+      "emailLogColumns": {
+        "sentAt": "Dikirim pada",
+        "recipient": "Penerima",
+        "trigger": "Pemicu",
+        "deliveryStatus": "Status pengiriman"
+      },
+      "emailTrigger": {
+        "INITIAL": "Pengiriman pertama",
+        "RESEND": "Dikirim ulang oleh Admin LSP"
+      },
+      "emailStatus": {
+        "SENT": "Terkirim",
+        "DELIVERED": "Diterima",
+        "FAILED": "Gagal"
+      },
+      "historyAction": {
+        "GENERATED": "Dibuat",
+        "ISSUED": "Diterbitkan",
+        "EMAILED": "Diemail",
+        "RESENT": "Diemail ulang",
+        "REVOKED": "Dicabut"
       }
     }
   }

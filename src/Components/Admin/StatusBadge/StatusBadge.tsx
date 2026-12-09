@@ -35,6 +35,9 @@ const STATUS_STYLES: Record<string, string> = {
   NOT_YET_COMPETENT: 'bg-warning-100 text-warning-800',
   CERTIFIED: 'bg-success-100 text-success-800',
   NOT_APPLICABLE: 'bg-gray-100 text-gray-500',
+  PENDING_SIGN_OFF: 'bg-warning-100 text-warning-800',
+  ISSUED: 'bg-primary-100 text-primary-800',
+  EMAILED: 'bg-success-100 text-success-800',
 }
 
 interface StatusBadgeProps {

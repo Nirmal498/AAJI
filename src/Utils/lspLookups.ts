@@ -14,6 +14,9 @@ import type {
   LspAssessmentType,
   LspCandidateOverallStatus,
   LspCandidateStepNo,
+  LspCertificateEmailStatus,
+  LspCertificateHistoryAction,
+  LspCertificateStatus,
   LspEnrolledByRole,
   LspEnrollmentHistoryAction,
   LspEnrollmentStatus,
@@ -252,4 +255,36 @@ export const LSP_TIMELINE_ACTOR_ROLE_LABELS: Record<
   LSP_ADMIN: 'lsp.candidates.actorRole.LSP_ADMIN',
   ASSESSOR: 'lsp.candidates.actorRole.ASSESSOR',
   SYSTEM: 'lsp.candidates.actorRole.SYSTEM',
+}
+
+// ─── Certificates ────────────────────────────────────────────────────────────
+
+export const LSP_CERTIFICATE_STATUS_LABELS: Record<
+  LspCertificateStatus,
+  string
+> = {
+  PENDING_SIGN_OFF: 'admin.status.PENDING_SIGN_OFF',
+  ISSUED: 'admin.status.ISSUED',
+  EMAILED: 'admin.status.EMAILED',
+  REVOKED: 'admin.status.REVOKED',
+}
+
+export const LSP_CERTIFICATE_HISTORY_ACTION_LABELS: Record<
+  LspCertificateHistoryAction,
+  string
+> = {
+  GENERATED: 'lsp.certificates.historyAction.GENERATED',
+  ISSUED: 'lsp.certificates.historyAction.ISSUED',
+  EMAILED: 'lsp.certificates.historyAction.EMAILED',
+  RESENT: 'lsp.certificates.historyAction.RESENT',
+  REVOKED: 'lsp.certificates.historyAction.REVOKED',
+}
+
+export const LSP_CERTIFICATE_EMAIL_STATUS_LABELS: Record<
+  LspCertificateEmailStatus,
+  string
+> = {
+  SENT: 'lsp.certificates.emailStatus.SENT',
+  DELIVERED: 'lsp.certificates.emailStatus.DELIVERED',
+  FAILED: 'lsp.certificates.emailStatus.FAILED',
 }

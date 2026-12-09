@@ -814,3 +814,71 @@ export interface LspNotification {
   /** ISO 8601 date-time */
   createdAt: string
 }
+
+// ─── Certificates (Module 16) ────────────────────────────────────────────────
+
+/**
+ * Placeholder names (doc section 4.5.3). The SOW lists generation, numbering,
+ * digital certificate, PDF download, history, verification and email, but no
+ * statuses. REVOKED depends on the open question about who may revoke.
+ */
+export type LspCertificateStatus =
+  'PENDING_SIGN_OFF' | 'ISSUED' | 'EMAILED' | 'REVOKED'
+
+/** Certificates exist only after a successful assessment (SOW business rule). */
+export type LspCertificateResult = 'COMPETENT'
+
+export interface LspCertificateListItem {
+  id: string
+  /** Null until the certificate is numbered (pending sign-off) */
+  certificateNo: string | null
+  fullName: string
+  agentCode: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  result: LspCertificateResult
+  /** ISO 8601 date. Null until issued. */
+  issuedAt: string | null
+  /** ISO 8601 date. Null because the SOW gives no validity period. */
+  validUntil: string | null
+  status: LspCertificateStatus
+  /** Public verification link. Null until the certificate is issued. */
+  verificationUrl: string | null
+}
+
+export type LspCertificateHistoryAction =
+  'GENERATED' | 'ISSUED' | 'EMAILED' | 'RESENT' | 'REVOKED'
+
+export interface LspCertificateHistoryItem {
+  id: string
+  /** ISO 8601 date-time */
+  date: string
+  action: LspCertificateHistoryAction
+  performedBy: string
+  comment: string | null
+}
+
+export type LspCertificateEmailStatus = 'SENT' | 'DELIVERED' | 'FAILED'
+
+export interface LspCertificateEmailLogItem {
+  id: string
+  /** ISO 8601 date-time */
+  sentAt: string
+  recipientEmail: string
+  /** First send, or a resend by the LSP Admin */
+  trigger: 'INITIAL' | 'RESEND'
+  deliveryStatus: LspCertificateEmailStatus
+}
+
+export interface LspCertificatesQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  scheme?: Scheme
+  status?: LspCertificateStatus
+  /** Issue date range, ISO 8601 dates */
+  dateFrom?: string
+  dateTo?: string
+}

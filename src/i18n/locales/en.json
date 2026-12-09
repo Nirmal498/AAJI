@@ -406,7 +406,11 @@
       "COMPETENT": "Competent",
       "NOT_YET_COMPETENT": "Not yet competent",
       "CERTIFIED": "Certified",
-      "NOT_APPLICABLE": "Not applicable"
+      "NOT_APPLICABLE": "Not applicable",
+      "PENDING_SIGN_OFF": "Pending sign-off",
+      "ISSUED": "Issued",
+      "EMAILED": "Emailed",
+      "REVOKED": "Revoked"
     },
     "lookups": {
       "gender": {
@@ -559,7 +563,9 @@
       "aplStateInvalid": "The submission is not in a state that allows this action.",
       "aplChecklistIncomplete": "Every checklist item must be Yes, or N/A with a reason.",
       "aplDecisionIncomplete": "Required fields are missing.",
-      "candidateNotFound": "Candidate not found."
+      "candidateNotFound": "Candidate not found.",
+      "certificateNotFound": "Certificate not found.",
+      "certificateNotDeliverable": "Only an issued certificate can be downloaded or emailed."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -3445,6 +3451,93 @@
           "title": "Certificate issued",
           "body": "Certificate {{certificateNumber}} was issued to {{name}}."
         }
+      }
+    },
+    "certificates": {
+      "title": "Certificates",
+      "description": "Monitor e-certificates issued after a successful assessment, with their history and email log.",
+      "search": "Search",
+      "searchPlaceholder": "Certificate no., agent name, agent code or company",
+      "emptyMessage": "No certificates match your filters.",
+      "validUntilTbc": "To be confirmed",
+      "notIssued": "Not issued yet",
+      "errors": {
+        "loadList": "The certificates could not be loaded.",
+        "resend": "The certificate could not be emailed."
+      },
+      "filters": {
+        "scheme": "Scheme",
+        "status": "Status",
+        "dateFrom": "Issued from",
+        "dateTo": "Issued to"
+      },
+      "columns": {
+        "certificateNo": "Certificate no.",
+        "fullName": "Agent name",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "result": "Result",
+        "issuedAt": "Issue date",
+        "validUntil": "Valid until",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View certificate {{no}}",
+        "downloadPdf": "Download PDF of {{no}}",
+        "history": "View history of {{no}}",
+        "resend": "Email {{no}} to the holder again"
+      },
+      "toast": {
+        "downloaded": "The PDF of certificate {{no}} was downloaded.",
+        "resent": "Certificate {{no}} was emailed again."
+      },
+      "detail": {
+        "title": "Certificate details",
+        "summary": "Certificate",
+        "agentCode": "Agent code",
+        "verification": "Verification",
+        "verificationHint": "Anyone can check this certificate with its number on the public verification link. A QR code for this link is optional in the SOW.",
+        "verificationUrl": "Verification link",
+        "verificationUnavailable": "Available once the certificate is issued.",
+        "history": "Certificate history",
+        "emailLog": "Email log",
+        "emailEmpty": "No email has been sent for this certificate yet.",
+        "errors": {
+          "load": "This section could not be loaded."
+        }
+      },
+      "history": {
+        "title": "Certificate history",
+        "empty": "No history yet.",
+        "columns": {
+          "date": "Date",
+          "action": "Action",
+          "performedBy": "Performed by",
+          "comment": "Comment"
+        }
+      },
+      "emailLogColumns": {
+        "sentAt": "Sent at",
+        "recipient": "Recipient",
+        "trigger": "Trigger",
+        "deliveryStatus": "Delivery status"
+      },
+      "emailTrigger": {
+        "INITIAL": "First send",
+        "RESEND": "Resent by LSP Admin"
+      },
+      "emailStatus": {
+        "SENT": "Sent",
+        "DELIVERED": "Delivered",
+        "FAILED": "Failed"
+      },
+      "historyAction": {
+        "GENERATED": "Generated",
+        "ISSUED": "Issued",
+        "EMAILED": "Emailed",
+        "RESENT": "Emailed again",
+        "REVOKED": "Revoked"
       }
     }
   }

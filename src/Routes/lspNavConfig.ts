@@ -68,7 +68,7 @@ export const lspNav: LspNavLeaf[] = [
     path: AppPaths.LSP_CERTIFICATES,
     icon: Award,
     sowModule: 16,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'lsp.nav.items.notifications',

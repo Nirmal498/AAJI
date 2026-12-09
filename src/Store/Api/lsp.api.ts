@@ -10,6 +10,7 @@ import {
 } from '@project/Mocks/AajiAdmin/mockEngine'
 import { getAplVerificationsDb } from '@project/Mocks/LspAdmin/aplVerificationsDb'
 import { getCandidatesDb } from '@project/Mocks/LspAdmin/candidatesDb'
+import { getCertificatesDb } from '@project/Mocks/LspAdmin/certificatesDb'
 import { getLspDashboard } from '@project/Mocks/LspAdmin/dashboardDb'
 import { getEnrollmentsDb } from '@project/Mocks/LspAdmin/enrollmentsDb'
 import { getNotificationsDb } from '@project/Mocks/LspAdmin/notificationsDb'
@@ -29,6 +30,7 @@ import {
   STATUS_AFTER_DECISION,
   waitingDaysSince,
 } from '@project/Pages/Lsp/AplVerifications/aplRules'
+import { canDeliverCertificate } from '@project/Pages/Lsp/Certificates/certificateRules'
 import { canDecideEnrollment } from '@project/Pages/Lsp/Enrollments/enrollmentRules'
 import { getLspReportDefinition } from '@project/Pages/Lsp/Reports/reportConfig'
 import {
@@ -66,6 +68,10 @@ import type {
   LspCandidateListItem,
   LspCandidatesQueryArgs,
   LspCandidateTimeline,
+  LspCertificateEmailLogItem,
+  LspCertificateHistoryItem,
+  LspCertificateListItem,
+  LspCertificatesQueryArgs,
   LspDashboardSummary,
   LspEnrollmentHistoryAction,
   LspEnrollmentHistoryItem,
@@ -104,6 +110,9 @@ export type LspApiTagType =
   | 'LspCandidate'
   | 'LspReport'
   | 'LspNotification'
+  | 'LspCertificate'
+  | 'LspCertificateHistory'
+  | 'LspCertificateEmailLog'
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -354,6 +363,9 @@ const lspApi = createApi({
     'LspCandidate',
     'LspReport',
     'LspNotification',
+    'LspCertificate',
+    'LspCertificateHistory',
+    'LspCertificateEmailLog',
   ] satisfies LspApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -1107,6 +1119,134 @@ const lspApi = createApi({
       invalidatesTags: [{ type: 'LspNotification', id: 'LIST' }],
     }),
 
+    // ── Certificates (Module 16) ────────────────────────────────────────────
+
+    getLspCertificates: builder.query<
+      ListResponse<LspCertificateListItem>,
+      LspCertificatesQueryArgs
+    >({
+      queryFn: async (args) => {
+        await mockDelay()
+        const result = runListQuery(getCertificatesDb().certificates, args, {
+          searchFields: (row) => [
+            row.certificateNo,
+            row.fullName,
+            row.agentCode,
+            row.companyName,
+          ],
+          sorters: {
+            certificateNo: (row) => row.certificateNo,
+            fullName: (row) => row.fullName,
+            companyName: (row) => row.companyName,
+            scheme: (row) => row.scheme,
+            result: (row) => row.result,
+            issuedAt: (row) => row.issuedAt,
+            validUntil: (row) => row.validUntil,
+            status: (row) => row.status,
+          },
+          predicate: (row) =>
+            (!args.status || row.status === args.status) &&
+            (!args.scheme || row.scheme === args.scheme) &&
+            (!args.dateFrom ||
+              (row.issuedAt !== null && row.issuedAt >= args.dateFrom)) &&
+            (!args.dateTo ||
+              (row.issuedAt !== null && row.issuedAt <= args.dateTo)),
+        })
+        return { data: structuredClone(result) }
+      },
+      providesTags: (result) => [
+        { type: 'LspCertificate', id: 'LIST' },
+        ...(result?.data ?? []).map(({ id }) => ({
+          type: 'LspCertificate' as const,
+          id,
+        })),
+      ],
+    }),
+
+    getLspCertificateHistory: builder.query<
+      LspCertificateHistoryItem[],
+      string
+    >({
+      queryFn: async (id) => {
+        await mockDelay()
+        const { certificates, history } = getCertificatesDb()
+        return certificates.some((item) => item.id === id)
+          ? { data: structuredClone(history[id] ?? []) }
+          : mockError(404, 'certificateNotFound', 'Certificate not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'LspCertificateHistory', id },
+      ],
+    }),
+
+    getLspCertificateEmailLog: builder.query<
+      LspCertificateEmailLogItem[],
+      string
+    >({
+      queryFn: async (id) => {
+        await mockDelay()
+        const { certificates, emailLog } = getCertificatesDb()
+        return certificates.some((item) => item.id === id)
+          ? { data: structuredClone(emailLog[id] ?? []) }
+          : mockError(404, 'certificateNotFound', 'Certificate not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'LspCertificateEmailLog', id },
+      ],
+    }),
+
+    /** Email the certificate to the holder again (SOW: email certificate). */
+    resendLspCertificate: builder.mutation<LspCertificateListItem, string>({
+      queryFn: async (id, api) => {
+        await mockDelay()
+        const db = getCertificatesDb()
+        const target = db.certificates.find((item) => item.id === id)
+        if (!target) {
+          return mockError(404, 'certificateNotFound', 'Certificate not found.')
+        }
+        if (!canDeliverCertificate(target.status)) {
+          return mockError(
+            409,
+            'certificateNotDeliverable',
+            'Only an issued certificate can be emailed.'
+          )
+        }
+        const now = new Date().toISOString()
+        const stamp = String(Date.now())
+        const previous = db.emailLog[id]?.[0]
+        db.emailLog[id] = [
+          {
+            id: `${id}-m${stamp}`,
+            sentAt: now,
+            recipientEmail:
+              previous?.recipientEmail ??
+              `${target.fullName.toLowerCase().replaceAll(' ', '.')}@example.com`,
+            trigger: 'RESEND',
+            deliveryStatus: 'SENT',
+          },
+          ...(db.emailLog[id] ?? []),
+        ]
+        db.history[id] = [
+          {
+            id: `${id}-h${stamp}`,
+            date: now,
+            action: 'RESENT',
+            performedBy: performerName(api.getState()),
+            comment: null,
+          },
+          ...(db.history[id] ?? []),
+        ]
+        target.status = 'EMAILED'
+        return { data: structuredClone(target) }
+      },
+      invalidatesTags: (_result, _error, id) => [
+        { type: 'LspCertificate', id },
+        { type: 'LspCertificate', id: 'LIST' },
+        { type: 'LspCertificateHistory', id },
+        { type: 'LspCertificateEmailLog', id },
+      ],
+    }),
+
     // ── Enrollments (Modules 8 and 9) ───────────────────────────────────────
 
     getLspEnrollments: builder.query<
@@ -1278,6 +1418,10 @@ export const {
   useGetAplVerificationQuery,
   useGetAplVerificationsQuery,
   useGetCandidatesQuery,
+  useGetLspCertificateEmailLogQuery,
+  useGetLspCertificateHistoryQuery,
+  useGetLspCertificatesQuery,
+  useResendLspCertificateMutation,
   useGetLspNotificationsQuery,
   useGetLspReportCatalogQuery,
   useGetLspReportQuery,

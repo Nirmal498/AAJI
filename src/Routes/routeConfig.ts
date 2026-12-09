@@ -205,6 +205,9 @@ const LspReportViewPage = lazy(
 const LspNotificationsPage = lazy(
   () => import('@project/Pages/Lsp/Notifications/LspNotificationsPage')
 )
+const LspCertificatesListPage = lazy(
+  () => import('@project/Pages/Lsp/Certificates/CertificatesListPage')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -995,6 +998,15 @@ const lspRoutes: RouteConfig[] = [
     component: LspReportViewPage,
     layout: 'lsp',
     label: 'Report',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Certificates (Module 16)
+  {
+    path: AppPaths.LSP_CERTIFICATES,
+    component: LspCertificatesListPage,
+    layout: 'lsp',
+    label: 'Certificates',
     showInNav: false,
     roles: LSP_ROLES,
   },
