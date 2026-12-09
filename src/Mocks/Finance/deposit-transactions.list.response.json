@@ -1,0 +1,231 @@
+{
+  "data": [
+    {
+      "id": "fn-dp-2001",
+      "companyId": "cmp-002",
+      "submittedAt": "2026-11-25T03:00:00.000Z",
+      "transferDate": "2026-11-24",
+      "amount": 10000000,
+      "currency": "IDR",
+      "bankReference": "BCA-55120871",
+      "status": "APPROVED",
+      "remark": null,
+      "submittedBy": "Agus Pratama",
+      "proof": {
+        "fileName": "bca-55120871.pdf",
+        "sizeBytes": 190000,
+        "mimeType": "application/pdf"
+      },
+      "verifiedBy": "Hendra Kusuma",
+      "verifiedAt": "2026-11-27T04:15:00.000Z",
+      "history": [
+        {
+          "id": "fn-dp-2001-h2",
+          "date": "2026-11-27T04:15:00.000Z",
+          "action": "APPROVED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "fn-dp-2001-h1",
+          "date": "2026-11-25T03:00:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Agus Pratama",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "fn-dp-2002",
+      "companyId": "cmp-002",
+      "submittedAt": "2026-12-07T02:40:00.000Z",
+      "transferDate": "2026-12-06",
+      "amount": 7500000,
+      "currency": "IDR",
+      "bankReference": "BCA-55129034",
+      "status": "PENDING",
+      "remark": null,
+      "submittedBy": "Agus Pratama",
+      "proof": {
+        "fileName": "bca-55129034.jpg",
+        "sizeBytes": 356000,
+        "mimeType": "image/jpeg"
+      },
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "id": "fn-dp-2002-h1",
+          "date": "2026-12-07T02:40:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Agus Pratama",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "fn-dp-3001",
+      "companyId": "cmp-003",
+      "submittedAt": "2026-11-26T05:10:00.000Z",
+      "transferDate": "2026-11-26",
+      "amount": 5000000,
+      "currency": "IDR",
+      "bankReference": "MDR-7781022",
+      "status": "APPROVED",
+      "remark": null,
+      "submittedBy": "Melati Kusuma",
+      "proof": {
+        "fileName": "mdr-7781022.pdf",
+        "sizeBytes": 190000,
+        "mimeType": "application/pdf"
+      },
+      "verifiedBy": "Hendra Kusuma",
+      "verifiedAt": "2026-11-27T06:00:00.000Z",
+      "history": [
+        {
+          "id": "fn-dp-3001-h2",
+          "date": "2026-11-27T06:00:00.000Z",
+          "action": "APPROVED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "fn-dp-3001-h1",
+          "date": "2026-11-26T05:10:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Melati Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "fn-dp-3002",
+      "companyId": "cmp-003",
+      "submittedAt": "2026-12-04T03:30:00.000Z",
+      "transferDate": "2026-12-03",
+      "amount": 5000000,
+      "currency": "IDR",
+      "bankReference": "MDR-7781950",
+      "status": "RETURNED",
+      "remark": "The amount on the transfer proof (Rp 4,500,000) does not match the amount entered.",
+      "submittedBy": "Melati Kusuma",
+      "proof": {
+        "fileName": "mdr-7781950.png",
+        "sizeBytes": 120000,
+        "mimeType": "image/png"
+      },
+      "verifiedBy": "Hendra Kusuma",
+      "verifiedAt": "2026-12-05T02:20:00.000Z",
+      "history": [
+        {
+          "id": "fn-dp-3002-h2",
+          "date": "2026-12-05T02:20:00.000Z",
+          "action": "RETURNED",
+          "performedBy": "Hendra Kusuma",
+          "comment": "The amount on the transfer proof (Rp 4,500,000) does not match the amount entered."
+        },
+        {
+          "id": "fn-dp-3002-h1",
+          "date": "2026-12-04T03:30:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Melati Kusuma",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "fn-dp-4001",
+      "companyId": "cmp-004",
+      "submittedAt": "2026-11-27T01:50:00.000Z",
+      "transferDate": "2026-11-26",
+      "amount": 2500000,
+      "currency": "IDR",
+      "bankReference": "BNI-3310457",
+      "status": "APPROVED",
+      "remark": null,
+      "submittedBy": "Yohanes Siregar",
+      "proof": {
+        "fileName": "bni-3310457.pdf",
+        "sizeBytes": 190000,
+        "mimeType": "application/pdf"
+      },
+      "verifiedBy": "Hendra Kusuma",
+      "verifiedAt": "2026-11-28T03:10:00.000Z",
+      "history": [
+        {
+          "id": "fn-dp-4001-h2",
+          "date": "2026-11-28T03:10:00.000Z",
+          "action": "APPROVED",
+          "performedBy": "Hendra Kusuma",
+          "comment": null
+        },
+        {
+          "id": "fn-dp-4001-h1",
+          "date": "2026-11-27T01:50:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Yohanes Siregar",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "fn-dp-4002",
+      "companyId": "cmp-004",
+      "submittedAt": "2026-12-08T04:05:00.000Z",
+      "transferDate": "2026-12-08",
+      "amount": 2500000,
+      "currency": "IDR",
+      "bankReference": "BNI-3310988",
+      "status": "PENDING",
+      "remark": null,
+      "submittedBy": "Yohanes Siregar",
+      "proof": {
+        "fileName": "bni-3310988.pdf",
+        "sizeBytes": 190000,
+        "mimeType": "application/pdf"
+      },
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "id": "fn-dp-4002-h1",
+          "date": "2026-12-08T04:05:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Yohanes Siregar",
+          "comment": null
+        }
+      ]
+    },
+    {
+      "id": "fn-dp-5001",
+      "companyId": "cmp-005",
+      "submittedAt": "2026-12-08T06:20:00.000Z",
+      "transferDate": "2026-12-07",
+      "amount": 5000000,
+      "currency": "IDR",
+      "bankReference": "BRI-90021337",
+      "status": "PENDING",
+      "remark": null,
+      "submittedBy": "Dian Permata",
+      "proof": {
+        "fileName": "bri-90021337.jpg",
+        "sizeBytes": 402000,
+        "mimeType": "image/jpeg"
+      },
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "id": "fn-dp-5001-h1",
+          "date": "2026-12-08T06:20:00.000Z",
+          "action": "SUBMITTED",
+          "performedBy": "Dian Permata",
+          "comment": null
+        }
+      ]
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "total": 7
+}

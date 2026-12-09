@@ -475,6 +475,40 @@
         "decidedAt": null,
         "comment": null
       }
+    },
+    "agr-0023": {
+      "id": "agr-0023",
+      "sequenceNumber": 23,
+      "fullName": "Fajar Nugroho",
+      "agentCode": "AGT-10023",
+      "nik": "3171021003901234",
+      "companyId": "cmp-001",
+      "companyName": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "classification": "EXISTING_AGENT",
+      "formTrack": "PORTFOLIO",
+      "officeCity": "Jakarta Selatan",
+      "position": "M1",
+      "productType": "L",
+      "picApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Rina Wulandari",
+        "decidedAt": "2026-12-01T05:20:00.000Z",
+        "comment": "Data verified against company records."
+      },
+      "adminApproval": {
+        "status": "APPROVED",
+        "decidedBy": "Anita Pramesti",
+        "decidedAt": "2026-12-02T08:00:00.000Z",
+        "comment": "Documents verified."
+      },
+      "financialVerificationStatus": "PENDING",
+      "eligibilityStatus": "PENDING",
+      "eligibilityDecision": {
+        "decidedBy": null,
+        "decidedAt": null,
+        "comment": null
+      }
     }
   }
 }

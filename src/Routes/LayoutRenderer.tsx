@@ -3,6 +3,7 @@ import type React from 'react'
 
 import AdminLayout from '@project/Components/Layouts/AdminLayout'
 import CompanyPicLayout from '@project/Components/Layouts/CompanyPicLayout'
+import FinanceLayout from '@project/Components/Layouts/FinanceLayout'
 import LspLayout from '@project/Components/Layouts/LspLayout'
 import MainLayout from '@project/Components/Layouts/MainLayout'
 import type { RouteConfig } from '@project/Types/Features/routes'
@@ -36,6 +37,12 @@ const LayoutRenderer = ({
         <LspLayout>
           <Outlet />
         </LspLayout>
+      )
+    case 'finance':
+      return (
+        <FinanceLayout>
+          <Outlet />
+        </FinanceLayout>
       )
     case 'main':
       return (

@@ -9,6 +9,7 @@ import { SectionCard } from '@project/Components/Admin/SectionCard'
 import { Button } from '@project/Components/Common/Button'
 import { Input } from '@project/Components/Common/Input'
 import Loader from '@project/Components/Common/Loader'
+import { Select } from '@project/Components/Common/Select'
 import { useAppTranslation } from '@project/i18n'
 import { AppPaths } from '@project/Routes/paths'
 import {
@@ -86,7 +87,7 @@ const Stepper: React.FC<{ step: Step }> = ({ step }) => {
 }
 
 /**
- * Enrol eligible agents (SOW Module 8) on a page. Schedule first, because its
+ * Enroll eligible agents (SOW Module 8) on a page. Schedule first, because its
  * scheme and form track decide which agents can join; then the agents; then a
  * preview of the session the system assigns, before the requests are sent to
  * the LSP Admin for approval.
@@ -203,66 +204,44 @@ const EnrolPage: React.FC = () => {
     }
   }
 
-  const segment = (pressed: boolean) =>
-    `rounded-md px-3 py-1.5 text-sm font-medium focus:ring-2 focus:ring-primary-300 focus:outline-none ${
-      pressed
-        ? 'bg-white text-gray-900 shadow-sm'
-        : 'text-gray-600 hover:text-gray-900'
-    }`
-
   // ── Step 1 · schedule ──────────────────────────────────────────────────────
   const stepSchedule = (
     <SectionCard title={t(`${KEY}.wizard.steps.schedule`)}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div
-          role="group"
-          aria-label={t(`${KEY}.wizard.track`)}
-          className="flex flex-wrap gap-1 rounded-lg bg-gray-100 p-1"
-        >
-          {TRACKS.map((item) => {
-            const pressed =
-              item.scheme === active.scheme &&
-              item.formTrack === active.formTrack
-            return (
-              <button
-                key={`${item.scheme}-${item.formTrack}`}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => {
-                  chooseTrack(item)
-                }}
-                className={segment(pressed)}
-              >
-                {item.scheme} · {labelOf(t, FORM_TRACK_LABELS, item.formTrack)}
-                <span className="ml-1.5 rounded-full bg-gray-200 px-1.5 text-xs text-gray-700">
-                  {t(`${KEY}.wizard.waiting`, {
-                    count: countFor(item.scheme, item.formTrack),
-                  })}
-                </span>
-              </button>
-            )
-          })}
+      <div className="mb-4 grid grid-cols-1 items-end gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="xl:col-span-2">
+          <Select
+            label={t(`${KEY}.wizard.track`)}
+            fullWidth
+            options={TRACKS.map((item) => ({
+              value: `${item.scheme}|${item.formTrack}`,
+              label: `${item.scheme} · ${labelOf(t, FORM_TRACK_LABELS, item.formTrack)} (${t(
+                `${KEY}.wizard.waiting`,
+                { count: countFor(item.scheme, item.formTrack) }
+              )})`,
+            }))}
+            value={`${active.scheme}|${active.formTrack}`}
+            onChange={(event) => {
+              const next = TRACKS.find(
+                (item) =>
+                  `${item.scheme}|${item.formTrack}` === event.target.value
+              )
+              if (next) chooseTrack(next)
+            }}
+          />
         </div>
-        <div
-          role="group"
-          aria-label={t(`${KEY}.wizard.mode`)}
-          className="flex gap-1 rounded-lg bg-gray-100 p-1"
-        >
-          {(['', 'ONLINE', 'OFFLINE'] as const).map((value) => (
-            <button
-              key={value || 'ALL'}
-              type="button"
-              aria-pressed={mode === value}
-              onClick={() => {
-                setMode(value)
-                setScheduleId(null)
-              }}
-              className={segment(mode === value)}
-            >
-              {value ? t(`${KEY}.mode.${value}`) : t('admin.common.all')}
-            </button>
-          ))}
-        </div>
+        <Select
+          label={t(`${KEY}.wizard.mode`)}
+          fullWidth
+          options={(['', 'ONLINE', 'OFFLINE'] as const).map((value) => ({
+            value,
+            label: value ? t(`${KEY}.mode.${value}`) : t('admin.common.all'),
+          }))}
+          value={mode}
+          onChange={(event) => {
+            setMode(event.target.value as LspSessionMode | '')
+            setScheduleId(null)
+          }}
+        />
       </div>
 
       {isLoadingSchedules && !schedules ? (

@@ -1,0 +1,18 @@
+{
+  "data": {
+    "currency": "IDR",
+    "feePerCandidate": 2500000,
+    "taxRatePercent": 11,
+    "issuer": {
+      "name": "Asosiasi Asuransi Jiwa Indonesia (AAJI)",
+      "npwp": "[NPWP to be confirmed]",
+      "address": "[Address to be confirmed]"
+    },
+    "companyNpwp": {
+      "cmp-001": "0013456789012000",
+      "cmp-002": "0024567890123000",
+      "cmp-003": "0035678901234000",
+      "cmp-004": "0046789012345000"
+    }
+  }
+}

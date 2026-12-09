@@ -413,7 +413,8 @@
       "REVOKED": "Dicabut",
       "SENT": "Terkirim",
       "FAILED": "Gagal",
-      "QUEUED": "Dalam antrean"
+      "QUEUED": "Dalam antrean",
+      "NOT_SUBMITTED": "Belum dikirim"
     },
     "lookups": {
       "gender": {
@@ -569,7 +570,31 @@
       "candidateNotFound": "Kandidat tidak ditemukan.",
       "certificateNotFound": "Sertifikat tidak ditemukan.",
       "certificateNotDeliverable": "Hanya sertifikat yang sudah diterbitkan yang dapat diunduh atau diemail.",
-      "invitationNotResendable": "Undangan hanya dapat dikirim ulang untuk kandidat yang sudah terdaftar."
+      "invitationNotResendable": "Undangan hanya dapat dikirim ulang untuk kandidat yang sudah terdaftar.",
+      "depositNotFound": "Transaksi deposit tidak ditemukan.",
+      "depositAlreadyDecided": "Keputusan untuk deposit ini sudah dicatat.",
+      "remarkRequired": "Catatan wajib diisi saat mengembalikan deposit.",
+      "candidatesRequired": "Pilih minimal satu kandidat.",
+      "remarkTooLong": "Catatan terlalu panjang.",
+      "candidateNotDue": "Kandidat yang dipilih tidak lagi menunggu pemotongan biaya. Muat ulang halaman.",
+      "insufficientBalance": "Saldo perusahaan tidak cukup untuk pemotongan ini.",
+      "deductionNotFound": "Pemotongan tidak ditemukan.",
+      "invoiceNotFound": "Faktur tidak ditemukan.",
+      "invoiceNotDraft": "Hanya draf faktur yang dapat diubah.",
+      "billToNameInvalid": "Masukkan nama penagihan.",
+      "npwpInvalid": "Masukkan NPWP yang valid.",
+      "billToAddressInvalid": "Masukkan alamat penagihan.",
+      "notesTooLong": "Catatan terlalu panjang.",
+      "invoiceAlreadyIssued": "Faktur sudah diterbitkan.",
+      "npwpMissing": "Tambahkan NPWP perusahaan sebelum menerbitkan faktur.",
+      "invoiceNotIssued": "Terbitkan faktur terlebih dahulu.",
+      "taxInvoiceNumberInvalid": "Masukkan nomor faktur pajak yang valid.",
+      "taxInvoiceNumberUsed": "Nomor faktur pajak ini sudah dicatat pada faktur lain.",
+      "taxInvoiceDateInvalid": "Tanggal faktur pajak harus antara tanggal terbit dan hari ini.",
+      "cortaxNotReady": "Terbitkan faktur dan catat nomor faktur pajak terlebih dahulu.",
+      "cortaxAlreadySubmitted": "Faktur sudah dikirim ke CORTAX.",
+      "cortaxNotSubmitted": "Faktur tidak sedang menunggu CORTAX.",
+      "taxInvoiceMissing": "Catat nomor faktur pajak sebelum mengirim faktur."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -2339,7 +2364,25 @@
       "dialog": {
         "pendingNote_other": "Anda sudah memiliki {{count}} top-up yang menunggu verifikasi. Periksa sebelum mentransfer lagi."
       },
-      "back": "Kembali ke Top-Up Deposit"
+      "back": "Kembali ke Top-Up Deposit",
+      "invoices": {
+        "title": "Faktur dari Keuangan AAJI",
+        "description": "Keuangan AAJI memotong biaya sertifikasi kandidat yang disetujui dari saldo Anda dan mengirim faktur untuk setiap pemotongan.",
+        "loadError": "Faktur tidak dapat dimuat.",
+        "empty": "Belum ada faktur.",
+        "columns": {
+          "invoiceNumber": "Faktur",
+          "sentAt": "Diterima",
+          "candidates": "Kandidat",
+          "total": "Total",
+          "taxInvoiceNumber": "Nomor faktur pajak",
+          "actions": "Tindakan"
+        },
+        "view": "Lihat faktur {{number}}",
+        "viewShort": "Lihat",
+        "back": "Kembali ke Manajemen Deposit",
+        "receivedOn": "Diterima dari Keuangan AAJI pada {{date}}."
+      }
     },
     "candidateEnrollment": {
       "title": "Pendaftaran Kandidat",
@@ -3537,6 +3580,445 @@
         "RESENT": "Diemail ulang",
         "REVOKED": "Dicabut"
       }
+    }
+  },
+  "finance": {
+    "nav": {
+      "title": "Keuangan AAJI",
+      "ariaLabel": "Navigasi Keuangan",
+      "expand": "Perluas sidebar",
+      "collapse": "Ciutkan sidebar",
+      "closeMenu": "Tutup navigasi",
+      "items": {
+        "dashboard": "Dasbor",
+        "depositVerification": "Verifikasi Deposit",
+        "feeDeductions": "Pemotongan Biaya",
+        "invoices": "Faktur",
+        "reports": "Laporan"
+      }
+    },
+    "common": {
+      "all": "Semua",
+      "retry": "Coba lagi",
+      "resetFilters": "Atur ulang filter",
+      "moreFilters": "Filter lainnya",
+      "cancel": "Batal"
+    },
+    "validation": {
+      "remarkRequired": "Masukkan catatan untuk PIC Perusahaan.",
+      "remarkMax": "Gunakan paling banyak {{max}} karakter.",
+      "candidatesRequired": "Pilih minimal satu kandidat.",
+      "balanceTooLow_other": "Saldo hanya cukup untuk {{count}} kandidat. Pilih lebih sedikit kandidat.",
+      "taxInvoiceNumberRequired": "Masukkan nomor faktur pajak.",
+      "taxInvoiceNumberInvalid": "Masukkan 16 atau 17 digit. Titik dan tanda hubung diperbolehkan.",
+      "taxInvoiceDateRequired": "Masukkan tanggal faktur pajak.",
+      "taxInvoiceDateRange": "Tanggal harus antara tanggal terbit dan hari ini.",
+      "billToNameRequired": "Masukkan nama penagihan.",
+      "billToAddressRequired": "Masukkan alamat penagihan.",
+      "npwpRequired": "Masukkan NPWP perusahaan.",
+      "npwpInvalid": "Masukkan 15 atau 16 digit. Titik dan tanda hubung diperbolehkan.",
+      "tooLong": "Gunakan paling banyak {{max}} karakter."
+    },
+    "errors": {
+      "loadList": "Daftar tidak dapat dimuat.",
+      "loadDetail": "Data tidak dapat dimuat.",
+      "loadDashboard": "Dasbor tidak dapat dimuat.",
+      "decisionFailed": "Keputusan tidak dapat disimpan. Coba lagi.",
+      "deductionFailed": "Pemotongan tidak dapat diproses. Coba lagi.",
+      "invoiceFailed": "Faktur tidak dapat diperbarui. Coba lagi."
+    },
+    "history": {
+      "empty": "Belum ada riwayat.",
+      "columns": {
+        "date": "Tanggal",
+        "action": "Tindakan",
+        "performedBy": "Dilakukan oleh",
+        "comment": "Catatan"
+      }
+    },
+    "historyAction": {
+      "deposit": {
+        "SUBMITTED": "Diajukan oleh PIC Perusahaan",
+        "RESUBMITTED": "Diperbaiki dan diajukan ulang",
+        "APPROVED": "Disetujui oleh Keuangan AAJI",
+        "RETURNED": "Dikembalikan ke PIC Perusahaan"
+      },
+      "invoice": {
+        "GENERATED": "Dibuat dari pemotongan biaya",
+        "UPDATED": "Data penagihan diperbarui",
+        "ISSUED": "Faktur diterbitkan",
+        "TAX_INVOICE_CAPTURED": "Nomor faktur pajak dicatat",
+        "CORTAX_SUBMITTED": "Dikirim ke CORTAX",
+        "CORTAX_CONFIRMED": "Dikonfirmasi oleh CORTAX",
+        "SENT_TO_PIC": "Dikirim ke PIC Perusahaan"
+      }
+    },
+    "dashboard": {
+      "title": "Dasbor",
+      "description": "Deposit yang perlu diverifikasi, biaya yang perlu dipotong, dan faktur yang perlu diproses.",
+      "queueTitle": "Menunggu tindakan Anda",
+      "metrics": {
+        "pendingDeposits": "Deposit untuk diverifikasi",
+        "candidatesAwaitingDeduction": "Kandidat menunggu pemotongan biaya",
+        "draftInvoices": "Draf faktur untuk diterbitkan",
+        "awaitingTaxInvoice": "Faktur terbit tanpa nomor faktur pajak",
+        "awaitingSend": "Faktur siap dikirim",
+        "returnedDeposits": "Deposit dikembalikan (menunggu PIC)",
+        "companiesWithShortfall": "Perusahaan dengan kekurangan saldo"
+      },
+      "amountsTitle": "Jumlah",
+      "amounts": {
+        "pending": "Menunggu verifikasi",
+        "pendingHint": "Top-up yang diajukan tetapi belum diputuskan.",
+        "approved": "Deposit disetujui",
+        "approvedHint": "Semua top-up yang disetujui, seluruh perusahaan.",
+        "deducted": "Biaya dipotong",
+        "deductedHint": "Biaya sertifikasi yang dipotong dari saldo perusahaan."
+      },
+      "activityTitle": "Aktivitas terbaru",
+      "activityEmpty": "Belum ada aktivitas.",
+      "activityBy": "{{actor}} · {{date}}",
+      "activity": {
+        "DEPOSIT_SUBMITTED": "Top-up diajukan",
+        "DEPOSIT_APPROVED": "Top-up disetujui",
+        "DEPOSIT_RETURNED": "Top-up dikembalikan",
+        "FEE_DEDUCTED": "Biaya dipotong",
+        "INVOICE_ISSUED": "Faktur diterbitkan",
+        "INVOICE_SENT": "Faktur dikirim ke PIC Perusahaan"
+      }
+    },
+    "depositVerification": {
+      "title": "Verifikasi Deposit",
+      "description": "Periksa setiap top-up dengan bukti transfer, lalu setujui atau kembalikan ke PIC Perusahaan.",
+      "search": "Cari",
+      "searchPlaceholder": "Referensi bank, perusahaan, atau pengaju",
+      "filters": {
+        "status": "Status",
+        "company": "Perusahaan",
+        "submittedFrom": "Diajukan dari",
+        "submittedTo": "Diajukan sampai"
+      },
+      "columns": {
+        "submittedAt": "Diajukan",
+        "company": "Perusahaan",
+        "bankReference": "Referensi bank",
+        "transferDate": "Tanggal transfer",
+        "amount": "Jumlah",
+        "submittedBy": "Diajukan oleh",
+        "status": "Status",
+        "actions": "Tindakan"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "approve": "Setujui {{name}}",
+        "return": "Kembalikan {{name}}",
+        "decided": "Sudah diputuskan"
+      },
+      "emptyMessage": "Tidak ada deposit yang cocok.",
+      "toast": {
+        "APPROVED": "Top-up {{amount}} dari {{company}} disetujui.",
+        "RETURNED": "Top-up {{amount}} dikembalikan ke {{company}}."
+      },
+      "dialog": {
+        "company": "Perusahaan",
+        "amount": "Jumlah",
+        "bankReference": "Referensi bank",
+        "APPROVED": {
+          "title": "Setujui top-up",
+          "text": "Jumlah ini ditambahkan ke saldo perusahaan dan dapat digunakan untuk pemotongan biaya.",
+          "commentLabel": "Catatan (opsional)",
+          "confirm": "Setujui"
+        },
+        "RETURNED": {
+          "title": "Kembalikan top-up",
+          "text": "PIC Perusahaan melihat catatan Anda, memperbaiki top-up, lalu mengajukannya ulang.",
+          "commentLabel": "Catatan untuk PIC Perusahaan",
+          "confirm": "Kembalikan"
+        }
+      }
+    },
+    "depositDetail": {
+      "back": "Kembali ke Verifikasi Deposit",
+      "status": "Status",
+      "approve": "Setujui",
+      "return": "Kembalikan",
+      "sections": {
+        "transaction": "Detail top-up",
+        "proof": "Bukti transfer",
+        "decision": "Keputusan Keuangan",
+        "account": "Saldo perusahaan",
+        "history": "Riwayat"
+      },
+      "fields": {
+        "company": "Perusahaan",
+        "amount": "Jumlah",
+        "transferDate": "Tanggal transfer",
+        "bankReference": "Referensi bank",
+        "submittedBy": "Diajukan oleh",
+        "submittedAt": "Diajukan pada",
+        "verifiedBy": "Diputuskan oleh",
+        "verifiedAt": "Diputuskan pada",
+        "remark": "Catatan",
+        "balance": "Saldo saat ini",
+        "candidatesDue": "Biaya terutang"
+      },
+      "proofHint": "Bandingkan jumlah, tanggal, dan referensi pada bukti dengan detail di atas.",
+      "final": {
+        "PENDING": "Menunggu keputusan Anda.",
+        "APPROVED": "Disetujui. Jumlah ini termasuk dalam saldo perusahaan.",
+        "RETURNED": "Dikembalikan. PIC Perusahaan dapat memperbaiki dan mengajukannya ulang."
+      },
+      "candidatesDueValue_other": "{{count}} kandidat · {{amount}}",
+      "accountHint": "Top-up yang disetujui dikurangi biaya yang sudah dipotong.",
+      "deductFees": "Potong biaya untuk perusahaan ini"
+    },
+    "feeDeductions": {
+      "title": "Pemotongan Biaya",
+      "description": "Potong biaya sertifikasi kandidat yang disetujui dari saldo deposit perusahaan. Setiap pemotongan membuat draf faktur.",
+      "new": "Pemotongan baru",
+      "historyTitle": "Pemotongan yang diproses",
+      "search": "Cari",
+      "searchPlaceholder": "Pemotongan, faktur, atau perusahaan",
+      "filters": {
+        "company": "Perusahaan"
+      },
+      "columns": {
+        "deductionNumber": "Pemotongan",
+        "processedAt": "Diproses",
+        "company": "Perusahaan",
+        "candidates": "Kandidat",
+        "amount": "Jumlah",
+        "invoice": "Faktur",
+        "processedBy": "Diproses oleh",
+        "actions": "Tindakan"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "invoice": "Buka faktur {{name}}"
+      },
+      "emptyMessage": "Tidak ada pemotongan yang cocok.",
+      "accounts": {
+        "title": "Saldo perusahaan",
+        "description": "Saldo = top-up yang disetujui dikurangi biaya yang dipotong. Kandidat terutang setelah disetujui oleh PIC Perusahaan dan Admin AAJI.",
+        "empty": "Belum ada perusahaan dengan deposit atau kandidat terutang.",
+        "columns": {
+          "company": "Perusahaan",
+          "balance": "Saldo",
+          "pending": "Top-up tertunda",
+          "candidatesDue": "Kandidat terutang",
+          "feesDue": "Biaya terutang",
+          "shortfall": "Kekurangan",
+          "actions": "Tindakan"
+        },
+        "pendingValue_other": "{{count}} · {{amount}}",
+        "deduct": "Potong biaya",
+        "nothingDue": "Tidak ada tagihan",
+        "balanceTooLow": "Saldo tidak cukup"
+      }
+    },
+    "newDeduction": {
+      "back": "Kembali ke Pemotongan Biaya",
+      "title": "Pemotongan biaya baru",
+      "description": "Pilih perusahaan dan kandidat yang biayanya akan dipotong. Kandidat tersebut menjadi terverifikasi secara keuangan untuk keputusan kelayakan.",
+      "company": "Perusahaan",
+      "companyPlaceholder": "Pilih perusahaan",
+      "companyOption_other": "{{name}} ({{count}} kandidat terutang)",
+      "pickCompany": "Pilih perusahaan untuk melihat saldo dan kandidat terutang.",
+      "stats": {
+        "balance": "Saldo",
+        "fee": "Biaya per kandidat",
+        "due": "Biaya terutang",
+        "dueValue_other": "{{count}} · {{amount}}",
+        "shortfall": "Kekurangan"
+      },
+      "shortfallNote_other": "Saldo cukup untuk {{count}} kandidat. Top-up tertunda ({{pending}}) baru dihitung setelah Anda menyetujuinya.",
+      "candidates": {
+        "title": "Kandidat terutang",
+        "empty": "Perusahaan ini tidak memiliki kandidat yang menunggu pemotongan biaya.",
+        "hint": "Persetujuan terlama ditampilkan lebih dulu.",
+        "selectAll": "Pilih semua kandidat",
+        "columns": {
+          "name": "Nama",
+          "agentCode": "Kode agen",
+          "scheme": "Skema",
+          "approvedAt": "Disetujui Admin AAJI"
+        }
+      },
+      "summary": {
+        "title": "Pemotongan",
+        "selected": "Dipilih",
+        "selectedValue_other": "{{count}} kandidat",
+        "amount": "Jumlah yang dipotong",
+        "after": "Saldo setelahnya",
+        "hint": "Draf faktur untuk jumlah ini dibuat bersama pemotongan."
+      },
+      "remark": "Catatan (opsional)",
+      "submit": "Potong biaya",
+      "toast": "{{number}} diproses. Draf faktur {{invoice}} dibuat."
+    },
+    "deductionDetail": {
+      "back": "Kembali ke Pemotongan Biaya",
+      "viewInvoice": "Buka faktur {{number}}",
+      "sections": {
+        "transaction": "Pemotongan",
+        "balance": "Saldo perusahaan",
+        "candidates": "Kandidat"
+      },
+      "fields": {
+        "company": "Perusahaan",
+        "processedAt": "Diproses pada",
+        "processedBy": "Diproses oleh",
+        "fee": "Biaya",
+        "amount": "Jumlah dipotong",
+        "invoice": "Faktur",
+        "remark": "Catatan",
+        "balanceBefore": "Sebelum",
+        "balanceAfter": "Sesudah"
+      },
+      "feeValue_other": "{{count}} kandidat × {{fee}}",
+      "balanceHint": "Saldo pada saat pemotongan.",
+      "candidatesHint": "Kandidat ini sudah terverifikasi secara keuangan, sehingga Admin AAJI dapat mengonfirmasi kelayakannya.",
+      "columns": {
+        "name": "Nama",
+        "agentCode": "Kode agen",
+        "scheme": "Skema",
+        "fee": "Biaya"
+      }
+    },
+    "invoices": {
+      "title": "Faktur",
+      "description": "Terbitkan faktur untuk setiap pemotongan biaya, catat nomor faktur pajak, proses melalui CORTAX, lalu kirim ke PIC Perusahaan.",
+      "search": "Cari",
+      "searchPlaceholder": "Faktur, pemotongan, perusahaan, atau nomor faktur pajak",
+      "filters": {
+        "status": "Status",
+        "cortaxStatus": "CORTAX",
+        "company": "Perusahaan"
+      },
+      "columns": {
+        "invoiceNumber": "Faktur",
+        "createdAt": "Dibuat",
+        "company": "Perusahaan",
+        "deduction": "Pemotongan",
+        "total": "Total",
+        "taxInvoiceNumber": "Nomor faktur pajak",
+        "status": "Status",
+        "cortaxStatus": "CORTAX",
+        "actions": "Tindakan"
+      },
+      "rowActions": {
+        "view": "Lihat {{name}}",
+        "edit": "Ubah {{name}}",
+        "editUnavailable": "Hanya draf faktur yang dapat diubah"
+      },
+      "emptyMessage": "Tidak ada faktur yang cocok."
+    },
+    "invoiceDetail": {
+      "back": "Kembali ke Faktur",
+      "status": "Status",
+      "cortax": "CORTAX",
+      "viewDeduction": "Buka pemotongan {{number}}",
+      "steps": {
+        "issue": "Periksa data penagihan dan terbitkan",
+        "tax": "Catat nomor faktur pajak",
+        "send": "Kirim ke PIC Perusahaan",
+        "doneLabel": "(selesai)",
+        "currentLabel": "(langkah saat ini)"
+      },
+      "sections": {
+        "process": "Pemrosesan",
+        "cortax": "Faktur pajak dan CORTAX",
+        "dates": "Tanggal",
+        "history": "Riwayat"
+      },
+      "issue": {
+        "text": "Periksa data penagihan. Setelah diterbitkan, jumlah dan data penagihan faktur dikunci.",
+        "npwpMissing": "NPWP perusahaan belum diisi. Tambahkan sebelum menerbitkan faktur.",
+        "edit": "Ubah data penagihan",
+        "action": "Terbitkan faktur"
+      },
+      "taxForm": {
+        "text": "Catat nomor faktur pajak yang diterbitkan untuk faktur ini.",
+        "number": "Nomor faktur pajak",
+        "numberPlaceholder": "mis. 04002600000000123",
+        "numberHint": "16 atau 17 digit.",
+        "date": "Tanggal faktur pajak",
+        "submit": "Simpan faktur pajak"
+      },
+      "send": {
+        "text": "Faktur sudah lengkap. Kirim agar PIC Perusahaan dapat melihatnya di Manajemen Deposit.",
+        "action": "Kirim ke PIC Perusahaan"
+      },
+      "done": "Dikirim ke PIC Perusahaan pada {{date}}.",
+      "fields": {
+        "taxInvoiceNumber": "Nomor faktur pajak",
+        "cortaxReference": "Referensi CORTAX",
+        "cortaxSubmittedAt": "Dikirim ke CORTAX",
+        "cortaxConfirmedAt": "Dikonfirmasi CORTAX",
+        "createdAt": "Dibuat",
+        "issuedAt": "Diterbitkan",
+        "sentAt": "Dikirim ke PIC Perusahaan"
+      },
+      "cortaxHint": "Pemrosesan CORTAX bergantung pada konfirmasi antarmuka. Pada prototipe ini hanya mencatat referensi.",
+      "cortaxNeedsTax": "Catat nomor faktur pajak terlebih dahulu.",
+      "cortaxSubmit": "Kirim ke CORTAX",
+      "cortaxRefresh": "Periksa status CORTAX",
+      "toast": {
+        "issued": "{{number}} diterbitkan.",
+        "taxCaptured": "Nomor faktur pajak disimpan pada {{number}}.",
+        "cortaxSubmitted": "{{number}} dikirim ke CORTAX.",
+        "cortaxRefreshed": "CORTAX mengonfirmasi {{number}}.",
+        "sent": "{{number}} dikirim ke PIC Perusahaan."
+      },
+      "confirmIssue": {
+        "title": "Terbitkan faktur",
+        "text": "Terbitkan {{number}} untuk {{company}} sebesar {{amount}}? Data penagihan tidak dapat diubah setelahnya."
+      },
+      "confirmSend": {
+        "title": "Kirim faktur",
+        "text": "Kirim {{number}} ke PIC Perusahaan {{company}}?",
+        "cortaxNote": "CORTAX belum mengonfirmasi faktur ini. Anda tetap dapat mengirimnya dan menyelesaikan pemrosesan CORTAX nanti."
+      }
+    },
+    "invoiceEdit": {
+      "back": "Kembali ke faktur",
+      "title": "Ubah {{number}}",
+      "description": "{{company}} · {{amount}}",
+      "sections": {
+        "billTo": "Ditagihkan kepada",
+        "notes": "Catatan"
+      },
+      "fields": {
+        "name": "Nama penagihan",
+        "npwp": "NPWP",
+        "npwpHint": "15 atau 16 digit.",
+        "address": "Alamat penagihan",
+        "notes": "Catatan pada faktur (opsional)"
+      },
+      "amountsHint": "Jumlah berasal dari pemotongan biaya dan tidak dapat diubah di sini.",
+      "submit": "Simpan perubahan",
+      "toast": "{{number}} diperbarui.",
+      "locked": "Faktur ini sudah diterbitkan, sehingga data penagihannya tidak dapat diubah lagi."
+    },
+    "invoiceDocument": {
+      "title": "Faktur",
+      "date": "Tanggal: {{date}}",
+      "npwp": "NPWP: {{value}}",
+      "billTo": "Ditagihkan kepada",
+      "reference": "Pemotongan",
+      "taxInvoiceNumber": "No. faktur pajak",
+      "taxInvoiceDate": "Tanggal faktur pajak",
+      "columns": {
+        "description": "Uraian",
+        "agentCode": "Kode agen",
+        "amount": "Jumlah"
+      },
+      "line": "Biaya sertifikasi: {{name}} ({{scheme}})",
+      "subtotal": "Dasar pengenaan pajak (DPP)",
+      "tax": "PPN {{rate}}%",
+      "total": "Total",
+      "settled": "Dibayar dari saldo deposit perusahaan. Tidak perlu transfer.",
+      "notes": "Catatan"
     }
   }
 }

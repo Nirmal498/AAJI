@@ -68,10 +68,7 @@ export const createMarkup = (html: string): { __html: string } => ({
 })
 
 /** Formats a number as currency. */
-export const formatCurrency = (
-  value: number,
-  currency: 'IDR' | 'USD' | string = 'IDR'
-): string => {
+export const formatCurrency = (value: number, currency = 'IDR'): string => {
   const formatter = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency,

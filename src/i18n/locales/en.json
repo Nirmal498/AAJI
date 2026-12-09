@@ -413,7 +413,8 @@
       "REVOKED": "Revoked",
       "SENT": "Sent",
       "FAILED": "Failed",
-      "QUEUED": "Queued"
+      "QUEUED": "Queued",
+      "NOT_SUBMITTED": "Not sent"
     },
     "lookups": {
       "gender": {
@@ -569,7 +570,31 @@
       "candidateNotFound": "Candidate not found.",
       "certificateNotFound": "Certificate not found.",
       "certificateNotDeliverable": "Only an issued certificate can be downloaded or emailed.",
-      "invitationNotResendable": "An invitation can only be sent again for an enrolled candidate."
+      "invitationNotResendable": "An invitation can only be sent again for an enrolled candidate.",
+      "depositNotFound": "Deposit transaction not found.",
+      "depositAlreadyDecided": "A decision has already been recorded on this deposit.",
+      "remarkRequired": "A remark is required when returning a deposit.",
+      "candidatesRequired": "Select at least one candidate.",
+      "remarkTooLong": "The remark is too long.",
+      "candidateNotDue": "A selected candidate is no longer waiting for a fee deduction. Reload the page.",
+      "insufficientBalance": "The company balance does not cover this deduction.",
+      "deductionNotFound": "Deduction not found.",
+      "invoiceNotFound": "Invoice not found.",
+      "invoiceNotDraft": "Only draft invoices can be edited.",
+      "billToNameInvalid": "Enter the billing name.",
+      "npwpInvalid": "Enter a valid NPWP.",
+      "billToAddressInvalid": "Enter the billing address.",
+      "notesTooLong": "The notes are too long.",
+      "invoiceAlreadyIssued": "The invoice has already been issued.",
+      "npwpMissing": "Add the company NPWP before issuing the invoice.",
+      "invoiceNotIssued": "Issue the invoice first.",
+      "taxInvoiceNumberInvalid": "Enter a valid tax invoice number.",
+      "taxInvoiceNumberUsed": "This tax invoice number is already recorded on another invoice.",
+      "taxInvoiceDateInvalid": "The tax invoice date must be between the issue date and today.",
+      "cortaxNotReady": "Issue the invoice and record the tax invoice number first.",
+      "cortaxAlreadySubmitted": "The invoice has already been sent to CORTAX.",
+      "cortaxNotSubmitted": "The invoice is not waiting for CORTAX.",
+      "taxInvoiceMissing": "Record the tax invoice number before sending the invoice."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -1821,7 +1846,7 @@
         "dashboard": "Dashboard",
         "agentApproval": "Agent Approvals",
         "schemeAssignment": "Scheme & Form Assignment",
-        "depositManagement": "Deposit Top-Up",
+        "depositManagement": "Deposit",
         "candidateEnrollment": "Candidate Enrollment",
         "notifications": "Notifications",
         "reports": "Reports"
@@ -2212,7 +2237,7 @@
       }
     },
     "depositManagement": {
-      "title": "Deposit Top-Up",
+      "title": "Deposit",
       "description": "Check whether your deposit covers the certification fees of approved candidates, submit top-ups and follow AAJI Finance verification.",
       "noData": "No top-ups yet. Submit your first top-up after transferring the deposit.",
       "summary": {
@@ -2232,7 +2257,7 @@
         "topUpShortfall": "Top up this amount"
       },
       "form": {
-        "title": "New top-up",
+        "title": "Top-up deposit",
         "amount": "Amount (Rp)",
         "amountHint": "Whole rupiah, for example 5000000.",
         "transferDate": "Transfer date",
@@ -2342,12 +2367,30 @@
         "pendingNote_one": "You already have {{count}} top-up waiting for verification. Check it before transferring again.",
         "pendingNote_other": "You already have {{count}} top-ups waiting for verification. Check them before transferring again."
       },
-      "back": "Back to Deposit Top-Up"
+      "back": "Back to Deposit",
+      "invoices": {
+        "title": "Invoices from AAJI Finance",
+        "description": "AAJI Finance deducts the certification fee of approved candidates from your balance and sends an invoice for each deduction.",
+        "loadError": "The invoices could not be loaded.",
+        "empty": "No invoices yet.",
+        "columns": {
+          "invoiceNumber": "Invoice",
+          "sentAt": "Received",
+          "candidates": "Candidates",
+          "total": "Total",
+          "taxInvoiceNumber": "Tax invoice number",
+          "actions": "Actions"
+        },
+        "view": "View invoice {{number}}",
+        "viewShort": "View",
+        "back": "Back to Deposit Management",
+        "receivedOn": "Received from AAJI Finance on {{date}}."
+      }
     },
     "candidateEnrollment": {
       "title": "Candidate Enrollment",
-      "description": "Enrol agents who are eligible for scheduling into an assessment, and follow each enrollment until the LSP confirms the seat.",
-      "enrol": "Enrol candidates",
+      "description": "Enroll agents who are eligible for scheduling into an assessment, and follow each enrollment until the LSP confirms the seat.",
+      "enrol": "Enroll candidates",
       "noneReady": "No eligible agents are waiting to be enrolled.",
       "search": "Search",
       "searchPlaceholder": "Agent name, code or schedule",
@@ -2359,13 +2402,13 @@
         "OFFLINE": "Offline"
       },
       "readyBanner": {
-        "title_one": "{{count}} eligible agent is ready to enrol",
-        "title_other": "{{count}} eligible agents are ready to enrol",
-        "text": "AAJI Admin has confirmed their eligibility. Enrol them into an assessment schedule.",
-        "action": "Enrol {{scheme}} ({{count}})"
+        "title_one": "{{count}} eligible agent is ready to enroll",
+        "title_other": "{{count}} eligible agents are ready to enroll",
+        "text": "AAJI Admin has confirmed their eligibility. Enroll them into an assessment schedule.",
+        "action": "Enroll {{scheme}} ({{count}})"
       },
       "summary": {
-        "ready": "Ready to enrol",
+        "ready": "Ready to enroll",
         "readyHint": "JK3: {{jk3}} · JK4: {{jk4}}",
         "awaiting": "Awaiting LSP approval",
         "awaitingHint": "The LSP Admin confirms the seat.",
@@ -2420,7 +2463,7 @@
         "notOpen": "Not open for enrollment ({{status}})"
       },
       "wizard": {
-        "title": "Enrol candidates",
+        "title": "Enroll candidates",
         "steps": {
           "schedule": "Choose schedule",
           "agents": "Choose agents",
@@ -2444,8 +2487,8 @@
         "nextStep": "The LSP Admin then approves each enrollment, and the agent receives the invitation.",
         "back": "Back",
         "next": "Next",
-        "confirm_one": "Enrol {{count}} agent",
-        "confirm_other": "Enrol {{count}} agents",
+        "confirm_one": "Enroll {{count}} agent",
+        "confirm_other": "Enroll {{count}} agents",
         "description": "Choose an LSP assessment schedule, select eligible agents with the same scheme and form track, and review where each one is placed. The requests go to the LSP Admin for approval.",
         "track": "Scheme and form track"
       },
@@ -3551,6 +3594,453 @@
         "RESENT": "Emailed again",
         "REVOKED": "Revoked"
       }
+    }
+  },
+  "finance": {
+    "nav": {
+      "title": "AAJI Finance",
+      "ariaLabel": "Finance navigation",
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar",
+      "closeMenu": "Close navigation",
+      "items": {
+        "dashboard": "Dashboard",
+        "depositVerification": "Deposit Verification",
+        "feeDeductions": "Fee Deductions",
+        "invoices": "Invoices",
+        "reports": "Reports"
+      }
+    },
+    "common": {
+      "all": "All",
+      "retry": "Retry",
+      "resetFilters": "Reset filters",
+      "moreFilters": "More filters",
+      "cancel": "Cancel"
+    },
+    "validation": {
+      "remarkRequired": "Enter a remark for the Company PIC.",
+      "remarkMax": "Use {{max}} characters or fewer.",
+      "candidatesRequired": "Select at least one candidate.",
+      "balanceTooLow_one": "The balance covers {{count}} candidate. Select fewer candidates.",
+      "balanceTooLow_other": "The balance covers {{count}} candidates. Select fewer candidates.",
+      "taxInvoiceNumberRequired": "Enter the tax invoice number.",
+      "taxInvoiceNumberInvalid": "Enter 16 or 17 digits. Dots and dashes are allowed.",
+      "taxInvoiceDateRequired": "Enter the tax invoice date.",
+      "taxInvoiceDateRange": "The date must be between the issue date and today.",
+      "billToNameRequired": "Enter the billing name.",
+      "billToAddressRequired": "Enter the billing address.",
+      "npwpRequired": "Enter the company NPWP.",
+      "npwpInvalid": "Enter 15 or 16 digits. Dots and dashes are allowed.",
+      "tooLong": "Use {{max}} characters or fewer."
+    },
+    "errors": {
+      "loadList": "The list could not be loaded.",
+      "loadDetail": "The record could not be loaded.",
+      "loadDashboard": "The dashboard could not be loaded.",
+      "decisionFailed": "The decision could not be saved. Try again.",
+      "deductionFailed": "The deduction could not be processed. Try again.",
+      "invoiceFailed": "The invoice could not be updated. Try again."
+    },
+    "history": {
+      "empty": "No history yet.",
+      "columns": {
+        "date": "Date",
+        "action": "Action",
+        "performedBy": "Performed by",
+        "comment": "Remark"
+      }
+    },
+    "historyAction": {
+      "deposit": {
+        "SUBMITTED": "Submitted by the Company PIC",
+        "RESUBMITTED": "Corrected and resubmitted",
+        "APPROVED": "Approved by AAJI Finance",
+        "RETURNED": "Returned to the Company PIC"
+      },
+      "invoice": {
+        "GENERATED": "Generated from the fee deduction",
+        "UPDATED": "Billing details updated",
+        "ISSUED": "Invoice issued",
+        "TAX_INVOICE_CAPTURED": "Tax invoice number recorded",
+        "CORTAX_SUBMITTED": "Sent to CORTAX",
+        "CORTAX_CONFIRMED": "Confirmed by CORTAX",
+        "SENT_TO_PIC": "Sent to the Company PIC"
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Deposits to verify, fees to deduct and invoices to process.",
+      "queueTitle": "Waiting for you",
+      "metrics": {
+        "pendingDeposits": "Deposits to verify",
+        "candidatesAwaitingDeduction": "Candidates awaiting fee deduction",
+        "draftInvoices": "Draft invoices to issue",
+        "awaitingTaxInvoice": "Issued invoices without a tax invoice number",
+        "awaitingSend": "Invoices ready to send",
+        "returnedDeposits": "Returned deposits (waiting for the PIC)",
+        "companiesWithShortfall": "Companies with a balance shortfall"
+      },
+      "amountsTitle": "Amounts",
+      "amounts": {
+        "pending": "Waiting for verification",
+        "pendingHint": "Top-ups submitted but not decided yet.",
+        "approved": "Approved deposits",
+        "approvedHint": "All approved top-ups, every company.",
+        "deducted": "Fees deducted",
+        "deductedHint": "Certification fees deducted from company balances."
+      },
+      "activityTitle": "Recent activity",
+      "activityEmpty": "No activity yet.",
+      "activityBy": "{{actor}} · {{date}}",
+      "activity": {
+        "DEPOSIT_SUBMITTED": "Top-up submitted",
+        "DEPOSIT_APPROVED": "Top-up approved",
+        "DEPOSIT_RETURNED": "Top-up returned",
+        "FEE_DEDUCTED": "Fees deducted",
+        "INVOICE_ISSUED": "Invoice issued",
+        "INVOICE_SENT": "Invoice sent to the Company PIC"
+      }
+    },
+    "depositVerification": {
+      "title": "Deposit Verification",
+      "description": "Check each top-up against the transfer proof, then approve it or return it to the Company PIC.",
+      "search": "Search",
+      "searchPlaceholder": "Bank reference, company or submitter",
+      "filters": {
+        "status": "Status",
+        "company": "Company",
+        "submittedFrom": "Submitted from",
+        "submittedTo": "Submitted to"
+      },
+      "columns": {
+        "submittedAt": "Submitted",
+        "company": "Company",
+        "bankReference": "Bank reference",
+        "transferDate": "Transfer date",
+        "amount": "Amount",
+        "submittedBy": "Submitted by",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "approve": "Approve {{name}}",
+        "return": "Return {{name}}",
+        "decided": "Already decided"
+      },
+      "emptyMessage": "No deposits match.",
+      "toast": {
+        "APPROVED": "Top-up of {{amount}} from {{company}} approved.",
+        "RETURNED": "Top-up of {{amount}} returned to {{company}}."
+      },
+      "dialog": {
+        "company": "Company",
+        "amount": "Amount",
+        "bankReference": "Bank reference",
+        "APPROVED": {
+          "title": "Approve top-up",
+          "text": "The amount is added to the company balance and can then be used for fee deductions.",
+          "commentLabel": "Remark (optional)",
+          "confirm": "Approve"
+        },
+        "RETURNED": {
+          "title": "Return top-up",
+          "text": "The Company PIC sees your remark, corrects the top-up and resubmits it.",
+          "commentLabel": "Remark for the Company PIC",
+          "confirm": "Return"
+        }
+      }
+    },
+    "depositDetail": {
+      "back": "Back to Deposit Verification",
+      "status": "Status",
+      "approve": "Approve",
+      "return": "Return",
+      "sections": {
+        "transaction": "Top-up details",
+        "proof": "Transfer proof",
+        "decision": "Finance decision",
+        "account": "Company balance",
+        "history": "History"
+      },
+      "fields": {
+        "company": "Company",
+        "amount": "Amount",
+        "transferDate": "Transfer date",
+        "bankReference": "Bank reference",
+        "submittedBy": "Submitted by",
+        "submittedAt": "Submitted at",
+        "verifiedBy": "Decided by",
+        "verifiedAt": "Decided at",
+        "remark": "Remark",
+        "balance": "Current balance",
+        "candidatesDue": "Fees due"
+      },
+      "proofHint": "Compare the amount, date and reference on the proof with the details above.",
+      "final": {
+        "PENDING": "Waiting for your decision.",
+        "APPROVED": "Approved. The amount is part of the company balance.",
+        "RETURNED": "Returned. The Company PIC can correct and resubmit it."
+      },
+      "candidatesDueValue_one": "{{count}} candidate · {{amount}}",
+      "candidatesDueValue_other": "{{count}} candidates · {{amount}}",
+      "accountHint": "Approved top-ups minus fees already deducted.",
+      "deductFees": "Deduct fees for this company"
+    },
+    "feeDeductions": {
+      "title": "Fee Deductions",
+      "description": "Deduct the certification fee of approved candidates from the company deposit balance. Each deduction creates a draft invoice.",
+      "new": "New deduction",
+      "historyTitle": "Processed deductions",
+      "search": "Search",
+      "searchPlaceholder": "Deduction, invoice or company",
+      "filters": {
+        "company": "Company"
+      },
+      "columns": {
+        "deductionNumber": "Deduction",
+        "processedAt": "Processed",
+        "company": "Company",
+        "candidates": "Candidates",
+        "amount": "Amount",
+        "invoice": "Invoice",
+        "processedBy": "Processed by",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "invoice": "Open invoice {{name}}"
+      },
+      "emptyMessage": "No deductions match.",
+      "accounts": {
+        "title": "Company balances",
+        "description": "Balance = approved top-ups minus deducted fees. Candidates are due once the Company PIC and the AAJI Admin approve them.",
+        "empty": "No company has a deposit or a candidate due yet.",
+        "columns": {
+          "company": "Company",
+          "balance": "Balance",
+          "pending": "Pending top-ups",
+          "candidatesDue": "Candidates due",
+          "feesDue": "Fees due",
+          "shortfall": "Shortfall",
+          "actions": "Actions"
+        },
+        "pendingValue_one": "{{count}} · {{amount}}",
+        "pendingValue_other": "{{count}} · {{amount}}",
+        "deduct": "Deduct fees",
+        "nothingDue": "Nothing due",
+        "balanceTooLow": "Balance too low"
+      }
+    },
+    "newDeduction": {
+      "back": "Back to Fee Deductions",
+      "title": "New fee deduction",
+      "description": "Choose the company and the candidates whose fee to deduct. They become financially verified for the eligibility decision.",
+      "company": "Company",
+      "companyPlaceholder": "Select a company",
+      "companyOption_one": "{{name}} ({{count}} candidate due)",
+      "companyOption_other": "{{name}} ({{count}} candidates due)",
+      "pickCompany": "Select a company to see its balance and the candidates due.",
+      "stats": {
+        "balance": "Balance",
+        "fee": "Fee per candidate",
+        "due": "Fees due",
+        "dueValue_one": "{{count}} · {{amount}}",
+        "dueValue_other": "{{count}} · {{amount}}",
+        "shortfall": "Shortfall"
+      },
+      "shortfallNote_one": "The balance covers {{count}} candidate. Pending top-ups ({{pending}}) count only after you approve them.",
+      "shortfallNote_other": "The balance covers {{count}} candidates. Pending top-ups ({{pending}}) count only after you approve them.",
+      "candidates": {
+        "title": "Candidates due",
+        "empty": "This company has no candidates waiting for a fee deduction.",
+        "hint": "Oldest approvals first.",
+        "selectAll": "Select all candidates",
+        "columns": {
+          "name": "Name",
+          "agentCode": "Agent code",
+          "scheme": "Scheme",
+          "approvedAt": "Approved by AAJI Admin"
+        }
+      },
+      "summary": {
+        "title": "Deduction",
+        "selected": "Selected",
+        "selectedValue_one": "{{count}} candidate",
+        "selectedValue_other": "{{count}} candidates",
+        "amount": "Amount to deduct",
+        "after": "Balance after",
+        "hint": "A draft invoice for this amount is created with the deduction."
+      },
+      "remark": "Remark (optional)",
+      "submit": "Deduct fees",
+      "toast": "{{number}} processed. Draft invoice {{invoice}} created."
+    },
+    "deductionDetail": {
+      "back": "Back to Fee Deductions",
+      "viewInvoice": "Open invoice {{number}}",
+      "sections": {
+        "transaction": "Deduction",
+        "balance": "Company balance",
+        "candidates": "Candidates"
+      },
+      "fields": {
+        "company": "Company",
+        "processedAt": "Processed at",
+        "processedBy": "Processed by",
+        "fee": "Fee",
+        "amount": "Amount deducted",
+        "invoice": "Invoice",
+        "remark": "Remark",
+        "balanceBefore": "Before",
+        "balanceAfter": "After"
+      },
+      "feeValue_one": "{{count}} candidate × {{fee}}",
+      "feeValue_other": "{{count}} candidates × {{fee}}",
+      "balanceHint": "Balance at the moment of the deduction.",
+      "candidatesHint": "These candidates are financially verified, so the AAJI Admin can confirm their eligibility.",
+      "columns": {
+        "name": "Name",
+        "agentCode": "Agent code",
+        "scheme": "Scheme",
+        "fee": "Fee"
+      }
+    },
+    "invoices": {
+      "title": "Invoices",
+      "description": "Issue the invoice of each fee deduction, record the tax invoice number, process it through CORTAX and send it to the Company PIC.",
+      "search": "Search",
+      "searchPlaceholder": "Invoice, deduction, company or tax invoice number",
+      "filters": {
+        "status": "Status",
+        "cortaxStatus": "CORTAX",
+        "company": "Company"
+      },
+      "columns": {
+        "invoiceNumber": "Invoice",
+        "createdAt": "Created",
+        "company": "Company",
+        "deduction": "Deduction",
+        "total": "Total",
+        "taxInvoiceNumber": "Tax invoice number",
+        "status": "Status",
+        "cortaxStatus": "CORTAX",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {{name}}",
+        "edit": "Edit {{name}}",
+        "editUnavailable": "Only draft invoices can be edited"
+      },
+      "emptyMessage": "No invoices match."
+    },
+    "invoiceDetail": {
+      "back": "Back to Invoices",
+      "status": "Status",
+      "cortax": "CORTAX",
+      "viewDeduction": "Open deduction {{number}}",
+      "steps": {
+        "issue": "Check billing details and issue",
+        "tax": "Record the tax invoice number",
+        "send": "Send to the Company PIC",
+        "doneLabel": "(done)",
+        "currentLabel": "(current step)"
+      },
+      "sections": {
+        "process": "Processing",
+        "cortax": "Tax invoice and CORTAX",
+        "dates": "Dates",
+        "history": "History"
+      },
+      "issue": {
+        "text": "Check the billing details. After issuing, the invoice amounts and billing details are locked.",
+        "npwpMissing": "The company NPWP is missing. Add it before issuing the invoice.",
+        "edit": "Edit billing details",
+        "action": "Issue invoice"
+      },
+      "taxForm": {
+        "text": "Record the tax invoice (Faktur Pajak) number issued for this invoice.",
+        "number": "Tax invoice number",
+        "numberPlaceholder": "e.g. 04002600000000123",
+        "numberHint": "16 or 17 digits.",
+        "date": "Tax invoice date",
+        "submit": "Save tax invoice"
+      },
+      "send": {
+        "text": "The invoice is complete. Send it so the Company PIC can see it under Deposit Management.",
+        "action": "Send to Company PIC"
+      },
+      "done": "Sent to the Company PIC on {{date}}.",
+      "fields": {
+        "taxInvoiceNumber": "Tax invoice number",
+        "cortaxReference": "CORTAX reference",
+        "cortaxSubmittedAt": "Sent to CORTAX",
+        "cortaxConfirmedAt": "Confirmed by CORTAX",
+        "createdAt": "Created",
+        "issuedAt": "Issued",
+        "sentAt": "Sent to Company PIC"
+      },
+      "cortaxHint": "CORTAX processing depends on the interface being confirmed. In this prototype it only records a reference.",
+      "cortaxNeedsTax": "Record the tax invoice number first.",
+      "cortaxSubmit": "Send to CORTAX",
+      "cortaxRefresh": "Check CORTAX status",
+      "toast": {
+        "issued": "{{number}} issued.",
+        "taxCaptured": "Tax invoice number saved on {{number}}.",
+        "cortaxSubmitted": "{{number}} sent to CORTAX.",
+        "cortaxRefreshed": "CORTAX confirmed {{number}}.",
+        "sent": "{{number}} sent to the Company PIC."
+      },
+      "confirmIssue": {
+        "title": "Issue invoice",
+        "text": "Issue {{number}} to {{company}} for {{amount}}? The billing details cannot be changed afterwards."
+      },
+      "confirmSend": {
+        "title": "Send invoice",
+        "text": "Send {{number}} to the Company PIC of {{company}}?",
+        "cortaxNote": "CORTAX has not confirmed this invoice yet. You can still send it and finish CORTAX processing later."
+      }
+    },
+    "invoiceEdit": {
+      "back": "Back to the invoice",
+      "title": "Edit {{number}}",
+      "description": "{{company}} · {{amount}}",
+      "sections": {
+        "billTo": "Bill to",
+        "notes": "Notes"
+      },
+      "fields": {
+        "name": "Billing name",
+        "npwp": "NPWP",
+        "npwpHint": "15 or 16 digits.",
+        "address": "Billing address",
+        "notes": "Notes on the invoice (optional)"
+      },
+      "amountsHint": "Amounts come from the fee deduction and cannot be changed here.",
+      "submit": "Save changes",
+      "toast": "{{number}} updated.",
+      "locked": "This invoice has been issued, so its billing details can no longer be changed."
+    },
+    "invoiceDocument": {
+      "title": "Invoice",
+      "date": "Date: {{date}}",
+      "npwp": "NPWP: {{value}}",
+      "billTo": "Bill to",
+      "reference": "Deduction",
+      "taxInvoiceNumber": "Tax invoice no.",
+      "taxInvoiceDate": "Tax invoice date",
+      "columns": {
+        "description": "Description",
+        "agentCode": "Agent code",
+        "amount": "Amount"
+      },
+      "line": "Certification fee: {{name}} ({{scheme}})",
+      "subtotal": "Tax base (DPP)",
+      "tax": "VAT {{rate}}%",
+      "total": "Total",
+      "settled": "Paid from the company deposit balance. No transfer is needed.",
+      "notes": "Notes"
     }
   }
 }

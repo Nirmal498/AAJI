@@ -2,7 +2,10 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 import { getAgentApprovalsDb } from '@project/Mocks/AajiAdmin/agentApprovalsDb'
 import dashboardJson from '@project/Mocks/AajiAdmin/dashboard.summary.response.json'
-import { getEligibilityDb } from '@project/Mocks/AajiAdmin/eligibilityDb'
+import {
+  getEligibilityDb,
+  openEligibilityCase,
+} from '@project/Mocks/AajiAdmin/eligibilityDb'
 import {
   mockDelay,
   mockError,
@@ -219,6 +222,9 @@ const adminApi = createApi({
           comment: trimmed || null,
         }
         row.adminApproval = { status: decision }
+        // SOW Module 3 → 5 → 6: approved agents wait for the Finance fee
+        // deduction, then for the eligibility decision
+        if (decision === 'APPROVED') openEligibilityCase(detail)
 
         db.history[id] = [
           {

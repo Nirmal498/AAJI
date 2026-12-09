@@ -36,8 +36,14 @@ import {
   getSchemeAssignmentItems,
   toSchemeAssignmentDetail,
 } from '@project/Mocks/CompanyPic/companyPicSchemeAssignments'
+import { PIC_COMPANY_ID } from '@project/Mocks/CompanyPic/constants'
 import { getCompanyPicDashboard } from '@project/Mocks/CompanyPic/dashboardDb'
 import { getDepositsDb } from '@project/Mocks/CompanyPic/depositsDb'
+import {
+  sentInvoicesOf,
+  toInvoiceDetail,
+  toInvoiceListItem,
+} from '@project/Mocks/Finance/financeInvoices'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
 import type { ListResponse } from '@project/Types/Features/admin'
@@ -72,6 +78,10 @@ import type {
   TransferEnrollmentArgs,
   UpdateSchemeAssignmentArgs,
 } from '@project/Types/Features/companyPic'
+import type {
+  InvoiceDetail,
+  InvoiceListItem,
+} from '@project/Types/Features/finance'
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
 
@@ -425,7 +435,34 @@ const companyPicApi = createApi({
       ],
     }),
 
-    // ── Deposit Top-Up (Module 4) ────────────────────────────────────────────
+    // ── Deposit (Module 4) ────────────────────────────────────────────
+
+    /** Invoices AAJI Finance sent for the company's fee deductions. */
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    getCompanyPicInvoices: builder.query<InvoiceListItem[], void>({
+      queryFn: async () => {
+        await mockDelay()
+        const rows = sentInvoicesOf(PIC_COMPANY_ID)
+          .map(toInvoiceListItem)
+          .sort((a, b) => (b.sentAt ?? '').localeCompare(a.sentAt ?? ''))
+        return { data: structuredClone(rows) }
+      },
+      providesTags: [{ type: 'CompanyPicDeposit', id: 'INVOICES' }],
+    }),
+    getCompanyPicInvoice: builder.query<InvoiceDetail, string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const record = sentInvoicesOf(PIC_COMPANY_ID).find(
+          (item) => item.id === id
+        )
+        return record
+          ? { data: toInvoiceDetail(record) }
+          : mockError(404, 'invoiceNotFound', 'Invoice not found.')
+      },
+      providesTags: (_result, _error, id) => [
+        { type: 'CompanyPicDeposit', id: `INVOICE-${id}` },
+      ],
+    }),
 
     // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
     getDepositSummary: builder.query<DepositSummary, void>({
@@ -763,6 +800,8 @@ export const {
   useGetSchemeAssignmentQuery,
   useGetSchemeAssignmentFormsQuery,
   useUpdateSchemeAssignmentMutation,
+  useGetCompanyPicInvoicesQuery,
+  useGetCompanyPicInvoiceQuery,
   useGetDepositSummaryQuery,
   useGetDepositsQuery,
   useGetDepositQuery,
