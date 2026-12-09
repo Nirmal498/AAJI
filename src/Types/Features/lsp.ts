@@ -661,3 +661,92 @@ export interface DecideLspAplVerificationArgs {
   documents: Pick<LspAplDocument, 'id' | 'state' | 'comment'>[]
   notes: LspAplVerificationNote[]
 }
+
+// ─── Candidate Tracking (Module 17) ──────────────────────────────────────────
+
+/** Step number in the 18-step AAJI logical process flow. */
+export type LspCandidateStepNo =
+  1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18
+
+/** Placeholder names, not defined in the SOW (doc section 4.5.1). */
+export type LspCandidateOverallStatus =
+  | 'IN_PROGRESS'
+  | 'ON_HOLD'
+  | 'REJECTED'
+  | 'COMPETENT'
+  | 'NOT_YET_COMPETENT'
+  | 'CERTIFIED'
+
+/** Placeholder names. NOT_APPLICABLE marks the CL or PORTO steps the track skips. */
+export type LspTimelineStepStatus =
+  | 'COMPLETED'
+  | 'IN_PROGRESS'
+  | 'PENDING'
+  | 'RETURNED'
+  | 'REJECTED'
+  | 'NOT_APPLICABLE'
+
+export type LspTimelineActorRole =
+  | 'AGENT'
+  | 'COMPANY_PIC'
+  | 'AAJI_ADMIN'
+  | 'AAJI_FINANCE'
+  | 'LSP_ADMIN'
+  | 'ASSESSOR'
+  | 'SYSTEM'
+
+/** Record a timeline step links to. Only records that have a screen are linked. */
+export type LspTimelineRelatedType =
+  'SCHEDULE' | 'ENROLLMENT' | 'APL_VERIFICATION'
+
+export interface LspCandidateListItem {
+  id: string
+  fullName: string
+  agentCode: string
+  companyId: string
+  companyName: string
+  scheme: Scheme
+  formTrack: FormTrack
+  /** The stage name is looked up from this number (translated on the client) */
+  currentStep: LspCandidateStepNo
+  scheduleId: string | null
+  scheduleCode: string | null
+  /** ISO date of the session, null until the candidate is enrolled */
+  sessionDate: string | null
+  assessorId: string | null
+  assessorName: string | null
+  overallStatus: LspCandidateOverallStatus
+  /** ISO 8601 date-time */
+  updatedAt: string
+}
+
+export interface LspTimelineStep {
+  step: LspCandidateStepNo
+  status: LspTimelineStepStatus
+  actorRole: LspTimelineActorRole
+  /** Who acted. Null until the step is done, and for system steps. */
+  actorName: string | null
+  /** ISO 8601 date-time the step was done. Null until then. */
+  date: string | null
+  related: { type: LspTimelineRelatedType; ref: string } | null
+}
+
+export interface LspCandidateTimeline {
+  candidate: LspCandidateListItem
+  steps: LspTimelineStep[]
+}
+
+export interface LspCandidatesQueryArgs {
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  /** Current step number */
+  stage?: LspCandidateStepNo
+  scheme?: Scheme
+  formTrack?: FormTrack
+  companyId?: string
+  scheduleId?: string
+  assessorId?: string
+  overallStatus?: LspCandidateOverallStatus
+}

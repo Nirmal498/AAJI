@@ -9,6 +9,7 @@ import {
   runListQuery,
 } from '@project/Mocks/AajiAdmin/mockEngine'
 import { getAplVerificationsDb } from '@project/Mocks/LspAdmin/aplVerificationsDb'
+import { getCandidatesDb } from '@project/Mocks/LspAdmin/candidatesDb'
 import { getLspDashboard } from '@project/Mocks/LspAdmin/dashboardDb'
 import { getEnrollmentsDb } from '@project/Mocks/LspAdmin/enrollmentsDb'
 import {
@@ -52,6 +53,9 @@ import type {
   LspAssessorBooking,
   LspCalendarEvent,
   LspCalendarQueryArgs,
+  LspCandidateListItem,
+  LspCandidatesQueryArgs,
+  LspCandidateTimeline,
   LspDashboardSummary,
   LspEnrollmentHistoryAction,
   LspEnrollmentHistoryItem,
@@ -84,6 +88,7 @@ export type LspApiTagType =
   | 'LspEnrollmentHistory'
   | 'LspAplVerification'
   | 'LspAplVerificationHistory'
+  | 'LspCandidate'
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -331,6 +336,7 @@ const lspApi = createApi({
     'LspEnrollmentHistory',
     'LspAplVerification',
     'LspAplVerificationHistory',
+    'LspCandidate',
   ] satisfies LspApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -959,6 +965,61 @@ const lspApi = createApi({
       ],
     }),
 
+    // ── Candidate Tracking (Module 17, read-only) ───────────────────────────
+
+    getCandidates: builder.query<
+      ListResponse<LspCandidateListItem>,
+      LspCandidatesQueryArgs
+    >({
+      queryFn: async (args) => {
+        await mockDelay()
+        const result = runListQuery(getCandidatesDb().candidates, args, {
+          searchFields: (row) => [row.fullName, row.agentCode, row.companyName],
+          sorters: {
+            fullName: (row) => row.fullName,
+            agentCode: (row) => row.agentCode,
+            companyName: (row) => row.companyName,
+            scheme: (row) => row.scheme,
+            formTrack: (row) => row.formTrack,
+            currentStep: (row) => row.currentStep,
+            scheduleCode: (row) => row.scheduleCode,
+            assessorName: (row) => row.assessorName,
+            overallStatus: (row) => row.overallStatus,
+            updatedAt: (row) => row.updatedAt,
+          },
+          predicate: (row) =>
+            (!args.stage || row.currentStep === args.stage) &&
+            (!args.scheme || row.scheme === args.scheme) &&
+            (!args.formTrack || row.formTrack === args.formTrack) &&
+            (!args.companyId || row.companyId === args.companyId) &&
+            (!args.scheduleId || row.scheduleId === args.scheduleId) &&
+            (!args.assessorId || row.assessorId === args.assessorId) &&
+            (!args.overallStatus || row.overallStatus === args.overallStatus),
+        })
+        return { data: structuredClone(result) }
+      },
+      providesTags: (result) => [
+        { type: 'LspCandidate', id: 'LIST' },
+        ...(result?.data ?? []).map(({ id }) => ({
+          type: 'LspCandidate' as const,
+          id,
+        })),
+      ],
+    }),
+
+    getCandidateTimeline: builder.query<LspCandidateTimeline, string>({
+      queryFn: async (id) => {
+        await mockDelay()
+        const { candidates, timelines } = getCandidatesDb()
+        const candidate = candidates.find((item) => item.id === id)
+        const steps = timelines[id]
+        return candidate && steps
+          ? { data: structuredClone({ candidate, steps }) }
+          : mockError(404, 'candidateNotFound', 'Candidate not found.')
+      },
+      providesTags: (_result, _error, id) => [{ type: 'LspCandidate', id }],
+    }),
+
     // ── Enrollments (Modules 8 and 9) ───────────────────────────────────────
 
     getLspEnrollments: builder.query<
@@ -1129,6 +1190,8 @@ export const {
   useGetAplVerificationHistoryQuery,
   useGetAplVerificationQuery,
   useGetAplVerificationsQuery,
+  useGetCandidatesQuery,
+  useGetCandidateTimelineQuery,
   useCancelScheduleMutation,
   useGetAssessorBookingsQuery,
   useGetLspEnrollmentHistoryQuery,

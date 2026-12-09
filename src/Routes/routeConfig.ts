@@ -190,6 +190,12 @@ const LspAplVerificationsListPage = lazy(
 const LspAplVerificationDetailPage = lazy(
   () => import('@project/Pages/Lsp/AplVerifications/AplVerificationDetailPage')
 )
+const LspCandidatesListPage = lazy(
+  () => import('@project/Pages/Lsp/Candidates/CandidatesListPage')
+)
+const LspCandidateDetailPage = lazy(
+  () => import('@project/Pages/Lsp/Candidates/CandidateDetailPage')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -946,6 +952,23 @@ const lspRoutes: RouteConfig[] = [
     component: LspAplVerificationDetailPage,
     layout: 'lsp',
     label: 'APL Verification Detail',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Candidate Tracking (Module 17)
+  {
+    path: AppPaths.LSP_CANDIDATES,
+    component: LspCandidatesListPage,
+    layout: 'lsp',
+    label: 'Candidate Tracking',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_CANDIDATE_DETAIL,
+    component: LspCandidateDetailPage,
+    layout: 'lsp',
+    label: 'Candidate Timeline',
     showInNav: false,
     roles: LSP_ROLES,
   },

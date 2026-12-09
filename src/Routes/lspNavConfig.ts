@@ -62,7 +62,7 @@ export const lspNav: LspNavLeaf[] = [
     path: AppPaths.LSP_CANDIDATES,
     icon: UserCheck,
     sowModule: 17,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'lsp.nav.items.assessments',

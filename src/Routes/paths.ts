@@ -113,6 +113,7 @@ export const AppPaths = {
   LSP_APL_VERIFICATIONS: '/lsp/apl-verifications',
   LSP_APL_VERIFICATION_DETAIL: '/lsp/apl-verifications/:id',
   LSP_CANDIDATES: '/lsp/candidates',
+  LSP_CANDIDATE_DETAIL: '/lsp/candidates/:id',
   LSP_ASSESSMENTS: '/lsp/assessments',
   LSP_CERTIFICATES: '/lsp/certificates',
   LSP_NOTIFICATIONS: '/lsp/notifications',
@@ -216,6 +217,10 @@ export const lspScheduleEditPath = (id: string): string =>
 /** Builds the LSP APL Verification detail URL for a submission id. */
 export const lspAplVerificationDetailPath = (id: string): string =>
   AppPaths.LSP_APL_VERIFICATION_DETAIL.replace(':id', encodeURIComponent(id))
+
+/** Builds the LSP Candidate Tracking timeline URL for a candidate id. */
+export const lspCandidateDetailPath = (id: string): string =>
+  AppPaths.LSP_CANDIDATE_DETAIL.replace(':id', encodeURIComponent(id))
 
 /** Builds the URL of one report from its key. */
 export const reportPath = (reportKey: string): string =>

@@ -402,7 +402,11 @@
       "NO_SHOW": "Tidak hadir",
       "CONFIRMED": "Dikonfirmasi",
       "IN_REVIEW": "Sedang ditinjau",
-      "CLARIFICATION_REQUESTED": "Klarifikasi diminta"
+      "CLARIFICATION_REQUESTED": "Klarifikasi diminta",
+      "COMPETENT": "Kompeten",
+      "NOT_YET_COMPETENT": "Belum kompeten",
+      "CERTIFIED": "Tersertifikasi",
+      "NOT_APPLICABLE": "Tidak berlaku"
     },
     "lookups": {
       "gender": {
@@ -554,7 +558,8 @@
       "aplNotFound": "Pengajuan tidak ditemukan.",
       "aplStateInvalid": "Pengajuan tidak berada pada status yang memungkinkan aksi ini.",
       "aplChecklistIncomplete": "Semua butir daftar periksa harus Ya, atau T/A dengan alasan.",
-      "aplDecisionIncomplete": "Kolom wajib belum diisi."
+      "aplDecisionIncomplete": "Kolom wajib belum diisi.",
+      "candidateNotFound": "Kandidat tidak ditemukan."
     },
     "validation": {
       "commentRequired": "Komentar wajib diisi.",
@@ -3172,6 +3177,88 @@
       "historyRole": {
         "AGENT": "Agen",
         "LSP_ADMIN": "Admin LSP"
+      }
+    },
+    "candidates": {
+      "title": "Pelacakan Kandidat",
+      "description": "Pantau setiap kandidat melalui 18 langkah alur sertifikasi. Halaman ini hanya untuk dilihat.",
+      "search": "Cari",
+      "searchPlaceholder": "Nama, kode agen, perusahaan",
+      "emptyMessage": "Tidak ada kandidat yang sesuai dengan filter saat ini.",
+      "stageWithNumber": "{{step}}. {{name}}",
+      "errors": {
+        "loadList": "Kandidat tidak dapat dimuat.",
+        "loadDetail": "Kandidat tidak dapat dimuat."
+      },
+      "filters": {
+        "stage": "Tahap",
+        "overallStatus": "Status keseluruhan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "company": "Perusahaan",
+        "schedule": "Jadwal",
+        "assessor": "Asesor"
+      },
+      "columns": {
+        "fullName": "Nama agen",
+        "agentCode": "Kode agen",
+        "companyName": "Perusahaan",
+        "scheme": "Skema",
+        "formTrack": "Jalur formulir",
+        "currentStage": "Tahap saat ini",
+        "schedule": "Jadwal / sesi",
+        "assessor": "Asesor",
+        "overallStatus": "Status keseluruhan",
+        "updatedAt": "Terakhir diperbarui",
+        "actions": "Aksi"
+      },
+      "rowActions": {
+        "viewTimeline": "Lihat linimasa {{name}}"
+      },
+      "detail": {
+        "back": "Kembali ke Pelacakan Kandidat",
+        "description": "{{scheme}} · {{track}}",
+        "summary": "Ringkasan kandidat"
+      },
+      "timeline": {
+        "title": "Alur sertifikasi",
+        "stepTitle": "{{step}}. {{name}}",
+        "performedBy": "Dilakukan oleh",
+        "date": "Tanggal",
+        "related": {
+          "SCHEDULE": "Lihat jadwal",
+          "ENROLLMENT": "Lihat pendaftaran",
+          "APL_VERIFICATION": "Lihat verifikasi APL"
+        }
+      },
+      "actorRole": {
+        "AGENT": "Agen",
+        "COMPANY_PIC": "PIC Perusahaan",
+        "AAJI_ADMIN": "Admin AAJI",
+        "AAJI_FINANCE": "Keuangan AAJI",
+        "LSP_ADMIN": "Admin LSP",
+        "ASSESSOR": "Asesor",
+        "SYSTEM": "Sistem"
+      },
+      "steps": {
+        "1": "Registrasi Agen",
+        "2": "Persetujuan PIC Perusahaan",
+        "3": "Persetujuan Admin AAJI",
+        "4": "Deposit / Top-Up PIC Perusahaan",
+        "5": "Verifikasi Keuangan AAJI dan Pemrosesan Faktur",
+        "6": "Persetujuan Kelayakan Admin AAJI",
+        "7": "Penjadwalan Asesmen",
+        "8": "Pendaftaran Kandidat",
+        "9": "Persetujuan Pendaftaran",
+        "10": "Formulir APL",
+        "11": "Verifikasi APL oleh LSP",
+        "12": "Verifikasi APL oleh Asesor dan Penugasan MAPA",
+        "13": "Konfirmasi Formulir AK",
+        "14": "Asesmen CL",
+        "15": "Evaluasi CL",
+        "16": "Asesmen PORTO",
+        "17": "Evaluasi PORTO",
+        "18": "Pemrosesan Skor dan Sertifikasi"
       }
     }
   }

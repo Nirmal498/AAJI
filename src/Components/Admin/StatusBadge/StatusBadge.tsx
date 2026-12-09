@@ -31,6 +31,10 @@ const STATUS_STYLES: Record<string, string> = {
   CONFIRMED: 'bg-success-100 text-success-800',
   IN_REVIEW: 'bg-primary-100 text-primary-800',
   CLARIFICATION_REQUESTED: 'bg-warning-100 text-warning-800',
+  COMPETENT: 'bg-success-100 text-success-800',
+  NOT_YET_COMPETENT: 'bg-warning-100 text-warning-800',
+  CERTIFIED: 'bg-success-100 text-success-800',
+  NOT_APPLICABLE: 'bg-gray-100 text-gray-500',
 }
 
 interface StatusBadgeProps {

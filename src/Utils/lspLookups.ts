@@ -12,6 +12,8 @@ import type {
   LspAplHistoryRole,
   LspAplVerificationStatus,
   LspAssessmentType,
+  LspCandidateOverallStatus,
+  LspCandidateStepNo,
   LspEnrolledByRole,
   LspEnrollmentHistoryAction,
   LspEnrollmentStatus,
@@ -19,6 +21,8 @@ import type {
   LspScheduleMode,
   LspScheduleStatus,
   LspSessionMode,
+  LspTimelineActorRole,
+  LspTimelineStepStatus,
 } from '@project/Types/Features/lsp'
 import type { SelectOption, Translate } from '@project/Utils/adminLookups'
 
@@ -187,4 +191,65 @@ export const LSP_APL_HISTORY_ACTION_LABELS: Record<
 export const LSP_APL_HISTORY_ROLE_LABELS: Record<LspAplHistoryRole, string> = {
   AGENT: 'lsp.aplVerifications.historyRole.AGENT',
   LSP_ADMIN: 'lsp.aplVerifications.historyRole.LSP_ADMIN',
+}
+
+// ─── Candidate Tracking ──────────────────────────────────────────────────────
+
+export const LSP_CANDIDATE_STATUS_LABELS: Record<
+  LspCandidateOverallStatus,
+  string
+> = {
+  IN_PROGRESS: 'admin.status.IN_PROGRESS',
+  ON_HOLD: 'admin.status.ON_HOLD',
+  REJECTED: 'admin.status.REJECTED',
+  COMPETENT: 'admin.status.COMPETENT',
+  NOT_YET_COMPETENT: 'admin.status.NOT_YET_COMPETENT',
+  CERTIFIED: 'admin.status.CERTIFIED',
+}
+
+/** Step number (1 to 18) to its stage-name key. */
+export const LSP_CANDIDATE_STEP_LABELS: Record<LspCandidateStepNo, string> = {
+  1: 'lsp.candidates.steps.1',
+  2: 'lsp.candidates.steps.2',
+  3: 'lsp.candidates.steps.3',
+  4: 'lsp.candidates.steps.4',
+  5: 'lsp.candidates.steps.5',
+  6: 'lsp.candidates.steps.6',
+  7: 'lsp.candidates.steps.7',
+  8: 'lsp.candidates.steps.8',
+  9: 'lsp.candidates.steps.9',
+  10: 'lsp.candidates.steps.10',
+  11: 'lsp.candidates.steps.11',
+  12: 'lsp.candidates.steps.12',
+  13: 'lsp.candidates.steps.13',
+  14: 'lsp.candidates.steps.14',
+  15: 'lsp.candidates.steps.15',
+  16: 'lsp.candidates.steps.16',
+  17: 'lsp.candidates.steps.17',
+  18: 'lsp.candidates.steps.18',
+}
+
+export const LSP_TIMELINE_STEP_STATUS_LABELS: Record<
+  LspTimelineStepStatus,
+  string
+> = {
+  COMPLETED: 'admin.status.COMPLETED',
+  IN_PROGRESS: 'admin.status.IN_PROGRESS',
+  PENDING: 'admin.status.PENDING',
+  RETURNED: 'admin.status.RETURNED',
+  REJECTED: 'admin.status.REJECTED',
+  NOT_APPLICABLE: 'admin.status.NOT_APPLICABLE',
+}
+
+export const LSP_TIMELINE_ACTOR_ROLE_LABELS: Record<
+  LspTimelineActorRole,
+  string
+> = {
+  AGENT: 'lsp.candidates.actorRole.AGENT',
+  COMPANY_PIC: 'lsp.candidates.actorRole.COMPANY_PIC',
+  AAJI_ADMIN: 'lsp.candidates.actorRole.AAJI_ADMIN',
+  AAJI_FINANCE: 'lsp.candidates.actorRole.AAJI_FINANCE',
+  LSP_ADMIN: 'lsp.candidates.actorRole.LSP_ADMIN',
+  ASSESSOR: 'lsp.candidates.actorRole.ASSESSOR',
+  SYSTEM: 'lsp.candidates.actorRole.SYSTEM',
 }

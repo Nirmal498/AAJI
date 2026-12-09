@@ -402,7 +402,11 @@
       "NO_SHOW": "No show",
       "CONFIRMED": "Confirmed",
       "IN_REVIEW": "In review",
-      "CLARIFICATION_REQUESTED": "Clarification requested"
+      "CLARIFICATION_REQUESTED": "Clarification requested",
+      "COMPETENT": "Competent",
+      "NOT_YET_COMPETENT": "Not yet competent",
+      "CERTIFIED": "Certified",
+      "NOT_APPLICABLE": "Not applicable"
     },
     "lookups": {
       "gender": {
@@ -554,7 +558,8 @@
       "aplNotFound": "The submission was not found.",
       "aplStateInvalid": "The submission is not in a state that allows this action.",
       "aplChecklistIncomplete": "Every checklist item must be Yes, or N/A with a reason.",
-      "aplDecisionIncomplete": "Required fields are missing."
+      "aplDecisionIncomplete": "Required fields are missing.",
+      "candidateNotFound": "Candidate not found."
     },
     "validation": {
       "commentRequired": "A comment is required.",
@@ -3186,6 +3191,88 @@
       "historyRole": {
         "AGENT": "Agent",
         "LSP_ADMIN": "LSP Admin"
+      }
+    },
+    "candidates": {
+      "title": "Candidate Tracking",
+      "description": "Follow each candidate through the 18 steps of the certification flow. This screen is read-only.",
+      "search": "Search",
+      "searchPlaceholder": "Name, agent code, company",
+      "emptyMessage": "No candidates match the current filters.",
+      "stageWithNumber": "{{step}}. {{name}}",
+      "errors": {
+        "loadList": "The candidates could not be loaded.",
+        "loadDetail": "The candidate could not be loaded."
+      },
+      "filters": {
+        "stage": "Stage",
+        "overallStatus": "Overall status",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "company": "Company",
+        "schedule": "Schedule",
+        "assessor": "Assessor"
+      },
+      "columns": {
+        "fullName": "Agent name",
+        "agentCode": "Agent code",
+        "companyName": "Company",
+        "scheme": "Scheme",
+        "formTrack": "Form track",
+        "currentStage": "Current stage",
+        "schedule": "Schedule / session",
+        "assessor": "Assessor",
+        "overallStatus": "Overall status",
+        "updatedAt": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "viewTimeline": "View timeline of {{name}}"
+      },
+      "detail": {
+        "back": "Back to Candidate Tracking",
+        "description": "{{scheme}} · {{track}}",
+        "summary": "Candidate summary"
+      },
+      "timeline": {
+        "title": "Certification flow",
+        "stepTitle": "{{step}}. {{name}}",
+        "performedBy": "Performed by",
+        "date": "Date",
+        "related": {
+          "SCHEDULE": "View schedule",
+          "ENROLLMENT": "View enrollment",
+          "APL_VERIFICATION": "View APL verification"
+        }
+      },
+      "actorRole": {
+        "AGENT": "Agent",
+        "COMPANY_PIC": "Company PIC",
+        "AAJI_ADMIN": "AAJI Admin",
+        "AAJI_FINANCE": "AAJI Finance",
+        "LSP_ADMIN": "LSP Admin",
+        "ASSESSOR": "Assessor",
+        "SYSTEM": "System"
+      },
+      "steps": {
+        "1": "Agent Registration",
+        "2": "Company PIC Approval",
+        "3": "AAJI Admin Approval",
+        "4": "Company PIC Deposit / Top-Up",
+        "5": "AAJI Finance Verification and Invoice Processing",
+        "6": "AAJI Admin Eligibility Approval",
+        "7": "Assessment Scheduling",
+        "8": "Candidate Enrollment",
+        "9": "Enrollment Approval",
+        "10": "APL Forms",
+        "11": "LSP APL Verification",
+        "12": "Assessor APL Verification and MAPA Assignment",
+        "13": "AK Form Confirmation",
+        "14": "CL Assessment",
+        "15": "CL Evaluation",
+        "16": "PORTO Assessment",
+        "17": "PORTO Evaluation",
+        "18": "Score Processing and Certification"
       }
     }
   }
