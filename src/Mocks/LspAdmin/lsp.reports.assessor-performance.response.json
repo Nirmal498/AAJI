@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-assessor-performance-001",
+      "assessor": "Andi Prasetyo",
+      "sessions": 1,
+      "candidatesAssessed": 4,
+      "competent": 3,
+      "nyc": 1
+    },
+    {
+      "id": "lsp-rpt-assessor-performance-002",
+      "assessor": "Fitri Handayani",
+      "sessions": 1,
+      "candidatesAssessed": 4,
+      "competent": 3,
+      "nyc": 1
+    }
+  ]
+}

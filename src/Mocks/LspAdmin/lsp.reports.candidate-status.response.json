@@ -1,0 +1,228 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-candidate-status-001",
+      "agent": "Prasetya Adi",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-002",
+      "agent": "Laras Widyastuti",
+      "company": "PT Garuda Lestari Life",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-003",
+      "agent": "Zainal Abidin",
+      "company": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-004",
+      "agent": "Dewi Susanti",
+      "company": "PT Samudra Prima Life",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-005",
+      "agent": "Bambang Irawan",
+      "company": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "currentStage": 10,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-006",
+      "agent": "Teguh Santosa",
+      "company": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "currentStage": 10,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-007",
+      "agent": "Ferry Setiadi",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-008",
+      "agent": "Ayu Lestari Putri",
+      "company": "PT Bumi Cendana Jiwa",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-009",
+      "agent": "Aldi Firmansyah",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-010",
+      "agent": "Mutiara Sari",
+      "company": "PT Mitra Jiwa Utama",
+      "scheme": "JK4",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-011",
+      "agent": "Budi Santoso",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-012",
+      "agent": "Dewi Lestari",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "currentStage": 12,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-013",
+      "agent": "Maya Anggraini",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK4",
+      "currentStage": 12,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-014",
+      "agent": "Rudi Hartono",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "currentStage": 11,
+      "status": "REJECTED"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-015",
+      "agent": "Hendra Wijaya",
+      "company": "PT Kencana Abadi Jiwa",
+      "scheme": "JK3",
+      "currentStage": 2,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-016",
+      "agent": "Rina Marlina",
+      "company": "PT Cahaya Mandiri Life",
+      "scheme": "JK4",
+      "currentStage": 3,
+      "status": "REJECTED"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-017",
+      "agent": "Siti Rahma",
+      "company": "PT Garuda Lestari Life",
+      "scheme": "JK3",
+      "currentStage": 4,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-018",
+      "agent": "Yoga Pratama",
+      "company": "PT Dharma Sentosa Jiwa",
+      "scheme": "JK4",
+      "currentStage": 6,
+      "status": "ON_HOLD"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-019",
+      "agent": "Agus Salim",
+      "company": "PT Samudra Prima Life",
+      "scheme": "JK3",
+      "currentStage": 7,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-020",
+      "agent": "Wahyu Hidayat",
+      "company": "PT Bumi Cendana Jiwa",
+      "scheme": "JK4",
+      "currentStage": 13,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-021",
+      "agent": "Nadia Putri",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "scheme": "JK3",
+      "currentStage": 14,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-022",
+      "agent": "Fajar Nugroho",
+      "company": "PT Mitra Jiwa Utama",
+      "scheme": "JK3",
+      "currentStage": 14,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-023",
+      "agent": "Lina Marlina",
+      "company": "PT Garuda Lestari Life",
+      "scheme": "JK3",
+      "currentStage": 15,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-024",
+      "agent": "Citra Dewi",
+      "company": "PT Bumi Cendana Jiwa",
+      "scheme": "JK4",
+      "currentStage": 16,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-025",
+      "agent": "Hasan Basri",
+      "company": "PT Samudra Prima Life",
+      "scheme": "JK3",
+      "currentStage": 18,
+      "status": "CERTIFIED"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-026",
+      "agent": "Kartika Sari",
+      "company": "PT Kencana Abadi Jiwa",
+      "scheme": "JK3",
+      "currentStage": 18,
+      "status": "CERTIFIED"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-027",
+      "agent": "Intan Permata",
+      "company": "PT Cahaya Mandiri Life",
+      "scheme": "JK3",
+      "currentStage": 18,
+      "status": "COMPETENT"
+    },
+    {
+      "id": "lsp-rpt-candidate-status-028",
+      "agent": "Joko Susilo",
+      "company": "PT Dharma Sentosa Jiwa",
+      "scheme": "JK3",
+      "currentStage": 17,
+      "status": "NOT_YET_COMPETENT"
+    }
+  ]
+}

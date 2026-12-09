@@ -4,7 +4,6 @@ import {
   Bell,
   CalendarDays,
   ClipboardCheck,
-  ClipboardList,
   Gauge,
   type LucideIcon,
   UserCheck,
@@ -65,13 +64,6 @@ export const lspNav: LspNavLeaf[] = [
     implemented: true,
   },
   {
-    labelKey: 'lsp.nav.items.assessments',
-    path: AppPaths.LSP_ASSESSMENTS,
-    icon: ClipboardList,
-    sowModule: 14,
-    implemented: false,
-  },
-  {
     labelKey: 'lsp.nav.items.certificates',
     path: AppPaths.LSP_CERTIFICATES,
     icon: Award,
@@ -83,14 +75,14 @@ export const lspNav: LspNavLeaf[] = [
     path: AppPaths.LSP_NOTIFICATIONS,
     icon: Bell,
     sowModule: 9,
-    implemented: false,
+    implemented: true,
   },
   {
     labelKey: 'lsp.nav.items.reports',
     path: AppPaths.LSP_REPORTS,
     icon: BarChart3,
     sowModule: 17,
-    implemented: false,
+    implemented: true,
   },
 ]
 

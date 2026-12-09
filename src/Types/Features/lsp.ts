@@ -750,3 +750,67 @@ export interface LspCandidatesQueryArgs {
   assessorId?: string
   overallStatus?: LspCandidateOverallStatus
 }
+
+// ─── Reports (Module 17) ─────────────────────────────────────────────────────
+
+/**
+ * SOW Module 17 reports for the LSP Admin, without Assessment Progress, plus
+ * two LSP-specific reports from doc section 4.7 (priority P3, placeholders).
+ * Values double as the URL segment.
+ */
+export type LspReportKey =
+  | 'assessment-schedule'
+  | 'enrollment'
+  | 'candidate-status'
+  | 'assessment-result-summary'
+  | 'certification'
+  | 'assessor-performance'
+  | 'pending-activities'
+  | 'rejected-candidates'
+  | 'apl-verification-turnaround'
+  | 'seat-utilisation'
+
+export interface LspReportCatalogItem {
+  id: string
+  key: LspReportKey
+}
+
+export interface LspReportQueryArgs {
+  report: LspReportKey
+  page?: number
+  pageSize?: number
+  q?: string
+  sort?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  dateFrom?: string
+  /** ISO date (yyyy-mm-dd), inclusive */
+  dateTo?: string
+}
+
+// ─── Notifications (Module 9) ────────────────────────────────────────────────
+
+export type LspNotificationType = 'info' | 'success' | 'warning' | 'danger'
+
+/** Dummy events. The text of each one is translated under `lsp.notifications.events`. */
+export type LspNotificationEvent =
+  | 'APL_SUBMITTED'
+  | 'APL_RESUBMITTED'
+  | 'ENROLLMENT_REQUESTED'
+  | 'SESSION_FULL'
+  | 'SESSION_NO_ASSESSOR'
+  | 'SESSION_REMINDER'
+  | 'SESSION_CANCELLED'
+  | 'INVITATION_FAILED'
+  | 'EVALUATION_SUBMITTED'
+  | 'CERTIFICATE_ISSUED'
+
+export interface LspNotification {
+  id: string
+  type: LspNotificationType
+  event: LspNotificationEvent
+  /** Values for the placeholders in the translated text. `date` is an ISO date. */
+  params: Record<string, string>
+  read: boolean
+  /** ISO 8601 date-time */
+  createdAt: string
+}

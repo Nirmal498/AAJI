@@ -2540,7 +2540,6 @@
         "enrollments": "Pendaftaran",
         "aplVerifications": "Verifikasi APL",
         "candidates": "Pelacakan Kandidat",
-        "assessments": "Progres Asesmen",
         "certificates": "Sertifikat",
         "notifications": "Notifikasi",
         "reports": "Laporan"
@@ -3259,6 +3258,179 @@
         "16": "Asesmen PORTO",
         "17": "Evaluasi PORTO",
         "18": "Pemrosesan Skor dan Sertifikasi"
+      }
+    },
+    "reports": {
+      "title": "Laporan",
+      "description": "Laporan operasional untuk asesmen, pendaftaran, verifikasi, dan sertifikasi LSP Anda. Ekspor belum terhubung pada prototipe.",
+      "back": "Laporan",
+      "search": "Cari",
+      "searchPlaceholder": "Cari di laporan ini",
+      "dateFrom": "Dari tanggal",
+      "dateTo": "Sampai tanggal",
+      "exportPdf": "Ekspor PDF",
+      "exportExcel": "Ekspor Excel",
+      "exportUnavailable": {
+        "pdf": "Ekspor PDF belum tersedia pada prototipe.",
+        "excel": "Ekspor Excel belum tersedia pada prototipe."
+      },
+      "emptyMessage": "Tidak ada data yang sesuai dengan filter saat ini.",
+      "notFound": {
+        "title": "Laporan tidak ditemukan"
+      },
+      "errors": {
+        "loadCatalog": "Daftar laporan tidak dapat dimuat.",
+        "loadReport": "Laporan tidak dapat dimuat."
+      },
+      "items": {
+        "assessment-schedule": "Laporan Jadwal Asesmen",
+        "enrollment": "Laporan Pendaftaran",
+        "candidate-status": "Laporan Status Kandidat",
+        "assessment-result-summary": "Ringkasan Hasil Asesmen",
+        "certification": "Laporan Sertifikasi",
+        "assessor-performance": "Kinerja Asesor",
+        "pending-activities": "Aktivitas Tertunda",
+        "rejected-candidates": "Kandidat Ditolak",
+        "apl-verification-turnaround": "Waktu Proses Verifikasi APL",
+        "seat-utilisation": "Pemanfaatan Kursi"
+      },
+      "descriptions": {
+        "assessment-schedule": "Sesi dengan tanggal, lokasi, kapasitas, kursi, dan asesor.",
+        "enrollment": "Kandidat terdaftar per jadwal dan sesi.",
+        "candidate-status": "Tahap dan status setiap kandidat saat ini.",
+        "assessment-result-summary": "Hasil Kompeten dan Belum Kompeten beserta nilai.",
+        "certification": "Sertifikat yang diterbitkan untuk kandidat Anda.",
+        "assessor-performance": "Sesi dan keputusan per asesor.",
+        "pending-activities": "Item yang menunggu tindakan dan pihak yang menanganinya.",
+        "rejected-candidates": "Kandidat yang ditolak, oleh siapa, dan alasannya.",
+        "apl-verification-turnaround": "Hari dari pengajuan APL hingga keputusan.",
+        "seat-utilisation": "Kursi terisi dibanding kapasitas setiap jadwal."
+      },
+      "columns": {
+        "schedule": "Jadwal",
+        "session": "Sesi",
+        "date": "Tanggal",
+        "time": "Waktu",
+        "mode": "Mode",
+        "venue": "Lokasi",
+        "capacity": "Kapasitas",
+        "enrolled": "Terdaftar",
+        "available": "Tersedia",
+        "assessor": "Asesor",
+        "agent": "Agen",
+        "company": "Perusahaan",
+        "enrollmentStatus": "Status Pendaftaran",
+        "enrolledDate": "Tanggal Pendaftaran",
+        "enrolledBy": "Didaftarkan Oleh",
+        "scheme": "Skema",
+        "currentStage": "Tahap Saat Ini",
+        "status": "Status",
+        "result": "Hasil",
+        "score": "Nilai",
+        "certificateNumber": "Nomor Sertifikat",
+        "issueDate": "Tanggal Terbit",
+        "sessions": "Sesi",
+        "candidatesAssessed": "Kandidat Dinilai",
+        "competent": "Kompeten",
+        "nyc": "BK",
+        "item": "Item",
+        "party": "Agen atau Perusahaan",
+        "pendingWith": "Menunggu",
+        "since": "Sejak",
+        "rejectedBy": "Ditolak Oleh",
+        "rejectedDate": "Tanggal Penolakan",
+        "reason": "Alasan",
+        "submissionNo": "No. Pengajuan",
+        "submittedDate": "Diajukan",
+        "decidedDate": "Diputuskan",
+        "days": "Hari",
+        "outcome": "Hasil Keputusan",
+        "verifiedBy": "Diverifikasi Oleh",
+        "scheduleName": "Nama Jadwal",
+        "startDate": "Tanggal Mulai",
+        "utilisation": "Pemanfaatan"
+      },
+      "values": {
+        "mode": {
+          "ONLINE": "Daring",
+          "OFFLINE": "Luring"
+        },
+        "item": {
+          "APL_VERIFICATION": "Verifikasi APL",
+          "CLARIFICATION_RESPONSE": "Jawaban klarifikasi",
+          "MAPA_ASSIGNMENT": "Penugasan MAPA",
+          "ASSESSMENT_EVALUATION": "Evaluasi asesmen",
+          "CERTIFICATE_SIGN_OFF": "Pengesahan sertifikat"
+        },
+        "pendingWith": {
+          "LSP_ADMIN": "Admin LSP",
+          "ASSESSOR": "Asesor",
+          "AGENT": "Agen",
+          "DIRECTOR": "Direktur AAJI"
+        },
+        "rejectedBy": {
+          "COMPANY_PIC": "PIC Perusahaan",
+          "ADMIN": "Admin AAJI",
+          "LSP_ADMIN": "Admin LSP"
+        }
+      }
+    },
+    "notifications": {
+      "title": "Notifikasi",
+      "description": "Peringatan tentang verifikasi, pendaftaran, jadwal, dan sertifikasi untuk LSP Anda.",
+      "markAllRead": "Tandai semua sudah dibaca",
+      "unread": "Baru",
+      "empty": "Anda tidak memiliki notifikasi.",
+      "errors": {
+        "load": "Notifikasi tidak dapat dimuat."
+      },
+      "types": {
+        "info": "Info",
+        "success": "Berhasil",
+        "warning": "Peringatan",
+        "danger": "Kesalahan"
+      },
+      "events": {
+        "APL_SUBMITTED": {
+          "title": "APL diajukan untuk verifikasi",
+          "body": "{{name}} mengajukan {{submissionNo}}. Menunggu tinjauan Anda."
+        },
+        "APL_RESUBMITTED": {
+          "title": "APL diajukan ulang setelah perbaikan",
+          "body": "{{name}} memperbaiki dan mengajukan ulang {{submissionNo}}."
+        },
+        "ENROLLMENT_REQUESTED": {
+          "title": "Permintaan pendaftaran diterima",
+          "body": "{{name}} didaftarkan pada jadwal {{schedule}} dan menunggu persetujuan."
+        },
+        "SESSION_FULL": {
+          "title": "Sesi sudah penuh",
+          "body": "{{schedule}}, {{session}} telah mencapai jumlah peserta maksimum."
+        },
+        "SESSION_NO_ASSESSOR": {
+          "title": "Sesi belum memiliki asesor",
+          "body": "{{schedule}}, {{session}} belum memiliki asesor."
+        },
+        "SESSION_REMINDER": {
+          "title": "Sesi segera dimulai",
+          "body": "{{schedule}}, {{session}} dimulai pada {{date}}."
+        },
+        "SESSION_CANCELLED": {
+          "title": "Jadwal dibatalkan",
+          "body": "{{schedule}}, {{session}} dibatalkan. Kandidat terdaftar telah diberi tahu."
+        },
+        "INVITATION_FAILED": {
+          "title": "Email undangan tidak terkirim",
+          "body": "Undangan untuk {{name}} pada {{schedule}} tidak dapat terkirim."
+        },
+        "EVALUATION_SUBMITTED": {
+          "title": "Evaluasi diajukan",
+          "body": "Asesor {{assessor}} mengajukan evaluasi {{name}}."
+        },
+        "CERTIFICATE_ISSUED": {
+          "title": "Sertifikat diterbitkan",
+          "body": "Sertifikat {{certificateNumber}} diterbitkan untuk {{name}}."
+        }
       }
     }
   }

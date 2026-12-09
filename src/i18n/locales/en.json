@@ -2554,7 +2554,6 @@
         "enrollments": "Enrollments",
         "aplVerifications": "APL Verification",
         "candidates": "Candidate Tracking",
-        "assessments": "Assessment Progress",
         "certificates": "Certificates",
         "notifications": "Notifications",
         "reports": "Reports"
@@ -3273,6 +3272,179 @@
         "16": "PORTO Assessment",
         "17": "PORTO Evaluation",
         "18": "Score Processing and Certification"
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Operational reports for your LSP's assessments, enrollments, verifications and certification. Export is not connected in the prototype.",
+      "back": "Reports",
+      "search": "Search",
+      "searchPlaceholder": "Search this report",
+      "dateFrom": "From date",
+      "dateTo": "To date",
+      "exportPdf": "Export PDF",
+      "exportExcel": "Export Excel",
+      "exportUnavailable": {
+        "pdf": "PDF export is not available in the prototype.",
+        "excel": "Excel export is not available in the prototype."
+      },
+      "emptyMessage": "No records match the current filters.",
+      "notFound": {
+        "title": "Report not found"
+      },
+      "errors": {
+        "loadCatalog": "The report list could not be loaded.",
+        "loadReport": "The report could not be loaded."
+      },
+      "items": {
+        "assessment-schedule": "Assessment Schedule Report",
+        "enrollment": "Enrollment Report",
+        "candidate-status": "Candidate Status Report",
+        "assessment-result-summary": "Assessment Result Summary",
+        "certification": "Certification Report",
+        "assessor-performance": "Assessor Performance",
+        "pending-activities": "Pending Activities",
+        "rejected-candidates": "Rejected Candidates",
+        "apl-verification-turnaround": "APL Verification Turnaround",
+        "seat-utilisation": "Seat Utilisation"
+      },
+      "descriptions": {
+        "assessment-schedule": "Sessions with date, venue, capacity, seats and assessors.",
+        "enrollment": "Enrolled candidates by schedule and session.",
+        "candidate-status": "Current stage and status of each candidate.",
+        "assessment-result-summary": "Competent and Not Yet Competent results with scores.",
+        "certification": "Certificates issued to your candidates.",
+        "assessor-performance": "Sessions and decisions per assessor.",
+        "pending-activities": "Items waiting for action and who holds them.",
+        "rejected-candidates": "Candidates rejected, by whom and why.",
+        "apl-verification-turnaround": "Days from APL submission to decision.",
+        "seat-utilisation": "Enrolled seats against capacity for each schedule."
+      },
+      "columns": {
+        "schedule": "Schedule",
+        "session": "Session",
+        "date": "Date",
+        "time": "Time",
+        "mode": "Mode",
+        "venue": "Venue",
+        "capacity": "Capacity",
+        "enrolled": "Enrolled",
+        "available": "Available",
+        "assessor": "Assessor",
+        "agent": "Agent",
+        "company": "Company",
+        "enrollmentStatus": "Enrollment Status",
+        "enrolledDate": "Enrolled Date",
+        "enrolledBy": "Enrolled By",
+        "scheme": "Scheme",
+        "currentStage": "Current Stage",
+        "status": "Status",
+        "result": "Result",
+        "score": "Score",
+        "certificateNumber": "Certificate Number",
+        "issueDate": "Issue Date",
+        "sessions": "Sessions",
+        "candidatesAssessed": "Candidates Assessed",
+        "competent": "Competent",
+        "nyc": "NYC",
+        "item": "Item",
+        "party": "Agent or Company",
+        "pendingWith": "Pending With",
+        "since": "Since",
+        "rejectedBy": "Rejected By",
+        "rejectedDate": "Rejected Date",
+        "reason": "Reason",
+        "submissionNo": "Submission No.",
+        "submittedDate": "Submitted",
+        "decidedDate": "Decided",
+        "days": "Days",
+        "outcome": "Outcome",
+        "verifiedBy": "Verified By",
+        "scheduleName": "Schedule Name",
+        "startDate": "Start Date",
+        "utilisation": "Utilisation"
+      },
+      "values": {
+        "mode": {
+          "ONLINE": "Online",
+          "OFFLINE": "Offline"
+        },
+        "item": {
+          "APL_VERIFICATION": "APL verification",
+          "CLARIFICATION_RESPONSE": "Clarification response",
+          "MAPA_ASSIGNMENT": "MAPA assignment",
+          "ASSESSMENT_EVALUATION": "Assessment evaluation",
+          "CERTIFICATE_SIGN_OFF": "Certificate sign-off"
+        },
+        "pendingWith": {
+          "LSP_ADMIN": "LSP Admin",
+          "ASSESSOR": "Assessor",
+          "AGENT": "Agent",
+          "DIRECTOR": "AAJI Director"
+        },
+        "rejectedBy": {
+          "COMPANY_PIC": "Company PIC",
+          "ADMIN": "AAJI Admin",
+          "LSP_ADMIN": "LSP Admin"
+        }
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Alerts about verifications, enrollments, schedules and certification for your LSP.",
+      "markAllRead": "Mark all as read",
+      "unread": "New",
+      "empty": "You have no notifications.",
+      "errors": {
+        "load": "The notifications could not be loaded."
+      },
+      "types": {
+        "info": "Info",
+        "success": "Success",
+        "warning": "Warning",
+        "danger": "Error"
+      },
+      "events": {
+        "APL_SUBMITTED": {
+          "title": "APL submitted for verification",
+          "body": "{{name}} submitted {{submissionNo}}. It is waiting for your review."
+        },
+        "APL_RESUBMITTED": {
+          "title": "APL resubmitted after correction",
+          "body": "{{name}} corrected and resubmitted {{submissionNo}}."
+        },
+        "ENROLLMENT_REQUESTED": {
+          "title": "Enrollment request received",
+          "body": "{{name}} was enrolled in schedule {{schedule}} and is waiting for approval."
+        },
+        "SESSION_FULL": {
+          "title": "Session is full",
+          "body": "{{schedule}}, {{session}} has reached its maximum number of participants."
+        },
+        "SESSION_NO_ASSESSOR": {
+          "title": "Session has no assessor",
+          "body": "{{schedule}}, {{session}} has no assessor allocated yet."
+        },
+        "SESSION_REMINDER": {
+          "title": "Session starts soon",
+          "body": "{{schedule}}, {{session}} starts on {{date}}."
+        },
+        "SESSION_CANCELLED": {
+          "title": "Schedule cancelled",
+          "body": "{{schedule}}, {{session}} was cancelled. Enrolled candidates were notified."
+        },
+        "INVITATION_FAILED": {
+          "title": "Invitation email not delivered",
+          "body": "The invitation to {{name}} for {{schedule}} could not be delivered."
+        },
+        "EVALUATION_SUBMITTED": {
+          "title": "Evaluation submitted",
+          "body": "Assessor {{assessor}} submitted the evaluation of {{name}}."
+        },
+        "CERTIFICATE_ISSUED": {
+          "title": "Certificate issued",
+          "body": "Certificate {{certificateNumber}} was issued to {{name}}."
+        }
       }
     }
   }

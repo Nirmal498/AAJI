@@ -12,6 +12,11 @@ import { getAplVerificationsDb } from '@project/Mocks/LspAdmin/aplVerificationsD
 import { getCandidatesDb } from '@project/Mocks/LspAdmin/candidatesDb'
 import { getLspDashboard } from '@project/Mocks/LspAdmin/dashboardDb'
 import { getEnrollmentsDb } from '@project/Mocks/LspAdmin/enrollmentsDb'
+import { getNotificationsDb } from '@project/Mocks/LspAdmin/notificationsDb'
+import {
+  getLspReportCatalogItems,
+  getLspReportRows,
+} from '@project/Mocks/LspAdmin/reportsDb'
 import {
   getSchedulesDb,
   nextScheduleCode,
@@ -25,6 +30,7 @@ import {
   waitingDaysSince,
 } from '@project/Pages/Lsp/AplVerifications/aplRules'
 import { canDecideEnrollment } from '@project/Pages/Lsp/Enrollments/enrollmentRules'
+import { getLspReportDefinition } from '@project/Pages/Lsp/Reports/reportConfig'
 import {
   buildBookings,
   canCancel,
@@ -39,7 +45,11 @@ import {
 } from '@project/Pages/Lsp/Schedules/scheduleRules'
 import { selectUserDisplayName } from '@project/Store/Feature'
 import type { RootState } from '@project/Store/store'
-import type { ListResponse, Scheme } from '@project/Types/Features/admin'
+import type {
+  ListResponse,
+  ReportRow,
+  Scheme,
+} from '@project/Types/Features/admin'
 import type {
   ApproveLspEnrollmentArgs,
   CancelLspScheduleArgs,
@@ -63,6 +73,9 @@ import type {
   LspEnrollmentRecord,
   LspEnrollmentsQueryArgs,
   LspEnrollmentStatus,
+  LspNotification,
+  LspReportCatalogItem,
+  LspReportQueryArgs,
   LspSchedule,
   LspScheduleHistoryAction,
   LspScheduleHistoryItem,
@@ -89,6 +102,8 @@ export type LspApiTagType =
   | 'LspAplVerification'
   | 'LspAplVerificationHistory'
   | 'LspCandidate'
+  | 'LspReport'
+  | 'LspNotification'
 
 const baseQuery = fetchBaseQuery({ baseUrl: '' })
 
@@ -337,6 +352,8 @@ const lspApi = createApi({
     'LspAplVerification',
     'LspAplVerificationHistory',
     'LspCandidate',
+    'LspReport',
+    'LspNotification',
   ] satisfies LspApiTagType[],
   keepUnusedDataFor: 60,
 
@@ -1020,6 +1037,76 @@ const lspApi = createApi({
       providesTags: (_result, _error, id) => [{ type: 'LspCandidate', id }],
     }),
 
+    // ── Reports (Module 17, read-only) ──────────────────────────────────────
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
+    getLspReportCatalog: builder.query<LspReportCatalogItem[], void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: getLspReportCatalogItems() }
+      },
+      providesTags: [{ type: 'LspReport', id: 'CATALOG' }],
+    }),
+
+    getLspReport: builder.query<ListResponse<ReportRow>, LspReportQueryArgs>({
+      queryFn: async (args) => {
+        await mockDelay()
+        const definition = getLspReportDefinition(args.report)
+        if (!definition) {
+          return mockError(404, 'reportNotFound', 'Report not found.')
+        }
+        const { dateField } = definition
+
+        const data = runListQuery(getLspReportRows(args.report), args, {
+          searchFields: (row) =>
+            definition.columns.map(({ field }) => {
+              const value = row[field]
+              return typeof value === 'string' ? value : null
+            }),
+          sorters: Object.fromEntries(
+            definition.columns.map(({ field }) => [
+              field,
+              (row: ReportRow) => row[field] ?? null,
+            ])
+          ),
+          predicate: (row) => {
+            if (!dateField) return true
+            const value = row[dateField]
+            const day = typeof value === 'string' ? value.slice(0, 10) : ''
+            return (
+              (!args.dateFrom || day >= args.dateFrom) &&
+              (!args.dateTo || day <= args.dateTo)
+            )
+          },
+        })
+        return { data }
+      },
+      providesTags: (_result, _error, { report }) => [
+        { type: 'LspReport', id: report },
+      ],
+    }),
+
+    // ── Notifications (Module 9) ────────────────────────────────────────────
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
+    getLspNotifications: builder.query<LspNotification[], void>({
+      queryFn: async () => {
+        await mockDelay()
+        return { data: structuredClone(getNotificationsDb().notifications) }
+      },
+      providesTags: [{ type: 'LspNotification', id: 'LIST' }],
+    }),
+
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- RTK Query uses void for "no argument"
+    markAllLspNotificationsRead: builder.mutation<null, void>({
+      queryFn: async () => {
+        await mockDelay()
+        for (const item of getNotificationsDb().notifications) item.read = true
+        return { data: null }
+      },
+      invalidatesTags: [{ type: 'LspNotification', id: 'LIST' }],
+    }),
+
     // ── Enrollments (Modules 8 and 9) ───────────────────────────────────────
 
     getLspEnrollments: builder.query<
@@ -1191,6 +1278,10 @@ export const {
   useGetAplVerificationQuery,
   useGetAplVerificationsQuery,
   useGetCandidatesQuery,
+  useGetLspNotificationsQuery,
+  useGetLspReportCatalogQuery,
+  useGetLspReportQuery,
+  useMarkAllLspNotificationsReadMutation,
   useGetCandidateTimelineQuery,
   useCancelScheduleMutation,
   useGetAssessorBookingsQuery,

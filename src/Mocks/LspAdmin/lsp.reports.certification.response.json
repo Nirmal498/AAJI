@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-certification-001",
+      "agent": "Hasan Basri",
+      "certificateNumber": "AAJI-CERT-2026-00031",
+      "issueDate": "2026-12-01",
+      "scheme": "JK3"
+    },
+    {
+      "id": "lsp-rpt-certification-002",
+      "agent": "Kartika Sari",
+      "certificateNumber": "AAJI-CERT-2026-00032",
+      "issueDate": "2026-12-01",
+      "scheme": "JK3"
+    },
+    {
+      "id": "lsp-rpt-certification-003",
+      "agent": "Eko Prasetyo",
+      "certificateNumber": "AAJI-CERT-2026-00033",
+      "issueDate": "2026-12-02",
+      "scheme": "JK3"
+    },
+    {
+      "id": "lsp-rpt-certification-004",
+      "agent": "Rini Astuti",
+      "certificateNumber": "AAJI-CERT-2026-00034",
+      "issueDate": "2026-12-02",
+      "scheme": "JK3"
+    }
+  ]
+}

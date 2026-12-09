@@ -1,0 +1,144 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-enrollment-001",
+      "agent": "Prasetya Adi",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-02",
+      "enrolledBy": "Budi Hartanto"
+    },
+    {
+      "id": "lsp-rpt-enrollment-002",
+      "agent": "Laras Widyastuti",
+      "company": "PT Garuda Lestari Life",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-03",
+      "enrolledBy": "Sari Indah"
+    },
+    {
+      "id": "lsp-rpt-enrollment-003",
+      "agent": "Zainal Abidin",
+      "company": "PT Mitra Jiwa Utama",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-04",
+      "enrolledBy": "Ayu Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-004",
+      "agent": "Dewi Susanti",
+      "company": "PT Samudra Prima Life",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 2",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-03",
+      "enrolledBy": "Maya Kusuma"
+    },
+    {
+      "id": "lsp-rpt-enrollment-005",
+      "agent": "Bambang Irawan",
+      "company": "PT Mitra Jiwa Utama",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 2",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-04",
+      "enrolledBy": "Ayu Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-006",
+      "agent": "Teguh Santosa",
+      "company": "PT Mitra Jiwa Utama",
+      "schedule": "SCH-2027-0003",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-01",
+      "enrolledBy": "Ayu Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-007",
+      "agent": "Ferry Setiadi",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0004",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-06",
+      "enrolledBy": "Budi Hartanto"
+    },
+    {
+      "id": "lsp-rpt-enrollment-008",
+      "agent": "Ayu Lestari Putri",
+      "company": "PT Bumi Cendana Jiwa",
+      "schedule": "SCH-2027-0004",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-07",
+      "enrolledBy": "Dwi Nugroho"
+    },
+    {
+      "id": "lsp-rpt-enrollment-009",
+      "agent": "Aldi Firmansyah",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0005",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-07",
+      "enrolledBy": "Budi Hartanto"
+    },
+    {
+      "id": "lsp-rpt-enrollment-010",
+      "agent": "Mutiara Sari",
+      "company": "PT Mitra Jiwa Utama",
+      "schedule": "SCH-2027-0011",
+      "session": "Session 1",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-05",
+      "enrolledBy": "Ayu Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-011",
+      "agent": "Budi Santoso",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 1",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-12-02",
+      "enrolledBy": "Rina Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-012",
+      "agent": "Dewi Lestari",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 2",
+      "enrollmentStatus": "PENDING_APPROVAL",
+      "enrolledDate": "2026-12-06",
+      "enrolledBy": "Rina Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-013",
+      "agent": "Maya Anggraini",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0005",
+      "session": "Session 1",
+      "enrollmentStatus": "ENROLLED",
+      "enrolledDate": "2026-12-04",
+      "enrolledBy": "Rina Wulandari"
+    },
+    {
+      "id": "lsp-rpt-enrollment-014",
+      "agent": "Rudi Hartono",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "schedule": "SCH-2027-0001",
+      "session": "Session 1",
+      "enrollmentStatus": "CANCELLED",
+      "enrolledDate": "2026-12-01",
+      "enrolledBy": "Rina Wulandari"
+    }
+  ]
+}

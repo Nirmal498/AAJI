@@ -1,0 +1,109 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-pending-activities-001",
+      "item": "APL_VERIFICATION",
+      "party": "Prasetya Adi",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-11-24"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-002",
+      "item": "APL_VERIFICATION",
+      "party": "Laras Widyastuti",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-11-27"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-003",
+      "item": "APL_VERIFICATION",
+      "party": "Zainal Abidin",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-12-02"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-004",
+      "item": "APL_VERIFICATION",
+      "party": "Dewi Susanti",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-12-05"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-005",
+      "item": "APL_VERIFICATION",
+      "party": "Ferry Setiadi",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-12-07"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-006",
+      "item": "APL_VERIFICATION",
+      "party": "Ayu Lestari Putri",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-11-21"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-007",
+      "item": "APL_VERIFICATION",
+      "party": "Aldi Firmansyah",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-008",
+      "item": "APL_VERIFICATION",
+      "party": "Mutiara Sari",
+      "pendingWith": "LSP_ADMIN",
+      "since": "2026-12-04"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-009",
+      "item": "CLARIFICATION_RESPONSE",
+      "party": "Budi Santoso",
+      "pendingWith": "AGENT",
+      "since": "2026-12-03"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-010",
+      "item": "MAPA_ASSIGNMENT",
+      "party": "Dewi Lestari",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-11-26"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-011",
+      "item": "MAPA_ASSIGNMENT",
+      "party": "Maya Anggraini",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-11-25"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-012",
+      "item": "ASSESSMENT_EVALUATION",
+      "party": "Nadia Putri",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-12-08"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-013",
+      "item": "ASSESSMENT_EVALUATION",
+      "party": "Lina Marlina",
+      "pendingWith": "ASSESSOR",
+      "since": "2026-12-09"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-014",
+      "item": "CERTIFICATE_SIGN_OFF",
+      "party": "Intan Permata",
+      "pendingWith": "DIRECTOR",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "lsp-rpt-pending-activities-015",
+      "item": "CERTIFICATE_SIGN_OFF",
+      "party": "Wulan Sari",
+      "pendingWith": "DIRECTOR",
+      "since": "2026-11-30"
+    }
+  ]
+}

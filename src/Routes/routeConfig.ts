@@ -196,6 +196,15 @@ const LspCandidatesListPage = lazy(
 const LspCandidateDetailPage = lazy(
   () => import('@project/Pages/Lsp/Candidates/CandidateDetailPage')
 )
+const LspReportsCatalogPage = lazy(
+  () => import('@project/Pages/Lsp/Reports/LspReportsCatalogPage')
+)
+const LspReportViewPage = lazy(
+  () => import('@project/Pages/Lsp/Reports/LspReportViewPage')
+)
+const LspNotificationsPage = lazy(
+  () => import('@project/Pages/Lsp/Notifications/LspNotificationsPage')
+)
 const LspPlaceholderPage = lazy(
   () => import('@project/Pages/Lsp/LspPlaceholderPage')
 )
@@ -969,6 +978,32 @@ const lspRoutes: RouteConfig[] = [
     component: LspCandidateDetailPage,
     layout: 'lsp',
     label: 'Candidate Timeline',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Reports (Module 17)
+  {
+    path: AppPaths.LSP_REPORTS,
+    component: LspReportsCatalogPage,
+    layout: 'lsp',
+    label: 'Reports',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  {
+    path: AppPaths.LSP_REPORT_VIEW,
+    component: LspReportViewPage,
+    layout: 'lsp',
+    label: 'Report',
+    showInNav: false,
+    roles: LSP_ROLES,
+  },
+  // Notifications (Module 9)
+  {
+    path: AppPaths.LSP_NOTIFICATIONS,
+    component: LspNotificationsPage,
+    layout: 'lsp',
+    label: 'Notifications',
     showInNav: false,
     roles: LSP_ROLES,
   },

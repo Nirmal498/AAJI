@@ -136,7 +136,7 @@ const LspDashboardPage: React.FC = () => {
         <StatCard
           label={t(`${KEY}.stats.inAssessment`)}
           value={stats.inAssessmentCount}
-          to={AppPaths.LSP_ASSESSMENTS}
+          to={AppPaths.LSP_CANDIDATES}
         />
         <StatCard
           label={t(`${KEY}.stats.certificatesIssued`)}

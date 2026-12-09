@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "lsp-rpt-rejected-candidates-001",
+      "agent": "Rudi Hartono",
+      "company": "PT Asuransi Nusantara Sejahtera",
+      "rejectedBy": "LSP_ADMIN",
+      "rejectedDate": "2026-11-24",
+      "reason": "The national ID does not match the registration data."
+    },
+    {
+      "id": "lsp-rpt-rejected-candidates-002",
+      "agent": "Rina Marlina",
+      "company": "PT Cahaya Mandiri Life",
+      "rejectedBy": "ADMIN",
+      "rejectedDate": "2026-11-18",
+      "reason": "Supporting documents are not valid."
+    }
+  ]
+}
